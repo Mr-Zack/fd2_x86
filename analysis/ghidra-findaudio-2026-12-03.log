@@ -1,0 +1,297 @@
+2026-12-02 21:45:30 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 21:45:30 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-findaudio-2026-12-03.log  
+2026-12-02 21:45:30 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 21:45:30 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 21:45:30 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 21:45:33 INFO  (ClassSearcher) Class search complete (2400 ms)  
+2026-12-02 21:45:34 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 21:45:34 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 21:45:34 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 21:45:34 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 21:45:34 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 21:45:34 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 21:45:35 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/root-ghidra/fscache2  
+2026-12-02 21:45:35 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-02 21:46:21 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 21:46:21 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-findaudio-2026-12-03.log  
+2026-12-02 21:46:21 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 21:46:21 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 21:46:21 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 21:46:23 INFO  (ClassSearcher) Class search complete (2131 ms)  
+2026-12-02 21:46:24 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 21:46:24 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 21:46:24 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 21:46:25 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 21:46:25 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 21:46:25 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 21:46:26 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/root-ghidra/fscache2  
+2026-12-02 21:46:26 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-02 21:48:48 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 21:48:48 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-findaudio-2026-12-03.log  
+2026-12-02 21:48:48 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 21:48:49 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 21:48:49 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 21:48:51 INFO  (ClassSearcher) Class search complete (2472 ms)  
+2026-12-02 21:48:52 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 21:48:52 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 21:48:52 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 21:48:53 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 21:48:53 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 21:48:53 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 21:48:55 INFO  (AnalyzeHeadless) Headless startup complete (12953 ms)  
+2026-12-02 21:48:55 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-02 21:48:57 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 21:48:57 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 21:48:57 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:48:57 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-02 21:48:57 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-02 21:48:58 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:49:02 DEBUG (SleighLanguage) Took 1471ms (568ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-02 21:49:04 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-02 21:49:07 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindAudio.java   
+2026-12-02 21:49:17 ERROR (HeadlessAnalyzer) FindAudio.java:23: error: cannot find symbol
+                currentProgram.getMaxAddress(), pat, null, true, TaskMonitor.DUMMY);
+                                                                 ^
+  symbol:   variable TaskMonitor
+  location: class FindAudio
+skipping /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/FindAudio.java
+  
+2026-12-02 21:49:17 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR: FindAudio.java : The class could not be found. It must be the public class of the .java file: FindAudio not found by 6c1fc68b [1] ghidra.app.script.GhidraScriptLoadException: The class could not be found. It must be the public class of the .java file: FindAudio not found by 6c1fc68b [1]
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:114)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:929)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileNoImport(HeadlessAnalyzer.java:1206)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFolderNoImport(HeadlessAnalyzer.java:1376)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processNoImport(HeadlessAnalyzer.java:1405)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:461)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+Caused by: java.lang.ClassNotFoundException: FindAudio not found by 6c1fc68b [1]
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1591)
+	at org.apache.felix.framework.BundleWiringImpl.access$300(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:1976)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.felix.framework.Felix.loadBundleClass(Felix.java:2116)
+	at org.apache.felix.framework.BundleImpl.loadClass(BundleImpl.java:986)
+	at ghidra.app.script.JavaScriptProvider.loadClass(JavaScriptProvider.java:166)
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:97)
+	... 9 more
+ 
+2026-12-02 21:49:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  
+2026-12-02 21:50:28 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 21:50:28 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-findaudio-2026-12-03.log  
+2026-12-02 21:50:28 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 21:50:28 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 21:50:28 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 21:50:30 INFO  (ClassSearcher) Class search complete (1772 ms)  
+2026-12-02 21:50:31 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 21:50:31 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 21:50:31 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 21:50:31 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 21:50:31 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 21:50:31 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 21:50:33 INFO  (AnalyzeHeadless) Headless startup complete (6647 ms)  
+2026-12-02 21:50:33 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-02 21:50:33 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 21:50:33 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 21:50:33 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:50:34 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:50:37 DEBUG (SleighLanguage) Took 1326ms (475ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-02 21:50:39 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-02 21:50:41 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindAudio.java   
+2026-12-02 21:50:48 ERROR (HeadlessAnalyzer) FindAudio.java:23: error: cannot find symbol
+                currentProgram.getMaxAddress(), pat, null, true, TaskMonitor.DUMMY);
+                                                                 ^
+  symbol:   variable TaskMonitor
+  location: class FindAudio
+skipping /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/FindAudio.java
+  
+2026-12-02 21:50:48 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR: FindAudio.java : The class could not be found. It must be the public class of the .java file: FindAudio not found by 6c1fc68b [1] ghidra.app.script.GhidraScriptLoadException: The class could not be found. It must be the public class of the .java file: FindAudio not found by 6c1fc68b [1]
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:114)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:929)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileNoImport(HeadlessAnalyzer.java:1206)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFolderNoImport(HeadlessAnalyzer.java:1376)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processNoImport(HeadlessAnalyzer.java:1405)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:461)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+Caused by: java.lang.ClassNotFoundException: FindAudio not found by 6c1fc68b [1]
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1591)
+	at org.apache.felix.framework.BundleWiringImpl.access$300(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:1976)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.felix.framework.Felix.loadBundleClass(Felix.java:2116)
+	at org.apache.felix.framework.BundleImpl.loadClass(BundleImpl.java:986)
+	at ghidra.app.script.JavaScriptProvider.loadClass(JavaScriptProvider.java:166)
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:97)
+	... 9 more
+ 
+2026-12-02 21:50:48 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  
+2026-12-02 21:52:23 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 21:52:23 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-findaudio-2026-12-03.log  
+2026-12-02 21:52:23 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 21:52:23 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 21:52:23 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 21:52:25 INFO  (ClassSearcher) Class search complete (1755 ms)  
+2026-12-02 21:52:26 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 21:52:26 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 21:52:26 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 21:52:26 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 21:52:26 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 21:52:26 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 21:52:28 INFO  (AnalyzeHeadless) Headless startup complete (9551 ms)  
+2026-12-02 21:52:28 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-02 21:52:29 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 21:52:29 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 21:52:29 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:52:29 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:52:35 DEBUG (SleighLanguage) Took 3712ms (755ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-02 21:52:44 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-02 21:52:48 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindAudio.java   
+2026-12-02 21:52:53 ERROR (HeadlessAnalyzer) FindAudio.java:23: error: incompatible types: ghidra.program.model.address.Address cannot be converted to ghidra.program.model.address.AddressSetView
+            AddressSetView found = mem.findBytes(currentProgram.getMinAddress(),
+                                                ^
+skipping /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/FindAudio.java
+  
+2026-12-02 21:52:53 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR: FindAudio.java : The class could not be found. It must be the public class of the .java file: FindAudio not found by 6c1fc68b [1] ghidra.app.script.GhidraScriptLoadException: The class could not be found. It must be the public class of the .java file: FindAudio not found by 6c1fc68b [1]
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:114)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:929)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileNoImport(HeadlessAnalyzer.java:1206)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFolderNoImport(HeadlessAnalyzer.java:1376)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processNoImport(HeadlessAnalyzer.java:1405)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:461)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+Caused by: java.lang.ClassNotFoundException: FindAudio not found by 6c1fc68b [1]
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1591)
+	at org.apache.felix.framework.BundleWiringImpl.access$300(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:1976)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.felix.framework.Felix.loadBundleClass(Felix.java:2116)
+	at org.apache.felix.framework.BundleImpl.loadClass(BundleImpl.java:986)
+	at ghidra.app.script.JavaScriptProvider.loadClass(JavaScriptProvider.java:166)
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:97)
+	... 9 more
+ 
+2026-12-02 21:52:53 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  
+2026-12-02 21:54:24 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 21:54:24 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-findaudio-2026-12-03.log  
+2026-12-02 21:54:25 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 21:54:25 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 21:54:25 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 21:54:26 INFO  (ClassSearcher) Class search complete (1681 ms)  
+2026-12-02 21:54:27 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 21:54:28 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 21:54:28 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 21:54:28 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 21:54:28 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 21:54:28 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 21:54:30 INFO  (AnalyzeHeadless) Headless startup complete (12095 ms)  
+2026-12-02 21:54:30 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-02 21:54:32 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 21:54:32 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 21:54:32 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:54:33 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 21:54:37 DEBUG (SleighLanguage) Took 1558ms (651ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-02 21:54:38 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-02 21:54:41 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindAudio.java   
+2026-12-02 21:54:47 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/FindAudio.java  
+2026-12-02 21:54:48 INFO  (GhidraScript) FindAudio.java> WROTE f8-audio-xrefs  
+2026-12-02 21:54:48 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  

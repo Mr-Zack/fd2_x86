@@ -1,0 +1,955 @@
+=== F7 CONTINUE LOG 2026-12-03 (V-rounds) ===
+Task: goal_426f2268e4a9 FD2 native port, F7 battle unblock live probe.
+Original ~/workspace/fd2 read-only; FD2.EXE SHA256 pre-run: 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+Driver: tools/f7u/f7v_drive.py (copy of f7u_drive v2, COPY=/tmp/fd2-f7v-copy, CONF=baseline/dosbox-fd2-f7v.conf), shots verification/f7-battle/f7v-*-*.png (+ -strict.png, stride-2).
+No email sent. src/, PLAN.md, F7-ACCEPTANCE.md untouched.
+[23:28:46] FRESH COPY OK sha256=8f4fdf4a...
+[23:28:46] LAUNCH dosbox pid=24775 round=v1a
+[23:28:47] dosbox window id=2097163
+[23:28:48] TITLE POLL 0 geom fail: menu bar not found
+[23:28:53] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:28:53] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:28:59] GEOM menu_bottom=199 game=(228,200)-(773,594) size=546x395
+[23:28:59] TITLE POLL 2 t=11s strict-diff_vs_ref=63986 geom=(228, 200, 773, 594)
+[23:29:04] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[23:29:04] TITLE POLL 3 t=16s strict-diff_vs_ref=63972 geom=(192, 200, 831, 596)
+[23:29:09] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[23:29:09] TITLE POLL 4 t=22s strict-diff_vs_ref=63997 geom=(192, 200, 831, 596)
+[23:29:14] TITLE POLL 5 geom fail: zero-size array to reduction operation minimum which has no identity
+[23:29:20] GEOM menu_bottom=199 game=(426,200)-(631,426) size=206x227
+[23:29:20] TITLE POLL 6 t=32s strict-diff_vs_ref=64000 geom=(426, 200, 631, 426)
+[23:29:25] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:29:25] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[23:29:25] TITLE REACHED
+[23:29:25] KEY Down
+[23:29:26] KEY Down
+[23:29:27] KEY Return
+[23:29:34] SHOT f7u-v1a-map strict-md5=03c22e22003d
+[23:29:34] KEY Left
+[23:29:35] SHOT f7v-v1a-l1 strict-md5=a5524fd96ca6
+[23:29:35] KEY Down
+[23:29:36] SHOT f7v-v1a-d1 strict-md5=4f439f2fa6b3
+[23:29:36] KEY Down
+[23:29:38] SHOT f7v-v1a-d2 strict-md5=2e90ed583981
+[23:29:38] KEY Return
+[23:29:39] SHOT f7v-v1a-status strict-md5=fffe2cab127a
+[23:29:39] KEY Up
+[23:29:41] SHOT f7v-v1a-up1 strict-md5=93df93e4a321
+[23:29:41] KEY Return
+[23:29:42] SHOT f7v-v1a-p1 strict-md5=fe028f2105f0
+[23:29:42] KEY Left
+[23:29:44] SHOT f7v-v1a-p1l1 strict-md5=fe028f2105f0
+[23:29:44] KEY Left
+[23:29:45] SHOT f7v-v1a-p1l2 strict-md5=8082b7594228
+[23:29:45] KEY Left
+[23:29:46] SHOT f7v-v1a-p1l3 strict-md5=4cb64e176ae1
+[23:29:46] KEY Left
+[23:29:47] SHOT f7v-v1a-p1l4 strict-md5=8082b7594228
+[23:29:47] KEY Left
+[23:29:48] SHOT f7v-v1a-p1l5 strict-md5=8082b7594228
+[23:29:49] KEY Return
+[23:29:50] SHOT f7v-v1a-conf1 strict-md5=297e6e66bc6b
+[23:29:52] SHOT f7v-v1a-conf2 strict-md5=80b96fd8dfcb
+[23:29:55] SHOT f7v-v1a-conf3 strict-md5=297e6e66bc6b
+[23:29:58] SHOT f7v-v1a-conf4 strict-md5=a532bcc4464d
+[23:29:58] KEY Escape
+[23:29:59] SHOT f7v-v1a-e1 strict-md5=4cb64e176ae1
+[23:30:00] KEY Escape
+[23:30:01] SHOT f7v-v1a-e2 strict-md5=3edf38f162e1
+[23:30:01] KEY Escape
+[23:30:02] SHOT f7v-v1a-e3 strict-md5=2e90ed583981
+[23:30:02] DIFF f7v-v1a-map -> f7v-v1a-l1 = None px
+[23:30:02] DIFF f7v-v1a-l1 -> f7v-v1a-d1 = 820 px
+[23:30:02] DIFFBOX f7v-v1a-l1 -> f7v-v1a-d1 = 820 px x[11,147] y[124,189]
+[23:30:02] DIFF f7v-v1a-d1 -> f7v-v1a-d2 = 36060 px
+[23:30:02] DIFFBOX f7v-v1a-d1 -> f7v-v1a-d2 = 36060 px x[4,315] y[4,195]
+[23:30:02] DIFF f7v-v1a-d2 -> f7v-v1a-status = 23732 px
+[23:30:02] DIFFBOX f7v-v1a-d2 -> f7v-v1a-status = 23732 px x[4,308] y[9,171]
+[23:30:02] DIFF f7v-v1a-status -> f7v-v1a-up1 = 24348 px
+[23:30:02] DIFFBOX f7v-v1a-status -> f7v-v1a-up1 = 24348 px x[4,308] y[9,189]
+[23:30:02] DIFF f7v-v1a-up1 -> f7v-v1a-p1 = 15036 px
+[23:30:02] DIFFBOX f7v-v1a-up1 -> f7v-v1a-p1 = 15036 px x[4,243] y[28,189]
+[23:30:02] DIFF f7v-v1a-p1 -> f7v-v1a-p1l1 = 0 px
+[23:30:02] DIFFBOX f7v-v1a-p1 -> f7v-v1a-p1l1 = 0 px (identical)
+[23:30:02] DIFF f7v-v1a-p1l1 -> f7v-v1a-p1l2 = 2470 px
+[23:30:02] DIFFBOX f7v-v1a-p1l1 -> f7v-v1a-p1l2 = 2470 px x[11,195] y[118,189]
+[23:30:02] DIFF f7v-v1a-p1l2 -> f7v-v1a-p1l3 = 91 px
+[23:30:02] DIFFBOX f7v-v1a-p1l2 -> f7v-v1a-p1l3 = 91 px x[151,166] y[128,143]
+[23:30:02] DIFF f7v-v1a-p1l3 -> f7v-v1a-p1l4 = 91 px
+[23:30:02] DIFFBOX f7v-v1a-p1l3 -> f7v-v1a-p1l4 = 91 px x[151,166] y[128,143]
+[23:30:02] DIFF f7v-v1a-p1l4 -> f7v-v1a-p1l5 = 0 px
+[23:30:02] DIFFBOX f7v-v1a-p1l4 -> f7v-v1a-p1l5 = 0 px (identical)
+[23:30:02] DIFF f7v-v1a-p1l5 -> f7v-v1a-conf1 = 3355 px
+[23:30:02] DIFFBOX f7v-v1a-p1l5 -> f7v-v1a-conf1 = 3355 px x[11,195] y[105,189]
+[23:30:02] DIFF f7v-v1a-conf1 -> f7v-v1a-conf2 = 273 px
+[23:30:02] DIFFBOX f7v-v1a-conf1 -> f7v-v1a-conf2 = 273 px x[124,170] y[118,127]
+[23:30:02] DIFF f7v-v1a-conf2 -> f7v-v1a-conf3 = 273 px
+[23:30:02] DIFFBOX f7v-v1a-conf2 -> f7v-v1a-conf3 = 273 px x[124,170] y[118,127]
+[23:30:02] DIFF f7v-v1a-conf3 -> f7v-v1a-conf4 = 2411 px
+[23:30:02] DIFFBOX f7v-v1a-conf3 -> f7v-v1a-conf4 = 2411 px x[11,195] y[107,189]
+[23:30:02] DIFF f7v-v1a-conf4 -> f7v-v1a-e1 = 950 px
+[23:30:02] DIFFBOX f7v-v1a-conf4 -> f7v-v1a-e1 = 950 px x[101,165] y[105,166]
+[23:30:02] DIFF f7v-v1a-e1 -> f7v-v1a-e2 = 20844 px
+[23:30:02] DIFFBOX f7v-v1a-e1 -> f7v-v1a-e2 = 20844 px x[4,308] y[9,189]
+[23:30:02] DIFF f7v-v1a-e2 -> f7v-v1a-e3 = 22206 px
+[23:30:02] DIFFBOX f7v-v1a-e2 -> f7v-v1a-e3 = 22206 px x[4,308] y[9,189]
+[23:30:03] DOSBOX KILLED
+[23:30:03] ROUND V1A DONE
+[23:31:28] FRESH COPY OK sha256=8f4fdf4a...
+[23:31:28] LAUNCH dosbox pid=25530 round=v1b
+[23:31:29] dosbox window id=2097163
+[23:31:30] TITLE POLL 0 geom fail: menu bar not found
+[23:31:35] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:31:35] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:31:40] GEOM menu_bottom=199 game=(226,200)-(781,538) size=556x339
+[23:31:40] TITLE POLL 2 t=11s strict-diff_vs_ref=63990 geom=(226, 200, 781, 538)
+[23:31] V1B INTERRUPTED: service/VM restart mid-run (title poll 2); /tmp wiped (title ref lost), Xvfb down, /usr tools (dosbox-x, xdotool, imagemagick) lost. Workspace files intact (V1a log/shots/scripts preserved).
+[23:32-23:36] RECOVERY: restarted Xvfb :99 1024x768x24 (pid 2065); system os-intent replay auto-restored dosbox-x 2024.03.01, xdotool 3.20160805.1, ImageMagick 6.9.12-98. Rebuilding title ref from scratch, then re-running V1b.
+[23:36:29] FRESH COPY OK sha256=8f4fdf4a...
+[23:36:29] LAUNCH dosbox pid=11419 round=refgen
+[23:36:30] dosbox window id=2097163
+[23:37:32] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:37:32] SHOT f7v-title-ref strict-md5=e2c50a08d7c5
+[23:37:32] TITLE REF REBUILT -> /tmp/f7u-title-ref-strict.png
+[23:37:33] DOSBOX KILLED
+[23:37:36] FRESH COPY OK sha256=8f4fdf4a...
+[23:37:36] LAUNCH dosbox pid=11602 round=v1b
+[23:37:37] dosbox window id=2097163
+[23:37:38] TITLE POLL 0 geom fail: menu bar not found
+[23:37:44] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:37:44] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:37:49] GEOM menu_bottom=199 game=(228,200)-(775,570) size=548x371
+[23:37:49] TITLE POLL 2 t=11s strict-diff_vs_ref=63983 geom=(228, 200, 775, 570)
+[23:37:55] GEOM menu_bottom=199 game=(316,200)-(723,358) size=408x159
+[23:37:55] TITLE POLL 3 t=17s strict-diff_vs_ref=63979 geom=(316, 200, 723, 358)
+[23:38:00] GEOM menu_bottom=199 game=(298,200)-(725,600) size=428x401
+[23:38:00] TITLE POLL 4 t=22s strict-diff_vs_ref=63994 geom=(298, 200, 725, 600)
+[23:38:06] GEOM menu_bottom=199 game=(192,200)-(831,506) size=640x307
+[23:38:06] TITLE POLL 5 t=28s strict-diff_vs_ref=63995 geom=(192, 200, 831, 506)
+[23:38:11] GEOM menu_bottom=199 game=(194,200)-(829,566) size=636x367
+[23:38:11] TITLE POLL 6 t=33s strict-diff_vs_ref=63994 geom=(194, 200, 829, 566)
+[23:38:16] GEOM menu_bottom=199 game=(194,200)-(259,600) size=66x401
+[23:38:17] TITLE POLL 7 t=39s strict-diff_vs_ref=63986 geom=(194, 200, 259, 600)
+[23:38:22] GEOM menu_bottom=199 game=(200,200)-(207,338) size=8x139
+[23:38:22] TITLE POLL 8 t=44s strict-diff_vs_ref=64000 geom=(200, 200, 207, 338)
+[23:38:28] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:38:28] TITLE POLL 9 t=50s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[23:38:28] TITLE REACHED
+[23:38:28] KEY Down
+[23:38:28] KEY Down
+[23:38:29] KEY Return
+[23:38:37] SHOT f7u-v1b-map strict-md5=3c0f02088b1f
+[23:38:37] KEY Down
+[23:38:38] SHOT f7v-v1b-d1 strict-md5=d75ca147b160
+[23:38:38] KEY Return
+[23:38:40] SHOT f7v-v1b-status strict-md5=86859211ba48
+[23:38:40] KEY Up
+[23:38:41] SHOT f7v-v1b-up1 strict-md5=f797ea00b775
+[23:38:41] KEY Return
+[23:38:43] SHOT f7v-v1b-p1 strict-md5=f8d40f519e35
+[23:38:43] KEY Right
+[23:38:45] SHOT f7v-v1b-p1r1 strict-md5=3341ac0de904
+[23:38:45] KEY Return
+[23:38:46] SHOT f7v-v1b-conf1 strict-md5=36ea96280a97
+[23:38:48] SHOT f7v-v1b-conf2 strict-md5=73f45401d309
+[23:38:52] SHOT f7v-v1b-conf3 strict-md5=73f45401d309
+[23:38:55] SHOT f7v-v1b-conf4 strict-md5=84ef70221dbe
+[23:38:55] KEY Up
+[23:38:57] SHOT f7v-v1b-p2up strict-md5=73f45401d309
+[23:38:57] KEY Return
+[23:38:59] SHOT f7v-v1b-p2ret strict-md5=53b9f01450e1
+[23:39:01] SHOT f7v-v1b-p2ret2 strict-md5=53b9f01450e1
+[23:39:01] KEY Escape
+[23:39:03] SHOT f7v-v1b-e1 strict-md5=36ea96280a97
+[23:39:03] KEY Escape
+[23:39:04] SHOT f7v-v1b-e2 strict-md5=35a978799ad7
+[23:39:04] KEY Escape
+[23:39:06] SHOT f7v-v1b-e3 strict-md5=2e665f85d4f9
+[23:39:06] DIFF f7v-v1b-map -> f7v-v1b-d1 = None px
+[23:39:06] DIFF f7v-v1b-d1 -> f7v-v1b-status = 19334 px
+[23:39:06] DIFFBOX f7v-v1b-d1 -> f7v-v1b-status = 19334 px x[14,308] y[9,195]
+[23:39:06] DIFF f7v-v1b-status -> f7v-v1b-up1 = 8692 px
+[23:39:06] DIFFBOX f7v-v1b-status -> f7v-v1b-up1 = 8692 px x[11,308] y[9,195]
+[23:39:06] DIFF f7v-v1b-up1 -> f7v-v1b-p1 = 13791 px
+[23:39:06] DIFFBOX f7v-v1b-up1 -> f7v-v1b-p1 = 13791 px x[11,243] y[52,195]
+[23:39:06] DIFF f7v-v1b-p1 -> f7v-v1b-p1r1 = 1907 px
+[23:39:06] DIFFBOX f7v-v1b-p1 -> f7v-v1b-p1r1 = 1907 px x[11,194] y[118,195]
+[23:39:06] DIFF f7v-v1b-p1r1 -> f7v-v1b-conf1 = 797 px
+[23:39:06] DIFFBOX f7v-v1b-p1r1 -> f7v-v1b-conf1 = 797 px x[125,189] y[105,166]
+[23:39:06] DIFF f7v-v1b-conf1 -> f7v-v1b-conf2 = 1939 px
+[23:39:06] DIFFBOX f7v-v1b-conf1 -> f7v-v1b-conf2 = 1939 px x[11,194] y[107,195]
+[23:39:06] DIFF f7v-v1b-conf2 -> f7v-v1b-conf3 = 0 px
+[23:39:06] DIFFBOX f7v-v1b-conf2 -> f7v-v1b-conf3 = 0 px (identical)
+[23:39:06] DIFF f7v-v1b-conf3 -> f7v-v1b-conf4 = 1969 px
+[23:39:06] DIFFBOX f7v-v1b-conf3 -> f7v-v1b-conf4 = 1969 px x[11,194] y[107,195]
+[23:39:06] DIFF f7v-v1b-conf4 -> f7v-v1b-p2up = 1969 px
+[23:39:06] DIFFBOX f7v-v1b-conf4 -> f7v-v1b-p2up = 1969 px x[11,194] y[107,195]
+[23:39:06] DIFF f7v-v1b-p2up -> f7v-v1b-p2ret = 56651 px
+[23:39:06] DIFFBOX f7v-v1b-p2up -> f7v-v1b-p2ret = 56651 px x[5,314] y[7,195]
+[23:39:06] DIFF f7v-v1b-p2ret -> f7v-v1b-p2ret2 = 0 px
+[23:39:06] DIFFBOX f7v-v1b-p2ret -> f7v-v1b-p2ret2 = 0 px (identical)
+[23:39:06] DIFF f7v-v1b-p2ret2 -> f7v-v1b-e1 = 56509 px
+[23:39:06] DIFFBOX f7v-v1b-p2ret2 -> f7v-v1b-e1 = 56509 px x[5,314] y[7,192]
+[23:39:06] DIFF f7v-v1b-e1 -> f7v-v1b-e2 = 2727 px
+[23:39:06] DIFFBOX f7v-v1b-e1 -> f7v-v1b-e2 = 2727 px x[11,194] y[105,195]
+[23:39:06] DIFF f7v-v1b-e2 -> f7v-v1b-e3 = 19716 px
+[23:39:06] DIFFBOX f7v-v1b-e2 -> f7v-v1b-e3 = 19716 px x[11,308] y[9,195]
+[23:39:07] DOSBOX KILLED
+[23:39:07] ROUND V1B DONE
+[23:39:52] FRESH COPY OK sha256=8f4fdf4a...
+[23:39:52] LAUNCH dosbox pid=11971 round=v2
+[23:39:53] dosbox window id=2097163
+[23:39:54] TITLE POLL 0 geom fail: menu bar not found
+[23:40:00] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:40:00] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:40:06] GEOM menu_bottom=199 game=(228,200)-(775,556) size=548x357
+[23:40:06] TITLE POLL 2 t=12s strict-diff_vs_ref=63988 geom=(228, 200, 775, 556)
+[23:40:11] GEOM menu_bottom=199 game=(318,200)-(723,310) size=406x111
+[23:40:11] TITLE POLL 3 t=18s strict-diff_vs_ref=63988 geom=(318, 200, 723, 310)
+[23:40:17] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[23:40:17] TITLE POLL 4 t=23s strict-diff_vs_ref=63856 geom=(192, 200, 831, 596)
+[23:40:22] GEOM menu_bottom=199 game=(318,200)-(725,584) size=408x385
+[23:40:22] TITLE POLL 5 t=29s strict-diff_vs_ref=63999 geom=(318, 200, 725, 584)
+[23:40:28] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[23:40:28] TITLE POLL 6 t=34s strict-diff_vs_ref=63999 geom=(194, 200, 829, 600)
+[23:40:33] GEOM menu_bottom=199 game=(194,200)-(773,582) size=580x383
+[23:40:33] TITLE POLL 7 t=40s strict-diff_vs_ref=63970 geom=(194, 200, 773, 582)
+[23:40:39] GEOM menu_bottom=199 game=(308,200)-(793,526) size=486x327
+[23:40:39] TITLE POLL 8 t=46s strict-diff_vs_ref=64000 geom=(308, 200, 793, 526)
+[23:40:45] GEOM menu_bottom=199 game=(200,200)-(207,338) size=8x139
+[23:40:45] TITLE POLL 9 t=52s strict-diff_vs_ref=64000 geom=(200, 200, 207, 338)
+[23:40:51] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:40:51] TITLE POLL 10 t=57s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[23:40:51] TITLE REACHED
+[23:40:51] KEY Down
+[23:40:52] KEY Down
+[23:40:53] KEY Return
+[23:41:00] SHOT f7u-v2-map strict-md5=03c22e22003d
+[23:41:00] KEY Return
+[23:41:02] SHOT f7v-v2-menua strict-md5=c82c7cb052d9
+[23:41:02] KEY Left
+[23:41:03] SHOT f7v-v2-mleft strict-md5=0883de2458d5
+[23:41:03] KEY Return
+[23:41:05] SHOT f7v-v2-mdlg strict-md5=694029ef7461
+[23:41:05] KEY Return
+[23:41:07] SHOT f7v-v2-myes strict-md5=68610217fb12
+[23:41:14] SHOT f7v-v2-march1 strict-md5=e7f2668d8784
+[23:41:23] SHOT f7v-v2-march2 strict-md5=09d31231afc7
+[23:41:31] SHOT f7v-v2-march3 strict-md5=2a7654379f82
+[23:41:38] SHOT f7v-v2-postmarch strict-md5=8da2462e7d87
+[23:41:42] SHOT f7v-v2-postmarch2 strict-md5=32a45ab0c7ad
+[23:41:42] KEY Return
+[23:41:44] SHOT f7v-v2-u1-status strict-md5=fd05636daf30
+[23:41:44] KEY Up
+[23:41:45] SHOT f7v-v2-u1-up1 strict-md5=7d8aa5f98f89
+[23:41:45] KEY Return
+[23:41:47] SHOT f7v-v2-u1-p1 strict-md5=7641c88b940c
+[23:41:47] KEY Return
+[23:41:49] SHOT f7v-v2-u1-p2 strict-md5=44a521efdf22
+[23:41:49] KEY Up
+[23:41:50] SHOT f7v-v2-u1-p2up strict-md5=01e7e15b1120
+[23:41:50] KEY Return
+[23:41:52] SHOT f7v-v2-u1-p2ret strict-md5=1fce83aa68ab
+[23:41:55] SHOT f7v-v2-u1-p2ret2 strict-md5=d53662911c12
+[23:41:58] SHOT f7v-v2-u1-p2ret3 strict-md5=1fce83aa68ab
+[23:41:58] KEY Escape
+[23:41:59] SHOT f7v-v2-u1-e1 strict-md5=aeb27981669f
+[23:41:59] KEY Escape
+[23:42:01] SHOT f7v-v2-u1-e2 strict-md5=4c8a2708a51d
+[23:42:01] KEY Escape
+[23:42:02] SHOT f7v-v2-u1-e3 strict-md5=32a45ab0c7ad
+[23:42:02] KEY Escape
+[23:42:04] SHOT f7v-v2-cyc2 strict-md5=9a7061dbd309
+[23:42:04] KEY Return
+[23:42:06] SHOT f7v-v2-u2-status strict-md5=d5c30e70056a
+[23:42:06] KEY Up
+[23:42:07] SHOT f7v-v2-u2-up1 strict-md5=86db23549f2c
+[23:42:07] KEY Return
+[23:42:09] SHOT f7v-v2-u2-p1 strict-md5=5630676c010e
+[23:42:09] KEY Return
+[23:42:11] SHOT f7v-v2-u2-p2 strict-md5=ad1d42cda386
+[23:42:11] KEY Up
+[23:42:12] SHOT f7v-v2-u2-p2up strict-md5=fe093ef8b30c
+[23:42:12] KEY Return
+[23:42:14] SHOT f7v-v2-u2-p2ret strict-md5=147601434d1f
+[23:42:16] SHOT f7v-v2-u2-p2ret2 strict-md5=147601434d1f
+[23:42:20] SHOT f7v-v2-u2-p2ret3 strict-md5=147601434d1f
+[23:42:20] KEY Escape
+[23:42:21] SHOT f7v-v2-u2-e1 strict-md5=b33363718065
+[23:42:21] KEY Escape
+[23:42:23] SHOT f7v-v2-u2-e2 strict-md5=c6de5b9b0711
+[23:42:23] KEY Escape
+[23:42:24] SHOT f7v-v2-u2-e3 strict-md5=b37fba8ba063
+[23:42:24] KEY Escape
+[23:42:25] SHOT f7v-v2-cyc3 strict-md5=9a7061dbd309
+[23:42:25] KEY Return
+[23:42:27] SHOT f7v-v2-u3-status strict-md5=87702737c98e
+[23:42:27] KEY Up
+[23:42:29] SHOT f7v-v2-u3-up1 strict-md5=d99ae414672b
+[23:42:29] KEY Return
+[23:42:31] SHOT f7v-v2-u3-p1 strict-md5=b923e265b256
+[23:42:31] KEY Return
+[23:42:32] SHOT f7v-v2-u3-p2 strict-md5=ad1d42cda386
+[23:42:33] KEY Up
+[23:42:34] SHOT f7v-v2-u3-p2up strict-md5=f97266968954
+[23:42:34] KEY Return
+[23:42:36] SHOT f7v-v2-u3-p2ret strict-md5=147601434d1f
+[23:42:38] SHOT f7v-v2-u3-p2ret2 strict-md5=a1465e82ba5a
+
+=== F7 STATIC ANALYSIS ROUND 2 (subagent, 2026-12-03 ~07:26-07:45 CST = 2026-12-02 23:26-23:45 UTC) ===
+Task: goal_426f2268e4a9 F7 unblock static analysis only. No DOSBox-X game launched,
+no src/ change, no email. Original ~/workspace/fd2 read-only.
+All commands below: cwd=/home/hatch/workspace/fd2_x86 unless noted. Exit codes as observed.
+[23:26] READ verification/f7-battle/F7-UNBLOCK.md (full) | READ verification/f9-save/F9-ANALYSIS.md, src/save.h, src/save.cpp | exit=0
+[23:27] exec: ls -R analysis verification/f7-battle verification/f9-save src tools | head -200; ls -la logs/ | exit=0
+[23:28] exec: grep -n "14818|1b83d|4e8bc|18d8c|1f0dc|2f7b6" analysis/decompile-menu*.txt analysis/decompile-save*.txt; wc -l analysis/decompile-menu*.txt analysis/decompile-save*.txt tools/f9-save-test.cpp; ls ~/workspace/fd2/; sha256sum ~/workspace/fd2/FD2.EXE | exit=0 | out: FD2.EXE sha 8f4fdf4a...cb96b confirmed
+[23:29] READ analysis/decompile-menu-2026-12-03.txt:164-324 (FUN_00018d8c) | READ analysis/decompile-menu2-2026-12-03.txt:230-360 (4e8bc, 1f04a) | exit=0
+[23:30] READ analysis/decompile-menu2-2026-12-03.txt:670-890 (1b83d, 1b722, 14818, 1b8a6, 1c269, 12c0d) | READ analysis/decompile-menu3-2026-12-03.txt:395-475 (1f0dc) | exit=0
+[23:31] exec: grep -n "4e8a5|4e390|00003a51|00003ac1|00003ac5|00003beb|00003ab1|00003ab5" analysis/decompile-menu*.txt analysis/decompile-save*.txt; grep -rn "0x2ad" analysis/decompile-menu*.txt analysis/decompile-save*.txt | exit=0 | READ tools/f9-save-test.cpp (full) | exit=0
+[23:31] READ analysis/decompile-menu2-2026-12-03.txt:155-240 (4e390, 4e4f6, 4e8a5, 4e8bc) | READ analysis/decompile-menu-2026-12-03.txt:430-600 (1bbdc) | exit=0
+[23:32] exec: grep -n "4e8bc" analysis/decompile-menu*.txt analysis/decompile-save*.txt; ls build/; grep -n positions verification/f7-battle/F7-ANALYSIS.md | exit=0
+[23:32] exec: ./build/f9-save-test --save-info ~/workspace/fd2/FD2.SAV; sha256sum ~/workspace/fd2/FD2.SAV ~/workspace/fd2/FD2.EXE | exit=0 | out: checksum OK 0x00232538, live=24, SAV sha 1ed49d72...662af (matches F9)
+[23:33] exec: ./build/dat-inspect ~/workspace/fd2/FDOTHER.DAT ~/workspace/fd2/DATO.DAT | head -100 | exit=0 | out: FDOTHER 103 entries, DATO 136 entries, no 5888-byte item-table entry
+[23:33] exec: cat analysis/ghidra-blocks-2026-12-02.txt; ls -la analysis/*.bin; ./build/dat-inspect ~/workspace/fd2/DATO.DAT | head -40; grep strings | exit=0
+[23:34] exec: xxd -s 0x280 -l 0x120 analysis/le-pages-2026-12-03.bin; xxd -s 0x200 -l 0x80 analysis/data-dump-2026-12-03.bin; cat logs/ghidra-dumpdata.log | exit=1 (xxd: command not found; no xxd on VM)
+[23:34] exec: od -A x -t x1z -j 0x280 -N 0x120 analysis/le-pages-2026-12-03.bin; od -A x -t x1z -N 0x100 analysis/data-dump-2026-12-03.bin; od -A x -t x1z -j 0x280 -N 0x60 ~/workspace/fd2/FD2.EXE; strings -t x ~/workspace/fd2/FD2.EXE | grep -i -m5 miles | exit=0 | out: EXE file off 0x2ad = "ms, Inc. 1987 - 1993" (Miles string, DOS stub area)
+[23:35] exec: od -A x -t x1z -j 0x3e8a0 -N 0x60 analysis/le-pages-2026-12-03.bin; grep -n "4e8bc|4e8a5|4e84f" analysis/objdump-obj1-2026-12-02.txt; grep -n "0004e8bc" -A 25 analysis/decompile-save2-2026-12-03.txt | exit=0 | out: 4e8bc asm = id*0x17+0x2ad; 4e8a5 = id*0x14+0x1646; 4e84f = id*0x18+0x1da1
+[23:35] exec: grep -n "target 0x0001b932|1b6b7|1aa1d|1b9de|1b8e7|1bb8c" analysis/decompile-*.txt; sed -n '130,175p' analysis/decompile-menu4-2026-12-03.txt | exit=0
+[23:36] READ analysis/decompile-menu3-2026-12-03.txt:1483-1588 (1b932, 1bffe, 1bb8c) | READ analysis/decompile-save4-2026-12-03.txt:335-435 (1b9de) | exit=0
+[23:36] exec: grep -n "target 0x0001b750|1b6b7|1db65|1c1c3|1c142" analysis/decompile-*.txt; od -A x -t x1z -j 0x2a0 -N 0x120 analysis/data-dump-2026-12-03.bin | exit=0 | out: data-dump region all zeros (not the item table)
+[23:37] READ analysis/decompile-menu3-2026-12-03.txt:1604-1684 (FUN_0001b750 stat recompute) | exit=0 | out: record +1 AP, +3 HIT, +5 DP, +7 EV (i16)
+[23:37] exec: python3 scan FD2.EXE for item table (5 anchors: id00 +1=10, id01 +1=20, id14 +1=20, id81 +5=10, id85 +5=15) | exit=0 | out: UNIQUE HIT file offset 0x792c1
+[23:38] exec: python3 dump item records id 00/01/14/21/34/35/48/2d/81/85/a5/c0/84/80/b2 at base 0x792c1 | exit=0 | out: steel sword id01 byte0xb=1 byte0xc=1; spear id14 rng=2; id2d minR=2 rng=4 type=2
+[23:38] exec: python3 decrypt FD2.SAV + validate all 24 live units AP/DP/HIT/EV via FUN_0001b750 + table at 0x792c1 | exit=0 | out: 24/24 OK, mismatches 0
+[23:39] READ analysis/decompile-menu-2026-12-03.txt:1-163 (FUN_00018890) | exit=0
+[23:39] WRITE analysis/ghidra-scripts/DecompileF7b.java (targets 12cea,13488,149f8,4e42c,4e5cc,4e751,145cd,146d1,115b6,168b6) | exit=0
+[23:39] exec: JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 GHIDRA_INSTALL_DIR=/home/hatch/workspace/tools/ghidra_12.2_PUBLIC; analyzeHeadless ~/workspace/fd2_x86/analysis/ghidra-project FD2 -process FD2 -noanalysis -scriptPath analysis/ghidra-scripts -postScript DecompileF7b.java > logs/ghidra-decompile-f7b.log | exit=1 | out: "Requested project program file(s) not found: FD2"
+[23:40] exec: same analyzeHeadless with -process "FD2.EXE" > logs/ghidra-decompile-f7b.log | exit=0 | out: analysis/decompile-f7b-2026-12-03.txt (29129 bytes, 10 targets done)
+[23:40] exec: grep -n "target 0x" analysis/decompile-f7b-2026-12-03.txt | exit=0
+[23:41] READ analysis/decompile-f7b-2026-12-03.txt:1-100 (12cea) | exit=0
+[23:41] READ analysis/decompile-f7b-2026-12-03.txt:101-314 (13488, 149f8) | exit=0
+[23:42] READ analysis/decompile-f7b-2026-12-03.txt:314-424 (4e42c BFS flood fill) | exit=0
+[23:42] READ analysis/decompile-f7b-2026-12-03.txt:807-977 (115b6 target chooser) | exit=0
+[23:42] exec: grep -n "target 0x00018b84" analysis/decompile-menu-2026-12-03.txt | exit=1 (no match; pattern had extra zeros)
+[23:43] exec: grep -n "18b84" analysis/decompile-menu-2026-12-03.txt | exit=0 | READ analysis/decompile-menu-2026-12-03.txt:332-414 (18b84 range display) | exit=0
+[23:43] READ analysis/decompile-f7b-2026-12-03.txt:975-1101 (168b6) | exit=0
+[23:43] READ analysis/decompile-menu-2026-12-03.txt:1405-1459 (xrefs: 18890 called only from 0x11943) | exit=0
+[23:44] WRITE analysis/ghidra-scripts/DecompileF7c.java (targets 117e7,11943,12dac,34894,11aa8) | exit=0
+[23:44] exec: analyzeHeadless -process "FD2.EXE" -postScript DecompileF7c.java > logs/ghidra-decompile-f7c.log | exit=1 | out: "JAVA_HOME environment variable is set to an invalid directory" (VM replaced mid-task: /usr/lib/jvm gone, /usr/bin/rea gone; workspace Ghidra intact)
+[23:44] exec: ls /usr/lib/jvm/; ls ~/workspace/tools/ghidra_12.2_PUBLIC; which java rea dosbox-x | exit=0 | out: /usr/lib/jvm missing, rea missing
+[23:45] exec: whoami; sudo -n true; ls /usr/bin/dosbox-x /opt/hatch/bin/ | head; apt-cache policy openjdk-25-jdk | exit=0 | out: root; dosbox-x binary absent at that moment; openjdk-25 candidate 25.0.5.1+2-1~24.04.1
+[23:45] exec: apt-get install -y -q openjdk-25-jdk-headless | exit=nonzero | out: dpkg lock held by process 2975 (runtime OS-intent replay after VM replacement)
+[23:45] exec: ps aux | grep apt/dpkg; sleep 45; ls /usr/lib/jvm | exit=0 | out: replay restored /usr/lib/jvm (java-25-openjdk-amd64 present again)
+[23:46] exec: analyzeHeadless -process "FD2.EXE" -postScript DecompileF7c.java > logs/ghidra-decompile-f7c.log | exit=0 | out: analysis/decompile-f7c-2026-12-03.txt (10 targets incl. 117e7 map key handler)
+[23:46] READ analysis/decompile-f7c-2026-12-03.txt:1-180 (117e7) | exit=0 | out: 18890 called only for unit under cursor; 12c0d finds unit at cursor
+[23:47] exec: objdump -D -b binary -m i386 --adjust-vma=0x10000 --start-address=0x12eaa --stop-address=0x13488 analysis/le-pages-2026-12-03.bin | grep "3ab1|3ab5|3a45"; objdump --start-address=0x189f0 --stop-address=0x18a90 analysis/le-pages-2026-12-03.bin | exit=0 | out: walk steps INCL/DECL 0x3ab1/0x3ab5 (cursor follows unit); 12cea(local_14,local_18) at 0x18a26 before Case A/C branch
+[23:47] READ analysis/decompile-f7c-2026-12-03.txt:339-414 (34894 = unit byte5 & 1) | exit=0
+[23:47] exec: python3 decrypt FD2.SAV, dump byte5/0x26/0x27/0x1f for all 24 live units | exit=0 | out: byte5=0x00, byte0x26=0, byte0x27=0 for all 24
+[23:48] exec: python3 parse LE header at file 0x27acc (dwords 0x00-0x7c) | exit=0 | out: objtab off 0xc4, #objects field 2 (table actually holds 3 valid entries)
+[23:48] exec: python3 parse LE object table at le+0xc4 + page map at le+0x10c | exit=0 | out: obj0 vsize 0x3ef29 base 0x10000; obj1 0x56b0 base 0x50000; obj2 0x34d2 base 0x60000; page map 71 entries sequential 1..71
+[23:49] exec: python3 read DS-offset candidates with linear delta 0x79014 (0x1646 movement rec, 0x24a8 crit table, 0x1a12/0x1a2a terrain tables) | exit=0 | out: movement rec all 0x01; crit table bytes include 136/147/173 (>100, implausible); terrain tables implausible -> linear-delta mapping NOT trusted (see report §8.3)
+[23:49] exec: python3 parse FDFIELD.DAT entry 9 (map 3, 20x20, len 1604) + print all cells | exit=0 | out: map 20x20 confirmed; corridor cols 9-11 rows 5-16 has no high-byte object cells
+[23:49] READ analysis/decompile-f7c-2026-12-03.txt:244-339 (12dac key reader, 12e38 terrain lookup asm) | exit=0
+[23:50] exec: python3 dump LE header dwords le+0xc4.. (120 dwords: objtab + page map) | exit=0 | out: page map entries 0x00010000..0x00470000 (pages 1..71 in order)
+[23:50] exec: python3 simulate FUN_00014818 (cost-1 model) for all 7 friends: Case A, adjacent-cursor upper bound, best round-1 walk; + task-coords counterfactual | exit=0 | out: all counts 0; best round-1 L to (9,10) still dist 5; task coords would give L/C/R count>=1 (falsified)
+[23:50] exec: dpkg -l | grep -i dosbox/xvfb/pulse; apt-cache policy dosbox-x xvfb; ls /var/cache/apt/archives/ | grep -i dosbox | exit=0 | out: dosbox-x 2024.03.01+dfsg-1build2 installed (ii); xvfb installed; debs in cache
+[23:51] exec: dpkg -L dosbox-x | grep bin; ls -la /usr/bin/dosbox-x; /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x --help | head -60 | exit=0 | out: binary present; --help exit 0
+[23:51] exec: /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x --help | grep -i debug; --version; strings /usr/bin/dosbox-x | grep -i debugger; man/zcat dosbox-x.1.gz | grep -i debug | exit=0 (inner --help grep exit 1 = no debug lines in --help) | out: man mentions -helpdebug, DEBUG command, Alt+Pause debugger
+[23:52] exec: /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x -helpdebug | head -50 | exit=0 | out: -debug (logging only), -break-start (break into debugger at startup), -log-int21, -log-fileio
+[23:52] exec: objdump -D -b binary -m i386 --adjust-vma=0x10000 --start-address=0x18d8c --stop-address=0x18e80 analysis/le-pages-2026-12-03.bin | exit=0 | out: full 18d8c prologue/flags asm; probe points 18DD9/18E13/18E25/18E2D/18E4C pinned
+[23:53] exec: objdump --start-address=0x18e80 --stop-address=0x190ab analysis/le-pages-2026-12-03.bin | grep call | exit=0 | out: CALL 177fc at 0x18EEA (all-flags-final probe point)
+[23:53] READ analysis/decompile-menu-2026-12-03.txt:300-332 (18d8c standby branch) | exit=0 | out: standby calls 190ac + 13512 (acted) and returns 1; Esc path restores unit to origin
+[23:54] WRITE verification/f7-battle/F7-UNBLOCK-2-STATIC.md (new file) | exit=0 | out: ~/workspace/fd2_x86/verification/f7-battle/F7-UNBLOCK-2-STATIC.md (31191 bytes)
+[23:54] APPEND this section to logs/2026-12-03-f7-continue.log | exit=0
+RESULT (static): steel sword byte0xb=1 byte0xc=1 (verified); all 7 friends + all 17 enemies have valid equipped weapons; round-1 attack impossible for everyone (nearest enemy 12+ away, max weapon range 4); task "enemy" coords are friendly units (falsified by U5a/U13); L can attack round 2 from (9,6)/(9,7), hero round 3 from (10,5); DOSBox-X debugger available (-break-start), probe breakpoint addresses pinned in report §7.2.
+[23:42:41] SHOT f7v-v2-u3-p2ret3 strict-md5=147601434d1f
+[23:42:41] KEY Escape
+[23:42:43] SHOT f7v-v2-u3-e1 strict-md5=ad1d42cda386
+[23:42:43] KEY Escape
+[23:42:44] SHOT f7v-v2-u3-e2 strict-md5=58e08d70b403
+[23:42:44] KEY Escape
+[23:42:46] SHOT f7v-v2-u3-e3 strict-md5=3cd148fd2ed9
+[23:42:46] DIFF f7v-v2-map -> f7v-v2-menua = None px
+[23:42:46] DIFF f7v-v2-menua -> f7v-v2-mleft = 1559 px
+[23:42:46] DIFFBOX f7v-v2-menua -> f7v-v2-mleft = 1559 px x[124,194] y[110,195]
+[23:42:46] DIFF f7v-v2-mleft -> f7v-v2-mdlg = 26139 px
+[23:42:46] DIFFBOX f7v-v2-mleft -> f7v-v2-mdlg = 26139 px x[5,314] y[104,197]
+[23:42:46] DIFF f7v-v2-mdlg -> f7v-v2-myes = 47447 px
+[23:42:46] DIFFBOX f7v-v2-mdlg -> f7v-v2-myes = 47447 px x[4,315] y[4,197]
+[23:42:46] DIFF f7v-v2-myes -> f7v-v2-march1 = 59711 px
+[23:42:46] DIFFBOX f7v-v2-myes -> f7v-v2-march1 = 59711 px x[4,315] y[4,195]
+[23:42:46] DIFF f7v-v2-march1 -> f7v-v2-march2 = 59796 px
+[23:42:46] DIFFBOX f7v-v2-march1 -> f7v-v2-march2 = 59796 px x[4,315] y[4,195]
+[23:42:46] DIFF f7v-v2-march2 -> f7v-v2-march3 = 6519 px
+[23:42:46] DIFFBOX f7v-v2-march2 -> f7v-v2-march3 = 6519 px x[53,243] y[23,165]
+[23:42:46] DIFF f7v-v2-march3 -> f7v-v2-postmarch = 40269 px
+[23:42:46] DIFFBOX f7v-v2-march3 -> f7v-v2-postmarch = 40269 px x[4,315] y[4,195]
+[23:42:46] DIFF f7v-v2-postmarch -> f7v-v2-postmarch2 = 38682 px
+[23:42:46] DIFFBOX f7v-v2-postmarch -> f7v-v2-postmarch2 = 38682 px x[4,315] y[4,195]
+[23:42:46] DIFF f7v-v2-postmarch2 -> f7v-v2-u1-status = 19959 px
+[23:42:46] DIFFBOX f7v-v2-postmarch2 -> f7v-v2-u1-status = 19959 px x[11,308] y[9,195]
+[23:42:46] DIFF f7v-v2-u1-status -> f7v-v2-u1-up1 = 17749 px
+[23:42:46] DIFFBOX f7v-v2-u1-status -> f7v-v2-u1-up1 = 17749 px x[11,308] y[9,195]
+[23:42:46] DIFF f7v-v2-u1-up1 -> f7v-v2-u1-p1 = 11785 px
+[23:42:46] DIFFBOX f7v-v2-u1-up1 -> f7v-v2-u1-p1 = 11785 px x[13,243] y[76,195]
+[23:42:46] DIFF f7v-v2-u1-p1 -> f7v-v2-u1-p2 = 11562 px
+[23:42:46] DIFFBOX f7v-v2-u1-p1 -> f7v-v2-u1-p2 = 11562 px x[12,243] y[76,195]
+[23:42:46] DIFF f7v-v2-u1-p2 -> f7v-v2-u1-p2up = 11777 px
+[23:42:46] DIFFBOX f7v-v2-u1-p2 -> f7v-v2-u1-p2up = 11777 px x[11,243] y[76,195]
+[23:42:47] DIFF f7v-v2-u1-p2up -> f7v-v2-u1-p2ret = 10291 px
+[23:42:47] DIFFBOX f7v-v2-u1-p2up -> f7v-v2-u1-p2ret = 10291 px x[11,243] y[76,195]
+[23:42:47] DIFF f7v-v2-u1-p2ret -> f7v-v2-u1-p2ret2 = 91 px
+[23:42:47] DIFFBOX f7v-v2-u1-p2ret -> f7v-v2-u1-p2ret2 = 91 px x[175,190] y[104,119]
+[23:42:47] DIFF f7v-v2-u1-p2ret2 -> f7v-v2-u1-p2ret3 = 91 px
+[23:42:47] DIFFBOX f7v-v2-u1-p2ret2 -> f7v-v2-u1-p2ret3 = 91 px x[175,190] y[104,119]
+[23:42:47] DIFF f7v-v2-u1-p2ret3 -> f7v-v2-u1-e1 = 18537 px
+[23:42:47] DIFFBOX f7v-v2-u1-p2ret3 -> f7v-v2-u1-e1 = 18537 px x[11,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u1-e1 -> f7v-v2-u1-e2 = 19959 px
+[23:42:47] DIFFBOX f7v-v2-u1-e1 -> f7v-v2-u1-e2 = 19959 px x[11,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u1-e2 -> f7v-v2-u1-e3 = 2698 px
+[23:42:47] DIFFBOX f7v-v2-u1-e2 -> f7v-v2-u1-e3 = 2698 px x[11,195] y[118,189]
+[23:42:47] DIFF f7v-v2-u1-e3 -> f7v-v2-cyc2 = 685 px
+[23:42:47] DIFFBOX f7v-v2-u1-e3 -> f7v-v2-cyc2 = 685 px x[11,171] y[124,189]
+[23:42:47] DIFF f7v-v2-cyc2 -> f7v-v2-u2-status = 20769 px
+[23:42:47] DIFFBOX f7v-v2-cyc2 -> f7v-v2-u2-status = 20769 px x[12,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u2-status -> f7v-v2-u2-up1 = 17308 px
+[23:42:47] DIFFBOX f7v-v2-u2-status -> f7v-v2-u2-up1 = 17308 px x[11,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u2-up1 -> f7v-v2-u2-p1 = 14807 px
+[23:42:47] DIFFBOX f7v-v2-u2-up1 -> f7v-v2-u2-p1 = 14807 px x[12,243] y[52,195]
+[23:42:47] DIFF f7v-v2-u2-p1 -> f7v-v2-u2-p2 = 1137 px
+[23:42:47] DIFFBOX f7v-v2-u2-p1 -> f7v-v2-u2-p2 = 1137 px x[125,189] y[81,142]
+[23:42:47] DIFF f7v-v2-u2-p2 -> f7v-v2-u2-p2up = 37 px
+[23:42:47] DIFFBOX f7v-v2-u2-p2 -> f7v-v2-u2-p2up = 37 px x[161,169] y[83,95]
+[23:42:47] DIFF f7v-v2-u2-p2up -> f7v-v2-u2-p2ret = 56484 px
+[23:42:47] DIFFBOX f7v-v2-u2-p2up -> f7v-v2-u2-p2ret = 56484 px x[5,314] y[7,192]
+[23:42:47] DIFF f7v-v2-u2-p2ret -> f7v-v2-u2-p2ret2 = 0 px
+[23:42:47] DIFFBOX f7v-v2-u2-p2ret -> f7v-v2-u2-p2ret2 = 0 px (identical)
+[23:42:47] DIFF f7v-v2-u2-p2ret2 -> f7v-v2-u2-p2ret3 = 0 px
+[23:42:47] DIFFBOX f7v-v2-u2-p2ret2 -> f7v-v2-u2-p2ret3 = 0 px (identical)
+[23:42:47] DIFF f7v-v2-u2-p2ret3 -> f7v-v2-u2-e1 = 56482 px
+[23:42:47] DIFFBOX f7v-v2-u2-p2ret3 -> f7v-v2-u2-e1 = 56482 px x[5,314] y[7,192]
+[23:42:47] DIFF f7v-v2-u2-e1 -> f7v-v2-u2-e2 = 3402 px
+[23:42:47] DIFFBOX f7v-v2-u2-e1 -> f7v-v2-u2-e2 = 3402 px x[12,195] y[81,189]
+[23:42:47] DIFF f7v-v2-u2-e2 -> f7v-v2-u2-e3 = 18819 px
+[23:42:47] DIFFBOX f7v-v2-u2-e2 -> f7v-v2-u2-e3 = 18819 px x[11,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u2-e3 -> f7v-v2-cyc3 = 18180 px
+[23:42:47] DIFFBOX f7v-v2-u2-e3 -> f7v-v2-cyc3 = 18180 px x[76,308] y[9,195]
+[23:42:47] DIFF f7v-v2-cyc3 -> f7v-v2-u3-status = 20737 px
+[23:42:47] DIFFBOX f7v-v2-cyc3 -> f7v-v2-u3-status = 20737 px x[12,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u3-status -> f7v-v2-u3-up1 = 18704 px
+[23:42:47] DIFFBOX f7v-v2-u3-status -> f7v-v2-u3-up1 = 18704 px x[11,308] y[9,195]
+[23:42:47] DIFF f7v-v2-u3-up1 -> f7v-v2-u3-p1 = 14787 px
+[23:42:47] DIFFBOX f7v-v2-u3-up1 -> f7v-v2-u3-p1 = 14787 px x[12,243] y[52,195]
+[23:42:47] DIFF f7v-v2-u3-p1 -> f7v-v2-u3-p2 = 827 px
+[23:42:47] DIFFBOX f7v-v2-u3-p1 -> f7v-v2-u3-p2 = 827 px x[125,189] y[81,142]
+[23:42:47] DIFF f7v-v2-u3-p2 -> f7v-v2-u3-p2up = 2600 px
+[23:42:47] DIFFBOX f7v-v2-u3-p2 -> f7v-v2-u3-p2up = 2600 px x[12,195] y[94,189]
+[23:42:47] DIFF f7v-v2-u3-p2up -> f7v-v2-u3-p2ret = 56487 px
+[23:42:47] DIFFBOX f7v-v2-u3-p2up -> f7v-v2-u3-p2ret = 56487 px x[5,314] y[7,192]
+[23:42:47] DIFF f7v-v2-u3-p2ret -> f7v-v2-u3-p2ret2 = 134 px
+[23:42:47] DIFFBOX f7v-v2-u3-p2ret -> f7v-v2-u3-p2ret2 = 134 px x[24,67] y[49,55]
+[23:42:47] DIFF f7v-v2-u3-p2ret2 -> f7v-v2-u3-p2ret3 = 134 px
+[23:42:47] DIFFBOX f7v-v2-u3-p2ret2 -> f7v-v2-u3-p2ret3 = 134 px x[24,67] y[49,55]
+[23:42:47] DIFF f7v-v2-u3-p2ret3 -> f7v-v2-u3-e1 = 56484 px
+[23:42:47] DIFFBOX f7v-v2-u3-p2ret3 -> f7v-v2-u3-e1 = 56484 px x[5,314] y[7,192]
+[23:42:47] DIFF f7v-v2-u3-e1 -> f7v-v2-u3-e2 = 3382 px
+[23:42:47] DIFFBOX f7v-v2-u3-e1 -> f7v-v2-u3-e2 = 3382 px x[12,195] y[81,189]
+[23:42:47] DIFF f7v-v2-u3-e2 -> f7v-v2-u3-e3 = 20994 px
+[23:42:47] DIFFBOX f7v-v2-u3-e2 -> f7v-v2-u3-e3 = 20994 px x[11,308] y[9,195]
+[23:42:48] DOSBOX KILLED
+[23:42:48] ROUND V2 DONE
+[23:43:36] FRESH COPY OK sha256=8f4fdf4a...
+[23:43:36] LAUNCH dosbox pid=12540 round=v3
+[23:43:37] dosbox window id=2097163
+[23:43:37] TITLE POLL 0 geom fail: menu bar not found
+[23:43:43] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:43:43] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:43:48] GEOM menu_bottom=199 game=(228,200)-(775,568) size=548x369
+[23:43:48] TITLE POLL 2 t=11s strict-diff_vs_ref=63984 geom=(228, 200, 775, 568)
+[23:43:54] GEOM menu_bottom=199 game=(318,200)-(723,350) size=406x151
+[23:43:54] TITLE POLL 3 t=17s strict-diff_vs_ref=63980 geom=(318, 200, 723, 350)
+[23:43:59] GEOM menu_bottom=199 game=(300,200)-(725,392) size=426x193
+[23:43:59] TITLE POLL 4 t=22s strict-diff_vs_ref=63983 geom=(300, 200, 725, 392)
+[23:44:05] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:44:05] TITLE POLL 5 t=28s strict-diff_vs_ref=60914 geom=(192, 200, 831, 564)
+[23:44:11] TITLE POLL 6 geom fail: zero-size array to reduction operation minimum which has no identity
+[23:44:16] GEOM menu_bottom=199 game=(194,200)-(247,600) size=54x401
+[23:44:16] TITLE POLL 7 t=39s strict-diff_vs_ref=63997 geom=(194, 200, 247, 600)
+[23:44:21] GEOM menu_bottom=199 game=(200,200)-(207,338) size=8x139
+[23:44:21] TITLE POLL 8 t=44s strict-diff_vs_ref=64000 geom=(200, 200, 207, 338)
+[23:44:27] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:44:27] TITLE POLL 9 t=50s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[23:44:27] TITLE REACHED
+[23:44:27] KEY Down
+[23:44:28] KEY Down
+[23:44:28] KEY Return
+[23:44:36] SHOT f7u-v3-map strict-md5=3c0f02088b1f
+[23:44:36] KEY Return
+[23:44:37] SHOT f7v-v3-t1-menua strict-md5=7a60c746f459
+[23:44:37] KEY Down
+[23:44:39] SHOT f7v-v3-t1-end strict-md5=462892b0f9e0
+[23:44:39] KEY Return
+[23:44:40] SHOT f7v-v3-t1-dlg strict-md5=5bcfd58cce64
+[23:44:40] KEY Left
+[23:44:42] SHOT f7v-v3-t1-yes strict-md5=5bcfd58cce64
+[23:44:42] KEY Return
+[23:44:44] SHOT f7v-v3-t1-go strict-md5=de9a71201659
+[23:44:50] SHOT f7v-v3-t1-e1 strict-md5=2b3cae77d202
+[23:44:58] SHOT f7v-v3-t1-e2 strict-md5=0fac1009ce41
+[23:45:07] SHOT f7v-v3-t1-e3 strict-md5=aa3adbc66da5
+[23:45:13] SHOT f7v-v3-t1-p1 strict-md5=ed81a13bd148
+[23:45:13] KEY Return
+[23:45:15] SHOT f7v-v3-t2-menua strict-md5=449e944bdbcb
+[23:45:15] KEY Down
+[23:45:16] SHOT f7v-v3-t2-end strict-md5=21c9147f67b6
+[23:45:16] KEY Return
+[23:45:18] SHOT f7v-v3-t2-dlg strict-md5=3b230ac00112
+[23:45:18] KEY Left
+[23:45:19] SHOT f7v-v3-t2-yes strict-md5=b0120e43b782
+[23:45:19] KEY Return
+[23:45:21] SHOT f7v-v3-t2-go strict-md5=599eb56c3e1e
+[23:45:28] SHOT f7v-v3-t2-e1 strict-md5=6ba87c86ee76
+[23:45:36] SHOT f7v-v3-t2-e2 strict-md5=9eb4371545f7
+
+================================================================
+[2026-12-03] F7 north-unit + BFS / implementation-prep session (subagent)
+Task: goal_426f2268e4a9. Static analysis only. No DOSBox-X started, no email sent,
+no change to src/ or docs/PLAN.md. Original ~/workspace/fd2 read-only.
+Format per entry: command | workdir | params | exit code | output location.
+NOTE: entries marked [reconstructed] are from the pre-compaction session summary
+(exact commands not preserved by compaction); all other entries are verbatim from
+this agent session's process list.
+----------------------------------------------------------------
+[reconstructed] read F7-UNBLOCK.md, F7-ANALYSIS.md §7, F7-ACCEPTANCE.md §3,
+  F9-ANALYSIS.md, F9-ACCEPTANCE.md, docs/PLAN.md F4/F5/F7, src/battle.{h,cpp},
+  src/map.{h,cpp}, src/sprite.h, src/dat.{h,cpp} | ~/workspace/fd2_x86 | - | 0 | -
+[reconstructed] cp ~/workspace/fd2/FD2.SAV /tmp/f7impl-FD2.SAV;
+  ./build-final/f9-save-test --save-info | ~/workspace/fd2_x86 | --save-info on /tmp copy | 0 |
+  /tmp/f7impl-saveinfo.txt ; checksum 0x00232538 OK ; SAV SHA256
+  1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af
+[reconstructed] python3 XOR decrypt (dx=0x00a5; dx+=0x9014; rol16(dx,3); byte^=dl) |
+  /tmp | f7impl_dump.py | 0 | /tmp/f7impl-dec.bin, /tmp/f7impl-units.txt (24 records)
+[reconstructed] python3 FDFIELD parse | /tmp | f7impl_dat.py, f7impl_e10.py,
+  f7impl_e10e11.py | 0 | /tmp/f7impl-map.txt, /tmp/f7impl-e10.txt, /tmp/f7impl-e10e11.txt
+[reconstructed] python3 strict-extract f7D-endphase-0{0,1,2,3}.png
+  (im[201:601:2, 192:832:2]) | ~/workspace/fd2_x86 | - | 0 |
+  /tmp/f7impl-f7D-endphase-0{0,1,2,3}-strict.png
+[reconstructed] python3 /tmp/f7impl_match.py (terrain camera match) |
+  ~/workspace/fd2_x86 | - | 0 | /tmp/f7impl-terr.npy (map3 pure terrain 480x480)
+[reconstructed] python3 /tmp/f7impl_blobs.py (sprite blob detection) |
+  ~/workspace/fd2_x86 | - | 0 | stdout (enemy-phase frames; units mid-movement)
+python3 -c strict-extract + grep F4-ANALYSIS.md | ~/workspace/fd2_x86 | - | 0 |
+  /tmp/f7impl-f7D-endphase-*-strict.png (re-extracted after compaction)
+python3 /tmp/f7impl_tiles.py (FDSHAP 6 tile contact sheet + map3 frame histogram) |
+  ~/workspace/fd2_x86 | - | 0 | /tmp/f7impl-tiles.png
+ls verification/f5-sprite/ verification/f2-render/ tools/; grep FDICON |
+  ~/workspace/fd2_x86 | - | 0 | stdout
+python3 /tmp/f7impl_e10b.py (entry 10/11 cross-map structure check) |
+  ~/workspace/fd2_x86 | - | 0 | stdout (entry 3m+2 len=2+6*count; entry 3m+1 byte2=count)
+python3 /tmp/f7impl_tmatch.py (brute-force FDICON template match, whole frame) |
+  ~/workspace/fd2_x86 | - | KILLED (SIGTERM, too slow: pure-Python sliding window,
+  >6 min, 0 output) | /tmp/f7impl-tmatch.txt (empty; DO NOT USE)
+sed -n 85,130p verification/f4-map/F4-ANALYSIS.md | ~/workspace/fd2_x86 | - | 0 | stdout
+python3 /tmp/f7impl_match.py (terrain camera match, re-run) | ~/workspace/fd2_x86 | - | 0 | stdout
+python3 /tmp/f7impl_cam.py (camera match f7C-ret-enemy + f7u-u9-map) |
+  ~/workspace/fd2_x86 | - | 0 | stdout (f7C-ret-enemy best cam (96,264) 0.659, NOT (96,240))
+ls verification/f4-map/; sed render_all.py | ~/workspace/fd2_x86 | - | 0 | stdout
+grep sprite/cursor/camera in src/map.cpp src/main.cpp | ~/workspace/fd2_x86 | - | 0 | stdout
+cat > /tmp/f7impl_hl.py (per-tile highlight re-measurement) |
+  ~/workspace/fd2_x86 | - | 0 | /tmp/f7impl_hl.py (not yet run: strict frame missing)
+python3 /tmp/f7impl_blobs.py (re-run) | ~/workspace/fd2_x86 | - | 0 | stdout
+python3 -c strict-extract f7C-ret-enemy.png; sed f7impl_hl.py path; python3 /tmp/f7impl_hl.py |
+  ~/workspace/fd2_x86 | camera (96,240) assumed | 0 | /tmp/f7impl-f7C-ret-enemy-strict.png ;
+  hl table (WRONG camera: diffs high everywhere)
+sed f7impl_hl.py camera 96,240 -> 96,264; python3 /tmp/f7impl_hl.py |
+  ~/workspace/fd2_x86 | camera (96,264) | 0 | stdout (DEFINITIVE set A, 17 tiles,
+  == kEnemyCRange; (10,16)/(9,17)/(11,17) remap 0; (10,17) remap 66)
+python3 /tmp/f7impl_tmatch2.py (targeted FDICON match, expected pos +/-12px, vectorised) |
+  ~/workspace/fd2_x86 | - | 0 | /tmp/f7impl-tmatch2.txt ;
+  13/17 north enemies score 1.0 at exact initial cells; 4x cls96
+  (12,2),(9,1),(10,2),(5,2) unmatched in all 3 enemy-phase frames;
+  south u0/u1/u2/u4 score 1.0 in u9-map; u3/u5/u6 bottom-clipped (not tested)
+grep kEnemyCRange/kHeroMarchRange src/battle.cpp; grep FUN_00018b84/0002f7b6/00014818/0001f0dc
+  verification/f7-battle/F7-UNBLOCK.md; ls logs/2026-12-03-f7-continue.log |
+  ~/workspace/fd2_x86 | - | 0 | stdout (kEnemyCRange == measured set A;
+  comments/camera (96,240) wrong; log exists, 34829 bytes)
+write verification/f7-battle/F7-IMPLEMENT-PLAN.md | ~/workspace/fd2_x86 | - | 0 |
+  ~/workspace/fd2_x86/verification/f7-battle/F7-IMPLEMENT-PLAN.md (27977 bytes)
+append this log section | ~/workspace/fd2_x86 | - | 0 |
+  ~/workspace/fd2_x86/logs/2026-12-03-f7-continue.log
+================================================================
+[23:45:44] SHOT f7v-v3-t2-e3 strict-md5=aab5af619748
+[23:45:50] SHOT f7v-v3-t2-p1 strict-md5=a5a4e959ce66
+[23:45:50] KEY Return
+[23:45:52] SHOT f7v-v3-t3-menua strict-md5=3e1bb4f6a8f8
+[23:45:52] KEY Down
+[23:45:53] SHOT f7v-v3-t3-end strict-md5=e9493c13d862
+[23:45:54] KEY Return
+[23:45:55] SHOT f7v-v3-t3-dlg strict-md5=a5a77d44448f
+[23:45:55] KEY Left
+[23:45:56] SHOT f7v-v3-t3-yes strict-md5=0bc500932f41
+[23:45:57] KEY Return
+[23:45:59] SHOT f7v-v3-t3-go strict-md5=5a4a2aacb27f
+[23:46:05] SHOT f7v-v3-t3-e1 strict-md5=ac3a74be1fcd
+[23:46:13] SHOT f7v-v3-t3-e2 strict-md5=c6d10a434162
+[23:46:22] SHOT f7v-v3-t3-e3 strict-md5=0bc500932f41
+[23:46:28] SHOT f7v-v3-t3-p1 strict-md5=7570822b1683
+[23:46:28] KEY Return
+[23:46:29] SHOT f7v-v3-t4-menua strict-md5=d63205d06b7b
+[23:46:30] KEY Down
+[23:46:31] SHOT f7v-v3-t4-end strict-md5=a5cc2ecc2232
+[23:46:31] KEY Return
+[23:46:32] SHOT f7v-v3-t4-dlg strict-md5=6e44de53ab4e
+[23:46:33] KEY Left
+[23:46:34] SHOT f7v-v3-t4-yes strict-md5=1fa061572c01
+[23:46:34] KEY Return
+[23:46:36] SHOT f7v-v3-t4-go strict-md5=e9d2647249eb
+[23:46:42] SHOT f7v-v3-t4-e1 strict-md5=216bd04ce42e
+[23:46:51] SHOT f7v-v3-t4-e2 strict-md5=65c55404d169
+[23:46:59] SHOT f7v-v3-t4-e3 strict-md5=5e6919fe7fb5
+[23:47:05] SHOT f7v-v3-t4-p1 strict-md5=8463e48c03ac
+[23:47:05] KEY Return
+[23:47:07] SHOT f7v-v3-t5-menua strict-md5=06422429fb79
+[23:47:07] KEY Down
+[23:47:08] SHOT f7v-v3-t5-end strict-md5=ae267a52be04
+[23:47:08] KEY Return
+[23:47:10] SHOT f7v-v3-t5-dlg strict-md5=d1bdb27e3661
+[23:47:10] KEY Left
+[23:47:11] SHOT f7v-v3-t5-yes strict-md5=9fb2eec52af5
+[23:47:11] KEY Return
+[23:47:13] SHOT f7v-v3-t5-go strict-md5=9c4082788579
+[23:47:20] SHOT f7v-v3-t5-e1 strict-md5=1d65ab792383
+[23:47:28] SHOT f7v-v3-t5-e2 strict-md5=3b3c6eaf4519
+[23:47:36] SHOT f7v-v3-t5-e3 strict-md5=2b1744f4a04b
+[23:47:42] SHOT f7v-v3-t5-p1 strict-md5=616cefeff237
+[23:47:42] KEY Return
+[23:47:44] SHOT f7v-v3-t6-menua strict-md5=a204be8a8ca6
+[23:47:44] KEY Down
+[23:47:46] SHOT f7v-v3-t6-end strict-md5=1c993eccc4a1
+[23:47:46] KEY Return
+[23:47:47] SHOT f7v-v3-t6-dlg strict-md5=cd2dbf8dba2b
+[23:47:47] KEY Left
+[23:47:49] SHOT f7v-v3-t6-yes strict-md5=783ed53c2643
+[23:47:49] KEY Return
+[23:47:51] SHOT f7v-v3-t6-go strict-md5=783ed53c2643
+[23:47:57] SHOT f7v-v3-t6-e1 strict-md5=c29fb93a6dc2
+[23:48:05] SHOT f7v-v3-t6-e2 strict-md5=b6bdfe0d6b59
+[23:48:14] SHOT f7v-v3-t6-e3 strict-md5=c29fb93a6dc2
+[23:48:20] SHOT f7v-v3-t6-p1 strict-md5=c564148c9173
+[23:48:20] DIFF f7v-v3-map -> f7v-v3-t1-menua = None px
+[23:48:20] DIFF f7v-v3-t1-menua -> f7v-v3-t1-end = 1434 px
+[23:48:20] DIFF f7v-v3-t1-end -> f7v-v3-t1-dlg = 26133 px
+[23:48:20] DIFF f7v-v3-t1-dlg -> f7v-v3-t1-yes = 0 px
+[23:48:20] DIFF f7v-v3-t1-yes -> f7v-v3-t1-go = 60496 px
+[23:48:20] DIFF f7v-v3-t1-go -> f7v-v3-t1-e1 = 59671 px
+[23:48:20] DIFF f7v-v3-t1-e1 -> f7v-v3-t1-e2 = 36971 px
+[23:48:20] DIFF f7v-v3-t1-e2 -> f7v-v3-t1-e3 = 11063 px
+[23:48:20] DIFF f7v-v3-t1-e3 -> f7v-v3-t1-p1 = 41320 px
+[23:48:20] DIFF f7v-v3-t1-p1 -> f7v-v3-t2-menua = 19047 px
+[23:48:20] DIFF f7v-v3-t2-menua -> f7v-v3-t2-end = 44308 px
+[23:48:20] DIFF f7v-v3-t2-end -> f7v-v3-t2-dlg = 13732 px
+[23:48:20] DIFF f7v-v3-t2-dlg -> f7v-v3-t2-yes = 15996 px
+[23:48:20] DIFF f7v-v3-t2-yes -> f7v-v3-t2-go = 13133 px
+[23:48:20] DIFF f7v-v3-t2-go -> f7v-v3-t2-e1 = 12454 px
+[23:48:20] DIFF f7v-v3-t2-e1 -> f7v-v3-t2-e2 = 13729 px
+[23:48:20] DIFF f7v-v3-t2-e2 -> f7v-v3-t2-e3 = 15697 px
+[23:48:20] DIFF f7v-v3-t2-e3 -> f7v-v3-t2-p1 = 2651 px
+[23:48:20] DIFF f7v-v3-t2-p1 -> f7v-v3-t3-menua = 13729 px
+[23:48:20] DIFF f7v-v3-t3-menua -> f7v-v3-t3-end = 43275 px
+[23:48:20] DIFF f7v-v3-t3-end -> f7v-v3-t3-dlg = 14861 px
+[23:48:20] DIFF f7v-v3-t3-dlg -> f7v-v3-t3-yes = 15426 px
+[23:48:20] DIFF f7v-v3-t3-yes -> f7v-v3-t3-go = 14861 px
+[23:48:20] DIFF f7v-v3-t3-go -> f7v-v3-t3-e1 = 16884 px
+[23:48:20] DIFF f7v-v3-t3-e1 -> f7v-v3-t3-e2 = 5173 px
+[23:48:20] DIFF f7v-v3-t3-e2 -> f7v-v3-t3-e3 = 2394 px
+[23:48:20] DIFF f7v-v3-t3-e3 -> f7v-v3-t3-p1 = 17165 px
+[23:48:20] DIFF f7v-v3-t3-p1 -> f7v-v3-t4-menua = 15418 px
+[23:48:20] DIFF f7v-v3-t4-menua -> f7v-v3-t4-end = 15642 px
+[23:48:20] DIFF f7v-v3-t4-end -> f7v-v3-t4-dlg = 17138 px
+[23:48:20] DIFF f7v-v3-t4-dlg -> f7v-v3-t4-yes = 15593 px
+[23:48:20] DIFF f7v-v3-t4-yes -> f7v-v3-t4-go = 14861 px
+[23:48:20] DIFF f7v-v3-t4-go -> f7v-v3-t4-e1 = 10027 px
+[23:48:20] DIFF f7v-v3-t4-e1 -> f7v-v3-t4-e2 = 14861 px
+[23:48:20] DIFF f7v-v3-t4-e2 -> f7v-v3-t4-e3 = 14861 px
+[23:48:20] DIFF f7v-v3-t4-e3 -> f7v-v3-t4-p1 = 16858 px
+[23:48:20] DIFF f7v-v3-t4-p1 -> f7v-v3-t5-menua = 622 px
+[23:48:20] DIFF f7v-v3-t5-menua -> f7v-v3-t5-end = 11543 px
+[23:48:20] DIFF f7v-v3-t5-end -> f7v-v3-t5-dlg = 15810 px
+[23:48:20] DIFF f7v-v3-t5-dlg -> f7v-v3-t5-yes = 21241 px
+[23:48:20] DIFF f7v-v3-t5-yes -> f7v-v3-t5-go = 14861 px
+[23:48:20] DIFF f7v-v3-t5-go -> f7v-v3-t5-e1 = 14845 px
+[23:48:20] DIFF f7v-v3-t5-e1 -> f7v-v3-t5-e2 = 14861 px
+[23:48:20] DIFF f7v-v3-t5-e2 -> f7v-v3-t5-e3 = 14861 px
+[23:48:20] DIFF f7v-v3-t5-e3 -> f7v-v3-t5-p1 = 13988 px
+[23:48:20] DIFF f7v-v3-t5-p1 -> f7v-v3-t6-menua = 17138 px
+[23:48:20] DIFF f7v-v3-t6-menua -> f7v-v3-t6-end = 14808 px
+[23:48:20] DIFF f7v-v3-t6-end -> f7v-v3-t6-dlg = 7921 px
+[23:48:20] DIFF f7v-v3-t6-dlg -> f7v-v3-t6-yes = 8790 px
+[23:48:20] DIFF f7v-v3-t6-yes -> f7v-v3-t6-go = 0 px
+[23:48:20] DIFF f7v-v3-t6-go -> f7v-v3-t6-e1 = 12033 px
+[23:48:20] DIFF f7v-v3-t6-e1 -> f7v-v3-t6-e2 = 10833 px
+[23:48:20] DIFF f7v-v3-t6-e2 -> f7v-v3-t6-e3 = 10833 px
+[23:48:20] DIFF f7v-v3-t6-e3 -> f7v-v3-t6-p1 = 17122 px
+[23:48:21] DOSBOX KILLED
+[23:48:21] ROUND V3 DONE
+[23:49:04] FRESH COPY OK sha256=8f4fdf4a...
+[23:49:04] LAUNCH dosbox pid=13255 round=v3b
+[23:49:05] dosbox window id=2097163
+[23:49:06] TITLE POLL 0 geom fail: menu bar not found
+[23:49:11] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:49:11] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:49:17] GEOM menu_bottom=199 game=(228,200)-(775,568) size=548x369
+[23:49:17] TITLE POLL 2 t=11s strict-diff_vs_ref=63984 geom=(228, 200, 775, 568)
+[23:49:23] GEOM menu_bottom=199 game=(330,200)-(711,200) size=382x1
+[23:49:23] TITLE POLL 3 t=17s strict-diff_vs_ref=64000 geom=(330, 200, 711, 200)
+[23:49:28] GEOM menu_bottom=199 game=(298,200)-(723,474) size=426x275
+[23:49:28] TITLE POLL 4 t=23s strict-diff_vs_ref=64000 geom=(298, 200, 723, 474)
+[23:49:34] GEOM menu_bottom=199 game=(320,200)-(783,544) size=464x345
+[23:49:34] TITLE POLL 5 t=28s strict-diff_vs_ref=63995 geom=(320, 200, 783, 544)
+[23:49:39] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[23:49:39] TITLE POLL 6 t=33s strict-diff_vs_ref=63991 geom=(194, 200, 829, 600)
+[23:49:44] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[23:49:44] TITLE POLL 7 t=39s strict-diff_vs_ref=63991 geom=(194, 200, 829, 600)
+[23:49:50] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:49:50] TITLE POLL 8 t=44s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[23:49:50] TITLE REACHED
+[23:49:50] KEY Down
+[23:49:51] KEY Down
+[23:49:51] KEY Return
+[23:49:59] SHOT f7u-v3b-map strict-md5=3c0f02088b1f
+[23:49:59] KEY Return
+[23:50:00] SHOT f7v-v3b-t1-menua strict-md5=7a60c746f459
+[23:50:00] KEY Down
+[23:50:02] KEY Return
+[23:50:03] KEY Left
+[23:50:04] KEY Return
+[23:50:12] SHOT f7v-v3b-t1-e1 strict-md5=7ef2cbb94e12
+[23:50:21] SHOT f7v-v3b-t1-e2 strict-md5=9ab96f2baa7b
+[23:50:29] SHOT f7v-v3b-t1-e3 strict-md5=03d21230c5ed
+[23:50:35] SHOT f7v-v3b-t1-p1 strict-md5=ed81a13bd148
+[23:50:35] KEY Return
+[23:50:37] SHOT f7v-v3b-t2-menua strict-md5=da5576fee008
+[23:50:37] KEY Down
+[23:50:38] KEY Return
+[23:50:39] KEY Left
+[23:50:40] KEY Return
+[23:50:49] SHOT f7v-v3b-t2-e1 strict-md5=51519d13dcb1
+[23:50:57] SHOT f7v-v3b-t2-e2 strict-md5=5ca84600e288
+[23:51:05] SHOT f7v-v3b-t2-e3 strict-md5=51519d13dcb1
+[23:51:12] SHOT f7v-v3b-t2-p1 strict-md5=3e1bb4f6a8f8
+[23:51:12] KEY Return
+[23:51:13] SHOT f7v-v3b-t3-menua strict-md5=4ecf8321f5da
+[23:51:13] KEY Down
+[23:51:14] KEY Return
+[23:51:16] KEY Left
+[23:51:17] KEY Return
+[23:51:25] SHOT f7v-v3b-t3-e1 strict-md5=24c08b9283aa
+[23:51:34] SHOT f7v-v3b-t3-e2 strict-md5=4489bd407d25
+[23:51:42] SHOT f7v-v3b-t3-e3 strict-md5=9d110a590ea1
+[23:51:48] SHOT f7v-v3b-t3-p1 strict-md5=4702f38f95c6
+[23:51:48] KEY Return
+[23:51:50] SHOT f7v-v3b-t4-menua strict-md5=e34ed53d0bb4
+[23:51:50] KEY Down
+[23:51:51] KEY Return
+[23:51:52] KEY Left
+[23:51:53] KEY Return
+[23:52:02] SHOT f7v-v3b-t4-e1 strict-md5=216bd04ce42e
+[23:52:10] SHOT f7v-v3b-t4-e2 strict-md5=a53bf4c6a8a8
+[23:52:18] SHOT f7v-v3b-t4-e3 strict-md5=14821ded8fd4
+[23:52:25] SHOT f7v-v3b-t4-p1 strict-md5=cf403a75eb70
+[23:52:25] KEY Return
+[23:52:26] SHOT f7v-v3b-t5-menua strict-md5=e320c766f925
+[23:52:26] KEY Down
+[23:52:27] KEY Return
+[23:52:29] KEY Left
+[23:52:30] KEY Return
+[23:52:38] SHOT f7v-v3b-t5-e1 strict-md5=3207ba24e0d3
+[23:52:47] SHOT f7v-v3b-t5-e2 strict-md5=39285a3c1f1a
+[23:52:55] SHOT f7v-v3b-t5-e3 strict-md5=3207ba24e0d3
+[23:53:01] SHOT f7v-v3b-t5-p1 strict-md5=1d65ab792383
+[23:53:01] KEY Return
+[23:53:03] SHOT f7v-v3b-t6-menua strict-md5=3b3c6eaf4519
+[23:53:03] KEY Down
+[23:53:04] KEY Return
+[23:53:06] KEY Left
+[23:53:07] KEY Return
+[23:53:15] SHOT f7v-v3b-t6-e1 strict-md5=aefcae52fac0
+[23:53:23] SHOT f7v-v3b-t6-e2 strict-md5=9a1f82d9523c
+[23:53:31] SHOT f7v-v3b-t6-e3 strict-md5=6c853f5b1058
+[23:53:38] SHOT f7v-v3b-t6-p1 strict-md5=72adba5e8ea4
+[23:53:38] KEY Down
+[23:53:39] SHOT f7v-v3b-hero-d1 strict-md5=1284ea282546
+[23:53:39] KEY Return
+[23:53:41] SHOT f7v-v3b-hero-status strict-md5=933a23db67ad
+[23:53:43] SHOT f7v-v3b-hero-status2 strict-md5=99b931d62633
+[23:53:43] DIFF f7v-v3b-map -> f7v-v3b-t1-menua = None px
+[23:53:43] DIFF f7v-v3b-t1-menua -> f7v-v3b-t1-e1 = 42737 px
+[23:53:43] DIFF f7v-v3b-t1-e1 -> f7v-v3b-t1-e2 = 36564 px
+[23:53:43] DIFF f7v-v3b-t1-e2 -> f7v-v3b-t1-e3 = 10530 px
+[23:53:43] DIFF f7v-v3b-t1-e3 -> f7v-v3b-t1-p1 = 41167 px
+[23:53:43] DIFF f7v-v3b-t1-p1 -> f7v-v3b-t2-menua = 19047 px
+[23:53:43] DIFF f7v-v3b-t2-menua -> f7v-v3b-t2-e1 = 43468 px
+[23:53:43] DIFF f7v-v3b-t2-e1 -> f7v-v3b-t2-e2 = 10006 px
+[23:53:43] DIFF f7v-v3b-t2-e2 -> f7v-v3b-t2-e3 = 10006 px
+[23:53:43] DIFF f7v-v3b-t2-e3 -> f7v-v3b-t2-p1 = 13713 px
+[23:53:43] DIFF f7v-v3b-t2-p1 -> f7v-v3b-t3-menua = 15729 px
+[23:53:43] DIFF f7v-v3b-t3-menua -> f7v-v3b-t3-e1 = 43614 px
+[23:53:43] DIFF f7v-v3b-t3-e1 -> f7v-v3b-t3-e2 = 14861 px
+[23:53:43] DIFF f7v-v3b-t3-e2 -> f7v-v3b-t3-e3 = 14861 px
+[23:53:43] DIFF f7v-v3b-t3-e3 -> f7v-v3b-t3-p1 = 16680 px
+[23:53:43] DIFF f7v-v3b-t3-p1 -> f7v-v3b-t4-menua = 15418 px
+[23:53:43] DIFF f7v-v3b-t4-menua -> f7v-v3b-t4-e1 = 18029 px
+[23:53:43] DIFF f7v-v3b-t4-e1 -> f7v-v3b-t4-e2 = 14861 px
+[23:53:43] DIFF f7v-v3b-t4-e2 -> f7v-v3b-t4-e3 = 17165 px
+[23:53:43] DIFF f7v-v3b-t4-e3 -> f7v-v3b-t4-p1 = 2394 px
+[23:53:43] DIFF f7v-v3b-t4-p1 -> f7v-v3b-t5-menua = 14861 px
+[23:53:43] DIFF f7v-v3b-t5-menua -> f7v-v3b-t5-e1 = 21925 px
+[23:53:43] DIFF f7v-v3b-t5-e1 -> f7v-v3b-t5-e2 = 15418 px
+[23:53:43] DIFF f7v-v3b-t5-e2 -> f7v-v3b-t5-e3 = 15418 px
+[23:53:43] DIFF f7v-v3b-t5-e3 -> f7v-v3b-t5-p1 = 2394 px
+[23:53:43] DIFF f7v-v3b-t5-p1 -> f7v-v3b-t6-menua = 14861 px
+[23:53:43] DIFF f7v-v3b-t6-menua -> f7v-v3b-t6-e1 = 18077 px
+[23:53:43] DIFF f7v-v3b-t6-e1 -> f7v-v3b-t6-e2 = 15418 px
+[23:53:43] DIFF f7v-v3b-t6-e2 -> f7v-v3b-t6-e3 = 17138 px
+[23:53:43] DIFF f7v-v3b-t6-e3 -> f7v-v3b-t6-p1 = 16325 px
+[23:53:43] DIFF f7v-v3b-t6-p1 -> f7v-v3b-hero-d1 = 13161 px
+[23:53:43] DIFF f7v-v3b-hero-d1 -> f7v-v3b-hero-status = 11408 px
+[23:53:43] DIFF f7v-v3b-hero-status -> f7v-v3b-hero-status2 = 5500 px
+[23:53:44] DOSBOX KILLED
+[23:53:44] ROUND V3B DONE
+[23:54:31] FRESH COPY OK sha256=8f4fdf4a...
+[23:54:31] LAUNCH dosbox pid=13855 round=v3c
+[23:54:32] dosbox window id=2097163
+[23:54:32] TITLE POLL 0 geom fail: menu bar not found
+[23:54:38] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[23:54:38] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[23:54:43] GEOM menu_bottom=199 game=(228,200)-(773,598) size=546x399
+[23:54:43] TITLE POLL 2 t=11s strict-diff_vs_ref=63986 geom=(228, 200, 773, 598)
+[23:54:48] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[23:54:48] TITLE POLL 3 t=16s strict-diff_vs_ref=63866 geom=(192, 200, 831, 596)
+[23:54:54] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[23:54:54] TITLE POLL 4 t=22s strict-diff_vs_ref=63997 geom=(192, 200, 831, 596)
+[23:54:59] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[23:54:59] TITLE POLL 5 t=27s strict-diff_vs_ref=63995 geom=(194, 200, 829, 600)
+[23:55:04] TITLE POLL 6 geom fail: zero-size array to reduction operation minimum which has no identity
+[23:55:10] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[23:55:10] TITLE POLL 7 t=38s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[23:55:10] TITLE REACHED
+[23:55:10] KEY Down
+[23:55:11] KEY Down
+[23:55:11] KEY Return
+[23:55:19] SHOT f7u-v3c-map strict-md5=ae55054907e7
+[23:55:19] KEY Return
+[23:55:20] KEY Down
+[23:55:21] KEY Return
+[23:55:23] KEY Left
+[23:55:24] KEY Return
+[23:55:54] SHOT f7v-v3c-t1-p1 strict-md5=d75ca147b160
+[23:55:54] KEY Return
+[23:55:56] KEY Down
+[23:55:57] KEY Return
+[23:55:58] KEY Left
+[23:55:59] KEY Return
+[23:56:30] SHOT f7v-v3c-t2-p1 strict-md5=f6523212f2c3
+[23:56:30] KEY Return
+[23:56:31] KEY Down
+[23:56:32] KEY Return
+[23:56:34] KEY Left
+[23:56:35] KEY Return
+[23:57:05] SHOT f7v-v3c-t3-p1 strict-md5=9823c1849f67
+[23:57:05] KEY Return
+[23:57:07] KEY Down
+[23:57:08] KEY Return
+[23:57:09] KEY Left
+[23:57:10] KEY Return
+[23:57:40] SHOT f7v-v3c-t4-p1 strict-md5=216bd04ce42e
+[23:57:41] KEY Return
+[23:57:42] KEY Down
+[23:57:43] KEY Return
+[23:57:45] KEY Left
+[23:57:46] KEY Return
+[23:58:16] SHOT f7v-v3c-t5-p1 strict-md5=9c4082788579
+[23:58:16] KEY Return
+[23:58:17] KEY Down
+[23:58:18] KEY Return
+[23:58:20] KEY Left
+[23:58:21] KEY Return
+[23:58:51] SHOT f7v-v3c-t6-p1 strict-md5=4febbb7f0104
+[23:58:51] KEY Escape
+[23:58:53] SHOT f7v-v3c-s1-cyc strict-md5=0943db27fff6
+[23:58:53] KEY Return
+[23:58:54] SHOT f7v-v3c-s1-status strict-md5=356d700abedc
+[23:58:54] KEY Escape
+[23:58:56] SHOT f7v-v3c-s1-back strict-md5=a8a613e6f658
+[23:58:56] KEY Escape
+[23:58:57] SHOT f7v-v3c-s2-cyc strict-md5=a8a613e6f658
+[23:58:57] KEY Return
+[23:58:59] SHOT f7v-v3c-s2-status strict-md5=79d66dfca543
+[23:58:59] KEY Escape
+[23:59:00] SHOT f7v-v3c-s2-back strict-md5=8f43b7d963ec
+[23:59:00] KEY Escape
+[23:59:01] SHOT f7v-v3c-s3-cyc strict-md5=0c579bac57c9
+[23:59:01] KEY Return
+[23:59:03] SHOT f7v-v3c-s3-status strict-md5=dc50e18e7d01
+[23:59:03] KEY Escape
+[23:59:04] SHOT f7v-v3c-s3-back strict-md5=87fb2bea5ad7
+[23:59:04] KEY Escape
+[23:59:06] SHOT f7v-v3c-s4-cyc strict-md5=1ebacec3520e
+[23:59:06] KEY Return
+[23:59:07] SHOT f7v-v3c-s4-status strict-md5=c25390f2fdef
+[23:59:07] KEY Escape
+[23:59:09] SHOT f7v-v3c-s4-back strict-md5=d713a5657e61
+[23:59:09] KEY Escape
+[23:59:10] SHOT f7v-v3c-s5-cyc strict-md5=9e42a0ffd09d
+[23:59:10] KEY Return
+[23:59:12] SHOT f7v-v3c-s5-status strict-md5=fc1f553bdc58
+[23:59:12] KEY Escape
+[23:59:13] SHOT f7v-v3c-s5-back strict-md5=5119bc9ccfec
+[23:59:13] KEY Escape
+[23:59:14] SHOT f7v-v3c-s6-cyc strict-md5=ec48799ed772
+[23:59:14] KEY Return
+[23:59:16] SHOT f7v-v3c-s6-status strict-md5=aad4ab103f4c
+[23:59:16] KEY Escape
+[23:59:17] SHOT f7v-v3c-s6-back strict-md5=62b521d5309c
+[23:59:17] KEY Escape
+[23:59:19] SHOT f7v-v3c-s7-cyc strict-md5=17d13dbb5ec1
+[23:59:19] KEY Return
+[23:59:20] SHOT f7v-v3c-s7-status strict-md5=a167a2fddb77
+[23:59:20] KEY Escape
+[23:59:22] SHOT f7v-v3c-s7-back strict-md5=29d19a7c16f2
+[23:59:22] DIFF f7v-v3c-map -> f7v-v3c-t1-p1 = None px
+[23:59:22] DIFF f7v-v3c-t1-p1 -> f7v-v3c-t2-p1 = 40483 px
+[23:59:22] DIFF f7v-v3c-t2-p1 -> f7v-v3c-t3-p1 = 43513 px
+[23:59:22] DIFF f7v-v3c-t3-p1 -> f7v-v3c-t4-p1 = 18056 px
+[23:59:22] DIFF f7v-v3c-t4-p1 -> f7v-v3c-t5-p1 = 19365 px
+[23:59:22] DIFF f7v-v3c-t5-p1 -> f7v-v3c-t6-p1 = 15773 px
+[23:59:22] DIFF f7v-v3c-t6-p1 -> f7v-v3c-s1-cyc = 14878 px
+[23:59:22] DIFF f7v-v3c-s1-cyc -> f7v-v3c-s1-status = 17673 px
+[23:59:22] DIFF f7v-v3c-s1-status -> f7v-v3c-s1-back = 19714 px
+[23:59:22] DIFF f7v-v3c-s1-back -> f7v-v3c-s2-cyc = 0 px
+[23:59:22] DIFF f7v-v3c-s2-cyc -> f7v-v3c-s2-status = 19961 px
+[23:59:22] DIFF f7v-v3c-s2-status -> f7v-v3c-s2-back = 22577 px
+[23:59:22] DIFF f7v-v3c-s2-back -> f7v-v3c-s3-cyc = 606 px
+[23:59:22] DIFF f7v-v3c-s3-cyc -> f7v-v3c-s3-status = 17479 px
+[23:59:22] DIFF f7v-v3c-s3-status -> f7v-v3c-s3-back = 19092 px
+[23:59:22] DIFF f7v-v3c-s3-back -> f7v-v3c-s4-cyc = 563 px
+[23:59:22] DIFF f7v-v3c-s4-cyc -> f7v-v3c-s4-status = 28010 px
+[23:59:22] DIFF f7v-v3c-s4-status -> f7v-v3c-s4-back = 26443 px
+[23:59:22] DIFF f7v-v3c-s4-back -> f7v-v3c-s5-cyc = 630 px
+[23:59:22] DIFF f7v-v3c-s5-cyc -> f7v-v3c-s5-status = 14799 px
+[23:59:22] DIFF f7v-v3c-s5-status -> f7v-v3c-s5-back = 12197 px
+[23:59:22] DIFF f7v-v3c-s5-back -> f7v-v3c-s6-cyc = 630 px
+[23:59:22] DIFF f7v-v3c-s6-cyc -> f7v-v3c-s6-status = 15860 px
+[23:59:22] DIFF f7v-v3c-s6-status -> f7v-v3c-s6-back = 18446 px
+[23:59:22] DIFF f7v-v3c-s6-back -> f7v-v3c-s7-cyc = 624 px
+[23:59:22] DIFF f7v-v3c-s7-cyc -> f7v-v3c-s7-status = 14421 px
+[23:59:22] DIFF f7v-v3c-s7-status -> f7v-v3c-s7-back = 11898 px
+[23:59:23] DOSBOX KILLED
+[23:59:23] ROUND V3C DONE
+[00:00 UTC] POST-RUN CHECKS: original FD2.EXE SHA256 still 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b (pre- and post-run identical); ~/workspace/fd2 untouched (all mtimes pre-session; FD2.TMP there dated 2026-12-02 10:11 UTC). Only the test copy's FD2.TMP was rewritten by the game at runtime (2026-12-02 23:55 UTC, during V3c). 384 f7v-* screenshots (192 root + 192 -strict). No email sent. src/, PLAN.md, F7-ACCEPTANCE.md untouched.
+[00:00 UTC] VERDICT: no real combat triggered in V1a/V1b/V2/V3/V3b/V3c. Case C walk not reachable via p1 direction keys. Attack still disabled (flags[0]=1) for hero/L/C incl. post-march adjacency. Enemies did not attack in 6 END turns (9 total incl. U9's 3); all checked friendlies at full HP after 6 turns. Damage formula FUN_0002f7b6 remains UNVERIFIED (no combat numbers). F7 stays UNPASSED. Full report: verification/f7-battle/F7-UNBLOCK-2-LIVE.md
+
+2026-12-03 09:03 继续目标前环境恢复：
+- rea 又丢失（/usr/bin/rea 不在），Xvfb :99 未运行；dosbox-x 仍在，原版 SHA 仍一致。
+- 已重装 npm install --global rea-agents@latest = 7.0.0，rea doctor --provider ghidra healthy=true（见上）。
+- Xvfb :99 用 setsid 重启（1024x768x24）。

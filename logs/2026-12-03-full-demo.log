@@ -1,0 +1,275 @@
+[A title]
+ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+  configuration: --prefix=/usr --extra-version= --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-libplacebo --enable-frei0r --enable-sdl2 --enable-librav1e --enable-librsvg --disable-libplacebo --enable-shared
+  libavutil      60. 26.102 / 60. 26.102
+  libavcodec     62. 28.102 / 62. 28.102
+  libavformat    62. 12.102 / 62. 12.102
+  libavdevice    62.  3.102 / 62.  3.102
+  libavfilter    11. 14.102 / 11. 14.102
+  libswscale      9.  5.102 /  9.  5.102
+  libswresample   6.  3.102 /  6.  3.102
+[in#0/x11grab @ 0x637aeb1bc040] Stream #0: not enough frames to estimate rate; consider increasing probesize
+Input #0, x11grab, from ':99':
+  Duration: N/A, start: 1796273929.159570, bitrate: 251658 kb/s
+  Stream #0:0: Video: rawvideo (BGR[0] / 0x524742), bgr0, 1024x768, 251658 kb/s, 10 fps, 1000k tbr, 1000k tbn, start 1796273929.159570
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x637aeb1c4d40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 0x637aeb1c4d40] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x637aeb1c4d40] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=10 scenecut=40 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/tmp/f7full/a-title.mp4':
+  Metadata:
+    encoder         : Lavf62.12.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 1024x768, q=2-31, 10 fps, 10240 tbn
+    Metadata:
+      encoder         : Lavc62.28.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    fd2x86: data dir: /home/hatch/workspace/fd2 (read-only)
+fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
+fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
+fd2x86: title source selected: FDOTHER.DAT entry 7 (nested TITLE.DAT)
+fd2x86: decoded title background entry 0: 320x200, 21406 bytes
+fd2x86: decoded menu sprite entry 1: 61x7, 230 bytes
+fd2x86: decoded menu sprite entry 2: 61x7, 317 bytes
+fd2x86: decoded menu sprite entry 3: 62x7, 211 bytes
+fd2x86: decoded menu sprite entry 4: 62x7, 303 bytes
+fd2x86: decoded menu sprite entry 5: 62x8, 396 bytes
+fd2x86: decoded menu sprite entry 6: 62x8, 476 bytes
+fd2x86: title frame composed (START selected)
+frame=    2 fps=1.0 q=25.0 size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:02.00    frame=    7 fps=2.8 q=25.0 size=       0KiB time=00:00:00.50 bitrate=   0.8kbits/s speed= 0.2x elapsed=0:00:02.50    frame=   12 fps=4.0 q=25.0 size=       0KiB time=00:00:01.00 bitrate=   0.4kbits/s speed=0.333x elapsed=0:00:03.00    frame=   17 fps=4.9 q=22.0 size=       0KiB time=00:00:01.50 bitrate=   0.3kbits/s speed=0.428x elapsed=0:00:03.50    frame=   22 fps=5.5 q=25.0 size=       0KiB time=00:00:02.00 bitrate=   0.2kbits/s speed= 0.5x elapsed=0:00:04.00    frame=   27 fps=6.0 q=25.0 size=       0KiB time=00:00:02.50 bitrate=   0.2kbits/s speed=0.555x elapsed=0:00:04.50    frame=   32 fps=6.4 q=25.0 size=       0KiB time=00:00:03.00 bitrate=   0.1kbits/s speed= 0.6x elapsed=0:00:05.00    frame=   37 fps=6.7 q=25.0 size=       0KiB time=00:00:03.50 bitrate=   0.1kbits/s speed=0.636x elapsed=0:00:05.50    frame=   42 fps=7.0 q=25.0 size=       0KiB time=00:00:04.00 bitrate=   0.1kbits/s speed=0.666x elapsed=0:00:06.00    frame=   47 fps=7.2 q=25.0 size=       0KiB time=00:00:04.50 bitrate=   0.1kbits/s speed=0.692x elapsed=0:00:06.50    frame=   52 fps=7.4 q=25.0 size=       0KiB time=00:00:05.00 bitrate=   0.1kbits/s speed=0.714x elapsed=0:00:07.00    frame=   57 fps=7.6 q=25.0 size=       0KiB time=00:00:05.50 bitrate=   0.1kbits/s speed=0.733x elapsed=0:00:07.50    frame=   62 fps=7.7 q=25.0 size=       0KiB time=00:00:06.00 bitrate=   0.1kbits/s speed=0.75x elapsed=0:00:08.00    frame=   67 fps=7.9 q=25.0 size=       0KiB time=00:00:06.50 bitrate=   0.1kbits/s speed=0.764x elapsed=0:00:08.50    frame=   72 fps=8.0 q=25.0 size=       0KiB time=00:00:07.00 bitrate=   0.1kbits/s speed=0.777x elapsed=0:00:09.00    frame=   77 fps=8.1 q=25.0 size=       0KiB time=00:00:07.50 bitrate=   0.1kbits/s speed=0.789x elapsed=0:00:09.50    frame=   82 fps=8.2 q=25.0 size=       0KiB time=00:00:08.00 bitrate=   0.0kbits/s speed= 0.8x elapsed=0:00:10.00    frame=   87 fps=8.3 q=25.0 size=       0KiB time=00:00:08.50 bitrate=   0.0kbits/s speed=0.809x elapsed=0:00:10.50    frame=   92 fps=8.4 q=25.0 size=       0KiB time=00:00:09.00 bitrate=   0.0kbits/s speed=0.818x elapsed=0:00:11.00    fd2x86: SDL 2.30.0 initialised
+fd2x86: window 640x400 open (palette cycle disabled)
+fd2x86: ok
+frame=   97 fps=8.4 q=25.0 size=       0KiB time=00:00:09.50 bitrate=   0.0kbits/s speed=0.826x elapsed=0:00:11.50    frame=  102 fps=8.5 q=25.0 size=       0KiB time=00:00:10.00 bitrate=   0.0kbits/s speed=0.833x elapsed=0:00:12.00    [out#0/mp4 @ 0x637aeb1c4340] video:41KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 5.744968%
+frame=  127 fps= 10 q=-1.0 Lsize=      43KiB time=00:00:12.50 bitrate=  28.1kbits/s speed=0.991x elapsed=0:00:12.60    
+[libx264 @ 0x637aeb1c4d40] frame I:2     Avg QP: 6.45  size: 17944
+[libx264 @ 0x637aeb1c4d40] frame P:32    Avg QP: 8.08  size:    52
+[libx264 @ 0x637aeb1c4d40] frame B:93    Avg QP: 9.78  size:    35
+[libx264 @ 0x637aeb1c4d40] consecutive B-frames:  2.4%  0.0%  0.0% 97.6%
+[libx264 @ 0x637aeb1c4d40] mb I  I16..4: 91.7%  0.7%  7.6%
+[libx264 @ 0x637aeb1c4d40] mb P  I16..4:  0.8%  0.0%  0.0%  P16..4:  0.0%  0.0%  0.0%  0.0%  0.0%    skip:99.2%
+[libx264 @ 0x637aeb1c4d40] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.1%  0.0%  0.0%  direct: 0.0%  skip:99.9%  L0:50.0% L1:50.0% BI: 0.0%
+[libx264 @ 0x637aeb1c4d40] 8x8 transform intra:0.6% inter:0.0%
+[libx264 @ 0x637aeb1c4d40] coded y,uvDC,uvAC intra: 6.2% 8.0% 7.5% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x637aeb1c4d40] i16 v,h,dc,p: 94%  4%  2%  0%
+[libx264 @ 0x637aeb1c4d40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 78%  9%  2%  0%  0%  2%  1%  0%
+[libx264 @ 0x637aeb1c4d40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 32% 18%  4%  1%  2%  2%  4%  3%
+[libx264 @ 0x637aeb1c4d40] i8c dc,h,v,p: 90%  6%  2%  1%
+[libx264 @ 0x637aeb1c4d40] Weighted P-Frames: Y:3.1% UV:3.1%
+[libx264 @ 0x637aeb1c4d40] kb/s:25.73
+Exiting normally, received signal 2.
+[B dialogue]
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+f6-text-test: rendered e33 s0 block 0 (bottom box, state=0, typed=14/14 glyphs) to /tmp/f7full/dlg/dlg0.ppm
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+f6-text-test: rendered e33 s0 block 1 (top box, state=0, typed=23/23 glyphs) to /tmp/f7full/dlg/dlg1.ppm
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+f6-text-test: rendered e33 s0 block 2 (bottom box, state=0, typed=7/7 glyphs) to /tmp/f7full/dlg/dlg2.ppm
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+f6-text-test: rendered e33 s0 block 3 (top box, state=0, typed=39/39 glyphs) to /tmp/f7full/dlg/dlg3.ppm
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+f6-text-test: rendered e33 s0 block 4 (top box, state=0, typed=19/19 glyphs) to /tmp/f7full/dlg/dlg4.ppm
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+f6-text-test: rendered e33 s0 block 5 (bottom box, state=0, typed=4/4 glyphs) to /tmp/f7full/dlg/dlg5.ppm
+[C map]
+ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+  configuration: --prefix=/usr --extra-version= --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-libplacebo --enable-frei0r --enable-sdl2 --enable-librav1e --enable-librsvg --disable-libplacebo --enable-shared
+  libavutil      60. 26.102 / 60. 26.102
+  libavcodec     62. 28.102 / 62. 28.102
+  libavformat    62. 12.102 / 62. 12.102
+  libavdevice    62.  3.102 / 62.  3.102
+  libavfilter    11. 14.102 / 11. 14.102
+  libswscale      9.  5.102 /  9.  5.102
+  libswresample   6.  3.102 /  6.  3.102
+[in#0/x11grab @ 0x5b64761dc040] Stream #0: not enough frames to estimate rate; consider increasing probesize
+Input #0, x11grab, from ':99':
+  Duration: N/A, start: 1796273942.913994, bitrate: 251658 kb/s
+  Stream #0:0: Video: rawvideo (BGR[0] / 0x524742), bgr0, 1024x768, 251658 kb/s, 10 fps, 1000k tbr, 1000k tbn, start 1796273942.913994
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5b64761e4d40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 0x5b64761e4d40] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x5b64761e4d40] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=10 scenecut=40 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/tmp/f7full/c-map.mp4':
+  Metadata:
+    encoder         : Lavf62.12.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 1024x768, q=2-31, 10 fps, 10240 tbn
+    Metadata:
+      encoder         : Lavc62.28.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    fd2x86: data dir: /home/hatch/workspace/fd2 (read-only)
+fd2x86: map palette FDOTHER entry 0 loaded
+fd2x86: map 3: 20x20 tiles, tileset 6: 192 frames (0 failed decode, left blank)
+fd2x86: FDICON.B24 loaded: 1680 icons (0 failed decode, left blank)
+fd2x86: 24 map-3 units with sprites
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+frame=    2 fps=1.0 q=25.0 size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:02.00    frame=    7 fps=2.8 q=25.0 size=       0KiB time=00:00:00.50 bitrate=   0.8kbits/s speed= 0.2x elapsed=0:00:02.50    frame=   12 fps=4.0 q=25.0 size=       0KiB time=00:00:01.00 bitrate=   0.4kbits/s speed=0.333x elapsed=0:00:03.00    frame=   17 fps=4.9 q=25.0 size=       0KiB time=00:00:01.50 bitrate=   0.3kbits/s speed=0.428x elapsed=0:00:03.50    frame=   22 fps=5.5 q=25.0 size=       0KiB time=00:00:02.00 bitrate=   0.2kbits/s speed= 0.5x elapsed=0:00:04.00    frame=   27 fps=6.0 q=25.0 size=       0KiB time=00:00:02.50 bitrate=   0.2kbits/s speed=0.555x elapsed=0:00:04.50    frame=   32 fps=6.4 q=25.0 size=       0KiB time=00:00:03.00 bitrate=   0.1kbits/s speed= 0.6x elapsed=0:00:05.00    frame=   37 fps=6.7 q=25.0 size=       0KiB time=00:00:03.50 bitrate=   0.1kbits/s speed=0.636x elapsed=0:00:05.50    frame=   42 fps=7.0 q=25.0 size=       0KiB time=00:00:04.00 bitrate=   0.1kbits/s speed=0.666x elapsed=0:00:06.00    frame=   47 fps=7.2 q=25.0 size=       0KiB time=00:00:04.50 bitrate=   0.1kbits/s speed=0.692x elapsed=0:00:06.50    frame=   52 fps=7.4 q=25.0 size=       0KiB time=00:00:05.00 bitrate=   0.1kbits/s speed=0.714x elapsed=0:00:07.00    frame=   57 fps=7.6 q=25.0 size=       0KiB time=00:00:05.50 bitrate=   0.1kbits/s speed=0.733x elapsed=0:00:07.50    frame=   62 fps=7.7 q=25.0 size=       0KiB time=00:00:06.00 bitrate=   0.1kbits/s speed=0.75x elapsed=0:00:08.00    frame=   67 fps=7.9 q=25.0 size=       0KiB time=00:00:06.50 bitrate=   0.1kbits/s speed=0.764x elapsed=0:00:08.50    frame=   72 fps=8.0 q=25.0 size=       0KiB time=00:00:07.00 bitrate=   0.1kbits/s speed=0.778x elapsed=0:00:09.00    frame=   77 fps=8.1 q=25.0 size=       0KiB time=00:00:07.50 bitrate=   0.1kbits/s speed=0.789x elapsed=0:00:09.50    frame=   82 fps=8.2 q=25.0 size=       0KiB time=00:00:08.00 bitrate=   0.0kbits/s speed= 0.8x elapsed=0:00:10.00    frame=   87 fps=8.3 q=25.0 size=       0KiB time=00:00:08.50 bitrate=   0.0kbits/s speed=0.809x elapsed=0:00:10.50    frame=   92 fps=8.4 q=25.0 size=       0KiB time=00:00:09.00 bitrate=   0.0kbits/s speed=0.818x elapsed=0:00:11.00    frame=   97 fps=8.4 q=25.0 size=       0KiB time=00:00:09.50 bitrate=   0.0kbits/s speed=0.826x elapsed=0:00:11.50    frame=  102 fps=8.5 q=25.0 size=       0KiB time=00:00:10.00 bitrate=   0.0kbits/s speed=0.833x elapsed=0:00:12.00    frame=  107 fps=8.6 q=25.0 size=       0KiB time=00:00:10.50 bitrate=   0.0kbits/s speed=0.84x elapsed=0:00:12.50    frame=  112 fps=8.6 q=25.0 size=       0KiB time=00:00:11.00 bitrate=   0.0kbits/s speed=0.846x elapsed=0:00:13.00    frame=  117 fps=8.7 q=25.0 size=       0KiB time=00:00:11.50 bitrate=   0.0kbits/s speed=0.852x elapsed=0:00:13.50    frame=  122 fps=8.7 q=25.0 size=       0KiB time=00:00:12.00 bitrate=   0.0kbits/s speed=0.857x elapsed=0:00:14.00    frame=  127 fps=8.8 q=25.0 size=       0KiB time=00:00:12.50 bitrate=   0.0kbits/s speed=0.862x elapsed=0:00:14.50    frame=  131 fps=8.7 q=25.0 size=       0KiB time=00:00:12.90 bitrate=   0.0kbits/s speed=0.86x elapsed=0:00:15.00    frame=  137 fps=8.8 q=25.0 size=       0KiB time=00:00:13.50 bitrate=   0.0kbits/s speed=0.871x elapsed=0:00:15.50    frame=  142 fps=8.9 q=25.0 size=       0KiB time=00:00:14.00 bitrate=   0.0kbits/s speed=0.875x elapsed=0:00:16.00    frame=  147 fps=8.9 q=25.0 size=       0KiB time=00:00:14.50 bitrate=   0.0kbits/s speed=0.878x elapsed=0:00:16.50    fd2x86: map window 640x400 open
+fd2x86: ok (--map 3)
+frame=  152 fps=8.9 q=25.0 size=       0KiB time=00:00:15.00 bitrate=   0.0kbits/s speed=0.882x elapsed=0:00:17.00    frame=  157 fps=9.0 q=25.0 size=       0KiB time=00:00:15.50 bitrate=   0.0kbits/s speed=0.885x elapsed=0:00:17.50    [out#0/mp4 @ 0x5b64761e4340] video:148KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.001566%
+frame=  182 fps= 10 q=-1.0 Lsize=     151KiB time=00:00:18.00 bitrate=  68.9kbits/s speed=0.993x elapsed=0:00:18.12    
+[libx264 @ 0x5b64761e4d40] frame I:3     Avg QP: 5.82  size: 30087
+[libx264 @ 0x5b64761e4d40] frame P:46    Avg QP:10.88  size:   842
+[libx264 @ 0x5b64761e4d40] frame B:133   Avg QP:10.61  size:   168
+[libx264 @ 0x5b64761e4d40] consecutive B-frames:  1.6%  2.2%  1.6% 94.5%
+[libx264 @ 0x5b64761e4d40] mb I  I16..4: 91.5%  1.1%  7.4%
+[libx264 @ 0x5b64761e4d40] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.5%  0.2%  0.2%  0.0%  0.0%    skip:99.0%
+[libx264 @ 0x5b64761e4d40] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.5%  0.1%  0.0%  direct: 0.0%  skip:99.4%  L0:55.6% L1:43.6% BI: 0.8%
+[libx264 @ 0x5b64761e4d40] 8x8 transform intra:1.1% inter:4.2%
+[libx264 @ 0x5b64761e4d40] coded y,uvDC,uvAC intra: 10.2% 11.5% 11.5% inter: 0.2% 0.2% 0.2%
+[libx264 @ 0x5b64761e4d40] i16 v,h,dc,p: 95%  1%  4%  0%
+[libx264 @ 0x5b64761e4d40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  7%  5% 82%  4%  0%  0%  0%  0%  1%
+[libx264 @ 0x5b64761e4d40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 23% 24% 41%  3%  1%  1%  1%  2%  4%
+[libx264 @ 0x5b64761e4d40] i8c dc,h,v,p: 94%  3%  2%  1%
+[libx264 @ 0x5b64761e4d40] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x5b64761e4d40] kb/s:66.50
+Exiting normally, received signal 2.
+[D battle]
+fd2x86: data dir: /home/hatch/workspace/fd2 (read-only)
+fd2x86: map palette FDOTHER entry 0 loaded
+fd2x86: map 3: 20x20 tiles, tileset 6: 192 frames (0 failed decode, left blank)
+fd2x86: FDICON.B24 loaded: 1680 icons (0 failed decode, left blank)
+fd2x86: 24 map-3 units with sprites
+fd2x86: terrain categories (FDSHAP entry 7) loaded
+fd2x86: combat RNG seed 8
+fd2x86: battle mode (map 3, turn 1)
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: dumped step 0 to /tmp/f7full/steps/step-00.ppm
+fd2x86: battle step 1: key=Down state=0 turn=1 cursor=(10,16) cam=(96,240) move Down
+fd2x86: dumped step 1 to /tmp/f7full/steps/step-01.ppm
+fd2x86: battle step 2: key=Down state=0 turn=1 cursor=(10,17) cam=(96,264) move Down
+fd2x86: dumped step 2 to /tmp/f7full/steps/step-02.ppm
+fd2x86: battle step 3: key=Left state=0 turn=1 cursor=(9,17) cam=(96,264) move Left
+fd2x86: dumped step 3 to /tmp/f7full/steps/step-03.ppm
+fd2x86: battle step 4: key=Return state=5 turn=1 cursor=(9,17) cam=(96,264) status window (unit 2)
+fd2x86: dumped step 4 to /tmp/f7full/steps/step-04.ppm
+fd2x86: battle step 5: key=Up state=9 turn=1 cursor=(9,17) cam=(96,264) status Up -> p1 (unit 2)
+fd2x86: dumped step 5 to /tmp/f7full/steps/step-05.ppm
+fd2x86: battle step 6: key=Up state=9 turn=1 cursor=(9,16) cam=(96,264) p1 move Up
+fd2x86: dumped step 6 to /tmp/f7full/steps/step-06.ppm
+fd2x86: battle step 7: key=Up state=9 turn=1 cursor=(9,15) cam=(96,264) p1 move Up
+fd2x86: dumped step 7 to /tmp/f7full/steps/step-07.ppm
+fd2x86: battle step 8: key=Up state=9 turn=1 cursor=(9,14) cam=(96,264) p1 move Up
+fd2x86: dumped step 8 to /tmp/f7full/steps/step-08.ppm
+fd2x86: battle step 9: key=Up state=9 turn=1 cursor=(9,13) cam=(96,264) p1 move Up
+fd2x86: dumped step 9 to /tmp/f7full/steps/step-09.ppm
+fd2x86: battle step 10: key=Up state=9 turn=1 cursor=(9,12) cam=(96,264) p1 move Up
+fd2x86: dumped step 10 to /tmp/f7full/steps/step-10.ppm
+fd2x86: battle step 11: key=Left state=9 turn=1 cursor=(8,12) cam=(96,264) p1 move Left
+fd2x86: dumped step 11 to /tmp/f7full/steps/step-11.ppm
+fd2x86: battle step 12: key=Return state=10 turn=1 cursor=(8,12) cam=(96,264) p1 Return -> walk -> p2 (case C, unit 2)
+fd2x86: dumped step 12 to /tmp/f7full/steps/step-12.ppm
+fd2x86: battle step 13: key=Down state=10 turn=1 cursor=(8,12) cam=(96,264) p2 dir Down
+fd2x86: dumped step 13 to /tmp/f7full/steps/step-13.ppm
+fd2x86: battle step 14: key=Return state=0 turn=1 cursor=(8,12) cam=(96,264) p2 standby -> map (unit 2 acted)
+fd2x86: dumped step 14 to /tmp/f7full/steps/step-14.ppm
+fd2x86: battle step 15: key=Down state=0 turn=1 cursor=(8,13) cam=(96,264) move Down
+fd2x86: dumped step 15 to /tmp/f7full/steps/step-15.ppm
+fd2x86: battle step 16: key=Return state=1 turn=1 cursor=(8,13) cam=(96,264) menu A (empty tile)
+fd2x86: dumped step 16 to /tmp/f7full/steps/step-16.ppm
+fd2x86: battle step 17: key=Down state=1 turn=1 cursor=(8,13) cam=(96,264) menu dir Down
+fd2x86: dumped step 17 to /tmp/f7full/steps/step-17.ppm
+fd2x86: battle step 18: key=Return state=4 turn=1 cursor=(8,13) cam=(96,264) menu A Down -> END confirm
+fd2x86: dumped step 18 to /tmp/f7full/steps/step-18.ppm
+fd2x86: battle step 19: key=Return state=7 turn=1 cursor=(8,13) cam=(96,264) END YES -> enemy phase
+fd2x86: dumped step 19 to /tmp/f7full/steps/step-19.ppm
+fd2x86: battle step 20: key=Return state=8 turn=1 cursor=(8,13) cam=(96,264) enemy-phase -> player-phase
+fd2x86: dumped step 20 to /tmp/f7full/steps/step-20.ppm
+fd2x86: battle step 21: key=Return state=0 turn=2 cursor=(10,16) cam=(96,240) player-phase -> map (turn 2)
+fd2x86: dumped step 21 to /tmp/f7full/steps/step-21.ppm
+fd2x86: battle step 22: key=Left state=0 turn=2 cursor=(9,16) cam=(96,240) move Left
+fd2x86: dumped step 22 to /tmp/f7full/steps/step-22.ppm
+fd2x86: battle step 23: key=Left state=0 turn=2 cursor=(8,16) cam=(96,240) move Left
+fd2x86: dumped step 23 to /tmp/f7full/steps/step-23.ppm
+fd2x86: battle step 24: key=Up state=0 turn=2 cursor=(8,15) cam=(96,240) move Up
+fd2x86: dumped step 24 to /tmp/f7full/steps/step-24.ppm
+fd2x86: battle step 25: key=Up state=0 turn=2 cursor=(8,14) cam=(96,240) move Up
+fd2x86: dumped step 25 to /tmp/f7full/steps/step-25.ppm
+fd2x86: battle step 26: key=Up state=0 turn=2 cursor=(8,13) cam=(96,240) move Up
+fd2x86: dumped step 26 to /tmp/f7full/steps/step-26.ppm
+fd2x86: battle step 27: key=Up state=0 turn=2 cursor=(8,12) cam=(96,240) move Up
+fd2x86: dumped step 27 to /tmp/f7full/steps/step-27.ppm
+fd2x86: battle step 28: key=Return state=5 turn=2 cursor=(8,12) cam=(96,240) status window (unit 2)
+fd2x86: dumped step 28 to /tmp/f7full/steps/step-28.ppm
+fd2x86: battle step 29: key=Up state=9 turn=2 cursor=(8,12) cam=(96,240) status Up -> p1 (unit 2)
+fd2x86: dumped step 29 to /tmp/f7full/steps/step-29.ppm
+fd2x86: battle step 30: key=Up state=9 turn=2 cursor=(8,11) cam=(96,240) p1 move Up
+fd2x86: dumped step 30 to /tmp/f7full/steps/step-30.ppm
+fd2x86: battle step 31: key=Up state=9 turn=2 cursor=(8,10) cam=(96,216) p1 move Up
+fd2x86: dumped step 31 to /tmp/f7full/steps/step-31.ppm
+fd2x86: battle step 32: key=Return state=10 turn=2 cursor=(8,10) cam=(96,216) p1 Return -> walk -> p2 (case C, unit 2)
+fd2x86: dumped step 32 to /tmp/f7full/steps/step-32.ppm
+fd2x86: battle step 33: key=Down state=10 turn=2 cursor=(8,10) cam=(96,216) p2 dir Down
+fd2x86: dumped step 33 to /tmp/f7full/steps/step-33.ppm
+fd2x86: battle step 34: key=Return state=0 turn=2 cursor=(8,10) cam=(96,216) p2 standby -> map (unit 2 acted)
+fd2x86: dumped step 34 to /tmp/f7full/steps/step-34.ppm
+fd2x86: battle step 35: key=Down state=0 turn=2 cursor=(8,11) cam=(96,216) move Down
+fd2x86: dumped step 35 to /tmp/f7full/steps/step-35.ppm
+fd2x86: battle step 36: key=Return state=1 turn=2 cursor=(8,11) cam=(96,216) menu A (empty tile)
+fd2x86: dumped step 36 to /tmp/f7full/steps/step-36.ppm
+fd2x86: battle step 37: key=Down state=1 turn=2 cursor=(8,11) cam=(96,216) menu dir Down
+fd2x86: dumped step 37 to /tmp/f7full/steps/step-37.ppm
+fd2x86: battle step 38: key=Return state=4 turn=2 cursor=(8,11) cam=(96,216) menu A Down -> END confirm
+fd2x86: dumped step 38 to /tmp/f7full/steps/step-38.ppm
+fd2x86: battle step 39: key=Return state=7 turn=2 cursor=(8,11) cam=(96,216) END YES -> enemy phase
+fd2x86: dumped step 39 to /tmp/f7full/steps/step-39.ppm
+enemy cast: unit 22 spell 0 from (8,10) targets 1
+enemy spell miss: target unit 2
+enemy cast: unit 23 spell 0 from (8,10) targets 1
+enemy spell hit: target unit 2 damage 45 hp 41
+enemy attack: unit 11 -> (8,9) target unit 2
+enemy-phase combat: attacker=11 target=2 hit=1 crit=0 double=0 damage=25 killed=0 countered=1 counterDamage=40 targetHp=16 attackerHp=30 rngState=0x44c4
+fd2x86: battle step 40: key=Return state=8 turn=2 cursor=(8,11) cam=(96,216) enemy-phase -> player-phase
+fd2x86: dumped step 40 to /tmp/f7full/steps/step-40.ppm
+fd2x86: battle step 41: key=Return state=0 turn=3 cursor=(10,16) cam=(96,240) player-phase -> map (turn 3)
+fd2x86: dumped step 41 to /tmp/f7full/steps/step-41.ppm
+fd2x86: battle step 42: key=Left state=0 turn=3 cursor=(9,16) cam=(96,240) move Left
+fd2x86: dumped step 42 to /tmp/f7full/steps/step-42.ppm
+fd2x86: battle step 43: key=Left state=0 turn=3 cursor=(8,16) cam=(96,240) move Left
+fd2x86: dumped step 43 to /tmp/f7full/steps/step-43.ppm
+fd2x86: battle step 44: key=Up state=0 turn=3 cursor=(8,15) cam=(96,240) move Up
+fd2x86: dumped step 44 to /tmp/f7full/steps/step-44.ppm
+fd2x86: battle step 45: key=Up state=0 turn=3 cursor=(8,14) cam=(96,240) move Up
+fd2x86: dumped step 45 to /tmp/f7full/steps/step-45.ppm
+fd2x86: battle step 46: key=Up state=0 turn=3 cursor=(8,13) cam=(96,240) move Up
+fd2x86: dumped step 46 to /tmp/f7full/steps/step-46.ppm
+fd2x86: battle step 47: key=Up state=0 turn=3 cursor=(8,12) cam=(96,240) move Up
+fd2x86: dumped step 47 to /tmp/f7full/steps/step-47.ppm
+fd2x86: battle step 48: key=Up state=0 turn=3 cursor=(8,11) cam=(96,240) move Up
+fd2x86: dumped step 48 to /tmp/f7full/steps/step-48.ppm
+fd2x86: battle step 49: key=Up state=0 turn=3 cursor=(8,10) cam=(96,216) move Up
+fd2x86: dumped step 49 to /tmp/f7full/steps/step-49.ppm
+fd2x86: battle step 50: key=Return state=5 turn=3 cursor=(8,10) cam=(96,216) status window (unit 2)
+fd2x86: dumped step 50 to /tmp/f7full/steps/step-50.ppm
+fd2x86: battle step 51: key=Up state=9 turn=3 cursor=(8,10) cam=(96,216) status Up -> p1 (unit 2)
+fd2x86: dumped step 51 to /tmp/f7full/steps/step-51.ppm
+fd2x86: battle step 52: key=Return state=10 turn=3 cursor=(8,10) cam=(96,216) p1 Return -> p2 (case A, unit 2)
+fd2x86: dumped step 52 to /tmp/f7full/steps/step-52.ppm
+fd2x86: battle step 53: key=Up state=10 turn=3 cursor=(8,10) cam=(96,216) p2 dir Up
+fd2x86: dumped step 53 to /tmp/f7full/steps/step-53.ppm
+fd2x86: battle step 54: key=Return state=11 turn=3 cursor=(8,9) cam=(96,216) p2 attack -> target select (3 targets)
+fd2x86: dumped step 54 to /tmp/f7full/steps/step-54.ppm
+fd2x86: battle step 55: key=Return state=0 turn=3 cursor=(8,9) cam=(96,216) combat: unit 2 -> unit 11 hit dmg=48 KILL rngState=0x372
+fd2x86: combat result: attacker=2 target=11 hit=1 crit=1 double=0 damage=48 killed=1 countered=0 counterDamage=0 targetHp=0 attackerHp=16 rngState=0x372a
+fd2x86: dumped step 55 to /tmp/f7full/steps/step-55.ppm
+fd2x86: ok (--map 3)
+[done] /home/hatch/workspace/fd2_x86/fd2x86-full-demo.mp4
+-rw-rw---- 1 root nogroup 797K Dec  3 12:59 /home/hatch/workspace/fd2_x86/fd2x86-full-demo.mp4
+duration=76.900000
+size=815220

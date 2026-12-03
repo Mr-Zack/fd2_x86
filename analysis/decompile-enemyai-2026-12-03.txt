@@ -1,0 +1,3976 @@
+===== raw bytes / u32 tables at candidate VAs =====
+VA 0x1b19: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001b19
+VA 0x1b91: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001b91
+VA 0x1de9: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001de9
+VA 0x1d71: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001d71
+VA 0x1e63: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001e63
+VA 0x3c03: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003c03
+VA 0x3ecc: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003ecc
+VA 0x3a45: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003a45
+VA 0x3beb: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003beb
+VA 0x3ae9: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003ae9
+VA 0x1a8f: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001a8f
+VA 0x3ec8: EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003ec8
+
+===== xrefs =====
+--- xrefs to 0x117e7 ---
+  from=00025dce type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  total shown=1
+--- xrefs to 0x25bf4 ---
+  from=000460dc type=UNCONDITIONAL_CALL func=FUN_0004609b
+  total shown=1
+--- xrefs to 0x25ebb ---
+  from=00025dbd type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  total shown=1
+--- xrefs to 0x26152 ---
+  from=00025e2a type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  from=000260e5 type=UNCONDITIONAL_CALL func=FUN_00025ebb
+  total shown=2
+--- xrefs to 0x25977 ---
+  from=00025db5 type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  from=00025e16 type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  from=00025e4f type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  from=0001a249 type=UNCONDITIONAL_CALL func=FUN_00019df7
+  from=0001a2e7 type=UNCONDITIONAL_CALL func=FUN_00019df7
+  from=0001047b type=UNCONDITIONAL_CALL func=FUN_00010010
+  from=0001a51d type=UNCONDITIONAL_CALL func=FUN_0001a30b
+  from=0001a582 type=UNCONDITIONAL_CALL func=FUN_0001a30b
+  from=0001a5c7 type=UNCONDITIONAL_CALL func=FUN_0001a30b
+  from=0001a618 type=UNCONDITIONAL_CALL func=FUN_0001a30b
+  from=00022e6b type=UNCONDITIONAL_CALL func=FUN_00022e5c
+  from=00025f26 type=UNCONDITIONAL_CALL func=FUN_00025ebb
+  from=0002610a type=UNCONDITIONAL_CALL func=FUN_00025ebb
+  from=00026128 type=UNCONDITIONAL_CALL func=FUN_00025ebb
+  from=00026144 type=UNCONDITIONAL_CALL func=FUN_00025ebb
+  from=000263af type=UNCONDITIONAL_CALL func=FUN_00026152
+  from=000264e8 type=UNCONDITIONAL_CALL func=FUN_00026152
+  from=00026737 type=UNCONDITIONAL_CALL func=FUN_0002670e
+  from=00026914 type=UNCONDITIONAL_CALL func=FUN_0002670e
+  from=00026931 type=UNCONDITIONAL_CALL func=FUN_0002670e
+  from=0002695d type=UNCONDITIONAL_CALL func=FUN_0002670e
+  from=00026974 type=UNCONDITIONAL_CALL func=FUN_0002670e
+  from=0002a670 type=UNCONDITIONAL_CALL func=FUN_0002a43e
+  from=0002a681 type=UNCONDITIONAL_CALL func=FUN_0002a43e
+  from=0002abbf type=UNCONDITIONAL_CALL func=FUN_0002aa00
+  from=0002abd8 type=UNCONDITIONAL_CALL func=FUN_0002aa00
+  total shown=26
+--- xrefs to 0x22e5c ---
+  from=00025de5 type=UNCONDITIONAL_CALL func=FUN_00025bf4
+  total shown=1
+--- xrefs to 0x3c03 ---
+  from=00025e1e type=READ func=FUN_00025bf4
+  from=00025e35 type=READ func=FUN_00025bf4
+  from=00025e42 type=READ func=FUN_00025bf4
+  from=00011975 type=READ func=FUN_000117e7
+  from=00011f23 type=READ func=FUN_00011eee
+  from=00011f2c type=READ func=FUN_00011eee
+  from=00011f35 type=READ func=FUN_00011eee
+  from=00011f3e type=READ func=FUN_00011eee
+  from=00011f47 type=READ func=FUN_00011eee
+  from=00011fde type=READ func=FUN_00011eee
+  from=00011fe7 type=READ func=FUN_00011eee
+  from=00011ff0 type=READ func=FUN_00011eee
+  from=00011ff9 type=READ func=FUN_00011eee
+  from=00012006 type=READ func=FUN_00011eee
+  from=0001200f type=READ func=FUN_00011eee
+  from=00012096 type=READ func=FUN_00011eee
+  from=0001a06b type=READ func=FUN_00019df7
+  from=00010147 type=WRITE func=FUN_00010010
+  from=000101dc type=READ func=FUN_00010010
+  from=000101fb type=READ func=FUN_00010010
+  from=0001046e type=READ func=FUN_00010010
+  from=000106ae type=READ func=FUN_00010652
+  from=000106b7 type=READ func=FUN_00010652
+  from=000106c0 type=READ func=FUN_00010652
+  from=000106d0 type=READ func=FUN_00010652
+  from=000106d9 type=READ func=FUN_00010652
+  from=000106e2 type=READ func=FUN_00010652
+  from=000106eb type=READ func=FUN_00010652
+  from=000106f8 type=READ func=FUN_00010652
+  from=0001070f type=READ func=FUN_00010652
+  from=00010726 type=READ func=FUN_00010652
+  from=000107d4 type=READ func=FUN_00010652
+  from=0001084a type=READ func=FUN_00010652
+  from=00010853 type=READ func=FUN_00010652
+  from=0001a502 type=READ func=FUN_0001a30b
+  from=0001a575 type=READ func=FUN_0001a30b
+  from=0001a5a6 type=READ func=FUN_0001a30b
+  from=0001a60b type=READ func=FUN_0001a30b
+  from=0001a946 type=READ func=FUN_0001a866
+  from=0001b4b8 type=READ func=FUN_0001b41d
+  from=0001b578 type=READ func=FUN_0001b41d
+  from=0001b5ac type=READ func=FUN_0001b41d
+  from=0001d89a type=READ func=FUN_0001d80b
+  from=0001d966 type=READ func=FUN_0001d8ba
+  from=0001d9f6 type=READ func=FUN_0001d8ba
+  from=00025ed6 type=WRITE func=FUN_00025ebb
+  from=00025f0b type=READ func=FUN_00025ebb
+  from=00025f19 type=READ func=FUN_00025ebb
+  from=00026067 type=WRITE func=FUN_00025ebb
+  from=0002609d type=READ func=FUN_00025ebb
+  from=000260f0 type=READ func=FUN_00025ebb
+  from=000260fd type=READ func=FUN_00025ebb
+  from=00026137 type=READ func=FUN_00025ebb
+  from=0002626d type=READ func=FUN_00026152
+  from=00026391 type=READ func=FUN_00026152
+  from=000265fa type=READ func=FUN_000265ec
+  from=00026721 type=READ func=FUN_0002670e
+  from=000267b8 type=READ func=FUN_0002670e
+  from=000267ca type=READ func=FUN_0002670e
+  from=000279dc type=READ func=FUN_000279bc
+  from=00029314 type=READ func=FUN_00029300
+  from=0002975d type=READ func=FUN_0002968d
+  from=000297f2 type=READ func=FUN_0002968d
+  from=00029991 type=WRITE func=FUN_0002986f
+  from=00029a31 type=READ func=FUN_0002986f
+  from=00029dbe type=READ func=FUN_00029daa
+  from=0002af52 type=READ func=FUN_0002af28
+  from=0002b2bb type=READ func=FUN_0002af28
+  from=0002b2d9 type=READ func=FUN_0002af28
+  from=0002b2e2 type=READ func=FUN_0002af28
+  from=0002b2eb type=READ func=FUN_0002af28
+  from=0002b2f8 type=READ func=FUN_0002af28
+  from=0002b305 type=READ func=FUN_0002af28
+  from=0002b312 type=READ func=FUN_0002af28
+  from=0002b31b type=READ func=FUN_0002af28
+  from=0002b328 type=READ func=FUN_0002af28
+  from=0002b358 type=READ func=FUN_0002af28
+  from=0002b361 type=READ func=FUN_0002af28
+  from=0002b36a type=READ func=FUN_0002af28
+  from=0002b377 type=READ func=FUN_0002af28
+  from=0002b384 type=READ func=FUN_0002af28
+  from=0002b38d type=READ func=FUN_0002af28
+  from=0002b39a type=READ func=FUN_0002af28
+  from=0002e3a5 type=READ func=FUN_0002e2b0
+  from=0002e40e type=READ func=FUN_0002e2b0
+  from=0002fb00 type=READ func=FUN_0002facd
+  from=000300fc type=READ func=FUN_0002ff01
+  from=00030e39 type=READ func=FUN_00030e25
+  from=0002574f type=READ_WRITE func=null
+  from=00010b9e type=READ func=FUN_00010b4e
+  total shown=90
+--- xrefs to 0x3ecc ---
+  from=00025dd5 type=READ func=FUN_00025bf4
+  from=00025df1 type=WRITE func=FUN_00025bf4
+  from=00025e02 type=READ func=FUN_00025bf4
+  from=00025e65 type=WRITE func=FUN_00025bf4
+  from=0001a4d9 type=READ func=FUN_0001a30b
+  from=0001a4f5 type=READ func=FUN_0001a30b
+  from=0001a566 type=READ func=FUN_0001a30b
+  from=0001a599 type=READ func=FUN_0001a30b
+  from=0001d8aa type=READ func=FUN_0001d80b
+  from=0001d976 type=READ func=FUN_0001d8ba
+  from=0001da06 type=READ func=FUN_0001d8ba
+  total shown=11
+--- xrefs to 0x18890 ---
+  from=00011943 type=UNCONDITIONAL_CALL func=FUN_000117e7
+  total shown=1
+--- xrefs to 0x13488 ---
+  from=00014ec4 type=UNCONDITIONAL_CALL func=FUN_00014b78
+  from=00018a52 type=UNCONDITIONAL_CALL func=FUN_00018890
+  total shown=2
+--- xrefs to 0x4e4f6 ---
+  from=00014c3a type=UNCONDITIONAL_CALL func=FUN_00014b78
+  from=00014c7d type=UNCONDITIONAL_CALL func=FUN_00014b78
+  from=00014e9f type=UNCONDITIONAL_CALL func=FUN_00014b78
+  from=000189f8 type=UNCONDITIONAL_CALL func=FUN_00018890
+  from=000141b0 type=UNCONDITIONAL_CALL func=FUN_00014121
+  total shown=5
+--- xrefs to 0x14818 ---
+  from=00018e25 type=UNCONDITIONAL_CALL func=FUN_00018d8c
+  from=00018f6a type=UNCONDITIONAL_CALL func=FUN_00018d8c
+  from=0001bc3c type=UNCONDITIONAL_CALL func=FUN_0001bbdc
+  from=0001bd43 type=UNCONDITIONAL_CALL func=FUN_0001bbdc
+  from=0001bd93 type=UNCONDITIONAL_CALL func=FUN_0001bbdc
+  from=0001becf type=UNCONDITIONAL_CALL func=FUN_0001bbdc
+  from=0001d1c9 type=UNCONDITIONAL_CALL func=FUN_0001cff0
+  from=0001d211 type=UNCONDITIONAL_CALL func=FUN_0001cff0
+  from=0001d2bf type=UNCONDITIONAL_CALL func=FUN_0001cff0
+  from=0001d32a type=UNCONDITIONAL_CALL func=FUN_0001cff0
+  from=0001d38e type=UNCONDITIONAL_CALL func=FUN_0001cff0
+  from=00014448 type=UNCONDITIONAL_CALL func=FUN_00014237
+  from=00015114 type=UNCONDITIONAL_CALL func=FUN_00015055
+  from=00015381 type=UNCONDITIONAL_CALL func=FUN_00015311
+  from=0001575a type=UNCONDITIONAL_CALL func=FUN_0001567e
+  from=000157d4 type=UNCONDITIONAL_CALL func=FUN_0001567e
+  from=00015aaa type=UNCONDITIONAL_CALL func=FUN_0001598a
+  total shown=17
+--- xrefs to 0x2e2b0 ---
+  from=00018fc6 type=UNCONDITIONAL_CALL func=FUN_00018d8c
+  from=0001561f type=UNCONDITIONAL_CALL func=FUN_0001548e
+  from=00031aee type=UNCONDITIONAL_CALL func=null
+  total shown=3
+
+########## target 0x25bf4 ##########
+function=FUN_00025bf4 body=[[00025bf4, 00025eba]]
+--- listing (first 400 instr) ---
+00025bf4  PUSH 0x1c
+00025bf9  CALL 0x0003702f
+00025bfe  PUSH EBX
+00025bff  PUSH ESI
+00025c00  PUSH EDI
+00025c01  CALL 0x00037d3e
+00025c06  CALL 0x0003aa72
+00025c0b  MOV EDX,EAX
+00025c0d  MOV [0x00003ed8],EAX
+00025c12  TEST EAX,EAX
+00025c14  JZ 0x00025c2b
+00025c16  MOV byte ptr [0x00003ef0],0x1
+00025c1d  PUSH EAX
+00025c1e  CALL 0x0003aca3
+00025c23  ADD ESP,0x4
+00025c26  MOV [0x00003ed0],EAX
+00025c2b  CALL 0x0003908b
+00025c30  MOV EDX,EAX
+00025c32  MOV [0x00003edc],EAX
+00025c37  TEST EAX,EAX
+00025c39  JZ 0x00025c63
+00025c3b  MOV byte ptr [0x00003ef1],0x1
+00025c42  PUSH EAX
+00025c43  CALL 0x000392d0
+00025c48  ADD ESP,0x4
+00025c4b  MOV [0x00003ee4],EAX
+00025c50  PUSH dword ptr [0x00003edc]
+00025c56  CALL 0x000392d0
+00025c5b  ADD ESP,0x4
+00025c5e  MOV [0x00003ee8],EAX
+00025c63  PUSH 0x1f
+00025c65  PUSH dword ptr [0x00003eec]
+00025c6b  PUSH 0x1a4d
+00025c70  CALL 0x000111ba
+00025c75  ADD ESP,0xc
+00025c78  MOV [0x00003eec],EAX
+00025c7d  PUSH 0x1
+00025c7f  PUSH dword ptr [0x00003a4d]
+00025c85  PUSH 0x1a4d
+00025c8a  CALL 0x000111ba
+00025c8f  ADD ESP,0xc
+00025c92  MOV [0x00003a4d],EAX
+00025c97  PUSH 0x2
+00025c99  PUSH dword ptr [0x00003a89]
+00025c9f  PUSH 0x1a4d
+00025ca4  CALL 0x000111ba
+00025ca9  ADD ESP,0xc
+00025cac  MOV [0x00003a89],EAX
+00025cb1  PUSH 0x3
+00025cb3  PUSH dword ptr [0x00003a6d]
+00025cb9  PUSH 0x1a4d
+00025cbe  CALL 0x000111ba
+00025cc3  ADD ESP,0xc
+00025cc6  MOV [0x00003a6d],EAX
+00025ccb  PUSH 0x4
+00025ccd  PUSH dword ptr [0x00003a75]
+00025cd3  PUSH 0x1a4d
+00025cd8  CALL 0x000111ba
+00025cdd  ADD ESP,0xc
+00025ce0  MOV [0x00003a75],EAX
+00025ce5  PUSH 0x5
+00025ce7  PUSH dword ptr [0x00003a81]
+00025ced  PUSH 0x1a4d
+00025cf2  CALL 0x000111ba
+00025cf7  ADD ESP,0xc
+00025cfa  MOV [0x00003a81],EAX
+00025cff  PUSH 0x0
+00025d01  PUSH dword ptr [0x00003a7d]
+00025d07  PUSH 0x1a43
+00025d0c  CALL 0x000111ba
+00025d11  ADD ESP,0xc
+00025d14  MOV [0x00003a7d],EAX
+00025d19  PUSH 0x6
+00025d1b  PUSH dword ptr [0x00003ad1]
+00025d21  PUSH 0x1a4d
+00025d26  CALL 0x000111ba
+00025d2b  ADD ESP,0xc
+00025d2e  MOV [0x00003ad1],EAX
+00025d33  PUSH 0x20
+00025d35  CALL 0x0003706e
+00025d3a  ADD ESP,0x4
+00025d3d  MOV [0x00003ad5],EAX
+00025d42  PUSH 0x25680
+00025d47  CALL 0x0003706e
+00025d4c  ADD ESP,0x4
+00025d4f  MOV [0x00003a49],EAX
+00025d54  PUSH 0xa00
+00025d59  CALL 0x0003706e
+00025d5e  ADD ESP,0x4
+00025d61  MOV [0x00003bf7],EAX
+00025d66  MOV word ptr [0x00003a8d],0x13
+00025d6f  PUSH 0x3a8d
+00025d74  PUSH 0x3a8d
+00025d79  PUSH 0x10
+00025d7b  CALL 0x000370f0
+00025d80  ADD ESP,0xc
+00025d83  MOV EAX,0x46c
+00025d88  MOVSX EAX,word ptr [EAX]
+00025d8b  MOV [0x00003c0f],EAX
+00025d90  CALL 0x0003cc7d
+00025d95  MOV EDX,EAX
+00025d97  MOV ESI,0x100
+00025d9c  SAR EDX,0x1f
+00025d9f  IDIV ESI
+00025da1  MOV EDI,EDX
+00025da3  XOR ESI,ESI
+00025da5  JMP 0x00025dad
+00025da7  CALL 0x0004ebe3
+00025dac  INC ESI
+00025dad  CMP ESI,EDI
+00025daf  JL 0x00025da7
+00025db1  PUSH 0x0
+00025db3  PUSH 0x12
+00025db5  CALL 0x00025977
+00025dba  ADD ESP,0x8
+00025dbd  CALL 0x00025ebb
+00025dc2  MOV EDX,EAX
+00025dc4  MOV EDI,EAX
+00025dc6  TEST EAX,EAX
+00025dc8  JNZ 0x00025e88
+00025dce  CALL 0x000117e7
+00025dd3  MOV ESI,EAX
+00025dd5  CMP dword ptr [0x00003ecc],0x1
+00025ddc  JNZ 0x00025e02
+00025dde  MOV byte ptr [0x00001aac],0x0
+00025de5  CALL 0x00022e5c
+00025dea  MOV byte ptr [0x00001aac],0x1
+00025df1  MOV dword ptr [0x00003ecc],0x0
+00025dfb  MOV ESI,0x1
+00025e00  JMP 0x00025e74
+00025e02  CMP dword ptr [0x00003ecc],0x2
+00025e09  JNZ 0x00025e74
+00025e0b  MOV byte ptr [0x00001aac],0x0
+00025e12  PUSH 0x1
+00025e14  PUSH -0x1
+00025e16  CALL 0x00025977
+00025e1b  ADD ESP,0x8
+00025e1e  MOV EAX,[0x00003c03]
+00025e23  CALL dword ptr [EAX*0x4 + 0x1de9]
+00025e2a  CALL 0x00026152
+00025e2f  MOV ESI,EAX
+00025e31  TEST EAX,EAX
+00025e33  JNZ 0x00025e59
+00025e35  MOV EAX,[0x00003c03]
+00025e3a  CALL dword ptr [EAX*0x4 + 0x1d71]
+00025e41  PUSH ESI
+00025e42  MOV EAX,[0x00003c03]
+00025e47  MOVZX EAX,byte ptr [EAX + 0x1e63]
+00025e4e  PUSH EAX
+00025e4f  CALL 0x00025977
+00025e54  ADD ESP,0x8
+00025e57  JMP 0x00025e5e
+00025e59  MOV EDI,0x1
+00025e5e  MOV byte ptr [0x00001aac],0x1
+00025e65  MOV dword ptr [0x00003ecc],0x0
+00025e6f  CALL 0x0004e381
+00025e74  TEST ESI,ESI
+00025e76  JZ 0x00025dce
+00025e7c  CMP ESI,-0x1
+00025e7f  JNZ 0x00025e8f
+00025e81  MOV EDI,0x1
+00025e86  JMP 0x00025e8f
+00025e88  CMP EAX,-0x1
+00025e8b  JNZ 0x00025e8f
+00025e8d  XOR EDI,EAX
+00025e8f  TEST EDI,EDI
+00025e91  JZ 0x00025db1
+00025e97  CALL 0x00037ed8
+00025e9c  MOV word ptr [0x00003a8d],0x3
+00025ea5  PUSH 0x3a8d
+00025eaa  PUSH 0x3a8d
+00025eaf  PUSH 0x10
+00025eb1  CALL 0x000370f0
+00025eb6  JMP 0x00016f04
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00025bf4(void)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  FUN_0003702f(0x1c);
+  FUN_00037d3e();
+  _DAT_00003ed8 = FUN_0003aa72();
+  if (_DAT_00003ed8 != 0) {
+    DAT_00003ef0 = 1;
+    _DAT_00003ed0 = FUN_0003aca3(_DAT_00003ed8);
+  }
+  _DAT_00003edc = FUN_0003908b();
+  if (_DAT_00003edc != 0) {
+    DAT_00003ef1 = 1;
+    _DAT_00003ee4 = FUN_000392d0(_DAT_00003edc);
+    _DAT_00003ee8 = FUN_000392d0(_DAT_00003edc);
+  }
+  _DAT_00003eec = FUN_000111ba(0x1a4d,_DAT_00003eec,0x1f);
+  _DAT_00003a4d = FUN_000111ba(0x1a4d,_DAT_00003a4d,1);
+  _DAT_00003a89 = FUN_000111ba(0x1a4d,_DAT_00003a89,2);
+  _DAT_00003a6d = FUN_000111ba(0x1a4d,_DAT_00003a6d,3);
+  _DAT_00003a75 = FUN_000111ba(0x1a4d,_DAT_00003a75,4);
+  _DAT_00003a81 = FUN_000111ba(0x1a4d,_DAT_00003a81,5);
+  _DAT_00003a7d = FUN_000111ba(0x1a43,_DAT_00003a7d,0);
+  _DAT_00003ad1 = FUN_000111ba(0x1a4d,_DAT_00003ad1,6);
+  _DAT_00003ad5 = FUN_0003706e(0x20);
+  _DAT_00003a49 = FUN_0003706e(&LAB_00025680);
+  _DAT_00003bf7 = FUN_0003706e(0xa00);
+  _DAT_00003a8d = 0x13;
+  FUN_000370f0(0x10,&DAT_00003a8d,&DAT_00003a8d);
+  _DAT_00003c0f = (int)_DAT_0000046c;
+  iVar1 = FUN_0003cc7d();
+  for (iVar2 = 0; iVar2 < iVar1 % 0x100; iVar2 = iVar2 + 1) {
+    FUN_0004ebe3();
+  }
+  do {
+    FUN_00025977(0x12,0);
+    iVar1 = FUN_00025ebb();
+    if (iVar1 == 0) {
+      do {
+        iVar2 = FUN_000117e7();
+        if (_DAT_00003ecc == 1) {
+          DAT_00001aac = 0;
+          FUN_00022e5c();
+          DAT_00001aac = 1;
+          _DAT_00003ecc = 0;
+          iVar2 = 1;
+        }
+        else if (_DAT_00003ecc == 2) {
+          DAT_00001aac = 0;
+          FUN_00025977(0xffffffff,1);
+          (**(code **)(_DAT_00003c03 * 4 + 0x1de9))();
+          iVar2 = FUN_00026152();
+          if (iVar2 == 0) {
+            (**(code **)(&DAT_00001d71 + _DAT_00003c03 * 4))();
+            FUN_00025977(*(undefined1 *)(_DAT_00003c03 + 0x1e63),0);
+          }
+          else {
+            iVar1 = 1;
+          }
+          DAT_00001aac = 1;
+          _DAT_00003ecc = 0;
+          FUN_0004e381();
+        }
+      } while (iVar2 == 0);
+      if (iVar2 == -1) {
+        iVar1 = 1;
+      }
+    }
+    else if (iVar1 == -1) {
+      iVar1 = 0;
+    }
+  } while (iVar1 == 0);
+  FUN_00037ed8();
+  _DAT_00003a8d = 3;
+  FUN_000370f0(0x10,&DAT_00003a8d,&DAT_00003a8d);
+  return;
+}
+
+
+
+########## target 0x25ebb ##########
+function=FUN_00025ebb body=[[00025ebb, 00026151]]
+--- listing (first 400 instr) ---
+00025ebb  PUSH 0x20
+00025ec0  CALL 0x0003702f
+00025ec5  PUSH EBX
+00025ec6  PUSH ESI
+00025ec7  PUSH EDI
+00025ec8  CALL 0x0001f894
+00025ecd  TEST EAX,EAX
+00025ecf  JNZ 0x00025f3f
+00025ed1  CALL 0x0001f882
+00025ed6  MOV dword ptr [0x00003c03],0x0
+00025ee0  PUSH 0x0
+00025ee2  PUSH dword ptr [0x00003a65]
+00025ee8  PUSH 0x1a4d
+00025eed  CALL 0x000111ba
+00025ef2  ADD ESP,0xc
+00025ef5  MOV [0x00003a65],EAX
+00025efa  MOV dword ptr [0x00003bfb],0x0
+00025f04  MOV byte ptr [0x00001aac],0x0
+00025f0b  MOV EAX,[0x00003c03]
+00025f10  CALL dword ptr [EAX*0x4 + 0x1d71]
+00025f17  PUSH 0x0
+00025f19  MOV EAX,[0x00003c03]
+00025f1e  MOVZX EAX,byte ptr [EAX + 0x1e63]
+00025f25  PUSH EAX
+00025f26  CALL 0x00025977
+00025f2b  ADD ESP,0x8
+00025f2e  MOV byte ptr [0x00001aac],0x1
+00025f35  CALL 0x0004e381
+00025f3a  JMP 0x0002614c
+00025f3f  CMP EAX,0x1
+00025f42  JNZ 0x00026124
+00025f48  PUSH 0xd
+00025f4a  PUSH dword ptr [0x00003f66]
+00025f50  PUSH 0x1a4d
+00025f55  CALL 0x000111ba
+00025f5a  ADD ESP,0xc
+00025f5d  MOV [0x00003f66],EAX
+00025f62  CALL 0x0001f882
+00025f67  PUSH 0x0
+00025f69  PUSH dword ptr [0x00003a65]
+00025f6f  PUSH 0x1a4d
+00025f74  CALL 0x000111ba
+00025f79  ADD ESP,0xc
+00025f7c  MOV [0x00003a65],EAX
+00025f81  PUSH 0xfa00
+00025f86  PUSH 0x0
+00025f88  PUSH 0xa0000
+00025f8d  CALL 0x00037910
+00025f92  ADD ESP,0xc
+00025f95  PUSH 0x0
+00025f97  PUSH 0xff
+00025f9c  PUSH 0x0
+00025f9e  CALL 0x00011d40
+00025fa3  ADD ESP,0xc
+00025fa6  PUSH 0x59cb
+00025fab  CALL 0x0003706e
+00025fb0  MOV EBX,EAX
+00025fb2  ADD ESP,0x4
+00025fb5  MOV EDI,EAX
+00025fb7  PUSH 0x220
+00025fbc  PUSH 0x223
+00025fc1  CALL 0x00037324
+00025fc6  MOV ESI,EAX
+00025fc8  ADD ESP,0x8
+00025fcb  TEST EAX,EAX
+00025fcd  JZ 0x00025ff9
+00025fcf  PUSH EAX
+00025fd0  PUSH 0x59cb
+00025fd5  PUSH 0x1
+00025fd7  PUSH EBX
+00025fd8  CALL 0x000373ca
+00025fdd  ADD ESP,0x10
+00025fe0  PUSH 0x59cb
+00025fe5  PUSH EBX
+00025fe6  CALL 0x0004df28
+00025feb  ADD ESP,0x8
+00025fee  PUSH ESI
+00025fef  CALL 0x0003759c
+00025ff4  ADD ESP,0x4
+00025ff7  JMP 0x0002600c
+00025ff9  PUSH 0x59cb
+00025ffe  PUSH 0xff
+00026003  PUSH EBX
+00026004  CALL 0x00037910
+00026009  ADD ESP,0xc
+0002600c  MOV dword ptr [0x00003c57],0x0
+00026016  PUSH 0x0
+00026018  PUSH EDI
+00026019  CALL 0x00029bcb
+0002601e  ADD ESP,0x8
+00026021  MOV ESI,EAX
+00026023  CMP EAX,-0x1
+00026026  JZ 0x000260ab
+0002602c  MOV EAX,[0x00003c57]
+00026031  MOV EBX,EAX
+00026033  SHL EBX,0x2
+00026036  ADD EBX,EAX
+00026038  SHL EBX,0x3
+0002603b  MOV EAX,EBX
+0002603d  SHL EBX,0x6
+00026040  ADD EBX,EAX
+00026042  LEA EAX,[EDI + 0x312b]
+00026048  ADD EBX,EAX
+0002604a  PUSH 0xa00
+0002604f  PUSH EBX
+00026050  PUSH dword ptr [0x00003bf7]
+00026056  CALL 0x0003771c
+0002605b  ADD ESP,0xc
+0002605e  ADD EBX,0xa00
+00026064  MOVZX EAX,byte ptr [EBX]
+00026067  MOV [0x00003c03],EAX
+0002606c  MOVZX EAX,byte ptr [EBX + 0x1]
+00026070  MOV [0x00003bfb],EAX
+00026075  MOV EAX,dword ptr [EBX + 0x2]
+00026078  MOV [0x00003bf3],EAX
+0002607d  MOV AL,byte ptr [EBX + 0x6]
+00026080  MOV [0x00001aab],AL
+00026085  MOV AL,byte ptr [EBX + 0x7]
+00026088  MOV [0x00003af9],AL
+0002608d  MOV AL,byte ptr [EBX + 0x8]
+00026090  MOV [0x00001e61],AL
+00026095  MOV AL,byte ptr [EBX + 0x9]
+00026098  MOV [0x00001e62],AL
+0002609d  CMP dword ptr [0x00003c03],0xff
+000260a7  JNZ 0x000260ab
+000260a9  XOR ESI,ESI
+000260ab  CALL 0x00026996
+000260b0  TEST ESI,ESI
+000260b2  JZ 0x00026016
+000260b8  PUSH EDI
+000260b9  CALL 0x0003776e
+000260be  ADD ESP,0x4
+000260c1  PUSH dword ptr [0x00003f66]
+000260c7  CALL 0x0003776e
+000260cc  ADD ESP,0x4
+000260cf  MOV dword ptr [0x00003f66],0x0
+000260d9  CMP ESI,0x1
+000260dc  JNZ 0x00026119
+000260de  MOV byte ptr [0x00001aac],0x0
+000260e5  CALL 0x00026152
+000260ea  MOV ESI,EAX
+000260ec  TEST EAX,EAX
+000260ee  JNZ 0x00026112
+000260f0  MOV EAX,[0x00003c03]
+000260f5  CALL dword ptr [EAX*0x4 + 0x1d71]
+000260fc  PUSH ESI
+000260fd  MOV EAX,[0x00003c03]
+00026102  MOVZX EAX,byte ptr [EAX + 0x1e63]
+00026109  PUSH EAX
+0002610a  CALL 0x00025977
+0002610f  ADD ESP,0x8
+00026112  MOV byte ptr [0x00001aac],0x1
+00026119  CALL 0x0004e381
+0002611e  MOV EAX,ESI
+00026120  POP EDI
+00026121  POP ESI
+00026122  POP EBX
+00026123  RET
+00026124  PUSH 0x0
+00026126  PUSH -0x1
+00026128  CALL 0x00025977
+0002612d  ADD ESP,0x8
+00026130  CALL 0x00010010
+00026135  PUSH 0x0
+00026137  MOV EAX,[0x00003c03]
+0002613c  MOVZX EAX,byte ptr [EAX + 0x1e63]
+00026143  PUSH EAX
+00026144  CALL 0x00025977
+00026149  ADD ESP,0x8
+0002614c  XOR EAX,EAX
+0002614e  POP EDI
+0002614f  POP ESI
+00026150  POP EBX
+00026151  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_00025ebb(void)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  FUN_0003702f(0x20);
+  iVar1 = FUN_0001f894();
+  if (iVar1 == 0) {
+    FUN_0001f882();
+    _DAT_00003c03 = 0;
+    _DAT_00003a65 = FUN_000111ba(0x1a4d,_DAT_00003a65,0);
+    _DAT_00003bfb = 0;
+    DAT_00001aac = 0;
+    (**(code **)(&DAT_00001d71 + _DAT_00003c03 * 4))();
+    FUN_00025977(*(undefined1 *)(_DAT_00003c03 + 0x1e63),0);
+    DAT_00001aac = 1;
+    FUN_0004e381();
+  }
+  else {
+    if (iVar1 == 1) {
+      _DAT_00003f66 = FUN_000111ba(0x1a4d,_DAT_00003f66,0xd);
+      FUN_0001f882();
+      _DAT_00003a65 = FUN_000111ba(0x1a4d,_DAT_00003a65,0);
+      FUN_00037910(0xa0000,0,64000);
+      FUN_00011d40(0,0xff,0);
+      iVar1 = FUN_0003706e(0x59cb);
+      iVar2 = FUN_00037324(0x223,0x220);
+      if (iVar2 == 0) {
+        FUN_00037910(iVar1,0xff,0x59cb);
+      }
+      else {
+        FUN_000373ca(iVar1,1,0x59cb,iVar2);
+        FUN_0004df28(iVar1,0x59cb);
+        FUN_0003759c(iVar2);
+      }
+      _DAT_00003c57 = 0;
+      do {
+        iVar2 = FUN_00029bcb(iVar1,0);
+        if (iVar2 != -1) {
+          iVar3 = _DAT_00003c57 * 0xa28 + iVar1 + 0x312b;
+          FUN_0003771c(_DAT_00003bf7,iVar3,0xa00);
+          _DAT_00003c03 = (uint)*(byte *)(iVar3 + 0xa00);
+          _DAT_00003bfb = (uint)*(byte *)(iVar3 + 0xa01);
+          _DAT_00003bf3 = *(undefined4 *)(iVar3 + 0xa02);
+          DAT_00001aab = *(undefined1 *)(iVar3 + 0xa06);
+          DAT_00003af9 = *(undefined1 *)(iVar3 + 0xa07);
+          DAT_00001e61 = *(undefined1 *)(iVar3 + 0xa08);
+          DAT_00001e62 = *(undefined1 *)(iVar3 + 0xa09);
+          if (_DAT_00003c03 == 0xff) {
+            iVar2 = 0;
+          }
+        }
+        FUN_00026996();
+      } while (iVar2 == 0);
+      FUN_0003776e(iVar1);
+      FUN_0003776e(_DAT_00003f66);
+      _DAT_00003f66 = 0;
+      if (iVar2 == 1) {
+        DAT_00001aac = 0;
+        iVar2 = FUN_00026152();
+        if (iVar2 == 0) {
+          (**(code **)(&DAT_00001d71 + _DAT_00003c03 * 4))();
+          FUN_00025977(*(undefined1 *)(_DAT_00003c03 + 0x1e63),0);
+        }
+        DAT_00001aac = 1;
+      }
+      FUN_0004e381();
+      return iVar2;
+    }
+    FUN_00025977(0xffffffff,0);
+    FUN_00010010();
+    FUN_00025977(*(undefined1 *)(_DAT_00003c03 + 0x1e63),0);
+  }
+  return 0;
+}
+
+
+
+########## target 0x26152 ##########
+function=FUN_00026152 body=[[00026152, 000265eb]]
+--- listing (first 400 instr) ---
+00026152  PUSH 0x44
+00026157  CALL 0x0003702f
+0002615c  PUSH EBX
+0002615d  PUSH ESI
+0002615e  PUSH EDI
+0002615f  SUB ESP,0x10
+00026162  MOV byte ptr [ESP + 0x8],0x0
+00026167  MOV dword ptr [ESP],0x0
+0002616e  LEA EDI,[ESP + 0x4]
+00026172  MOV ESI,0x2405
+00026177  MOVSW ES:EDI,ESI
+00026179  MOVSB ES:EDI,ESI
+0002617a  MOV byte ptr [ESP + 0xc],0x0
+0002617f  CMP dword ptr [0x00003a45],0x0
+00026186  JZ 0x00026196
+00026188  PUSH dword ptr [0x00003a45]
+0002618e  CALL 0x0003776e
+00026193  ADD ESP,0x4
+00026196  MOV dword ptr [0x00003a45],0x0
+000261a0  CMP dword ptr [0x00003a55],0x0
+000261a7  JZ 0x000261b7
+000261a9  PUSH dword ptr [0x00003a55]
+000261af  CALL 0x0003776e
+000261b4  ADD ESP,0x4
+000261b7  MOV dword ptr [0x00003a55],0x0
+000261c1  CMP dword ptr [0x00003a5d],0x0
+000261c8  JZ 0x000261d8
+000261ca  PUSH dword ptr [0x00003a5d]
+000261d0  CALL 0x0003776e
+000261d5  ADD ESP,0x4
+000261d8  MOV dword ptr [0x00003a5d],0x0
+000261e2  CMP dword ptr [0x00003a51],0x0
+000261e9  JZ 0x000261f9
+000261eb  PUSH dword ptr [0x00003a51]
+000261f1  CALL 0x0003776e
+000261f6  ADD ESP,0x4
+000261f9  MOV dword ptr [0x00003a51],0x0
+00026203  CMP dword ptr [0x00003a61],0x0
+0002620a  JZ 0x0002621a
+0002620c  PUSH dword ptr [0x00003a61]
+00026212  CALL 0x0003776e
+00026217  ADD ESP,0x4
+0002621a  PUSH 0x22b
+0002621f  PUSH 0x22e
+00026224  CALL 0x00037324
+00026229  ADD ESP,0x8
+0002622c  MOV ESI,EAX
+0002622e  MOV dword ptr [0x00003bdf],0x0
+00026238  XOR EBX,EBX
+0002623a  JMP 0x0002625c
+0002623c  PUSH ESI
+0002623d  MOV ECX,dword ptr [0x00003bf7]
+00026243  MOV EAX,EBX
+00026245  SHL EAX,0x2
+00026248  ADD EAX,EBX
+0002624a  SHL EAX,0x4
+0002624d  MOVZX EAX,byte ptr [ECX + EAX*0x1 + 0x7]
+00026252  PUSH EAX
+00026253  CALL 0x00011019
+00026258  ADD ESP,0x8
+0002625b  INC EBX
+0002625c  CMP EBX,dword ptr [0x00003bfb]
+00026262  JL 0x0002623c
+00026264  PUSH ESI
+00026265  CALL 0x0003759c
+0002626a  ADD ESP,0x4
+0002626d  MOV EAX,[0x00003c03]
+00026272  CMP byte ptr [EAX + 0x23e7],0x0
+00026279  JZ 0x0002637f
+0002627f  PUSH 0xfa00
+00026284  PUSH 0x0
+00026286  PUSH 0xa0000
+0002628b  CALL 0x00037910
+00026290  ADD ESP,0xc
+00026293  PUSH 0x0
+00026295  PUSH 0xff
+0002629a  PUSH 0x0
+0002629c  CALL 0x00011d40
+000262a1  ADD ESP,0xc
+000262a4  PUSH 0x4b
+000262a6  CALL 0x0001956b
+000262ab  ADD ESP,0x4
+000262ae  PUSH 0x1
+000262b0  PUSH 0x13
+000262b2  PUSH 0x4a
+000262b4  PUSH 0x4c
+000262b6  PUSH 0xcd
+000262bb  PUSH 0x140
+000262c0  PUSH 0xa9524
+000262c5  PUSH 0x19a
+000262ca  PUSH dword ptr [0x00003a7d]
+000262d0  CALL 0x00015f84
+000262d5  ADD ESP,0x24
+000262d8  PUSH 0x0
+000262da  CALL 0x00016559
+000262df  ADD ESP,0x4
+000262e2  MOV dword ptr [0x00003a51],0x1
+000262ec  CALL 0x00019953
+000262f1  MOV EBX,EAX
+000262f3  MOV dword ptr [0x00003a51],0x0
+000262fd  CALL 0x000197e5
+00026302  CALL 0x00026996
+00026307  CMP EBX,-0x1
+0002630a  JZ 0x00026347
+0002630c  CMP dword ptr [0x00003c57],0x0
+00026313  JNZ 0x00026347
+00026315  PUSH 0xd
+00026317  PUSH dword ptr [0x00003f66]
+0002631d  PUSH 0x1a4d
+00026322  CALL 0x000111ba
+00026327  ADD ESP,0xc
+0002632a  MOV [0x00003f66],EAX
+0002632f  PUSH 0x0
+00026331  CALL 0x0002968d
+00026336  ADD ESP,0x4
+00026339  PUSH dword ptr [0x00003f66]
+0002633f  CALL 0x0003776e
+00026344  ADD ESP,0x4
+00026347  MOV EAX,[0x00003bf7]
+0002634c  MOV [0x00003a45],EAX
+00026351  CALL 0x0002af28
+00026356  MOV dword ptr [0x00003a45],0x0
+00026360  TEST EAX,EAX
+00026362  JZ 0x00026347
+00026364  PUSH 0xff
+00026369  PUSH 0xff
+0002636e  PUSH 0x0
+00026370  CALL 0x00011d40
+00026375  ADD ESP,0xc
+00026378  XOR EAX,EAX
+0002637a  JMP 0x000265e5
+0002637f  PUSH 0x25680
+00026384  CALL 0x0003706e
+00026389  ADD ESP,0x4
+0002638c  MOV [0x00003a5d],EAX
+00026391  PUSH dword ptr [0x00003c03]
+00026397  CALL 0x0004e809
+0002639c  ADD ESP,0x4
+0002639f  MOV [0x00003f56],EAX
+000263a4  MOV BL,byte ptr [EAX]
+000263a6  CALL 0x0001f882
+000263ab  PUSH 0x0
+000263ad  PUSH 0xa
+000263af  CALL 0x00025977
+000263b4  ADD ESP,0x8
+000263b7  MOV dword ptr [0x00003f4a],0x0
+000263c1  MOVZX EAX,BL
+000263c4  MOVZX EAX,byte ptr [ESP + EAX*0x1 + 0x4]
+000263c9  PUSH EAX
+000263ca  PUSH dword ptr [ESP + 0x4]
+000263ce  PUSH 0x1a4d
+000263d3  CALL 0x000111ba
+000263d8  MOV ESI,EAX
+000263da  ADD ESP,0xc
+000263dd  PUSH -0x1
+000263df  PUSH 0x1c8
+000263e4  MOV EAX,[0x00003a5d]
+000263e9  ADD EAX,0x8088
+000263ee  PUSH EAX
+000263ef  PUSH 0x0
+000263f1  PUSH 0x0
+000263f3  PUSH ESI
+000263f4  CALL 0x0004e98d
+000263f9  ADD ESP,0x18
+000263fc  PUSH ESI
+000263fd  CALL 0x0003776e
+00026402  ADD ESP,0x4
+00026405  MOV dword ptr [0x00003f5a],0x0
+0002640f  PUSH 0xa
+00026411  PUSH 0x0
+00026413  PUSH 0x1a4d
+00026418  CALL 0x000111ba
+0002641d  ADD ESP,0xc
+00026420  MOV [0x00003f5a],EAX
+00026425  CALL 0x000265ec
+0002642a  CALL 0x0001f525
+0002642f  CALL 0x0004e381
+00026434  CALL 0x000265ec
+00026439  MOV EBX,0x46c
+0002643e  MOV BX,word ptr [EBX]
+00026441  CALL 0x00010620
+00026446  TEST EAX,EAX
+00026448  JNZ 0x0002648d
+0002644a  MOV EAX,0x46c
+0002644f  MOV AX,word ptr [EAX]
+00026452  MOVSX EDX,AX
+00026455  MOVSX EAX,BX
+00026458  SUB EDX,EAX
+0002645a  MOV EAX,EDX
+0002645c  CMP EDX,0x4
+0002645f  JGE 0x00026465
+00026461  TEST EDX,EDX
+00026463  JGE 0x00026441
+00026465  INC dword ptr [0x00003f52]
+0002646b  CMP dword ptr [0x00003f52],0x4
+00026472  JNZ 0x0002647e
+00026474  MOV dword ptr [0x00003f52],0x0
+0002647e  CALL 0x000265ec
+00026483  MOV EAX,0x46c
+00026488  MOV BX,word ptr [EAX]
+0002648b  JMP 0x00026441
+0002648d  MOV byte ptr [0x00003a8e],0x10
+00026494  PUSH 0x3a8d
+00026499  PUSH 0x3a8d
+0002649e  PUSH 0x16
+000264a0  CALL 0x000370f0
+000264a5  ADD ESP,0xc
+000264a8  MOVZX EDX,byte ptr [0x00003a8e]
+000264af  CMP EDX,0xe0
+000264b5  JZ 0x000264bc
+000264b7  CMP EDX,0x52
+000264ba  JNZ 0x000264c8
+000264bc  MOV byte ptr [0x00003a8e],0x1c
+000264c3  JMP 0x0002657c
+000264c8  CMP EDX,0x22
+000264cb  JNZ 0x000264f5
+000264cd  INC byte ptr [ESP + 0xc]
+000264d1  MOVZX EAX,byte ptr [ESP + 0xc]
+000264d6  CMP EAX,0xa
+000264d9  JNZ 0x000264e0
+000264db  MOV byte ptr [ESP + 0xc],0x0
+000264e0  PUSH 0x0
+000264e2  MOVZX EAX,byte ptr [ESP + 0x10]
+000264e7  PUSH EAX
+000264e8  CALL 0x00025977
+000264ed  ADD ESP,0x8
+000264f0  JMP 0x0002657c
+000264f5  CMP EDX,0x4d
+000264f8  JNZ 0x00026527
+000264fa  PUSH 0x1
+000264fc  PUSH 0x0
+000264fe  PUSH dword ptr [0x00003eec]
+00026504  CALL 0x00025a96
+00026509  ADD ESP,0xc
+0002650c  DEC dword ptr [0x00003f4a]
+00026512  CMP dword ptr [0x00003f4a],0x0
+00026519  JGE 0x0002657c
+0002651b  MOV dword ptr [0x00003f4a],0x4
+00026525  JMP 0x0002657c
+00026527  CMP EDX,0x4b
+0002652a  JNZ 0x00026559
+0002652c  PUSH 0x1
+0002652e  PUSH 0x0
+00026530  PUSH dword ptr [0x00003eec]
+00026536  CALL 0x00025a96
+0002653b  ADD ESP,0xc
+0002653e  INC dword ptr [0x00003f4a]
+00026544  CMP dword ptr [0x00003f4a],0x4
+0002654b  JLE 0x0002657c
+0002654d  MOV dword ptr [0x00003f4a],0x0
+00026557  JMP 0x0002657c
+00026559  MOV EAX,[0x00003f56]
+0002655e  MOVZX EBX,byte ptr [EAX + 0x2]
+00026562  CMP EDX,EBX
+00026564  JNZ 0x0002657c
+00026566  MOVZX EAX,byte ptr [EAX + 0x1]
+0002656a  CMP EAX,dword ptr [0x00003f4a]
+00026570  JNZ 0x0002657c
+00026572  MOV dword ptr [0x00003f4a],0x5
+0002657c  MOVZX EAX,byte ptr [0x00003a8e]
+00026583  CMP EAX,0x1c
+00026586  JZ 0x00026594
+00026588  MOVZX EAX,byte ptr [0x00003a8d]
+0002658f  CMP EAX,0x20
+00026592  JNZ 0x000265b8
+00026594  CMP dword ptr [0x00003f4a],0x2
+0002659b  JZ 0x000265af
+0002659d  PUSH 0x3
+0002659f  PUSH 0x1
+000265a1  PUSH dword ptr [0x00003eec]
+000265a7  CALL 0x00025a96
+000265ac  ADD ESP,0xc
+000265af  CALL 0x0002670e
+000265b4  MOV byte ptr [ESP + 0x8],AL
+000265b8  MOVZX EAX,byte ptr [ESP + 0x8]
+000265bd  TEST EAX,EAX
+000265bf  JZ 0x00026434
+000265c5  PUSH dword ptr [0x00003f5a]
+000265cb  CALL 0x0003776e
+000265d0  ADD ESP,0x4
+000265d3  CMP dword ptr [0x00003f4a],0x2
+000265da  JZ 0x00026378
+000265e0  MOV EAX,0x1
+000265e5  ADD ESP,0x10
+000265e8  POP EDI
+000265e9  POP ESI
+000265ea  POP EBX
+000265eb  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_00026152(void)
+
+{
+  byte bVar1;
+  undefined4 uVar2;
+  short sVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined2 local_18;
+  undefined1 uStack_16;
+  char local_14;
+  char local_10;
+  
+  FUN_0003702f();
+  local_14 = '\0';
+  uVar5 = 0;
+  local_18 = _DAT_00002405;
+  uStack_16 = DAT_00002407;
+  local_10 = '\0';
+  if (_DAT_00003a45 != 0) {
+    FUN_0003776e(_DAT_00003a45,0);
+  }
+  _DAT_00003a45 = 0;
+  if (_DAT_00003a55 != 0) {
+    FUN_0003776e(_DAT_00003a55,uVar5);
+  }
+  _DAT_00003a55 = 0;
+  if (_DAT_00003a5d != 0) {
+    FUN_0003776e(_DAT_00003a5d,uVar5);
+  }
+  _DAT_00003a5d = 0;
+  if (_DAT_00003a51 != 0) {
+    FUN_0003776e(_DAT_00003a51,uVar5);
+  }
+  _DAT_00003a51 = 0;
+  if (_DAT_00003a61 != 0) {
+    FUN_0003776e(_DAT_00003a61,uVar5);
+  }
+  uVar2 = FUN_00037324(0x22e,0x22b);
+  _DAT_00003bdf = 0;
+  for (iVar4 = 0; iVar4 < _DAT_00003bfb; iVar4 = iVar4 + 1) {
+    FUN_00011019(*(undefined1 *)(_DAT_00003bf7 + 7 + iVar4 * 0x50),uVar2);
+  }
+  FUN_0003759c(uVar2);
+  if (*(char *)(_DAT_00003c03 + 0x23e7) == '\0') {
+    _DAT_00003a5d = FUN_0003706e(&LAB_00025680);
+    _DAT_00003f56 = (byte *)FUN_0004e809(_DAT_00003c03);
+    bVar1 = *_DAT_00003f56;
+    FUN_0001f882();
+    FUN_00025977(10,0);
+    _DAT_00003f4a = 0;
+    uVar5 = FUN_000111ba(0x1a4d,uVar5,*(undefined1 *)((int)&local_18 + (uint)bVar1));
+    FUN_0004e98d(uVar5,0,0,_DAT_00003a5d + 0x8088,0x1c8,0xffffffff);
+    FUN_0003776e(uVar5);
+    _DAT_00003f5a = 0;
+    _DAT_00003f5a = FUN_000111ba(0x1a4d,0,10);
+    FUN_000265ec();
+    FUN_0001f525();
+    FUN_0004e381();
+    do {
+      FUN_000265ec();
+      sVar3 = _DAT_0000046c;
+      while (iVar4 = FUN_00010620(), iVar4 == 0) {
+        if ((3 < (int)_DAT_0000046c - (int)sVar3) || ((int)_DAT_0000046c - (int)sVar3 < 0)) {
+          _DAT_00003f52 = _DAT_00003f52 + 1;
+          if (_DAT_00003f52 == 4) {
+            _DAT_00003f52 = 0;
+          }
+          FUN_000265ec();
+          sVar3 = _DAT_0000046c;
+        }
+      }
+      DAT_00003a8e = 0x10;
+      FUN_000370f0(0x16,&DAT_00003a8d,&DAT_00003a8d);
+      if ((DAT_00003a8e == 0xe0) || (DAT_00003a8e == 0x52)) {
+        DAT_00003a8e = 0x1c;
+      }
+      else if (DAT_00003a8e == 0x22) {
+        local_10 = local_10 + '\x01';
+        if (local_10 == '\n') {
+          local_10 = '\0';
+        }
+        FUN_00025977(local_10,0);
+      }
+      else if (DAT_00003a8e == 0x4d) {
+        FUN_00025a96(_DAT_00003eec,0,1);
+        _DAT_00003f4a = _DAT_00003f4a - 1;
+        if ((int)_DAT_00003f4a < 0) {
+          _DAT_00003f4a = 4;
+        }
+      }
+      else if (DAT_00003a8e == 0x4b) {
+        FUN_00025a96(_DAT_00003eec,0,1);
+        _DAT_00003f4a = _DAT_00003f4a + 1;
+        if (4 < (int)_DAT_00003f4a) {
+          _DAT_00003f4a = 0;
+        }
+      }
+      else if ((DAT_00003a8e == _DAT_00003f56[2]) && (_DAT_00003f56[1] == _DAT_00003f4a)) {
+        _DAT_00003f4a = 5;
+      }
+      if ((DAT_00003a8e == 0x1c) || (DAT_00003a8d == ' ')) {
+        if (_DAT_00003f4a != 2) {
+          FUN_00025a96(_DAT_00003eec,1,3);
+        }
+        local_14 = FUN_0002670e();
+      }
+    } while (local_14 == '\0');
+    FUN_0003776e(_DAT_00003f5a);
+    if (_DAT_00003f4a != 2) {
+      return 1;
+    }
+  }
+  else {
+    FUN_00037910(0xa0000,0,64000);
+    FUN_00011d40(0,0xff,0);
+    FUN_0001956b(0x4b);
+    FUN_00015f84(_DAT_00003a7d,0x19a,0xa9524,0x140,0xcd,0x4c,0x4a,0x13,1);
+    FUN_00016559(0);
+    _DAT_00003a51 = 1;
+    iVar4 = FUN_00019953();
+    _DAT_00003a51 = 0;
+    FUN_000197e5();
+    FUN_00026996();
+    if ((iVar4 != -1) && (_DAT_00003c57 == 0)) {
+      _DAT_00003f66 = FUN_000111ba(0x1a4d,_DAT_00003f66,0xd);
+      FUN_0002968d(0);
+      FUN_0003776e(_DAT_00003f66);
+    }
+    do {
+      _DAT_00003a45 = _DAT_00003bf7;
+      iVar4 = FUN_0002af28();
+      _DAT_00003a45 = 0;
+    } while (iVar4 == 0);
+    FUN_00011d40(0,0xff,0xff);
+  }
+  return 0;
+}
+
+
+
+########## target 0x25977 ##########
+function=FUN_00025977 body=[[00025977, 00025a95]]
+--- listing (first 400 instr) ---
+00025977  PUSH 0x14
+0002597c  CALL 0x0003702f
+00025981  PUSH EBX
+00025982  MOVZX EAX,byte ptr [0x00001a11]
+00025989  CMP EAX,dword ptr [ESP + 0x8]
+0002598d  JZ 0x00025a94
+00025993  MOV AL,byte ptr [ESP + 0x8]
+00025997  MOV [0x00001a11],AL
+0002599c  CMP dword ptr [ESP + 0x8],-0x1
+000259a1  JNZ 0x000259ba
+000259a3  PUSH 0xfa0
+000259a8  PUSH 0x0
+000259aa  PUSH dword ptr [0x00003ed0]
+000259b0  CALL 0x0003b124
+000259b5  ADD ESP,0xc
+000259b8  POP EBX
+000259b9  RET
+000259ba  MOVZX EAX,byte ptr [0x00003ef0]
+000259c1  TEST EAX,EAX
+000259c3  JZ 0x00025a94
+000259c9  CMP dword ptr [0x00003ee0],0x0
+000259d0  JZ 0x000259e0
+000259d2  PUSH dword ptr [0x00003ed0]
+000259d8  CALL 0x0003af5b
+000259dd  ADD ESP,0x4
+000259e0  CMP dword ptr [ESP + 0x8],-0x1
+000259e5  JZ 0x00025a94
+000259eb  PUSH dword ptr [ESP + 0x8]
+000259ef  PUSH dword ptr [0x00003ee0]
+000259f5  PUSH 0x1a79
+000259fa  CALL 0x000111ba
+000259ff  ADD ESP,0xc
+00025a02  MOV [0x00003ee0],EAX
+00025a07  PUSH dword ptr [0x00003bff]
+00025a0d  PUSH EAX
+00025a0e  CALL 0x0003666c
+00025a13  ADD ESP,0x8
+00025a16  PUSH 0x0
+00025a18  PUSH dword ptr [0x00003ee0]
+00025a1e  PUSH dword ptr [0x00003ed0]
+00025a24  CALL 0x0003adf5
+00025a29  ADD ESP,0xc
+00025a2c  PUSH dword ptr [0x00003ed0]
+00025a32  CALL 0x0003aeee
+00025a37  ADD ESP,0x4
+00025a3a  CMP byte ptr [0x00001e61],0x0
+00025a41  JZ 0x00025a70
+00025a43  CMP dword ptr [ESP + 0x8],0x10
+00025a48  JZ 0x00025a6c
+00025a4a  CMP dword ptr [ESP + 0x8],0x11
+00025a4f  JZ 0x00025a6c
+00025a51  PUSH 0x0
+00025a53  PUSH 0x0
+00025a55  PUSH dword ptr [0x00003ed0]
+00025a5b  CALL 0x0003b124
+00025a60  ADD ESP,0xc
+00025a63  PUSH 0x7d0
+00025a68  PUSH 0x7f
+00025a6a  JMP 0x00025a74
+00025a6c  PUSH 0x0
+00025a6e  JMP 0x00025a68
+00025a70  PUSH 0x0
+00025a72  PUSH 0x0
+00025a74  PUSH dword ptr [0x00003ed0]
+00025a7a  CALL 0x0003b124
+00025a7f  ADD ESP,0xc
+00025a82  PUSH dword ptr [ESP + 0xc]
+00025a86  PUSH dword ptr [0x00003ed0]
+00025a8c  CALL 0x0003b1a6
+00025a91  ADD ESP,0x8
+00025a94  POP EBX
+00025a95  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00025977(uint param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  
+  FUN_0003702f(0x14);
+  if (DAT_00001a11 != param_1) {
+    DAT_00001a11 = (byte)param_1;
+    if (param_1 == 0xffffffff) {
+      FUN_0003b124(_DAT_00003ed0,0,4000);
+      return;
+    }
+    if (DAT_00003ef0 != '\0') {
+      if (_DAT_00003ee0 != 0) {
+        FUN_0003af5b(_DAT_00003ed0);
+      }
+      if (param_1 != 0xffffffff) {
+        _DAT_00003ee0 = FUN_000111ba(0x1a79,_DAT_00003ee0,param_1);
+        FUN_0003666c(_DAT_00003ee0,_DAT_00003bff);
+        FUN_0003adf5(_DAT_00003ed0,_DAT_00003ee0,0);
+        FUN_0003aeee(_DAT_00003ed0);
+        if (DAT_00001e61 == '\0') {
+          uVar2 = 0;
+          uVar1 = 0;
+        }
+        else {
+          if ((param_1 == 0x10) || (param_1 == 0x11)) {
+            uVar2 = 0;
+          }
+          else {
+            FUN_0003b124(_DAT_00003ed0,0,0);
+            uVar2 = 2000;
+          }
+          uVar1 = 0x7f;
+        }
+        FUN_0003b124(_DAT_00003ed0,uVar1,uVar2);
+        FUN_0003b1a6(_DAT_00003ed0,param_2);
+      }
+    }
+  }
+  return;
+}
+
+
+
+########## target 0x22e5c ##########
+function=FUN_00022e5c body=[[00022e5c, 00022ef5]]
+--- listing (first 400 instr) ---
+00022e5c  PUSH 0x1c
+00022e61  CALL 0x0003702f
+00022e66  PUSH EBX
+00022e67  PUSH 0x1
+00022e69  PUSH -0x1
+00022e6b  CALL 0x00025977
+00022e70  ADD ESP,0x8
+00022e73  PUSH 0x1
+00022e75  CALL 0x00017aa9
+00022e7a  ADD ESP,0x4
+00022e7d  CALL 0x0001f882
+00022e82  PUSH 0x4f
+00022e84  PUSH 0x0
+00022e86  PUSH 0x1a4d
+00022e8b  CALL 0x000111ba
+00022e90  MOV EBX,EAX
+00022e92  ADD ESP,0xc
+00022e95  PUSH 0xfa00
+00022e9a  PUSH 0x0
+00022e9c  PUSH 0xa0000
+00022ea1  CALL 0x00037910
+00022ea6  ADD ESP,0xc
+00022ea9  PUSH -0x1
+00022eab  PUSH 0x140
+00022eb0  PUSH 0xa0000
+00022eb5  PUSH 0x0
+00022eb7  PUSH EBX
+00022eb8  CALL 0x0002eb9f
+00022ebd  ADD ESP,0x14
+00022ec0  CALL 0x0001f525
+00022ec5  PUSH 0x9
+00022ec7  CALL 0x00017aa9
+00022ecc  ADD ESP,0x4
+00022ecf  PUSH -0x1
+00022ed1  PUSH 0x140
+00022ed6  PUSH 0xa0000
+00022edb  PUSH 0x1
+00022edd  PUSH EBX
+00022ede  CALL 0x0002eb9f
+00022ee3  ADD ESP,0x14
+00022ee6  PUSH 0x24
+00022ee8  CALL 0x00017aa9
+00022eed  ADD ESP,0x4
+00022ef0  PUSH EBX
+00022ef1  JMP 0x00015e94
+--- decompile ---
+
+void FUN_00022e5c(void)
+
+{
+  undefined4 uVar1;
+  
+  FUN_0003702f(0x1c);
+  FUN_00025977(0xffffffff,1);
+  FUN_00017aa9(1);
+  FUN_0001f882();
+  uVar1 = FUN_000111ba(0x1a4d,0,0x4f);
+  FUN_00037910(0xa0000,0,64000);
+  FUN_0002eb9f(uVar1,0,0xa0000,0x140,0xffffffff);
+  FUN_0001f525();
+  FUN_00017aa9(9);
+  FUN_0002eb9f(uVar1,1,0xa0000,0x140,0xffffffff);
+  FUN_00017aa9(0x24);
+  FUN_0003776e(uVar1);
+  return;
+}
+
+
+
+########## target 0x1e292 ##########
+function=FUN_0001e292 body=[[0001e292, 0001e528]]
+--- listing (first 400 instr) ---
+0001e292  PUSH 0x44
+0001e297  CALL 0x0003702f
+0001e29c  PUSH EBX
+0001e29d  PUSH ESI
+0001e29e  PUSH EDI
+0001e29f  PUSH EBP
+0001e2a0  SUB ESP,0xc
+0001e2a3  MOV EBP,0x2
+0001e2a8  MOV EDX,dword ptr [ESP + 0x20]
+0001e2ac  MOV EAX,EDX
+0001e2ae  SHL EAX,0x2
+0001e2b1  ADD EAX,EDX
+0001e2b3  SHL EAX,0x4
+0001e2b6  MOV ESI,dword ptr [0x00003a45]
+0001e2bc  ADD ESI,EAX
+0001e2be  MOVZX EAX,byte ptr [ESI + 0x21]
+0001e2c2  MOVZX EDX,byte ptr [ESI + 0x7]
+0001e2c6  MOV dword ptr [ESP],EDX
+0001e2c9  CMP dword ptr [0x00003ec8],0x0
+0001e2d0  JZ 0x0001317d
+0001e2d6  TEST byte ptr [ESI + 0x5],0x1
+0001e2da  JNZ 0x0001317d
+0001e2e0  CMP EDX,0x1e
+0001e2e3  JZ 0x0001e2ea
+0001e2e5  CMP EDX,0x1f
+0001e2e8  JNZ 0x0001e2ef
+0001e2ea  CMP EAX,0x63
+0001e2ed  JMP 0x0001e2f2
+0001e2ef  CMP EAX,0x28
+0001e2f2  JZ 0x0001317d
+0001e2f8  MOVZX EAX,byte ptr [ESI + 0x7]
+0001e2fc  PUSH EAX
+0001e2fd  CALL 0x0004e821
+0001e302  ADD ESP,0x4
+0001e305  MOV dword ptr [ESP + 0x8],EAX
+0001e309  MOVZX EAX,byte ptr [ESI + 0x3c]
+0001e30d  MOV EDX,dword ptr [0x00003ec8]
+0001e313  ADD EDX,EAX
+0001e315  MOV dword ptr [ESP + 0x4],EDX
+0001e319  MOV EAX,[0x00003ec8]
+0001e31e  MOV [0x00003ae1],EAX
+0001e323  CALL 0x0004e381
+0001e328  MOVZX EAX,byte ptr [ESI + 0x7]
+0001e32c  PUSH EAX
+0001e32d  CALL 0x0001956b
+0001e332  ADD ESP,0x4
+0001e335  PUSH 0x1
+0001e337  PUSH 0x13
+0001e339  PUSH 0x4a
+0001e33b  PUSH 0x4c
+0001e33d  PUSH 0xcd
+0001e342  PUSH 0x140
+0001e347  PUSH 0xa951f
+0001e34c  PUSH 0x1e8
+0001e351  PUSH dword ptr [0x00003a7d]
+0001e357  CALL 0x00015f84
+0001e35c  ADD ESP,0x24
+0001e35f  PUSH 0x0
+0001e361  CALL 0x00016559
+0001e366  ADD ESP,0x4
+0001e369  JMP 0x0001e414
+0001e36e  INC EBX
+0001e36f  CMP EBX,0x6
+0001e372  JGE 0x0001e3de
+0001e374  MOV EAX,EBX
+0001e376  MOVZX EAX,byte ptr [EDI + EAX*0x2]
+0001e37a  MOVZX EDX,byte ptr [ESI + 0x21]
+0001e37e  CMP EDX,EAX
+0001e380  JNZ 0x0001e36e
+0001e382  MOV EAX,EBX
+0001e384  MOVZX EAX,byte ptr [EDI + EAX*0x2 + 0x1]
+0001e389  LEA EDX,[EAX + 0x1b9]
+0001e38f  MOV dword ptr [0x00003ad9],EDX
+0001e395  PUSH EAX
+0001e396  PUSH dword ptr [ESP + 0x24]
+0001e39a  CALL 0x0001d79c
+0001e39f  ADD ESP,0x8
+0001e3a2  PUSH 0x1
+0001e3a4  PUSH 0x13
+0001e3a6  PUSH 0x4a
+0001e3a8  PUSH 0x4c
+0001e3aa  PUSH 0xcd
+0001e3af  PUSH 0x140
+0001e3b4  MOV EAX,EBP
+0001e3b6  SHL EAX,0x2
+0001e3b9  SUB EAX,EBP
+0001e3bb  SHL EAX,0x5
+0001e3be  SUB EAX,EBP
+0001e3c0  SHL EAX,0x6
+0001e3c3  ADD EAX,0xa951f
+0001e3c8  PUSH EAX
+0001e3c9  PUSH 0x24b
+0001e3ce  PUSH dword ptr [0x00003a7d]
+0001e3d4  CALL 0x00015f84
+0001e3d9  ADD ESP,0x24
+0001e3dc  JMP 0x0001e36e
+0001e3de  PUSH dword ptr [ESP + 0x20]
+0001e3e2  CALL 0x0001b750
+0001e3e7  ADD ESP,0x4
+0001e3ea  MOVZX EAX,byte ptr [ESI + 0x21]
+0001e3ee  SUB dword ptr [ESP + 0x4],0x64
+0001e3f3  CMP dword ptr [ESP],0x1e
+0001e3f7  JZ 0x0001e403
+0001e3f9  CMP dword ptr [ESP],0x1f
+0001e3fd  JNZ 0x0001e4f6
+0001e403  CMP EAX,0x63
+0001e406  JNZ 0x0001e4f6
+0001e40c  MOV dword ptr [ESP + 0x4],0x0
+0001e414  CMP dword ptr [ESP + 0x4],0x64
+0001e419  JL 0x0001e504
+0001e41f  CALL 0x0004e381
+0001e424  PUSH 0x1
+0001e426  PUSH 0x13
+0001e428  PUSH 0x4a
+0001e42a  PUSH 0x4c
+0001e42c  PUSH 0xcd
+0001e431  PUSH 0x140
+0001e436  PUSH 0xaacdf
+0001e43b  PUSH 0x1e9
+0001e440  INC byte ptr [ESI + 0x21]
+0001e443  PUSH dword ptr [0x00003a7d]
+0001e449  CALL 0x00015f84
+0001e44e  ADD ESP,0x24
+0001e451  PUSH EBP
+0001e452  PUSH 0x1ea
+0001e457  PUSH dword ptr [ESP + 0x10]
+0001e45b  LEA EAX,[ESI + 0x37]
+0001e45e  PUSH EAX
+0001e45f  CALL 0x0001e529
+0001e464  ADD ESP,0x10
+0001e467  PUSH EAX
+0001e468  PUSH 0x1eb
+0001e46d  MOV EAX,dword ptr [ESP + 0x10]
+0001e471  ADD EAX,0x2
+0001e474  PUSH EAX
+0001e475  LEA EAX,[ESI + 0x39]
+0001e478  PUSH EAX
+0001e479  CALL 0x0001e529
+0001e47e  ADD ESP,0x10
+0001e481  PUSH EAX
+0001e482  PUSH 0x1ec
+0001e487  MOV EAX,dword ptr [ESP + 0x10]
+0001e48b  ADD EAX,0x4
+0001e48e  PUSH EAX
+0001e48f  LEA EAX,[ESI + 0x3e]
+0001e492  PUSH EAX
+0001e493  CALL 0x0001e529
+0001e498  ADD ESP,0x10
+0001e49b  PUSH EAX
+0001e49c  PUSH 0x1ed
+0001e4a1  MOV EAX,dword ptr [ESP + 0x10]
+0001e4a5  ADD EAX,0x6
+0001e4a8  PUSH EAX
+0001e4a9  LEA EAX,[ESI + 0x42]
+0001e4ac  PUSH EAX
+0001e4ad  CALL 0x0001e529
+0001e4b2  ADD ESP,0x10
+0001e4b5  PUSH EAX
+0001e4b6  PUSH 0x1ee
+0001e4bb  MOV EAX,dword ptr [ESP + 0x10]
+0001e4bf  ADD EAX,0x8
+0001e4c2  PUSH EAX
+0001e4c3  LEA EAX,[ESI + 0x46]
+0001e4c6  PUSH EAX
+0001e4c7  CALL 0x0001e529
+0001e4cc  ADD ESP,0x10
+0001e4cf  MOV EBP,EAX
+0001e4d1  MOV EAX,dword ptr [ESP + 0x8]
+0001e4d5  MOVZX EAX,byte ptr [EAX + 0xa]
+0001e4d9  CMP EAX,0xff
+0001e4de  JZ 0x0001e3de
+0001e4e4  PUSH EAX
+0001e4e5  CALL 0x0004e7f2
+0001e4ea  ADD ESP,0x4
+0001e4ed  MOV EDI,EAX
+0001e4ef  XOR EBX,EBX
+0001e4f1  JMP 0x0001e36f
+0001e4f6  CMP EAX,0x1e
+0001e4f9  JNZ 0x0001e414
+0001e4ff  JMP 0x0001e40c
+0001e504  PUSH 0xb
+0001e506  CALL 0x0001e5c0
+0001e50b  ADD ESP,0x4
+0001e50e  CALL 0x000196cb
+0001e513  MOV AL,byte ptr [ESP + 0x4]
+0001e517  MOV byte ptr [ESI + 0x3c],AL
+0001e51a  MOV dword ptr [0x00003ec8],0x0
+0001e524  JMP 0x0001317d
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0001e292(int param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  bool bVar9;
+  int local_18;
+  
+  FUN_0003702f(0x44);
+  iVar7 = 2;
+  iVar8 = _DAT_00003a45 + param_1 * 0x50;
+  cVar1 = *(char *)(iVar8 + 7);
+  if ((_DAT_00003ec8 != 0) && ((*(byte *)(iVar8 + 5) & 1) == 0)) {
+    if ((cVar1 == '\x1e') || (cVar1 == '\x1f')) {
+      bVar9 = *(char *)(iVar8 + 0x21) == 'c';
+    }
+    else {
+      bVar9 = *(char *)(iVar8 + 0x21) == '(';
+    }
+    if (!bVar9) {
+      iVar2 = FUN_0004e821(*(undefined1 *)(iVar8 + 7));
+      local_18 = _DAT_00003ec8 + (uint)*(byte *)(iVar8 + 0x3c);
+      _DAT_00003ae1 = _DAT_00003ec8;
+      FUN_0004e381();
+      FUN_0001956b(*(undefined1 *)(iVar8 + 7));
+      FUN_00015f84(_DAT_00003a7d,0x1e8,0xa951f,0x140,0xcd,0x4c,0x4a,0x13,1);
+      FUN_00016559(0);
+      while (99 < local_18) {
+        FUN_0004e381();
+        *(char *)(iVar8 + 0x21) = *(char *)(iVar8 + 0x21) + '\x01';
+        FUN_00015f84(_DAT_00003a7d,0x1e9,0xaacdf,0x140,0xcd,0x4c,0x4a,0x13,1);
+        uVar4 = FUN_0001e529(iVar8 + 0x37,iVar2,0x1ea,iVar7);
+        uVar4 = FUN_0001e529(iVar8 + 0x39,iVar2 + 2,0x1eb,uVar4);
+        uVar4 = FUN_0001e529(iVar8 + 0x3e,iVar2 + 4,0x1ec,uVar4);
+        uVar4 = FUN_0001e529(iVar8 + 0x42,iVar2 + 6,0x1ed,uVar4);
+        iVar7 = FUN_0001e529(iVar8 + 0x46,iVar2 + 8,0x1ee,uVar4);
+        if (*(char *)(iVar2 + 10) != -1) {
+          iVar5 = FUN_0004e7f2(*(char *)(iVar2 + 10));
+          for (iVar6 = 0; iVar6 < 6; iVar6 = iVar6 + 1) {
+            if (*(char *)(iVar8 + 0x21) == *(char *)(iVar5 + iVar6 * 2)) {
+              uVar3 = (uint)*(byte *)(iVar5 + 1 + iVar6 * 2);
+              _DAT_00003ad9 = uVar3 + 0x1b9;
+              FUN_0001d79c(param_1,uVar3);
+              FUN_00015f84(_DAT_00003a7d,0x24b,iVar7 * 0x17c0 + 0xa951f,0x140,0xcd,0x4c,0x4a,0x13,1)
+              ;
+            }
+          }
+        }
+        FUN_0001b750(param_1);
+        local_18 = local_18 + -100;
+        if ((((cVar1 == '\x1e') || (cVar1 == '\x1f')) && (*(char *)(iVar8 + 0x21) == 'c')) ||
+           (*(char *)(iVar8 + 0x21) == '\x1e')) {
+          local_18 = 0;
+        }
+      }
+      FUN_0001e5c0(0xb);
+      FUN_000196cb();
+      *(undefined1 *)(iVar8 + 0x3c) = (undefined1)local_18;
+      _DAT_00003ec8 = 0;
+    }
+  }
+  return;
+}
+
+
+
+########## target 0x13565 ##########
+function=FUN_00013565 body=[[00013565, 000135dc]]
+--- listing (first 400 instr) ---
+00013565  PUSH 0x8
+0001356a  CALL 0x0003702f
+0001356f  PUSH EBX
+00013570  MOV ECX,0x1
+00013575  XOR EDX,EDX
+00013577  JMP 0x0001357a
+00013579  INC EDX
+0001357a  CMP EDX,dword ptr [0x00003beb]
+00013580  JGE 0x000135af
+00013582  MOV EAX,EDX
+00013584  SHL EAX,0x2
+00013587  LEA EBX,[EDX + EAX*0x1]
+0001358a  SHL EBX,0x4
+0001358d  MOV EAX,[0x00003a45]
+00013592  ADD EAX,EBX
+00013594  TEST byte ptr [EAX + 0x5],0x81
+00013598  JNZ 0x00013579
+0001359a  MOVZX EBX,byte ptr [EAX + 0x6]
+0001359e  CMP EBX,0x2
+000135a1  JNZ 0x00013579
+000135a3  MOVZX EAX,byte ptr [EAX + 0x26]
+000135a7  TEST EAX,EAX
+000135a9  JNZ 0x00013579
+000135ab  XOR ECX,ECX
+000135ad  JMP 0x00013579
+000135af  CMP ECX,0x1
+000135b2  JNZ 0x000135db
+000135b4  MOV byte ptr [0x00001aac],0x0
+000135bb  MOV dword ptr [0x00001a83],0x0
+000135c5  CALL 0x0001a30b
+000135ca  MOV dword ptr [0x00001a83],0x1
+000135d4  MOV byte ptr [0x00001aac],0x1
+000135db  POP EBX
+000135dc  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00013565(void)
+
+{
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  
+  FUN_0003702f(8);
+  bVar1 = true;
+  for (iVar3 = 0; iVar3 < _DAT_00003beb; iVar3 = iVar3 + 1) {
+    iVar2 = _DAT_00003a45 + iVar3 * 0x50;
+    if ((((*(byte *)(iVar2 + 5) & 0x81) == 0) && (*(char *)(iVar2 + 6) == '\x02')) &&
+       (*(char *)(iVar2 + 0x26) == '\0')) {
+      bVar1 = false;
+    }
+  }
+  if (bVar1) {
+    DAT_00001aac = 0;
+    _DAT_00001a83 = 0;
+    FUN_0001a30b();
+    _DAT_00001a83 = 1;
+    DAT_00001aac = 1;
+  }
+  return;
+}
+
+
+
+########## target 0x17aed ##########
+function=FUN_00017aed body=[[00017aed, 00017d6e]]
+--- listing (first 400 instr) ---
+00017aed  PUSH 0x18
+00017af2  CALL 0x0003702f
+00017af7  PUSH EBX
+00017af8  PUSH dword ptr [ESP + 0x8]
+00017afc  CALL 0x00017e0b
+00017b01  ADD ESP,0x4
+00017b04  PUSH 0x0
+00017b06  CALL 0x00016c57
+00017b0b  ADD ESP,0x4
+00017b0e  PUSH 0x0
+00017b10  PUSH dword ptr [ESP + 0xc]
+00017b14  CALL 0x0001c269
+00017b19  ADD ESP,0x8
+00017b1c  TEST EAX,EAX
+00017b1e  JZ 0x00017cee
+00017b24  PUSH 0x1
+00017b26  PUSH 0x6
+00017b28  PUSH dword ptr [0x00003eec]
+00017b2e  CALL 0x00025a96
+00017b33  ADD ESP,0xc
+00017b36  XOR EBX,EBX
+00017b38  JMP 0x00017bb5
+00017b3a  PUSH 0xfa00
+00017b3f  PUSH dword ptr [0x00003c5f]
+00017b45  PUSH dword ptr [0x00003c5b]
+00017b4b  CALL 0x0003771c
+00017b50  ADD ESP,0xc
+00017b53  PUSH dword ptr [0x00003c63]
+00017b59  PUSH dword ptr [0x00003c5b]
+00017b5f  PUSH 0x5
+00017b61  CALL 0x000182ad
+00017b66  ADD ESP,0xc
+00017b69  PUSH dword ptr [0x00003c63]
+00017b6f  PUSH dword ptr [0x00003c5b]
+00017b75  PUSH 0x7
+00017b77  CALL 0x00018312
+00017b7c  ADD ESP,0xc
+00017b7f  PUSH dword ptr [0x00003c63]
+00017b85  PUSH dword ptr [0x00003c5b]
+00017b8b  MOV EAX,EBX
+00017b8d  SHL EAX,0x4
+00017b90  ADD EAX,0x5e
+00017b93  PUSH EAX
+00017b94  CALL 0x0001839b
+00017b99  ADD ESP,0xc
+00017b9c  PUSH 0xfa00
+00017ba1  PUSH dword ptr [0x00003c5b]
+00017ba7  PUSH 0xa0000
+00017bac  CALL 0x0003771c
+00017bb1  ADD ESP,0xc
+00017bb4  INC EBX
+00017bb5  CMP EBX,0x6
+00017bb8  JLE 0x00017b3a
+00017bba  PUSH 0xfa00
+00017bbf  PUSH dword ptr [0x00003c5f]
+00017bc5  PUSH dword ptr [0x00003c5b]
+00017bcb  CALL 0x0003771c
+00017bd0  ADD ESP,0xc
+00017bd3  PUSH dword ptr [0x00003c63]
+00017bd9  PUSH dword ptr [0x00003c5b]
+00017bdf  PUSH 0x5
+00017be1  CALL 0x000182ad
+00017be6  ADD ESP,0xc
+00017be9  PUSH dword ptr [0x00003c63]
+00017bef  PUSH dword ptr [0x00003c5b]
+00017bf5  PUSH 0x7
+00017bf7  CALL 0x00018312
+00017bfc  ADD ESP,0xc
+00017bff  PUSH 0xfa00
+00017c04  PUSH dword ptr [0x00003c5b]
+00017c0a  PUSH 0xa0000
+00017c0f  CALL 0x0003771c
+00017c14  ADD ESP,0xc
+00017c17  MOV EAX,[0x00003a81]
+00017c1c  ADD EAX,dword ptr [EAX + 0x5a]
+00017c1f  PUSH 0x140
+00017c24  PUSH EAX
+00017c25  MOV EAX,[0x00003c63]
+00017c2a  ADD EAX,0x7585
+00017c2f  PUSH EAX
+00017c30  CALL 0x0004ebff
+00017c35  ADD ESP,0xc
+00017c38  PUSH dword ptr [0x00003c63]
+00017c3e  PUSH -0x1
+00017c40  PUSH dword ptr [ESP + 0x10]
+00017c44  CALL 0x0001ceed
+00017c49  ADD ESP,0xc
+00017c4c  PUSH 0x1
+00017c4e  PUSH 0x5
+00017c50  PUSH dword ptr [0x00003eec]
+00017c56  CALL 0x00025a96
+00017c5b  ADD ESP,0xc
+00017c5e  MOV EBX,0x6
+00017c63  JMP 0x00017ce0
+00017c65  PUSH 0xfa00
+00017c6a  PUSH dword ptr [0x00003c5f]
+00017c70  PUSH dword ptr [0x00003c5b]
+00017c76  CALL 0x0003771c
+00017c7b  ADD ESP,0xc
+00017c7e  PUSH dword ptr [0x00003c63]
+00017c84  PUSH dword ptr [0x00003c5b]
+00017c8a  PUSH 0x5
+00017c8c  CALL 0x000182ad
+00017c91  ADD ESP,0xc
+00017c94  PUSH dword ptr [0x00003c63]
+00017c9a  PUSH dword ptr [0x00003c5b]
+00017ca0  PUSH 0x7
+00017ca2  CALL 0x00018312
+00017ca7  ADD ESP,0xc
+00017caa  PUSH dword ptr [0x00003c63]
+00017cb0  PUSH dword ptr [0x00003c5b]
+00017cb6  MOV EAX,EBX
+00017cb8  SHL EAX,0x4
+00017cbb  ADD EAX,0x5e
+00017cbe  PUSH EAX
+00017cbf  CALL 0x0001839b
+00017cc4  ADD ESP,0xc
+00017cc7  PUSH 0xfa00
+00017ccc  PUSH dword ptr [0x00003c5b]
+00017cd2  PUSH 0xa0000
+00017cd7  CALL 0x0003771c
+00017cdc  ADD ESP,0xc
+00017cdf  DEC EBX
+00017ce0  TEST EBX,EBX
+00017ce2  JGE 0x00017c65
+00017ce4  PUSH 0x0
+00017ce6  CALL 0x00016c57
+00017ceb  ADD ESP,0x4
+00017cee  XOR EBX,EBX
+00017cf0  JMP 0x00017d0e
+00017cf2  PUSH dword ptr [0x00003c5f]
+00017cf8  PUSH dword ptr [0x00003c63]
+00017cfe  PUSH dword ptr [0x00003c5b]
+00017d04  PUSH EBX
+00017d05  CALL 0x00018409
+00017d0a  ADD ESP,0x10
+00017d0d  INC EBX
+00017d0e  CMP EBX,0xb
+00017d11  JG 0x00017d30
+00017d13  TEST EBX,EBX
+00017d15  JZ 0x00017d1c
+00017d17  CMP EBX,0x7
+00017d1a  JNZ 0x00017cf2
+00017d1c  PUSH 0x1
+00017d1e  PUSH 0x6
+00017d20  PUSH dword ptr [0x00003eec]
+00017d26  CALL 0x00025a96
+00017d2b  ADD ESP,0xc
+00017d2e  JMP 0x00017cf2
+00017d30  PUSH 0xfa00
+00017d35  PUSH dword ptr [0x00003c5f]
+00017d3b  PUSH 0xa0000
+00017d40  CALL 0x0003771c
+00017d45  ADD ESP,0xc
+00017d48  PUSH dword ptr [0x00003c5b]
+00017d4e  CALL 0x0003776e
+00017d53  ADD ESP,0x4
+00017d56  PUSH dword ptr [0x00003c5f]
+00017d5c  CALL 0x0003776e
+00017d61  ADD ESP,0x4
+00017d64  PUSH dword ptr [0x00003c63]
+00017d6a  JMP 0x00015e94
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00017aed(undefined4 param_1)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x18);
+  FUN_00017e0b(param_1);
+  FUN_00016c57(0);
+  iVar1 = FUN_0001c269(param_1,0);
+  if (iVar1 != 0) {
+    FUN_00025a96(_DAT_00003eec,6,1);
+    for (iVar1 = 0; iVar1 < 7; iVar1 = iVar1 + 1) {
+      FUN_0003771c(_DAT_00003c5b,_DAT_00003c5f,64000);
+      FUN_000182ad(5,_DAT_00003c5b,_DAT_00003c63);
+      FUN_00018312(7,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0001839b(iVar1 * 0x10 + 0x5e,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0003771c(0xa0000,_DAT_00003c5b,64000);
+    }
+    FUN_0003771c(_DAT_00003c5b,_DAT_00003c5f,64000);
+    FUN_000182ad(5,_DAT_00003c5b,_DAT_00003c63);
+    FUN_00018312(7,_DAT_00003c5b,_DAT_00003c63);
+    FUN_0003771c(0xa0000,_DAT_00003c5b,64000);
+    FUN_0004ebff(_DAT_00003c63 + 0x7585,_DAT_00003a81 + *(int *)(_DAT_00003a81 + 0x5a),0x140);
+    FUN_0001ceed(param_1,0xffffffff,_DAT_00003c63);
+    FUN_00025a96(_DAT_00003eec,5,1);
+    for (iVar1 = 6; -1 < iVar1; iVar1 = iVar1 + -1) {
+      FUN_0003771c(_DAT_00003c5b,_DAT_00003c5f,64000);
+      FUN_000182ad(5,_DAT_00003c5b,_DAT_00003c63);
+      FUN_00018312(7,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0001839b(iVar1 * 0x10 + 0x5e,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0003771c(0xa0000,_DAT_00003c5b,64000);
+    }
+    FUN_00016c57(0);
+  }
+  for (iVar1 = 0; iVar1 < 0xc; iVar1 = iVar1 + 1) {
+    if ((iVar1 == 0) || (iVar1 == 7)) {
+      FUN_00025a96(_DAT_00003eec,6,1);
+    }
+    FUN_00018409(iVar1,_DAT_00003c5b,_DAT_00003c63,_DAT_00003c5f);
+  }
+  FUN_0003771c(0xa0000,_DAT_00003c5f,64000);
+  FUN_0003776e(_DAT_00003c5b);
+  FUN_0003776e(_DAT_00003c5f);
+  FUN_0003776e(_DAT_00003c63);
+  return;
+}
+
+
+
+########## target 0x2000a ##########
+function=FUN_0002000a body=[[0002000a, 000203bc]]
+--- listing (first 400 instr) ---
+0002000a  PUSH 0x60
+0002000f  CALL 0x0003702f
+00020014  PUSH EBX
+00020015  PUSH ESI
+00020016  PUSH EDI
+00020017  PUSH EBP
+00020018  SUB ESP,0x3c
+0002001b  MOV EBP,0x4
+00020020  MOV EDI,ESP
+00020022  MOV ESI,0x208a
+00020027  MOVSD ES:EDI,ESI
+00020028  MOVSD ES:EDI,ESI
+00020029  MOVSD ES:EDI,ESI
+0002002a  MOV dword ptr [ESP + 0x20],0x280
+00020032  MOV dword ptr [ESP + 0x38],0x7
+0002003a  MOV dword ptr [ESP + 0x24],0xffffffff
+00020042  MOV EAX,[0x00003a5d]
+00020047  MOV dword ptr [ESP + 0x14],EAX
+0002004b  CALL 0x0001399c
+00020050  MOV [0x00003a5d],EAX
+00020055  CMP dword ptr [0x00003ac5],0x28
+0002005c  JLE 0x0002006b
+0002005e  MOV EBP,0x3
+00020063  MOV dword ptr [ESP + 0x20],0x380
+0002006b  MOV EDX,dword ptr [0x00003aa9]
+00020071  MOV EBX,EDX
+00020073  SHL EBX,0x2
+00020076  SUB EBX,EDX
+00020078  SHL EBX,0xa
+0002007b  MOV EDX,dword ptr [0x00001a87]
+00020081  MOV EAX,EDX
+00020083  SHL EAX,0x2
+00020086  SUB EAX,EDX
+00020088  SHL EAX,0x9
+0002008b  ADD EBX,EAX
+0002008d  MOV dword ptr [ESP + 0x2c],EBX
+00020091  MOV EDX,dword ptr [0x00003aad]
+00020097  MOV EBX,EDX
+00020099  SHL EBX,0x2
+0002009c  SUB EBX,EDX
+0002009e  SHL EBX,0xa
+000200a1  MOV EDX,dword ptr [0x00001a8b]
+000200a7  MOV EAX,EDX
+000200a9  SHL EAX,0x2
+000200ac  SUB EAX,EDX
+000200ae  SHL EAX,0x9
+000200b1  ADD EBX,EAX
+000200b3  MOV dword ptr [ESP + 0x28],EBX
+000200b7  MOV EDX,dword ptr [0x00003ac1]
+000200bd  MOV EAX,EDX
+000200bf  SHL EAX,0x2
+000200c2  SUB EAX,EDX
+000200c4  SHL EAX,0x9
+000200c7  MOV dword ptr [ESP + 0x1c],EAX
+000200cb  MOV EDX,dword ptr [0x00003ac5]
+000200d1  MOV EAX,EDX
+000200d3  SHL EAX,0x2
+000200d6  SUB EAX,EDX
+000200d8  SHL EAX,0x9
+000200db  MOV dword ptr [ESP + 0x18],EAX
+000200df  PUSH 0x4000
+000200e4  CALL 0x0003706e
+000200e9  ADD ESP,0x4
+000200ec  MOV dword ptr [ESP + 0x34],EAX
+000200f0  XOR ESI,ESI
+000200f2  JMP 0x00020137
+000200f4  LEA EAX,[ESP + 0xc]
+000200f8  PUSH EAX
+000200f9  PUSH ESI
+000200fa  PUSH EBX
+000200fb  CALL 0x00012e38
+00020100  ADD ESP,0xc
+00020103  MOVZX EDX,word ptr [ESP + 0xc]
+00020108  MOV ECX,dword ptr [0x00003a5d]
+0002010e  MOV EAX,EDX
+00020110  SHL EAX,0x3
+00020113  ADD EAX,EDX
+00020115  SHL EAX,0x6
+00020118  LEA EDX,[ECX + 0x6]
+0002011b  ADD EDX,EAX
+0002011d  MOV EAX,ESI
+0002011f  SHL EAX,0x6
+00020122  ADD EAX,EBX
+00020124  SHL EAX,0x2
+00020127  ADD EAX,dword ptr [ESP + 0x34]
+0002012b  MOV dword ptr [EAX],EDX
+0002012d  INC EBX
+0002012e  CMP EBX,dword ptr [0x00003ac1]
+00020134  JL 0x000200f4
+00020136  INC ESI
+00020137  CMP ESI,dword ptr [0x00003ac5]
+0002013d  JGE 0x00020143
+0002013f  XOR EBX,EBX
+00020141  JMP 0x0002012e
+00020143  MOV EBX,0x1
+00020148  JMP 0x000201c2
+0002014a  PUSH dword ptr [ESP + 0x34]
+0002014e  MOV EDX,dword ptr [ESP + 0x24]
+00020152  IMUL EDX,EBX
+00020155  MOV ECX,0x7
+0002015a  MOV EAX,EDX
+0002015c  SAR EDX,0x1f
+0002015f  IDIV ECX
+00020161  ADD EAX,0x80
+00020166  PUSH EAX
+00020167  MOV EDX,dword ptr [ESP + 0x20]
+0002016b  SUB EDX,dword ptr [ESP + 0x30]
+0002016f  INC EBX
+00020170  IMUL EDX,EBX
+00020173  MOV EAX,EDX
+00020175  SAR EDX,0x1f
+00020178  SHL EDX,0x3
+0002017b  SBB EAX,EDX
+0002017d  SAR EAX,0x3
+00020180  ADD EAX,dword ptr [ESP + 0x30]
+00020184  PUSH EAX
+00020185  MOV EDX,dword ptr [ESP + 0x28]
+00020189  SUB EDX,dword ptr [ESP + 0x38]
+0002018d  IMUL EDX,EBX
+00020190  MOV EAX,EDX
+00020192  SAR EDX,0x1f
+00020195  SHL EDX,0x3
+00020198  SBB EAX,EDX
+0002019a  SAR EAX,0x3
+0002019d  ADD EAX,dword ptr [ESP + 0x38]
+000201a1  PUSH EAX
+000201a2  CALL 0x0001f558
+000201a7  ADD ESP,0x10
+000201aa  PUSH 0xfa00
+000201af  PUSH dword ptr [0x00003a49]
+000201b5  PUSH 0xa0000
+000201ba  CALL 0x0003771c
+000201bf  ADD ESP,0xc
+000201c2  CMP EBX,0x8
+000201c5  JL 0x0002014a
+000201c7  CALL 0x0004e381
+000201cc  CALL 0x00010620
+000201d1  TEST EAX,EAX
+000201d3  JNZ 0x000202e7
+000201d9  MOV EAX,0x46c
+000201de  MOVSX EAX,word ptr [EAX]
+000201e1  SUB EAX,dword ptr [ESP + 0x30]
+000201e5  CMP EAX,0x2
+000201e8  JGE 0x000201ee
+000201ea  TEST EAX,EAX
+000201ec  JGE 0x000201cc
+000201ee  XOR ESI,ESI
+000201f0  JMP 0x000201f3
+000201f2  INC ESI
+000201f3  MOV EDX,dword ptr [0x00003ac1]
+000201f9  IMUL EDX,EBP
+000201fc  MOV EBX,dword ptr [0x00003ac5]
+00020202  IMUL EBX,EBP
+00020205  MOV EAX,EDX
+00020207  SAR EDX,0x1f
+0002020a  SUB EAX,EDX
+0002020c  SAR EAX,0x1
+0002020e  MOV ECX,EAX
+00020210  MOV EAX,EBX
+00020212  MOV EDX,EBX
+00020214  SAR EDX,0x1f
+00020217  SUB EAX,EDX
+00020219  SAR EAX,0x1
+0002021b  MOV EBX,EAX
+0002021d  CMP ESI,dword ptr [0x00003beb]
+00020223  JGE 0x00020285
+00020225  MOV EAX,ESI
+00020227  SHL EAX,0x2
+0002022a  ADD EAX,ESI
+0002022c  SHL EAX,0x4
+0002022f  MOV EDX,dword ptr [0x00003a45]
+00020235  ADD EAX,EDX
+00020237  TEST byte ptr [EAX + 0x5],0x1
+0002023b  JNZ 0x000201f2
+0002023d  MOVZX EDX,byte ptr [EAX + 0x7]
+00020241  CMP EDX,0x79
+00020244  JZ 0x000201f2
+00020246  MOVZX EDX,byte ptr [EAX + 0x1f]
+0002024a  CMP EDX,0xa
+0002024d  JZ 0x000201f2
+0002024f  PUSH EBP
+00020250  MOVZX EDX,byte ptr [EAX + 0x6]
+00020254  MOV EDX,dword ptr [ESP + EDX*0x4 + 0x4]
+00020258  ADD EDX,dword ptr [ESP + 0x3c]
+0002025c  PUSH EDX
+0002025d  MOVZX EDX,byte ptr [EAX + 0x1]
+00020261  IMUL EDX,EBP
+00020264  ADD EDX,0x64
+00020267  SUB EDX,EBX
+00020269  PUSH EDX
+0002026a  MOVZX EAX,byte ptr [EAX]
+0002026d  IMUL EAX,EBP
+00020270  ADD EAX,0xa0
+00020275  SUB EAX,ECX
+00020277  PUSH EAX
+00020278  CALL 0x0001f6ef
+0002027d  ADD ESP,0x10
+00020280  JMP 0x000201f2
+00020285  PUSH EBP
+00020286  MOV EAX,dword ptr [ESP + 0x3c]
+0002028a  ADD EAX,0x18
+0002028d  PUSH EAX
+0002028e  MOV EAX,[0x00003ab5]
+00020293  IMUL EAX,EBP
+00020296  ADD EAX,0x64
+00020299  SUB EAX,EBX
+0002029b  PUSH EAX
+0002029c  MOV EAX,[0x00003ab1]
+000202a1  IMUL EAX,EBP
+000202a4  ADD EAX,0xa0
+000202a9  SUB EAX,ECX
+000202ab  PUSH EAX
+000202ac  CALL 0x0001f6ef
+000202b1  ADD ESP,0x10
+000202b4  MOV EAX,dword ptr [ESP + 0x24]
+000202b8  ADD dword ptr [ESP + 0x38],EAX
+000202bc  CMP dword ptr [ESP + 0x38],0x0
+000202c1  JL 0x000202ca
+000202c3  CMP dword ptr [ESP + 0x38],0x7
+000202c8  JLE 0x000202d6
+000202ca  NEG dword ptr [ESP + 0x24]
+000202ce  MOV EAX,dword ptr [ESP + 0x24]
+000202d2  ADD dword ptr [ESP + 0x38],EAX
+000202d6  MOV EAX,0x46c
+000202db  MOVSX EAX,word ptr [EAX]
+000202de  MOV dword ptr [ESP + 0x30],EAX
+000202e2  JMP 0x000201cc
+000202e7  MOV byte ptr [0x00003a8e],0x10
+000202ee  PUSH 0x3a8d
+000202f3  PUSH 0x3a8d
+000202f8  PUSH 0x16
+000202fa  CALL 0x000370f0
+000202ff  ADD ESP,0xc
+00020302  MOV EBX,0x6
+00020307  JMP 0x00020384
+00020309  PUSH dword ptr [ESP + 0x34]
+0002030d  MOV EDX,dword ptr [ESP + 0x24]
+00020311  IMUL EDX,EBX
+00020314  MOV ECX,0x7
+00020319  MOV EAX,EDX
+0002031b  SAR EDX,0x1f
+0002031e  IDIV ECX
+00020320  ADD EAX,0x80
+00020325  PUSH EAX
+00020326  MOV EDX,dword ptr [ESP + 0x20]
+0002032a  SUB EDX,dword ptr [ESP + 0x30]
+0002032e  LEA ECX,[EBX + 0x1]
+00020331  IMUL EDX,ECX
+00020334  MOV EAX,EDX
+00020336  SAR EDX,0x1f
+00020339  SHL EDX,0x3
+0002033c  SBB EAX,EDX
+0002033e  SAR EAX,0x3
+00020341  ADD EAX,dword ptr [ESP + 0x30]
+00020345  PUSH EAX
+00020346  MOV EDX,dword ptr [ESP + 0x28]
+0002034a  SUB EDX,dword ptr [ESP + 0x38]
+0002034e  IMUL EDX,ECX
+00020351  MOV EAX,EDX
+00020353  SAR EDX,0x1f
+00020356  SHL EDX,0x3
+00020359  SBB EAX,EDX
+0002035b  SAR EAX,0x3
+0002035e  ADD EAX,dword ptr [ESP + 0x38]
+00020362  PUSH EAX
+00020363  CALL 0x0001f558
+00020368  ADD ESP,0x10
+0002036b  PUSH 0xfa00
+00020370  PUSH dword ptr [0x00003a49]
+00020376  PUSH 0xa0000
+0002037b  CALL 0x0003771c
+00020380  ADD ESP,0xc
+00020383  DEC EBX
+00020384  TEST EBX,EBX
+00020386  JG 0x00020309
+00020388  PUSH dword ptr [ESP + 0x34]
+0002038c  CALL 0x0003776e
+00020391  ADD ESP,0x4
+00020394  PUSH dword ptr [0x00003a5d]
+0002039a  CALL 0x0003776e
+0002039f  ADD ESP,0x4
+000203a2  MOV EAX,dword ptr [ESP + 0x14]
+000203a6  MOV [0x00003a5d],EAX
+000203ab  PUSH 0x0
+000203ad  CALL 0x00011cac
+000203b2  ADD ESP,0x4
+000203b5  ADD ESP,0x3c
+000203b8  POP EBP
+000203b9  POP EDI
+000203ba  POP ESI
+000203bb  POP EBX
+000203bc  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0002000a(void)
+
+{
+  int iVar1;
+  byte *pbVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  int aiStack_4c [3];
+  ushort local_40 [4];
+  undefined4 local_38;
+  int local_34;
+  int local_30;
+  int local_2c;
+  int local_28;
+  int local_24;
+  int local_20;
+  int local_1c;
+  int local_18;
+  int local_14;
+  
+  FUN_0003702f();
+  iVar7 = 4;
+  aiStack_4c[0] = _DAT_0000208a;
+  aiStack_4c[1] = _DAT_0000208e;
+  aiStack_4c[2] = _DAT_00002092;
+  local_2c = 0x280;
+  local_14 = 7;
+  local_28 = -1;
+  local_38 = _DAT_00003a5d;
+  _DAT_00003a5d = FUN_0001399c();
+  if (0x28 < _DAT_00003ac5) {
+    iVar7 = 3;
+    local_2c = 0x380;
+  }
+  local_20 = _DAT_00003aa9 * 0xc00 + _DAT_00001a87 * 0x600;
+  local_24 = _DAT_00003aad * 0xc00 + _DAT_00001a8b * 0x600;
+  local_30 = _DAT_00003ac1 * 0x600;
+  local_34 = _DAT_00003ac5 * 0x600;
+  local_18 = FUN_0003706e(0x4000);
+  for (iVar8 = 0; iVar8 < _DAT_00003ac5; iVar8 = iVar8 + 1) {
+    for (iVar6 = 0; iVar6 < _DAT_00003ac1; iVar6 = iVar6 + 1) {
+      FUN_00012e38(iVar6,iVar8,local_40);
+      *(uint *)((iVar8 * 0x40 + iVar6) * 4 + local_18) =
+           _DAT_00003a5d + 6 + (uint)local_40[0] * 0x240;
+    }
+  }
+  iVar8 = 1;
+  while (iVar8 < 8) {
+    iVar6 = local_2c * iVar8;
+    iVar8 = iVar8 + 1;
+    iVar1 = (local_34 - local_24) * iVar8;
+    iVar5 = iVar1 >> 0x1f;
+    iVar3 = (local_30 - local_20) * iVar8;
+    iVar4 = iVar3 >> 0x1f;
+    FUN_0001f558(((int)((iVar3 + iVar4 * -8) - (uint)(iVar4 << 2 < 0)) >> 3) + local_20,
+                 ((int)((iVar1 + iVar5 * -8) - (uint)(iVar5 << 2 < 0)) >> 3) + local_24,
+                 iVar6 / 7 + 0x80,local_18);
+    FUN_0003771c(0xa0000,_DAT_00003a49,64000);
+  }
+  FUN_0004e381();
+  while( true ) {
+    iVar8 = FUN_00010620();
+    if (iVar8 != 0) break;
+    if ((1 < _DAT_0000046c - local_1c) || (_DAT_0000046c - local_1c < 0)) {
+      iVar8 = 0;
+      while( true ) {
+        iVar6 = (_DAT_00003ac1 * iVar7) / 2;
+        iVar1 = (_DAT_00003ac5 * iVar7) / 2;
+        if (_DAT_00003beb <= iVar8) break;
+        pbVar2 = (byte *)(iVar8 * 0x50 + _DAT_00003a45);
+        if ((((pbVar2[5] & 1) == 0) && (pbVar2[7] != 0x79)) && (pbVar2[0x1f] != 10)) {
+          FUN_0001f6ef(((uint)*pbVar2 * iVar7 + 0xa0) - iVar6,
+                       ((uint)pbVar2[1] * iVar7 + 100) - iVar1,aiStack_4c[pbVar2[6]] + local_14,
+                       iVar7);
+        }
+        iVar8 = iVar8 + 1;
+      }
+      FUN_0001f6ef((_DAT_00003ab1 * iVar7 + 0xa0) - iVar6,(_DAT_00003ab5 * iVar7 + 100) - iVar1,
+                   local_14 + 0x18,iVar7);
+      local_14 = local_14 + local_28;
+      if ((local_14 < 0) || (7 < local_14)) {
+        local_28 = -local_28;
+        local_14 = local_14 + local_28;
+      }
+      local_1c = (int)_DAT_0000046c;
+    }
+  }
+  DAT_00003a8e = 0x10;
+  FUN_000370f0(0x16,&DAT_00003a8d,&DAT_00003a8d);
+  for (iVar7 = 6; 0 < iVar7; iVar7 = iVar7 + -1) {
+    iVar8 = (local_34 - local_24) * (iVar7 + 1);
+    iVar6 = iVar8 >> 0x1f;
+    iVar1 = (local_30 - local_20) * (iVar7 + 1);
+    iVar5 = iVar1 >> 0x1f;
+    FUN_0001f558(((int)((iVar1 + iVar5 * -8) - (uint)(iVar5 << 2 < 0)) >> 3) + local_20,
+                 ((int)((iVar8 + iVar6 * -8) - (uint)(iVar6 << 2 < 0)) >> 3) + local_24,
+                 (local_2c * iVar7) / 7 + 0x80,local_18);
+    FUN_0003771c(0xa0000,_DAT_00003a49,64000);
+  }
+  FUN_0003776e(local_18);
+  FUN_0003776e(_DAT_00003a5d);
+  _DAT_00003a5d = local_38;
+  FUN_00011cac(0);
+  return;
+}
+
+
+
+########## target 0x16f55 ##########
+function=FUN_00016f55 body=[[00016f55, 0001728b]]
+--- listing (first 400 instr) ---
+00016f55  PUSH 0x54
+00016f5a  CALL 0x0003702f
+00016f5f  PUSH EBX
+00016f60  PUSH ESI
+00016f61  PUSH EDI
+00016f62  SUB ESP,0x20
+00016f65  MOV ECX,0x4
+00016f6a  MOV EDI,ESP
+00016f6c  MOV ESI,0x1e9f
+00016f71  MOVSD.REP ES:EDI,ESI
+00016f73  MOV ECX,0x4
+00016f78  LEA EDI,[ESP + 0x10]
+00016f7c  MOV ESI,0x3ef2
+00016f81  MOVSD.REP ES:EDI,ESI
+00016f83  MOV dword ptr [0x00003c57],0x0
+00016f8d  LEA EAX,[ESP + 0x10]
+00016f91  PUSH EAX
+00016f92  LEA EAX,[ESP + 0x4]
+00016f96  PUSH EAX
+00016f97  CALL 0x0001741c
+00016f9c  ADD ESP,0x8
+00016f9f  LEA EAX,[ESP + 0x10]
+00016fa3  PUSH EAX
+00016fa4  LEA EAX,[ESP + 0x4]
+00016fa8  PUSH EAX
+00016fa9  CALL 0x000177fc
+00016fae  MOV EBX,EAX
+00016fb0  ADD ESP,0x8
+00016fb3  TEST EAX,EAX
+00016fb5  JZ 0x00016f9f
+00016fb7  LEA EAX,[ESP + 0x10]
+00016fbb  PUSH EAX
+00016fbc  LEA EAX,[ESP + 0x4]
+00016fc0  PUSH EAX
+00016fc1  CALL 0x000176b4
+00016fc6  ADD ESP,0x8
+00016fc9  PUSH 0x0
+00016fcb  CALL 0x00011cac
+00016fd0  ADD ESP,0x4
+00016fd3  CMP EBX,-0x1
+00016fd6  JNZ 0x00016fe4
+00016fd8  MOV EAX,0x1
+00016fdd  ADD ESP,0x20
+00016fe0  POP EDI
+00016fe1  POP ESI
+00016fe2  POP EBX
+00016fe3  RET
+00016fe4  CMP dword ptr [0x00003c57],0x0
+00016feb  JNZ 0x00016ff4
+00016fed  CALL 0x00019df7
+00016ff2  JMP 0x00016fdd
+00016ff4  CMP dword ptr [0x00003c57],0x1
+00016ffb  JNZ 0x000171b0
+00017001  MOV EAX,[0x00003a45]
+00017006  MOVZX EAX,byte ptr [EAX + 0x7]
+0001700a  PUSH EAX
+0001700b  CALL 0x0001956b
+00017010  ADD ESP,0x4
+00017013  PUSH 0x1
+00017015  PUSH 0x13
+00017017  PUSH 0x4a
+00017019  PUSH 0x4c
+0001701b  PUSH 0xcd
+00017020  PUSH 0x140
+00017025  PUSH 0xa9f23
+0001702a  PUSH 0x1a1
+0001702f  PUSH dword ptr [0x00003a7d]
+00017035  CALL 0x00015f84
+0001703a  ADD ESP,0x24
+0001703d  PUSH 0x0
+0001703f  CALL 0x00016559
+00017044  ADD ESP,0x4
+00017047  CALL 0x00019953
+0001704c  MOV EBX,EAX
+0001704e  CALL 0x000197e5
+00017053  CMP EBX,0x1
+00017056  JNZ 0x0001716f
+0001705c  CMP dword ptr [0x00003c57],0x0
+00017063  JNZ 0x0001716f
+00017069  PUSH EBX
+0001706a  PUSH 0x13
+0001706c  PUSH 0x4a
+0001706e  PUSH 0x4c
+00017070  PUSH 0xcd
+00017075  PUSH 0x140
+0001707a  PUSH 0xab6e3
+0001707f  PUSH 0x1a2
+00017084  PUSH dword ptr [0x00003a7d]
+0001708a  CALL 0x00015f84
+0001708f  ADD ESP,0x24
+00017092  PUSH 0xc8
+00017097  CALL 0x0003790a
+0001709c  ADD ESP,0x4
+0001709f  CALL 0x000196cb
+000170a4  MOV ESI,dword ptr [0x00003ab1]
+000170aa  MOV EDI,dword ptr [0x00003ab5]
+000170b0  MOV dword ptr [0x00001a83],0x0
+000170ba  MOV byte ptr [0x00001aac],0x0
+000170c1  XOR EBX,EBX
+000170c3  JMP 0x000170c6
+000170c5  INC EBX
+000170c6  CMP EBX,dword ptr [0x00003beb]
+000170cc  JGE 0x0001714a
+000170d2  MOV EAX,EBX
+000170d4  SHL EAX,0x2
+000170d7  LEA EDX,[EBX + EAX*0x1]
+000170da  SHL EDX,0x4
+000170dd  MOV EAX,[0x00003a45]
+000170e2  ADD EAX,EDX
+000170e4  TEST byte ptr [EAX + 0x5],0x85
+000170e8  JNZ 0x000170c5
+000170ea  MOVZX EDX,byte ptr [EAX + 0x6]
+000170ee  CMP EDX,0x2
+000170f1  JNZ 0x000170c5
+000170f3  MOVZX EDX,byte ptr [EAX]
+000170f6  MOVZX EAX,byte ptr [EAX + 0x1]
+000170fa  PUSH EAX
+000170fb  PUSH EDX
+000170fc  CALL 0x00012cea
+00017101  ADD ESP,0x8
+00017104  MOV dword ptr [0x00001a8f],0xff
+0001710e  PUSH 0x1
+00017110  PUSH EBX
+00017111  PUSH EDI
+00017112  PUSH ESI
+00017113  CALL 0x00014b78
+00017118  ADD ESP,0x10
+0001711b  CMP dword ptr [0x00001a8f],0xff
+00017125  JZ 0x00017137
+00017127  MOV EAX,[0x00001a8f]
+0001712c  PUSH EBX
+0001712d  CALL dword ptr [EAX*0x4 + 0x1b91]
+00017134  ADD ESP,0x4
+00017137  CALL 0x000134e4
+0001713c  PUSH EBX
+0001713d  CALL 0x00013512
+00017142  ADD ESP,0x4
+00017145  JMP 0x000170c5
+0001714a  PUSH 0x0
+0001714c  CALL 0x00011cac
+00017151  ADD ESP,0x4
+00017154  CALL 0x0001a30b
+00017159  MOV dword ptr [0x00001a83],0x1
+00017163  MOV byte ptr [0x00001aac],0x1
+0001716a  JMP 0x00016fd8
+0001716f  PUSH 0x1
+00017171  PUSH 0x13
+00017173  PUSH 0x4a
+00017175  PUSH 0x4c
+00017177  PUSH 0xcd
+0001717c  PUSH 0x140
+00017181  PUSH 0xab6e3
+00017186  PUSH 0x19c
+0001718b  PUSH dword ptr [0x00003a7d]
+00017191  CALL 0x00015f84
+00017196  ADD ESP,0x24
+00017199  PUSH 0xc8
+0001719e  CALL 0x0003790a
+000171a3  ADD ESP,0x4
+000171a6  CALL 0x000196cb
+000171ab  JMP 0x00016fd8
+000171b0  CMP dword ptr [0x00003c57],0x2
+000171b7  JNZ 0x000171c3
+000171b9  CALL 0x0001728c
+000171be  JMP 0x00017285
+000171c3  CMP dword ptr [0x00003c57],0x3
+000171ca  JNZ 0x00017285
+000171d0  PUSH 0x4b
+000171d2  CALL 0x0001956b
+000171d7  ADD ESP,0x4
+000171da  PUSH 0x1
+000171dc  PUSH 0x13
+000171de  PUSH 0x4a
+000171e0  PUSH 0x4c
+000171e2  PUSH 0xcd
+000171e7  PUSH 0x140
+000171ec  PUSH 0xa9f23
+000171f1  PUSH 0x1a3
+000171f6  PUSH dword ptr [0x00003a7d]
+000171fc  CALL 0x00015f84
+00017201  ADD ESP,0x24
+00017204  PUSH 0x0
+00017206  CALL 0x00016559
+0001720b  ADD ESP,0x4
+0001720e  CALL 0x00019953
+00017213  MOV EBX,EAX
+00017215  CALL 0x000197e5
+0001721a  CMP EBX,0x1
+0001721d  JNZ 0x0001716f
+00017223  CMP dword ptr [0x00003c57],0x0
+0001722a  JNZ 0x0001716f
+00017230  PUSH EBX
+00017231  PUSH 0x13
+00017233  PUSH 0x4a
+00017235  PUSH 0x4c
+00017237  PUSH 0xcd
+0001723c  PUSH 0x140
+00017241  PUSH 0xab6e3
+00017246  PUSH 0x1a4
+0001724b  PUSH dword ptr [0x00003a7d]
+00017251  CALL 0x00015f84
+00017256  ADD ESP,0x24
+00017259  PUSH 0xc8
+0001725e  CALL 0x0003790a
+00017263  ADD ESP,0x4
+00017266  CALL 0x000196cb
+0001726b  MOV byte ptr [0x00001aac],0x0
+00017272  CALL 0x0001a30b
+00017277  MOV byte ptr [0x00001aac],0x1
+0001727e  MOV EAX,EBX
+00017280  JMP 0x00016fdd
+00017285  XOR EAX,EAX
+00017287  JMP 0x00016fdd
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_00016f55(void)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined1 *puVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  undefined4 local_2c [4];
+  undefined4 local_1c [4];
+  
+  FUN_0003702f();
+  puVar5 = (undefined4 *)&DAT_00001e9f;
+  puVar6 = local_2c;
+  for (iVar4 = 4; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *puVar6 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar6 = puVar6 + 1;
+  }
+  puVar5 = (undefined4 *)&DAT_00003ef2;
+  puVar6 = local_1c;
+  for (iVar4 = 4; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *puVar6 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar6 = puVar6 + 1;
+  }
+  _DAT_00003c57 = 0;
+  FUN_0001741c(local_2c,local_1c);
+  do {
+    iVar4 = FUN_000177fc(local_2c,local_1c);
+  } while (iVar4 == 0);
+  FUN_000176b4(local_2c,local_1c);
+  FUN_00011cac(0);
+  if (iVar4 != -1) {
+    if (_DAT_00003c57 == 0) {
+      uVar2 = FUN_00019df7();
+      return uVar2;
+    }
+    if (_DAT_00003c57 == 1) {
+      FUN_0001956b(*(undefined1 *)(_DAT_00003a45 + 7));
+      FUN_00015f84(_DAT_00003a7d,0x1a1,0xa9f23,0x140,0xcd,0x4c,0x4a,0x13,1);
+      FUN_00016559(0);
+      iVar4 = FUN_00019953();
+      FUN_000197e5();
+      if ((iVar4 == 1) && (_DAT_00003c57 == 0)) {
+        FUN_00015f84(_DAT_00003a7d,0x1a2,0xab6e3,0x140,0xcd,0x4c,0x4a,0x13,1);
+        thunk_FUN_0003e01d(200);
+        FUN_000196cb();
+        uVar1 = _DAT_00003ab5;
+        uVar2 = _DAT_00003ab1;
+        _DAT_00001a83 = 0;
+        DAT_00001aac = 0;
+        for (iVar4 = 0; iVar4 < _DAT_00003beb; iVar4 = iVar4 + 1) {
+          puVar3 = (undefined1 *)(_DAT_00003a45 + iVar4 * 0x50);
+          if (((puVar3[5] & 0x85) == 0) && (puVar3[6] == '\x02')) {
+            FUN_00012cea(*puVar3,puVar3[1]);
+            _DAT_00001a8f = 0xff;
+            FUN_00014b78(uVar2,uVar1,iVar4,1);
+            if (_DAT_00001a8f != 0xff) {
+              (**(code **)(_DAT_00001a8f * 4 + 0x1b91))(iVar4);
+            }
+            FUN_000134e4();
+            FUN_00013512(iVar4);
+          }
+        }
+        FUN_00011cac(0);
+        FUN_0001a30b();
+        _DAT_00001a83 = 1;
+        DAT_00001aac = 1;
+        return 1;
+      }
+    }
+    else {
+      if (_DAT_00003c57 == 2) {
+        FUN_0001728c();
+        return 0;
+      }
+      if (_DAT_00003c57 != 3) {
+        return 0;
+      }
+      FUN_0001956b(0x4b);
+      FUN_00015f84(_DAT_00003a7d,0x1a3,0xa9f23,0x140,0xcd,0x4c,0x4a,0x13,1);
+      FUN_00016559(0);
+      iVar4 = FUN_00019953();
+      FUN_000197e5();
+      if ((iVar4 == 1) && (_DAT_00003c57 == 0)) {
+        FUN_00015f84(_DAT_00003a7d,0x1a4,0xab6e3,0x140,0xcd,0x4c,0x4a,0x13,1);
+        thunk_FUN_0003e01d(200);
+        FUN_000196cb();
+        DAT_00001aac = 0;
+        FUN_0001a30b();
+        DAT_00001aac = 1;
+        return 1;
+      }
+    }
+    FUN_00015f84(_DAT_00003a7d,0x19c,0xab6e3,0x140,0xcd,0x4c,0x4a,0x13,1);
+    thunk_FUN_0003e01d(200);
+    FUN_000196cb();
+  }
+  return 1;
+}
+
+
+
+########## target 0x11aa8 ##########
+function=FUN_00011aa8 body=[[00011aa8, 00011b47]]
+--- listing (first 400 instr) ---
+00011aa8  PUSH 0x14
+00011aad  CALL 0x0003702f
+00011ab2  PUSH EBX
+00011ab3  CALL 0x00010620
+00011ab8  TEST EAX,EAX
+00011aba  JNZ 0x00011af7
+00011abc  CALL 0x0004e31c
+00011ac1  MOV EAX,0x46c
+00011ac6  MOV AX,word ptr [EAX]
+00011ac9  MOV [0x000039f0],AX
+00011acf  MOVSX EDX,AX
+00011ad2  MOVSX EAX,word ptr [0x000039f2]
+00011ad9  CMP EDX,EAX
+00011adb  JZ 0x00011ab3
+00011add  PUSH 0x0
+00011adf  CALL 0x00011cac
+00011ae4  ADD ESP,0x4
+00011ae7  MOV EAX,0x46c
+00011aec  MOV AX,word ptr [EAX]
+00011aef  MOV [0x000039f2],AX
+00011af5  JMP 0x00011ab3
+00011af7  MOV byte ptr [0x00003a8e],0x10
+00011afe  PUSH 0x3a8d
+00011b03  PUSH 0x3a8d
+00011b08  PUSH 0x16
+00011b0a  CALL 0x000370f0
+00011b0f  ADD ESP,0xc
+00011b12  MOVZX EAX,byte ptr [0x00003a8e]
+00011b19  CMP EAX,0xe0
+00011b1e  JZ 0x00011b25
+00011b20  CMP EAX,0x52
+00011b23  JNZ 0x00011b2c
+00011b25  MOV byte ptr [0x00003a8e],0x1c
+00011b2c  MOVZX EAX,byte ptr [0x00003a8e]
+00011b33  CMP EAX,0x53
+00011b36  JNZ 0x00011b3f
+00011b38  MOV byte ptr [0x00003a8e],0x1
+00011b3f  MOVZX EAX,byte ptr [0x00003a8e]
+00011b46  POP EBX
+00011b47  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+char FUN_00011aa8(void)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x14);
+  while( true ) {
+    iVar1 = FUN_00010620();
+    if (iVar1 != 0) break;
+    FUN_0004e31c();
+    _DAT_000039f0 = _DAT_0000046c;
+    if (_DAT_0000046c != _DAT_000039f2) {
+      FUN_00011cac(0);
+      _DAT_000039f2 = _DAT_0000046c;
+    }
+  }
+  DAT_00003a8e = '\x10';
+  FUN_000370f0(0x16,&DAT_00003a8d,&DAT_00003a8d);
+  if ((DAT_00003a8e == -0x20) || (DAT_00003a8e == 'R')) {
+    DAT_00003a8e = '\x1c';
+  }
+  if (DAT_00003a8e == 'S') {
+    DAT_00003a8e = '\x01';
+  }
+  return DAT_00003a8e;
+}
+
+
+
+########## target 0x12d7b ##########
+function=FUN_00012d7b body=[[00012d7b, 00012dab]]
+--- listing (first 400 instr) ---
+00012d7b  PUSH 0xc
+00012d80  CALL 0x0003702f
+00012d85  MOV EDX,dword ptr [ESP + 0x4]
+00012d89  MOV EAX,EDX
+00012d8b  SHL EAX,0x2
+00012d8e  ADD EDX,EAX
+00012d90  SHL EDX,0x4
+00012d93  MOV EAX,[0x00003a45]
+00012d98  ADD EAX,EDX
+00012d9a  MOVZX EDX,byte ptr [EAX]
+00012d9d  MOVZX EAX,byte ptr [EAX + 0x1]
+00012da1  PUSH EAX
+00012da2  PUSH EDX
+00012da3  CALL 0x00012cea
+00012da8  ADD ESP,0x8
+00012dab  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00012d7b(int param_1)
+
+{
+  undefined1 *puVar1;
+  
+  FUN_0003702f(0xc);
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  FUN_00012cea(*puVar1,puVar1[1]);
+  return;
+}
+
+
+
+########## target 0x4e381 ##########
+function=FUN_0004e381 body=[[0004e381, 0004e38f]]
+--- listing (first 400 instr) ---
+0004e381  PUSH ESI
+0004e382  MOV ESI,0x41a
+0004e387  MOV AX,word ptr [ESI]
+0004e38a  MOV word ptr [ESI + 0x2],AX
+0004e38e  POP ESI
+0004e38f  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0004e381(void)
+
+{
+  _DAT_0000041c = _DAT_0000041a;
+  return;
+}
+
+
+
+########## target 0x25a96 ##########
+function=FUN_00025a96 body=[[00025a96, 00025b44]]
+--- listing (first 400 instr) ---
+00025a96  PUSH 0x1c
+00025a9b  CALL 0x0003702f
+00025aa0  PUSH EBX
+00025aa1  SUB ESP,0x8
+00025aa4  CMP byte ptr [0x00003ef1],0x0
+00025aab  JZ 0x00025b40
+00025ab1  CMP byte ptr [0x00001e62],0x0
+00025ab8  JZ 0x00025b40
+00025abe  CMP dword ptr [0x00004133],0x0
+00025ac5  JNZ 0x00025b40
+00025ac7  PUSH dword ptr [0x00003ee4]
+00025acd  CALL 0x00039805
+00025ad2  ADD ESP,0x4
+00025ad5  CMP dword ptr [ESP + 0x14],-0x1
+00025ada  JZ 0x00025b40
+00025adc  MOV EAX,dword ptr [ESP + 0x14]
+00025ae0  SHL EAX,0x2
+00025ae3  ADD EAX,dword ptr [ESP + 0x10]
+00025ae7  MOV EDX,dword ptr [ESP + 0x10]
+00025aeb  ADD EDX,dword ptr [EAX + 0x6]
+00025aee  MOV dword ptr [ESP + 0x4],EDX
+00025af2  MOV EDX,dword ptr [EAX + 0x6]
+00025af5  MOV EAX,dword ptr [EAX + 0xa]
+00025af8  SUB EAX,EDX
+00025afa  MOV dword ptr [ESP],EAX
+00025afd  PUSH dword ptr [0x00003ee4]
+00025b03  CALL 0x00039521
+00025b08  ADD ESP,0x4
+00025b0b  PUSH dword ptr [ESP]
+00025b0e  PUSH dword ptr [ESP + 0x8]
+00025b12  PUSH dword ptr [0x00003ee4]
+00025b18  CALL 0x00039694
+00025b1d  ADD ESP,0xc
+00025b20  PUSH dword ptr [ESP + 0x18]
+00025b24  PUSH dword ptr [0x00003ee4]
+00025b2a  CALL 0x00039aae
+00025b2f  ADD ESP,0x8
+00025b32  PUSH dword ptr [0x00003ee4]
+00025b38  CALL 0x00039798
+00025b3d  ADD ESP,0x4
+00025b40  ADD ESP,0x8
+00025b43  POP EBX
+00025b44  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00025a96(int param_1,int param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x1c);
+  if (((DAT_00003ef1 != '\0') && (DAT_00001e62 != '\0')) && (_DAT_00004133 == 0)) {
+    FUN_00039805(_DAT_00003ee4);
+    if (param_2 != -1) {
+      iVar1 = param_2 * 4 + param_1;
+      param_1 = param_1 + *(int *)(iVar1 + 6);
+      iVar1 = *(int *)(iVar1 + 10) - *(int *)(iVar1 + 6);
+      FUN_00039521(_DAT_00003ee4,iVar1,param_1);
+      FUN_00039694(_DAT_00003ee4,param_1,iVar1);
+      FUN_00039aae(_DAT_00003ee4,param_3);
+      FUN_00039798(_DAT_00003ee4);
+    }
+  }
+  return;
+}
+
+
+
+########## target 0x11cac ##########
+function=FUN_00011cac body=[[00011cac, 00011d3f]]
+--- listing (first 400 instr) ---
+00011cac  PUSH 0x20
+00011cb1  CALL 0x0003702f
+00011cb6  PUSH EBX
+00011cb7  CALL 0x0001297d
+00011cbc  CMP dword ptr [ESP + 0x8],0x0
+00011cc1  JNZ 0x00011cc8
+00011cc3  CALL 0x0004e31c
+00011cc8  PUSH dword ptr [0x00003aad]
+00011cce  PUSH dword ptr [0x00003aa9]
+00011cd4  PUSH 0x8
+00011cd6  PUSH 0xd
+00011cd8  PUSH 0x1c8
+00011cdd  MOV EAX,[0x00003a49]
+00011ce2  ADD EAX,0x8088
+00011ce7  PUSH EAX
+00011ce8  CALL 0x00011eee
+00011ced  ADD ESP,0x18
+00011cf0  CALL 0x000122dc
+00011cf5  CALL 0x000127a9
+00011cfa  PUSH 0x1c8
+00011cff  MOV EAX,[0x00003a49]
+00011d04  ADD EAX,0x8088
+00011d09  PUSH EAX
+00011d0a  CALL 0x0001acf3
+00011d0f  ADD ESP,0x8
+00011d12  PUSH 0xc0
+00011d17  PUSH 0x138
+00011d1c  PUSH 0x1c8
+00011d21  MOV EAX,[0x00003a49]
+00011d26  ADD EAX,0x8088
+00011d2b  PUSH EAX
+00011d2c  PUSH 0x140
+00011d31  PUSH 0xa0504
+00011d36  CALL 0x00011eb0
+00011d3b  ADD ESP,0x18
+00011d3e  POP EBX
+00011d3f  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00011cac(int param_1)
+
+{
+  FUN_0003702f(0x20);
+  FUN_0001297d();
+  if (param_1 == 0) {
+    FUN_0004e31c();
+  }
+  FUN_00011eee(_DAT_00003a49 + 0x8088,0x1c8,0xd,8,_DAT_00003aa9,_DAT_00003aad);
+  FUN_000122dc();
+  FUN_000127a9();
+  FUN_0001acf3(_DAT_00003a49 + 0x8088,0x1c8);
+  FUN_00011eb0(0xa0504,0x140,_DAT_00003a49 + 0x8088,0x1c8,0x138,0xc0);
+  return;
+}
+
+
+
+########## target 0x1f04a ##########
+function=FUN_0001f04a body=[[0001f04a, 0001f0db]]
+--- listing (first 400 instr) ---
+0001f04a  PUSH 0x14
+0001f04f  CALL 0x0003702f
+0001f054  PUSH EBX
+0001f055  PUSH ESI
+0001f056  PUSH EDI
+0001f057  MOV EAX,dword ptr [ESP + 0x10]
+0001f05b  MOV EBX,EAX
+0001f05d  SHL EBX,0x2
+0001f060  ADD EBX,EAX
+0001f062  SHL EBX,0x4
+0001f065  MOV EAX,[0x00003a45]
+0001f06a  ADD EBX,EAX
+0001f06c  MOV EDX,dword ptr [ESP + 0x14]
+0001f070  MOV ESI,EDX
+0001f072  SHL ESI,0x2
+0001f075  ADD ESI,EDX
+0001f077  SHL ESI,0x4
+0001f07a  ADD ESI,EAX
+0001f07c  MOVZX EDX,byte ptr [EBX]
+0001f07f  MOVZX EAX,byte ptr [ESI]
+0001f082  SUB EDX,EAX
+0001f084  PUSH EDX
+0001f085  CALL 0x00037932
+0001f08a  MOV EDI,EAX
+0001f08c  ADD ESP,0x4
+0001f08f  MOVZX EDX,byte ptr [EBX + 0x1]
+0001f093  MOVZX EAX,byte ptr [ESI + 0x1]
+0001f097  SUB EDX,EAX
+0001f099  PUSH EDX
+0001f09a  CALL 0x00037932
+0001f09f  ADD ESP,0x4
+0001f0a2  CMP EDI,EAX
+0001f0a4  JLE 0x0001f0c0
+0001f0a6  MOVZX EDX,byte ptr [EBX]
+0001f0a9  MOVZX EAX,byte ptr [ESI]
+0001f0ac  CMP EDX,EAX
+0001f0ae  JLE 0x0001f0b8
+0001f0b0  MOV byte ptr [EBX + 0x3],0x1
+0001f0b4  POP EDI
+0001f0b5  POP ESI
+0001f0b6  POP EBX
+0001f0b7  RET
+0001f0b8  MOV byte ptr [EBX + 0x3],0x3
+0001f0bc  POP EDI
+0001f0bd  POP ESI
+0001f0be  POP EBX
+0001f0bf  RET
+0001f0c0  MOVZX EDX,byte ptr [EBX + 0x1]
+0001f0c4  MOVZX EAX,byte ptr [ESI + 0x1]
+0001f0c8  CMP EDX,EAX
+0001f0ca  JLE 0x0001f0d4
+0001f0cc  MOV byte ptr [EBX + 0x3],0x2
+0001f0d0  POP EDI
+0001f0d1  POP ESI
+0001f0d2  POP EBX
+0001f0d3  RET
+0001f0d4  MOV byte ptr [EBX + 0x3],0x0
+0001f0d8  POP EDI
+0001f0d9  POP ESI
+0001f0da  POP EBX
+0001f0db  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0001f04a(int param_1,int param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  byte *pbVar3;
+  byte *pbVar4;
+  
+  FUN_0003702f(0x14);
+  pbVar3 = (byte *)(param_1 * 0x50 + _DAT_00003a45);
+  pbVar4 = (byte *)(param_2 * 0x50 + _DAT_00003a45);
+  iVar1 = FUN_00037932((uint)*pbVar3 - (uint)*pbVar4);
+  iVar2 = FUN_00037932((uint)pbVar3[1] - (uint)pbVar4[1]);
+  if (iVar1 <= iVar2) {
+    if (pbVar4[1] < pbVar3[1]) {
+      pbVar3[3] = 2;
+      return;
+    }
+    pbVar3[3] = 0;
+    return;
+  }
+  if (*pbVar4 < *pbVar3) {
+    pbVar3[3] = 1;
+    return;
+  }
+  pbVar3[3] = 3;
+  return;
+}
+
+
+
+########## target 0x2e2b0 ##########
+function=FUN_0002e2b0 body=[[0002e2b0, 0002e95a]]
+--- listing (first 400 instr) ---
+0002e2b0  PUSH 0x64
+0002e2b5  CALL 0x0003702f
+0002e2ba  PUSH EBX
+0002e2bb  PUSH ESI
+0002e2bc  PUSH EDI
+0002e2bd  PUSH EBP
+0002e2be  SUB ESP,0x30
+0002e2c1  MOV dword ptr [ESP + 0x1c],0x0
+0002e2c9  MOV dword ptr [ESP + 0x20],0x0
+0002e2d1  MOV dword ptr [ESP + 0x28],0x0
+0002e2d9  MOV dword ptr [ESP + 0x24],0x0
+0002e2e1  MOV dword ptr [ESP + 0x2c],0x0
+0002e2e9  MOV dword ptr [0x0000413b],0x0
+0002e2f3  MOV EDX,dword ptr [ESP + 0x44]
+0002e2f7  MOV EAX,EDX
+0002e2f9  SHL EAX,0x2
+0002e2fc  ADD EAX,EDX
+0002e2fe  SHL EAX,0x4
+0002e301  MOV EBX,dword ptr [0x00003a45]
+0002e307  LEA ESI,[EBX + EAX*0x1]
+0002e30a  MOV EDX,dword ptr [ESP + 0x48]
+0002e30e  MOV EAX,EDX
+0002e310  SHL EAX,0x2
+0002e313  ADD EAX,EDX
+0002e315  SHL EAX,0x4
+0002e318  ADD EBX,EAX
+0002e31a  MOVZX EAX,byte ptr [EBX + 0x7]
+0002e31e  MOV dword ptr [ESP + 0x10],EAX
+0002e322  MOVZX EAX,byte ptr [ESI + 0x7]
+0002e326  MOV dword ptr [ESP + 0xc],EAX
+0002e32a  CMP dword ptr [0x00004133],0x0
+0002e331  JNZ 0x0002e367
+0002e333  PUSH dword ptr [0x00003a61]
+0002e339  CALL 0x0003776e
+0002e33e  ADD ESP,0x4
+0002e341  PUSH dword ptr [0x00003a49]
+0002e347  CALL 0x0003776e
+0002e34c  ADD ESP,0x4
+0002e34f  PUSH dword ptr [0x00003a5d]
+0002e355  CALL 0x0003776e
+0002e35a  ADD ESP,0x4
+0002e35d  MOV dword ptr [0x00003a5d],0x0
+0002e367  PUSH 0xfa00
+0002e36c  CALL 0x0003706e
+0002e371  ADD ESP,0x4
+0002e374  MOV EBP,EAX
+0002e376  PUSH 0x1f400
+0002e37b  CALL 0x0003706e
+0002e380  ADD ESP,0x4
+0002e383  MOV EDI,EAX
+0002e385  PUSH 0xfa00
+0002e38a  PUSH 0x0
+0002e38c  PUSH EBP
+0002e38d  CALL 0x00037910
+0002e392  ADD ESP,0xc
+0002e395  MOVZX EAX,byte ptr [ESI + 0x6]
+0002e399  TEST EAX,EAX
+0002e39b  JNZ 0x0002e3a1
+0002e39d  MOV EAX,ESI
+0002e39f  JMP 0x0002e3a5
+0002e3a1  MOV EAX,EBX
+0002e3a3  MOV EBX,ESI
+0002e3a5  MOV EDX,dword ptr [0x00003c03]
+0002e3ab  MOVZX EDX,byte ptr [EDX + 0x2470]
+0002e3b2  MOV dword ptr [ESP + 0x18],EDX
+0002e3b6  MOVZX EDX,byte ptr [EAX + 0x20]
+0002e3ba  CMP EDX,0x13
+0002e3bd  JZ 0x0002e3cd
+0002e3bf  MOVZX EDX,byte ptr [EAX + 0x1f]
+0002e3c3  CMP EDX,0x4
+0002e3c6  JZ 0x0002e3cd
+0002e3c8  CMP EDX,0x5
+0002e3cb  JNZ 0x0002e3dd
+0002e3cd  CMP dword ptr [ESP + 0x18],0x0
+0002e3d2  JZ 0x0002e3dd
+0002e3d4  MOVZX EDX,byte ptr [EAX + 0x7]
+0002e3d8  CMP EDX,0x1c
+0002e3db  JNZ 0x0002e3fa
+0002e3dd  MOV EDX,ESP
+0002e3df  PUSH EDX
+0002e3e0  MOVZX EDX,byte ptr [EAX + 0x1]
+0002e3e4  PUSH EDX
+0002e3e5  MOVZX EAX,byte ptr [EAX]
+0002e3e8  PUSH EAX
+0002e3e9  CALL 0x00012e38
+0002e3ee  ADD ESP,0xc
+0002e3f1  MOVZX EAX,byte ptr [ESP + 0x6]
+0002e3f6  MOV dword ptr [ESP + 0x18],EAX
+0002e3fa  MOV EAX,ESP
+0002e3fc  PUSH EAX
+0002e3fd  MOVZX EAX,byte ptr [EBX + 0x1]
+0002e401  PUSH EAX
+0002e402  MOVZX EAX,byte ptr [EBX]
+0002e405  PUSH EAX
+0002e406  CALL 0x00012e38
+0002e40b  ADD ESP,0xc
+0002e40e  MOV EAX,[0x00003c03]
+0002e413  MOVZX EAX,byte ptr [EAX + 0x2470]
+0002e41a  MOV dword ptr [ESP + 0x8],EAX
+0002e41e  MOVZX EDX,byte ptr [EBX + 0x20]
+0002e422  CMP EDX,0x13
+0002e425  JZ 0x0002e435
+0002e427  MOVZX EDX,byte ptr [EBX + 0x1f]
+0002e42b  CMP EDX,0x4
+0002e42e  JZ 0x0002e435
+0002e430  CMP EDX,0x5
+0002e433  JNZ 0x0002e450
+0002e435  MOVZX EDX,byte ptr [EBX + 0x7]
+0002e439  CMP EDX,0x1c
+0002e43c  JZ 0x0002e450
+0002e43e  CMP dword ptr [ESP + 0x8],0x0
+0002e443  JNZ 0x0002e459
+0002e445  MOVZX EDX,byte ptr [ESP + 0x6]
+0002e44a  MOV dword ptr [ESP + 0x8],EDX
+0002e44e  JMP 0x0002e459
+0002e450  MOVZX EAX,byte ptr [ESP + 0x6]
+0002e455  MOV dword ptr [ESP + 0x8],EAX
+0002e459  CMP dword ptr [0x00004133],0x0
+0002e460  JZ 0x0002e485
+0002e462  MOV EAX,[0x00004133]
+0002e467  MOV dword ptr [ESP + 0x18],EAX
+0002e46b  CMP dword ptr [ESP + 0xc],0x1a
+0002e470  JZ 0x0002e480
+0002e472  CMP dword ptr [ESP + 0xc],0x36
+0002e477  JZ 0x0002e480
+0002e479  CMP dword ptr [ESP + 0x10],0x37
+0002e47e  JNZ 0x0002e485
+0002e480  MOV EAX,0x3
+0002e485  PUSH EAX
+0002e486  PUSH dword ptr [ESP + 0x30]
+0002e48a  PUSH 0x24a0
+0002e48f  CALL 0x000111ba
+0002e494  ADD ESP,0xc
+0002e497  MOV dword ptr [ESP + 0x2c],EAX
+0002e49b  MOV EDX,dword ptr [ESP + 0x10]
+0002e49f  MOV EAX,EDX
+0002e4a1  SHL EAX,0x2
+0002e4a4  SUB EAX,EDX
+0002e4a6  PUSH EAX
+0002e4a7  PUSH dword ptr [ESP + 0x28]
+0002e4ab  PUSH 0x2495
+0002e4b0  CALL 0x000111ba
+0002e4b5  ADD ESP,0xc
+0002e4b8  MOV dword ptr [ESP + 0x24],EAX
+0002e4bc  MOV EDX,dword ptr [ESP + 0xc]
+0002e4c0  MOV EBX,EDX
+0002e4c2  SHL EBX,0x2
+0002e4c5  SUB EBX,EDX
+0002e4c7  PUSH EBX
+0002e4c8  PUSH dword ptr [ESP + 0x2c]
+0002e4cc  PUSH 0x2495
+0002e4d1  CALL 0x000111ba
+0002e4d6  ADD ESP,0xc
+0002e4d9  MOV dword ptr [ESP + 0x28],EAX
+0002e4dd  INC EBX
+0002e4de  PUSH EBX
+0002e4df  PUSH dword ptr [ESP + 0x20]
+0002e4e3  PUSH 0x2495
+0002e4e8  CALL 0x000111ba
+0002e4ed  ADD ESP,0xc
+0002e4f0  MOV dword ptr [ESP + 0x1c],EAX
+0002e4f4  MOVZX EAX,byte ptr [EAX + 0x1]
+0002e4f8  MOV dword ptr [ESP + 0x14],EAX
+0002e4fc  CALL 0x0001f882
+0002e501  PUSH dword ptr [ESP + 0x18]
+0002e505  PUSH dword ptr [0x0000413b]
+0002e50b  PUSH 0x248e
+0002e510  CALL 0x000111ba
+0002e515  ADD ESP,0xc
+0002e518  MOV [0x0000413b],EAX
+0002e51d  CMP dword ptr [0x00004133],0x0
+0002e524  JNZ 0x0002e533
+0002e526  PUSH dword ptr [ESP + 0x44]
+0002e52a  PUSH EBP
+0002e52b  CALL 0x0002facd
+0002e530  ADD ESP,0x8
+0002e533  PUSH dword ptr [ESP + 0x48]
+0002e537  PUSH dword ptr [ESP + 0x48]
+0002e53b  CALL 0x0001f0dc
+0002e540  ADD ESP,0x8
+0002e543  CMP EAX,0x1
+0002e546  JZ 0x0002e551
+0002e548  CMP dword ptr [0x00004133],0x0
+0002e54f  JZ 0x0002e573
+0002e551  MOV EDX,dword ptr [ESP + 0x10]
+0002e555  MOV EAX,EDX
+0002e557  SHL EAX,0x2
+0002e55a  SUB EAX,EDX
+0002e55c  INC EAX
+0002e55d  PUSH EAX
+0002e55e  PUSH dword ptr [ESP + 0x24]
+0002e562  PUSH 0x2495
+0002e567  CALL 0x000111ba
+0002e56c  ADD ESP,0xc
+0002e56f  MOV dword ptr [ESP + 0x20],EAX
+0002e573  CMP dword ptr [ESP + 0x14],0x0
+0002e578  JNZ 0x0002e5b3
+0002e57a  PUSH -0x1
+0002e57c  PUSH 0x140
+0002e581  PUSH EBP
+0002e582  PUSH 0x32
+0002e584  PUSH 0x0
+0002e586  PUSH dword ptr [0x0000413b]
+0002e58c  CALL 0x0004e98d
+0002e591  ADD ESP,0x18
+0002e594  CMP dword ptr [0x00004133],0x0
+0002e59b  JNZ 0x0002e679
+0002e5a1  PUSH dword ptr [ESP + 0x48]
+0002e5a5  PUSH EBP
+0002e5a6  CALL 0x0002facd
+0002e5ab  ADD ESP,0x8
+0002e5ae  JMP 0x0002e679
+0002e5b3  MOV dword ptr [0x00004137],0x0
+0002e5bd  MOV dword ptr [0x0000413f],0x0
+0002e5c7  MOV dword ptr [0x00004143],0x0
+0002e5d1  MOV dword ptr [0x00004147],0x0
+0002e5db  PUSH dword ptr [ESP + 0x8]
+0002e5df  PUSH 0x0
+0002e5e1  PUSH 0x248e
+0002e5e6  CALL 0x000111ba
+0002e5eb  ADD ESP,0xc
+0002e5ee  MOV [0x00004137],EAX
+0002e5f3  PUSH 0x0
+0002e5f5  PUSH dword ptr [0x0000413f]
+0002e5fb  PUSH 0x248e
+0002e600  CALL 0x000111ba
+0002e605  ADD ESP,0xc
+0002e608  MOV [0x0000413f],EAX
+0002e60d  PUSH 0x1
+0002e60f  PUSH dword ptr [0x00004143]
+0002e615  PUSH 0x248e
+0002e61a  CALL 0x000111ba
+0002e61f  ADD ESP,0xc
+0002e622  MOV [0x00004143],EAX
+0002e627  PUSH 0x2
+0002e629  PUSH dword ptr [0x00004147]
+0002e62f  PUSH 0x248e
+0002e634  CALL 0x000111ba
+0002e639  ADD ESP,0xc
+0002e63c  MOV [0x00004147],EAX
+0002e641  MOVZX EAX,byte ptr [ESI + 0x6]
+0002e645  TEST EAX,EAX
+0002e647  JNZ 0x0002e65f
+0002e649  MOV EAX,[0x0000413b]
+0002e64e  MOV EDX,dword ptr [0x00004137]
+0002e654  MOV dword ptr [0x0000413b],EDX
+0002e65a  MOV [0x00004137],EAX
+0002e65f  PUSH -0x1
+0002e661  PUSH 0x140
+0002e666  PUSH EBP
+0002e667  PUSH 0x32
+0002e669  PUSH 0x0
+0002e66b  PUSH dword ptr [0x00004137]
+0002e671  CALL 0x0004e98d
+0002e676  ADD ESP,0x18
+0002e679  CMP dword ptr [0x00004133],0x0
+0002e680  JNZ 0x0002e6a4
+0002e682  PUSH dword ptr [ESP + 0x1c]
+0002e686  CALL 0x000314de
+0002e68b  ADD ESP,0x4
+0002e68e  MOV [0x0000414b],EAX
+0002e693  PUSH dword ptr [ESP + 0x20]
+0002e697  CALL 0x000314de
+0002e69c  ADD ESP,0x4
+0002e69f  MOV [0x0000414f],EAX
+0002e6a4  PUSH dword ptr [ESP + 0x2c]
+0002e6a8  PUSH EBP
+0002e6a9  PUSH EDI
+0002e6aa  PUSH dword ptr [ESP + 0x30]
+0002e6ae  PUSH dword ptr [ESP + 0x38]
+0002e6b2  PUSH dword ptr [ESP + 0x28]
+0002e6b6  PUSH dword ptr [ESP + 0x5c]
+0002e6ba  CALL 0x0002e9a8
+0002e6bf  ADD ESP,0x1c
+0002e6c2  PUSH dword ptr [0x0000414b]
+0002e6c8  PUSH dword ptr [ESP + 0x30]
+0002e6cc  PUSH EBP
+0002e6cd  PUSH EDI
+0002e6ce  PUSH dword ptr [ESP + 0x34]
+0002e6d2  PUSH dword ptr [ESP + 0x30]
+0002e6d6  PUSH dword ptr [ESP + 0x60]
+0002e6da  PUSH dword ptr [ESP + 0x60]
+0002e6de  CALL 0x0002ebe1
+0002e6e3  ADD ESP,0x20
+0002e6e6  TEST EAX,EAX
+0002e6e8  JZ 0x0002e72c
+0002e6ea  PUSH dword ptr [ESP + 0x48]
+0002e6ee  PUSH dword ptr [ESP + 0x48]
+0002e6f2  CALL 0x0001f0dc
+0002e6f7  ADD ESP,0x8
+0002e6fa  CMP EAX,0x1
+0002e6fd  JNZ 0x0002e72c
+0002e6ff  CMP dword ptr [0x00004133],0x0
+0002e706  JNZ 0x0002e72c
+0002e708  PUSH dword ptr [0x0000414f]
+0002e70e  PUSH dword ptr [ESP + 0x30]
+0002e712  PUSH EBP
+0002e713  PUSH EDI
+0002e714  PUSH dword ptr [ESP + 0x38]
+0002e718  PUSH dword ptr [ESP + 0x34]
+0002e71c  PUSH dword ptr [ESP + 0x5c]
+0002e720  PUSH dword ptr [ESP + 0x64]
+0002e724  CALL 0x0002ebe1
+0002e729  ADD ESP,0x20
+0002e72c  CMP dword ptr [0x00004133],0x0
+0002e733  JZ 0x0002e763
+0002e735  MOV dword ptr [0x00004133],0x1
+0002e73f  PUSH dword ptr [0x0000414f]
+0002e745  PUSH dword ptr [ESP + 0x30]
+0002e749  PUSH EBP
+0002e74a  PUSH EDI
+0002e74b  PUSH dword ptr [ESP + 0x38]
+0002e74f  PUSH dword ptr [ESP + 0x34]
+0002e753  PUSH dword ptr [ESP + 0x5c]
+0002e757  PUSH dword ptr [ESP + 0x64]
+0002e75b  CALL 0x0002ebe1
+0002e760  ADD ESP,0x20
+0002e763  CMP dword ptr [ESP + 0x14],0x0
+0002e768  JNZ 0x0002e805
+0002e76e  CMP dword ptr [0x00004133],0x0
+0002e775  JNZ 0x0002e805
+0002e77b  PUSH 0xc8
+0002e780  PUSH 0x140
+0002e785  PUSH 0x140
+0002e78a  PUSH EBP
+0002e78b  PUSH 0x280
+0002e790  PUSH EDI
+0002e791  CALL 0x00011eb0
+0002e796  ADD ESP,0x18
+0002e799  PUSH -0x1
+0002e79b  PUSH 0x280
+0002e7a0  PUSH EDI
+0002e7a1  PUSH 0x9d
+0002e7a6  PUSH 0xa4
+0002e7ab  PUSH dword ptr [ESP + 0x40]
+0002e7af  CALL 0x0004e98d
+0002e7b4  ADD ESP,0x18
+0002e7b7  PUSH -0x1
+0002e7b9  PUSH 0x280
+0002e7be  PUSH EDI
+0002e7bf  PUSH 0x0
+0002e7c1  PUSH dword ptr [ESP + 0x34]
+0002e7c5  CALL 0x0002eb9f
+0002e7ca  ADD ESP,0x14
+0002e7cd  PUSH -0x1
+0002e7cf  PUSH 0x280
+0002e7d4  PUSH EDI
+0002e7d5  PUSH 0x0
+0002e7d7  PUSH dword ptr [ESP + 0x38]
+0002e7db  CALL 0x0002eb9f
+0002e7e0  ADD ESP,0x14
+0002e7e3  PUSH 0xc8
+0002e7e8  PUSH 0x140
+0002e7ed  PUSH 0x280
+0002e7f2  PUSH EDI
+0002e7f3  PUSH 0x140
+0002e7f8  PUSH 0xa0000
+0002e7fd  CALL 0x00011eb0
+0002e802  ADD ESP,0x18
+0002e805  PUSH EBP
+0002e806  CALL 0x0003776e
+0002e80b  ADD ESP,0x4
+0002e80e  PUSH EDI
+0002e80f  CALL 0x0003776e
+0002e814  ADD ESP,0x4
+0002e817  PUSH dword ptr [ESP + 0x24]
+0002e81b  CALL 0x0003776e
+0002e820  ADD ESP,0x4
+0002e823  PUSH dword ptr [ESP + 0x28]
+0002e827  CALL 0x0003776e
+0002e82c  ADD ESP,0x4
+0002e82f  PUSH dword ptr [ESP + 0x1c]
+0002e833  CALL 0x0003776e
+0002e838  ADD ESP,0x4
+0002e83b  PUSH dword ptr [0x0000413b]
+0002e841  CALL 0x0003776e
+0002e846  ADD ESP,0x4
+0002e849  PUSH dword ptr [ESP + 0x2c]
+0002e84d  CALL 0x0003776e
+0002e852  ADD ESP,0x4
+0002e855  CMP dword ptr [ESP + 0x14],0x0
+0002e85a  JNZ 0x0002e862
+0002e85c  PUSH dword ptr [ESP + 0x20]
+0002e860  JMP 0x0002e892
+0002e862  PUSH dword ptr [0x00004137]
+0002e868  CALL 0x0003776e
+0002e86d  ADD ESP,0x4
+0002e870  PUSH dword ptr [0x0000413f]
+0002e876  CALL 0x0003776e
+0002e87b  ADD ESP,0x4
+0002e87e  PUSH dword ptr [0x00004143]
+0002e884  CALL 0x0003776e
+0002e889  ADD ESP,0x4
+0002e88c  PUSH dword ptr [0x00004147]
+0002e892  CALL 0x0003776e
+0002e897  ADD ESP,0x4
+0002e89a  CMP dword ptr [0x00004133],0x0
+0002e8a1  JNZ 0x0002e953
+0002e8a7  PUSH 0x25680
+0002e8ac  CALL 0x0003706e
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0002e2b0(int param_1,int param_2)
+
+{
+  undefined1 *puVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined1 *puVar5;
+  uint uVar6;
+  int iVar7;
+  undefined1 *puVar8;
+  undefined1 auStack_40 [6];
+  byte local_3a;
+  uint local_38;
+  uint local_34;
+  uint local_30;
+  uint local_2c;
+  uint local_28;
+  int local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  
+  FUN_0003702f();
+  local_24 = 0;
+  local_20 = 0;
+  local_18 = 0;
+  local_1c = 0;
+  local_14 = 0;
+  _DAT_0000413b = 0;
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  puVar8 = (undefined1 *)(_DAT_00003a45 + param_2 * 0x50);
+  local_30 = (uint)(byte)puVar8[7];
+  local_34 = (uint)(byte)puVar1[7];
+  if (_DAT_00004133 == 0) {
+    FUN_0003776e(_DAT_00003a61);
+    FUN_0003776e(_DAT_00003a49);
+    FUN_0003776e(_DAT_00003a5d);
+    _DAT_00003a5d = 0;
+  }
+  uVar3 = FUN_0003706e(64000);
+  uVar4 = FUN_0003706e(0x1f400);
+  FUN_00037910(uVar3,0,64000);
+  if (puVar1[6] == '\0') {
+    puVar5 = puVar1;
+  }
+  else {
+    puVar5 = puVar8;
+    puVar8 = puVar1;
+  }
+  local_28 = (uint)*(byte *)(_DAT_00003c03 + 0x2470);
+  if ((((puVar5[0x20] != '\x13') && (puVar5[0x1f] != '\x04')) && (puVar5[0x1f] != '\x05')) ||
+     ((local_28 == 0 || (puVar5[7] == '\x1c')))) {
+    FUN_00012e38(*puVar5,puVar5[1],auStack_40);
+    local_28 = (uint)local_3a;
+  }
+  FUN_00012e38(*puVar8,puVar8[1],auStack_40);
+  uVar6 = (uint)*(byte *)(_DAT_00003c03 + 0x2470);
+  if ((((puVar8[0x20] == '\x13') || (puVar8[0x1f] == '\x04')) || (puVar8[0x1f] == '\x05')) &&
+     (puVar8[7] != '\x1c')) {
+    local_38 = uVar6;
+    if (uVar6 == 0) {
+      local_38 = (uint)local_3a;
+    }
+  }
+  else {
+    uVar6 = (uint)local_3a;
+    local_38 = uVar6;
+  }
+  if (_DAT_00004133 != 0) {
+    local_28 = _DAT_00004133;
+    if (((local_34 == 0x1a) || (local_34 == 0x36)) || (uVar6 = _DAT_00004133, local_30 == 0x37)) {
+      uVar6 = 3;
+    }
+  }
+  local_14 = FUN_000111ba(0x24a0,local_14,uVar6);
+  local_1c = FUN_000111ba(0x2495,local_1c,local_30 * 3);
+  iVar7 = local_34 * 3;
+  local_18 = FUN_000111ba(0x2495,local_18,iVar7);
+  local_24 = FUN_000111ba(0x2495,local_24,iVar7 + 1);
+  local_2c = (uint)*(byte *)(local_24 + 1);
+  FUN_0001f882();
+  _DAT_0000413b = FUN_000111ba(0x248e,_DAT_0000413b,local_28);
+  if (_DAT_00004133 == 0) {
+    FUN_0002facd(uVar3,param_1);
+  }
+  iVar7 = FUN_0001f0dc(param_1,param_2);
+  if ((iVar7 == 1) || (_DAT_00004133 != 0)) {
+    local_20 = FUN_000111ba(0x2495,local_20,local_30 * 3 + 1);
+  }
+  if (local_2c == 0) {
+    FUN_0004e98d(_DAT_0000413b,0,0x32,uVar3,0x140,0xffffffff);
+    if (_DAT_00004133 == 0) {
+      FUN_0002facd(uVar3,param_2);
+    }
+  }
+  else {
+    _DAT_00004137 = 0;
+    _DAT_0000413f = 0;
+    _DAT_00004143 = 0;
+    _DAT_00004147 = 0;
+    _DAT_00004137 = FUN_000111ba(0x248e,0,local_38);
+    _DAT_0000413f = FUN_000111ba(0x248e,_DAT_0000413f,0);
+    _DAT_00004143 = FUN_000111ba(0x248e,_DAT_00004143,1);
+    _DAT_00004147 = FUN_000111ba(0x248e,_DAT_00004147,2);
+    uVar2 = _DAT_0000413b;
+    if (puVar1[6] == '\0') {
+      _DAT_0000413b = _DAT_00004137;
+      _DAT_00004137 = uVar2;
+    }
+    FUN_0004e98d(_DAT_00004137,0,0x32,uVar3,0x140,0xffffffff);
+  }
+  if (_DAT_00004133 == 0) {
+    _DAT_0000414b = FUN_000314de(local_24);
+    _DAT_0000414f = FUN_000314de(local_20);
+  }
+  FUN_0002e9a8(param_1,local_2c,local_18,local_1c,uVar4,uVar3,local_14);
+  iVar7 = FUN_0002ebe1(param_1,param_2,local_24,local_1c,uVar4,uVar3,local_14,_DAT_0000414b);
+  if (iVar7 != 0) {
+    iVar7 = FUN_0001f0dc(param_1,param_2);
+    if ((iVar7 == 1) && (_DAT_00004133 == 0)) {
+      FUN_0002ebe1(param_2,param_1,local_20,local_18,uVar4,uVar3,local_14,_DAT_0000414f);
+    }
+  }
+  if (_DAT_00004133 != 0) {
+    _DAT_00004133 = 1;
+    FUN_0002ebe1(param_2,param_1,local_20,local_18,uVar4,uVar3,local_14,_DAT_0000414f);
+  }
+  if ((local_2c == 0) && (_DAT_00004133 == 0)) {
+    FUN_00011eb0(uVar4,0x280,uVar3,0x140,0x140,200);
+    FUN_0004e98d(local_14,0xa4,0x9d,uVar4,0x280,0xffffffff);
+    FUN_0002eb9f(local_1c,0,uVar4,0x280,0xffffffff);
+    FUN_0002eb9f(local_18,0,uVar4,0x280,0xffffffff);
+    FUN_00011eb0(0xa0000,0x140,uVar4,0x280,0x140,200);
+  }
+  FUN_0003776e(uVar3);
+  FUN_0003776e(uVar4);
+  FUN_0003776e(local_1c);
+  FUN_0003776e(local_18);
+  FUN_0003776e(local_24);
+  FUN_0003776e(_DAT_0000413b);
+  FUN_0003776e(local_14);
+  if (local_2c == 0) {
+    uVar3 = local_20;
+  }
+  else {
+    FUN_0003776e(_DAT_00004137);
+    FUN_0003776e(_DAT_0000413f);
+    FUN_0003776e(_DAT_00004143);
+    uVar3 = _DAT_00004147;
+  }
+  FUN_0003776e(uVar3);
+  if (_DAT_00004133 == 0) {
+    _DAT_00003a49 = FUN_0003706e(&LAB_00025680);
+    _DAT_00003a5d = FUN_000111ba(0x1a65,_DAT_00003a5d,(uint)*_DAT_00003a55 * 2);
+    FUN_0002e95b();
+    FUN_00017aa9(6);
+    FUN_0001f882();
+    FUN_00037910(0xa0000,0,64000);
+    FUN_00011cac(1);
+    FUN_00025a96(_DAT_0000414b,0xffffffff,1);
+    if (_DAT_0000414b != 0) {
+      FUN_0003776e(_DAT_0000414b);
+    }
+    if (_DAT_0000414f != 0) {
+      FUN_0003776e(_DAT_0000414f);
+    }
+    FUN_0001f525();
+  }
+  return;
+}
+
+
+
+########## target 0x2f7b6 ##########
+function=FUN_0002f7b6 body=[[0002f7b6, 0002facc]]
+--- listing (first 400 instr) ---
+0002f7b6  PUSH 0x5c
+0002f7bb  CALL 0x0003702f
+0002f7c0  PUSH EBX
+0002f7c1  PUSH ESI
+0002f7c2  PUSH EDI
+0002f7c3  PUSH EBP
+0002f7c4  SUB ESP,0x3c
+0002f7c7  MOV ESI,dword ptr [ESP + 0x58]
+0002f7cb  MOV dword ptr [ESP + 0x30],0x0
+0002f7d3  MOV dword ptr [ESI],0x1
+0002f7d9  MOV dword ptr [ESI + 0x4],0x0
+0002f7e0  MOV dword ptr [ESI + 0x8],0x0
+0002f7e7  MOV dword ptr [ESI + 0xc],0x0
+0002f7ee  MOV dword ptr [ESI + 0x10],0x0
+0002f7f5  MOV dword ptr [ESI + 0x14],0x0
+0002f7fc  MOV EDX,dword ptr [ESP + 0x50]
+0002f800  MOV EAX,EDX
+0002f802  SHL EAX,0x2
+0002f805  ADD EAX,EDX
+0002f807  SHL EAX,0x4
+0002f80a  MOV EDI,dword ptr [0x00003a45]
+0002f810  LEA EBP,[EDI + EAX*0x1]
+0002f813  MOV EDX,dword ptr [ESP + 0x54]
+0002f817  MOV EAX,EDX
+0002f819  SHL EAX,0x2
+0002f81c  ADD EAX,EDX
+0002f81e  SHL EAX,0x4
+0002f821  ADD EDI,EAX
+0002f823  MOVZX EAX,word ptr [EBP + 0x48]
+0002f827  MOV dword ptr [ESP + 0x24],EAX
+0002f82b  MOVZX EAX,word ptr [EDI + 0x4a]
+0002f82f  MOV dword ptr [ESP + 0x2c],EAX
+0002f833  MOVZX EAX,word ptr [EDI + 0x40]
+0002f837  MOV dword ptr [ESP + 0x28],EAX
+0002f83b  MOVZX EAX,word ptr [EDI + 0x42]
+0002f83f  MOV dword ptr [ESP + 0x8],EAX
+0002f843  MOVZX EAX,word ptr [EBP + 0x4c]
+0002f847  MOV dword ptr [ESP + 0x14],EAX
+0002f84b  MOVZX EAX,word ptr [EDI + 0x4e]
+0002f84f  MOV dword ptr [ESP + 0xc],EAX
+0002f853  MOVZX EAX,byte ptr [EBP + 0x20]
+0002f857  DEC EAX
+0002f858  MOV dword ptr [ESP + 0x10],EAX
+0002f85c  MOV AL,byte ptr [EBP + 0x21]
+0002f85f  MOV byte ptr [ESP + 0x38],AL
+0002f863  MOV AL,byte ptr [EDI + 0x21]
+0002f866  MOV byte ptr [ESP + 0x34],AL
+0002f86a  PUSH 0x0
+0002f86c  PUSH dword ptr [ESP + 0x54]
+0002f870  CALL 0x0001b83d
+0002f875  ADD ESP,0x8
+0002f878  PUSH EAX
+0002f879  PUSH dword ptr [ESP + 0x54]
+0002f87d  CALL 0x0001b722
+0002f882  ADD ESP,0x8
+0002f885  PUSH EAX
+0002f886  CALL 0x0004e8bc
+0002f88b  ADD ESP,0x4
+0002f88e  MOVZX EBX,byte ptr [EAX + 0x9]
+0002f892  MOVZX EAX,byte ptr [EAX + 0xa]
+0002f896  MOV dword ptr [ESP + 0x1c],EAX
+0002f89a  PUSH dword ptr [ESP + 0x50]
+0002f89e  CALL 0x0001f183
+0002f8a3  ADD ESP,0x4
+0002f8a6  TEST EAX,EAX
+0002f8a8  JNZ 0x0002f8e0
+0002f8aa  MOV EAX,ESP
+0002f8ac  PUSH EAX
+0002f8ad  MOVZX EAX,byte ptr [EBP + 0x1]
+0002f8b1  PUSH EAX
+0002f8b2  MOVZX EAX,byte ptr [EBP]
+0002f8b6  PUSH EAX
+0002f8b7  CALL 0x00012e38
+0002f8bc  ADD ESP,0xc
+0002f8bf  MOVZX EAX,byte ptr [ESP + 0x5]
+0002f8c4  MOV EDX,dword ptr [EAX*0x4 + 0x1a12]
+0002f8cb  IMUL EDX,dword ptr [ESP + 0x24]
+0002f8d0  MOV ECX,0x64
+0002f8d5  MOV EAX,EDX
+0002f8d7  SAR EDX,0x1f
+0002f8da  IDIV ECX
+0002f8dc  ADD dword ptr [ESP + 0x24],EAX
+0002f8e0  PUSH dword ptr [ESP + 0x54]
+0002f8e4  CALL 0x0001f183
+0002f8e9  ADD ESP,0x4
+0002f8ec  TEST EAX,EAX
+0002f8ee  JNZ 0x0002f925
+0002f8f0  MOV EAX,ESP
+0002f8f2  PUSH EAX
+0002f8f3  MOVZX EAX,byte ptr [EDI + 0x1]
+0002f8f7  PUSH EAX
+0002f8f8  MOVZX EAX,byte ptr [EDI]
+0002f8fb  PUSH EAX
+0002f8fc  CALL 0x00012e38
+0002f901  ADD ESP,0xc
+0002f904  MOVZX EAX,byte ptr [ESP + 0x5]
+0002f909  MOV EDX,dword ptr [EAX*0x4 + 0x1a2a]
+0002f910  IMUL EDX,dword ptr [ESP + 0x2c]
+0002f915  MOV ECX,0x64
+0002f91a  MOV EAX,EDX
+0002f91c  SAR EDX,0x1f
+0002f91f  IDIV ECX
+0002f921  ADD dword ptr [ESP + 0x2c],EAX
+0002f925  MOV EAX,dword ptr [ESP + 0x10]
+0002f929  MOVZX EAX,byte ptr [EAX + 0x24a8]
+0002f930  MOV dword ptr [ESP + 0x20],EAX
+0002f934  CMP EBX,0x4
+0002f937  JNZ 0x0002f943
+0002f939  MOV EAX,dword ptr [ESP + 0x1c]
+0002f93d  ADD dword ptr [ESP + 0x20],EAX
+0002f941  JMP 0x0002f98b
+0002f943  CMP EBX,0x2
+0002f946  JNZ 0x0002f97f
+0002f948  CALL 0x0004ebe3
+0002f94d  MOV EDX,EAX
+0002f94f  MOV EBX,0x64
+0002f954  SAR EDX,0x1f
+0002f957  IDIV EBX
+0002f959  CMP EDX,dword ptr [ESP + 0x1c]
+0002f95d  JGE 0x0002f98b
+0002f95f  CALL 0x0004ebe3
+0002f964  MOV EDX,EAX
+0002f966  MOV EBX,0x4
+0002f96b  SAR EDX,0x1f
+0002f96e  IDIV EBX
+0002f970  ADD EDX,0x2
+0002f973  MOV byte ptr [EDI + 0x25],DL
+0002f976  MOV dword ptr [ESI + 0x8],0x1
+0002f97d  JMP 0x0002f98b
+0002f97f  CMP EBX,0x3
+0002f982  JNZ 0x0002f98b
+0002f984  MOV dword ptr [ESI + 0x10],0x1
+0002f98b  CALL 0x0004ebe3
+0002f990  MOV EDX,EAX
+0002f992  MOV EBX,0x64
+0002f997  SAR EDX,0x1f
+0002f99a  IDIV EBX
+0002f99c  MOV EAX,dword ptr [ESP + 0x14]
+0002f9a0  SUB EAX,dword ptr [ESP + 0xc]
+0002f9a4  CMP EDX,EAX
+0002f9a6  JGE 0x0002fa4d
+0002f9ac  MOV dword ptr [ESI],0x0
+0002f9b2  CALL 0x0004ebe3
+0002f9b7  MOV EDX,EAX
+0002f9b9  MOV EBX,0x64
+0002f9be  SAR EDX,0x1f
+0002f9c1  IDIV EBX
+0002f9c3  CMP EDX,dword ptr [ESP + 0x20]
+0002f9c7  JGE 0x0002f9e1
+0002f9c9  MOV EAX,dword ptr [ESP + 0x2c]
+0002f9cd  MOV EDX,EAX
+0002f9cf  SAR EDX,0x1f
+0002f9d2  SUB EAX,EDX
+0002f9d4  SAR EAX,0x1
+0002f9d6  MOV dword ptr [ESP + 0x2c],EAX
+0002f9da  MOV dword ptr [ESI + 0x4],0x1
+0002f9e1  MOV EDX,dword ptr [ESP + 0x24]
+0002f9e5  SUB EDX,dword ptr [ESP + 0x2c]
+0002f9e9  MOV EAX,EDX
+0002f9eb  SHL EAX,0x3
+0002f9ee  ADD EDX,EAX
+0002f9f0  MOV EBX,0xa
+0002f9f5  MOV EAX,EDX
+0002f9f7  SAR EDX,0x1f
+0002f9fa  IDIV EBX
+0002f9fc  MOV dword ptr [ESP + 0x30],EAX
+0002fa00  TEST EAX,EAX
+0002fa02  JGE 0x0002fa0c
+0002fa04  MOV dword ptr [ESP + 0x30],0x0
+0002fa0c  MOV EBX,0x9
+0002fa11  MOV EAX,dword ptr [ESP + 0x30]
+0002fa15  MOV EDX,EAX
+0002fa17  SAR EDX,0x1f
+0002fa1a  IDIV EBX
+0002fa1c  MOV dword ptr [ESP + 0x18],EAX
+0002fa20  TEST EAX,EAX
+0002fa22  JZ 0x0002fa36
+0002fa24  CALL 0x0004ebe3
+0002fa29  MOV EDX,EAX
+0002fa2b  SAR EDX,0x1f
+0002fa2e  IDIV dword ptr [ESP + 0x18]
+0002fa32  ADD dword ptr [ESP + 0x30],EDX
+0002fa36  MOV EAX,dword ptr [ESP + 0x30]
+0002fa3a  SUB dword ptr [ESP + 0x28],EAX
+0002fa3e  CMP dword ptr [ESP + 0x28],0x0
+0002fa43  JGE 0x0002fa4d
+0002fa45  MOV dword ptr [ESP + 0x28],0x0
+0002fa4d  MOVZX EAX,byte ptr [EBP + 0x6]
+0002fa51  CMP EAX,0x2
+0002fa54  JNZ 0x0002fabe
+0002fa56  MOVZX EAX,byte ptr [EDI + 0x7]
+0002fa5a  CMP EAX,0x44
+0002fa5d  JL 0x0002fabe
+0002fa5f  SUB EAX,0x44
+0002fa62  PUSH EAX
+0002fa63  CALL 0x0004e84f
+0002fa68  ADD ESP,0x4
+0002fa6b  MOVZX EDX,byte ptr [EBP + 0x20]
+0002fa6f  CMP EDX,0x8
+0002fa72  JLE 0x0002fa79
+0002fa74  CMP EDX,0x19
+0002fa77  JL 0x0002fa82
+0002fa79  MOVZX EDX,byte ptr [EBP + 0x8]
+0002fa7d  CMP EDX,0x1c
+0002fa80  JNZ 0x0002fa87
+0002fa82  ADD byte ptr [ESP + 0x38],0x1e
+0002fa87  MOVZX EAX,byte ptr [EAX + 0x9]
+0002fa8b  MOVZX EDX,byte ptr [ESP + 0x34]
+0002fa90  IMUL EDX,EAX
+0002fa93  MOVZX EBX,byte ptr [ESP + 0x38]
+0002fa98  MOV EAX,EDX
+0002fa9a  SAR EDX,0x1f
+0002fa9d  IDIV EBX
+0002fa9f  MOV [0x00003ec8],EAX
+0002faa4  CMP dword ptr [ESP + 0x28],0x0
+0002faa9  JZ 0x0002fabe
+0002faab  IMUL EAX,dword ptr [ESP + 0x30]
+0002fab0  MOV EDX,EAX
+0002fab2  SAR EDX,0x1f
+0002fab5  IDIV dword ptr [ESP + 0x8]
+0002fab9  MOV [0x00003ec8],EAX
+0002fabe  MOV EAX,dword ptr [ESP + 0x30]
+0002fac2  MOV dword ptr [ESI + 0x14],EAX
+0002fac5  ADD ESP,0x3c
+0002fac8  POP EBP
+0002fac9  POP EDI
+0002faca  POP ESI
+0002facb  POP EBX
+0002facc  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0002f7b6(int param_1,int param_2,undefined4 *param_3)
+
+{
+  undefined1 *puVar1;
+  char cVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined1 *puVar5;
+  undefined1 auStack_4c [5];
+  byte local_47;
+  uint local_44;
+  uint local_40;
+  int local_3c;
+  uint local_38;
+  int local_34;
+  uint local_30;
+  uint local_2c;
+  uint local_28;
+  uint local_24;
+  uint local_20;
+  int local_1c;
+  byte local_18;
+  byte local_14;
+  
+  FUN_0003702f();
+  local_1c = 0;
+  *param_3 = 1;
+  param_3[1] = 0;
+  param_3[2] = 0;
+  param_3[3] = 0;
+  param_3[4] = 0;
+  param_3[5] = 0;
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  puVar5 = (undefined1 *)(_DAT_00003a45 + param_2 * 0x50);
+  local_28 = (uint)*(ushort *)(puVar1 + 0x48);
+  local_20 = (uint)*(ushort *)(puVar5 + 0x4a);
+  local_24 = (uint)*(ushort *)(puVar5 + 0x40);
+  local_44 = (uint)*(ushort *)(puVar5 + 0x42);
+  local_38 = (uint)*(ushort *)(puVar1 + 0x4c);
+  local_40 = (uint)*(ushort *)(puVar5 + 0x4e);
+  local_3c = (byte)puVar1[0x20] - 1;
+  local_14 = puVar1[0x21];
+  local_18 = puVar5[0x21];
+  uVar3 = FUN_0001b83d(param_1,0);
+  uVar3 = FUN_0001b722(param_1,uVar3);
+  iVar4 = FUN_0004e8bc(uVar3);
+  cVar2 = *(char *)(iVar4 + 9);
+  local_30 = (uint)*(byte *)(iVar4 + 10);
+  iVar4 = FUN_0001f183(param_1);
+  if (iVar4 == 0) {
+    FUN_00012e38(*puVar1,puVar1[1],auStack_4c);
+    local_28 = local_28 + (int)(*(int *)((uint)local_47 * 4 + 0x1a12) * local_28) / 100;
+  }
+  iVar4 = FUN_0001f183(param_2);
+  if (iVar4 == 0) {
+    FUN_00012e38(*puVar5,puVar5[1],auStack_4c);
+    local_20 = local_20 + (int)(*(int *)((uint)local_47 * 4 + 0x1a2a) * local_20) / 100;
+  }
+  local_2c = (uint)*(byte *)(local_3c + 0x24a8);
+  if (cVar2 == '\x04') {
+    local_2c = local_2c + local_30;
+  }
+  else if (cVar2 == '\x02') {
+    iVar4 = FUN_0004ebe3();
+    if (iVar4 % 100 < (int)local_30) {
+      iVar4 = FUN_0004ebe3();
+      puVar5[0x25] = (char)(iVar4 % 4) + '\x02';
+      param_3[2] = 1;
+    }
+  }
+  else if (cVar2 == '\x03') {
+    param_3[4] = 1;
+  }
+  iVar4 = FUN_0004ebe3();
+  if (iVar4 % 100 < (int)(local_38 - local_40)) {
+    *param_3 = 0;
+    iVar4 = FUN_0004ebe3();
+    if (iVar4 % 100 < (int)local_2c) {
+      local_20 = (int)local_20 / 2;
+      param_3[1] = 1;
+    }
+    local_1c = (int)((local_28 - local_20) * 9) / 10;
+    if (local_1c < 0) {
+      local_1c = 0;
+    }
+    local_34 = local_1c / 9;
+    if (local_34 != 0) {
+      iVar4 = FUN_0004ebe3();
+      local_1c = local_1c + iVar4 % local_34;
+    }
+    local_24 = local_24 - local_1c;
+    if ((int)local_24 < 0) {
+      local_24 = 0;
+    }
+  }
+  if ((puVar1[6] == '\x02') && (0x43 < (byte)puVar5[7])) {
+    iVar4 = FUN_0004e84f((byte)puVar5[7] - 0x44);
+    if (((8 < (byte)puVar1[0x20]) && ((byte)puVar1[0x20] < 0x19)) || (puVar1[8] == '\x1c')) {
+      local_14 = local_14 + 0x1e;
+    }
+    _DAT_00003ec8 = ((uint)local_18 * (uint)*(byte *)(iVar4 + 9)) / (uint)local_14;
+    if (local_24 != 0) {
+      _DAT_00003ec8 = (int)(_DAT_00003ec8 * local_1c) / (int)local_44;
+    }
+  }
+  param_3[5] = local_1c;
+  return;
+}
+
+
+
+########## target 0x4ebe3 ##########
+function=FUN_0004ebe3 body=[[0004ebe3, 0004ebfe]]
+--- listing (first 400 instr) ---
+0004ebe3  XOR EAX,EAX
+0004ebe5  MOV AX,[0x000027b8]
+0004ebeb  ADD AX,0x9014
+0004ebef  ROL AX,0x1
+0004ebf2  ROL AX,0x1
+0004ebf5  ROL AX,0x1
+0004ebf8  MOV [0x000027b8],AX
+0004ebfe  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0004ebe3(void)
+
+{
+  ushort uVar1;
+  
+  uVar1 = (_DAT_000027b8 + -0x6fec) * 2 | (ushort)((short)(_DAT_000027b8 + -0x6fec) < 0);
+  uVar1 = uVar1 << 1 | (ushort)((short)uVar1 < 0);
+  _DAT_000027b8 = uVar1 << 1 | (ushort)((short)uVar1 < 0);
+  return;
+}
+
+
+

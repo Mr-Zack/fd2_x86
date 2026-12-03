@@ -1,0 +1,2820 @@
+=== F7 WALK-VERIFY 2026-12-03 (f7x) ===
+X1: V1a clean recheck. Driver f7x_drive98.py (:98, copy /tmp/fd2-f7x-copy, conf dosbox-fd2-f7x.conf, own-pid kill only). Orig SHA pre-run:
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  /home/hatch/workspace/fd2/FD2.EXE
+Cwd: ~/workspace/fd2_x86; cmd: python3 tools/f7u/f7x_round_x1.py
+[01:27:20] === ROUND X1 START: V1a clean recheck (L, p1 Left) ===
+[01:27:20] X1 plan: CONTINUE -> Left,Down,Down (cursor to L (9,17) S) -> Return status -> Up -> Return -> Left x3 with repeat shots -> Return -> Esc x3
+[01:27:21] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7x-copy)
+[01:27:21] LAUNCH dosbox pid=18294 round=x1 display :98
+[01:27:22] dosbox window id=2097163 (display :98)
+[01:27:22] TITLE POLL 0 geom fail: menu bar not found
+[01:27:28] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:27:28] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[01:27:33] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:27:33] TITLE POLL 2 t=11s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[01:27:38] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:27:38] TITLE POLL 3 t=16s strict-diff_vs_ref=63998 geom=(192, 200, 831, 564)
+[01:27:44] GEOM menu_bottom=199 game=(304,200)-(723,542) size=420x343
+[01:27:44] TITLE POLL 4 t=22s strict-diff_vs_ref=64000 geom=(304, 200, 723, 542)
+[01:27:49] GEOM menu_bottom=199 game=(194,200)-(781,600) size=588x401
+[01:27:49] TITLE POLL 5 t=27s strict-diff_vs_ref=64000 geom=(194, 200, 781, 600)
+[01:27:54] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[01:27:54] TITLE POLL 6 t=32s strict-diff_vs_ref=63986 geom=(194, 200, 829, 600)
+[01:28:00] GEOM menu_bottom=199 game=(194,200)-(207,334) size=14x135
+[01:28:00] TITLE POLL 7 t=38s strict-diff_vs_ref=64000 geom=(194, 200, 207, 334)
+[01:28:05] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[01:28:05] TITLE POLL 8 t=43s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[01:28:05] TITLE REACHED
+[01:28:05] KEY Down
+[01:28:06] KEY Down
+[01:28:07] KEY Return
+[01:28:14] SHOT f7x-x1-map strict-md5=3c0f02088b1f
+[01:28:16] SHOT f7x-x1-map2 strict-md5=3c0f02088b1f
+[01:28:16] KEY Left
+[01:28:17] SHOT f7x-x1-l1 strict-md5=85ee312c60d0
+[01:28:20] SHOT f7x-x1-l1b strict-md5=4cb4ebaeabb7
+[01:28:20] KEY Down
+[01:28:21] SHOT f7x-x1-d1 strict-md5=f636ab1dc6f3
+[01:28:23] SHOT f7x-x1-d1b strict-md5=ffa876610b5f
+[01:28:23] KEY Down
+[01:28:24] SHOT f7x-x1-d2 strict-md5=2e90ed583981
+[01:28:26] SHOT f7x-x1-d2b strict-md5=06c4cd6f1c36
+[01:28:26] KEY Return
+[01:28:28] SHOT f7x-x1-status strict-md5=bb0e904991d0
+[01:28:30] SHOT f7x-x1-status2 strict-md5=ac99a2be708c
+[01:28:30] KEY Up
+[01:28:31] SHOT f7x-x1-up1 strict-md5=828334e5968b
+[01:28:34] SHOT f7x-x1-up1b strict-md5=1fc730a909a1
+[01:28:34] KEY Return
+[01:28:35] SHOT f7x-x1-r1 strict-md5=4cb64e176ae1
+[01:28:38] SHOT f7x-x1-r1b strict-md5=4cb64e176ae1
+[01:28:38] KEY Left
+[01:28:39] SHOT f7x-x1-L1 strict-md5=fe028f2105f0
+[01:28:41] SHOT f7x-x1-L1b strict-md5=8082b7594228
+[01:28:41] KEY Left
+[01:28:42] SHOT f7x-x1-L2 strict-md5=91a6fbcb9ae0
+[01:28:44] SHOT f7x-x1-L2b strict-md5=4cb64e176ae1
+[01:28:44] KEY Left
+[01:28:46] SHOT f7x-x1-L3 strict-md5=fe028f2105f0
+[01:28:48] SHOT f7x-x1-L3b strict-md5=8082b7594228
+[01:28:48] KEY Return
+[01:28:49] SHOT f7x-x1-conf1 strict-md5=5c53e7742c05
+[01:28:51] SHOT f7x-x1-conf1b strict-md5=5fe169a599cc
+[01:28:54] SHOT f7x-x1-conf2 strict-md5=5fe169a599cc
+[01:28:54] KEY Escape
+[01:28:56] SHOT f7x-x1-e1 strict-md5=4cb64e176ae1
+[01:28:56] KEY Escape
+[01:28:57] SHOT f7x-x1-e2 strict-md5=8bb518f55146
+[01:28:57] KEY Escape
+[01:28:58] SHOT f7x-x1-e3 strict-md5=639dd4eef239
+[01:28:58] DIFF f7x-x1-map -> f7x-x1-map2 = 0 px
+[01:28:58] DIFFBOX f7x-x1-map -> f7x-x1-map2 = 0 px (identical)
+[01:28:58] DIFF f7x-x1-map2 -> f7x-x1-l1 = 2284 px
+[01:28:58] DIFFBOX f7x-x1-map2 -> f7x-x1-l1 = 2284 px x[11,194] y[124,195]
+[01:28:58] DIFF f7x-x1-l1 -> f7x-x1-l1b = 1647 px
+[01:28:58] DIFFBOX f7x-x1-l1 -> f7x-x1-l1b = 1647 px x[124,194] y[142,195]
+[01:28:58] DIFF f7x-x1-l1b -> f7x-x1-d1 = 2462 px
+[01:28:58] DIFFBOX f7x-x1-l1b -> f7x-x1-d1 = 2462 px x[11,194] y[124,195]
+[01:28:58] DIFF f7x-x1-d1 -> f7x-x1-d1b = 1644 px
+[01:28:58] DIFFBOX f7x-x1-d1 -> f7x-x1-d1b = 1644 px x[124,194] y[142,195]
+[01:28:58] DIFF f7x-x1-d1b -> f7x-x1-d2 = 36047 px
+[01:28:58] DIFFBOX f7x-x1-d1b -> f7x-x1-d2 = 36047 px x[4,315] y[4,195]
+[01:28:58] DIFF f7x-x1-d2 -> f7x-x1-d2b = 2686 px
+[01:28:58] DIFFBOX f7x-x1-d2 -> f7x-x1-d2b = 2686 px x[11,195] y[118,189]
+[01:28:58] DIFF f7x-x1-d2b -> f7x-x1-status = 24315 px
+[01:28:58] DIFFBOX f7x-x1-d2b -> f7x-x1-status = 24315 px x[4,308] y[9,189]
+[01:28:58] DIFF f7x-x1-status -> f7x-x1-status2 = 6245 px
+[01:28:58] DIFFBOX f7x-x1-status -> f7x-x1-status2 = 6245 px x[4,243] y[28,171]
+[01:28:58] DIFF f7x-x1-status2 -> f7x-x1-up1 = 13202 px
+[01:28:58] DIFFBOX f7x-x1-status2 -> f7x-x1-up1 = 13202 px x[4,308] y[9,189]
+[01:28:58] DIFF f7x-x1-up1 -> f7x-x1-up1b = 6207 px
+[01:28:58] DIFFBOX f7x-x1-up1 -> f7x-x1-up1b = 6207 px x[4,243] y[28,171]
+[01:28:58] DIFF f7x-x1-up1b -> f7x-x1-r1 = 19396 px
+[01:28:58] DIFFBOX f7x-x1-up1b -> f7x-x1-r1 = 19396 px x[4,243] y[28,189]
+[01:28:58] DIFF f7x-x1-r1 -> f7x-x1-r1b = 0 px
+[01:28:58] DIFFBOX f7x-x1-r1 -> f7x-x1-r1b = 0 px (identical)
+[01:28:58] DIFF f7x-x1-r1b -> f7x-x1-L1 = 2379 px
+[01:28:58] DIFFBOX f7x-x1-r1b -> f7x-x1-L1 = 2379 px x[11,195] y[118,189]
+[01:28:58] DIFF f7x-x1-L1 -> f7x-x1-L1b = 2470 px
+[01:28:58] DIFFBOX f7x-x1-L1 -> f7x-x1-L1b = 2470 px x[11,195] y[118,189]
+[01:28:59] DIFF f7x-x1-L1b -> f7x-x1-L2 = 2379 px
+[01:28:59] DIFFBOX f7x-x1-L1b -> f7x-x1-L2 = 2379 px x[11,195] y[118,189]
+[01:28:59] DIFF f7x-x1-L2 -> f7x-x1-L2b = 2470 px
+[01:28:59] DIFFBOX f7x-x1-L2 -> f7x-x1-L2b = 2470 px x[11,195] y[118,189]
+[01:28:59] DIFF f7x-x1-L2b -> f7x-x1-L3 = 2379 px
+[01:28:59] DIFFBOX f7x-x1-L2b -> f7x-x1-L3 = 2379 px x[11,195] y[118,189]
+[01:28:59] DIFF f7x-x1-L3 -> f7x-x1-L3b = 2470 px
+[01:28:59] DIFFBOX f7x-x1-L3 -> f7x-x1-L3b = 2470 px x[11,195] y[118,189]
+[01:28:59] DIFF f7x-x1-L3b -> f7x-x1-conf1 = 3352 px
+[01:28:59] DIFFBOX f7x-x1-L3b -> f7x-x1-conf1 = 3352 px x[11,195] y[105,189]
+[01:28:59] DIFF f7x-x1-conf1 -> f7x-x1-conf1b = 2411 px
+[01:28:59] DIFFBOX f7x-x1-conf1 -> f7x-x1-conf1b = 2411 px x[11,195] y[107,189]
+[01:28:59] DIFF f7x-x1-conf1b -> f7x-x1-conf2 = 0 px
+[01:28:59] DIFFBOX f7x-x1-conf1b -> f7x-x1-conf2 = 0 px (identical)
+[01:28:59] DIFF f7x-x1-conf2 -> f7x-x1-e1 = 953 px
+[01:28:59] DIFFBOX f7x-x1-conf2 -> f7x-x1-e1 = 953 px x[101,165] y[105,166]
+[01:28:59] DIFF f7x-x1-e1 -> f7x-x1-e2 = 24750 px
+[01:28:59] DIFFBOX f7x-x1-e1 -> f7x-x1-e2 = 24750 px x[4,308] y[9,189]
+[01:28:59] DIFF f7x-x1-e2 -> f7x-x1-e3 = 25089 px
+[01:28:59] DIFFBOX f7x-x1-e2 -> f7x-x1-e3 = 25089 px x[4,308] y[9,189]
+[01:29:00] DOSBOX KILLED (own pid only; other agents untouched)
+[01:29:00] ROUND X1 DONE
+[01:33:30] === ROUND X2 START: L walk turn 1 (9,17)->(8,12) + END, then pause for plan ===
+[01:33:30] X2 phase A: p1 Left x1 bracket test, Up x5 to (8,12) (BFS cost 7=MV, via col 8 grass/tree), Return=walk, p2 icon check, standby submit, END, enemy watch
+[01:33:30] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7x-copy)
+[01:33:30] LAUNCH dosbox pid=18934 round=x2 display :98
+[01:33:31] dosbox window id=2097163 (display :98)
+[01:33:32] TITLE POLL 0 geom fail: menu bar not found
+[01:33:37] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:33:37] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[01:33:42] GEOM menu_bottom=199 game=(228,200)-(773,600) size=546x401
+[01:33:42] TITLE POLL 2 t=11s strict-diff_vs_ref=63985 geom=(228, 200, 773, 600)
+[01:33:48] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[01:33:48] TITLE POLL 3 t=16s strict-diff_vs_ref=63980 geom=(192, 200, 831, 596)
+[01:33:53] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:33:53] TITLE POLL 4 t=21s strict-diff_vs_ref=63997 geom=(192, 200, 831, 564)
+[01:33:58] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[01:33:58] TITLE POLL 5 t=27s strict-diff_vs_ref=63989 geom=(194, 200, 829, 600)
+[01:34:04] GEOM menu_bottom=199 game=(194,200)-(215,326) size=22x127
+[01:34:04] TITLE POLL 6 t=32s strict-diff_vs_ref=64000 geom=(194, 200, 215, 326)
+[01:34:09] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[01:34:09] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[01:34:09] TITLE REACHED
+[01:34:09] KEY Down
+[01:34:10] KEY Down
+[01:34:11] KEY Return
+[01:34:18] SHOT f7x-x2-map strict-md5=03c22e22003d
+[01:34:20] SHOT f7x-x2-map2 strict-md5=ae55054907e7
+[01:34:20] KEY Left
+[01:34:21] SHOT f7x-x2-l1 strict-md5=a5524fd96ca6
+[01:34:21] KEY Down
+[01:34:22] SHOT f7x-x2-d1 strict-md5=4f439f2fa6b3
+[01:34:22] KEY Down
+[01:34:24] SHOT f7x-x2-d2 strict-md5=7e0c99bffeda
+[01:34:24] KEY Return
+[01:34:25] SHOT f7x-x2-status strict-md5=da7c7f208830
+[01:34:25] KEY Up
+[01:34:27] SHOT f7x-x2-p1 strict-md5=9c798944835a
+[01:34:29] SHOT f7x-x2-p1b strict-md5=2051e10366c6
+[01:34:29] KEY Left
+[01:34:30] SHOT f7x-x2-p1L1 strict-md5=52dc01d868a7
+[01:34:32] SHOT f7x-x2-p1L1b strict-md5=9b57a62f3eac
+[01:34:32] KEY Up
+[01:34:34] SHOT f7x-x2-p1U1 strict-md5=c54f24a7e502
+[01:34:34] KEY Up
+[01:34:35] SHOT f7x-x2-p1U2 strict-md5=9d070be7099f
+[01:34:35] KEY Up
+[01:34:36] SHOT f7x-x2-p1U3 strict-md5=83ab92b200ca
+[01:34:36] KEY Up
+[01:34:37] SHOT f7x-x2-p1U4 strict-md5=464ba821653f
+[01:34:37] KEY Up
+[01:34:38] SHOT f7x-x2-p1U5 strict-md5=16b385b74244
+[01:34:38] KEY Return
+
+=== 子任务：DOSBox-X 调试构建（C_DEBUG）— 2026-12-03 09:24 CST 开始 ===
+工作目录：~/workspace/tools/dosbox-x-debug/
+环境核查（09:24）：git 2.43.0、tmux、gcc/g++、make、cmake 3.28.3、pkg-config 均已装；autoconf/automake/libtool/nasm 未找到；libsdl2-dev 2.30.0、libpng-dev、libfreetype-dev、libasound2-dev 已装；libncurses-dev、libfluidsynth-dev、libslirp-dev、libpcap-dev、libavcodec-dev 等未见（需后续确认）。
+命令：git clone --depth 1 https://github.com/joncampbell123/dosbox-x.git src
+结果：克隆被中断——系统审批（网络/执行审批）在 120 秒内无人应答而超时，src/ 为空目录（0 字节），非 git 仓库。未重试（按审批超时规则，须用户/协调员重新授权后再试）。
+状态：BLOCKED，待审批。未动 /usr/bin/dosbox-x，未改 src/、PLAN.md，未发邮件。
+[01:34:40] SHOT f7x-x2-walk1 strict-md5=94e7a7e15afa
+[01:34:42] SHOT f7x-x2-walk2 strict-md5=16b385b74244
+[01:34:45] SHOT f7x-x2-walk3 strict-md5=0983d416961a
+[01:34:49] SHOT f7x-x2-p2 strict-md5=20625698c877
+[01:34:49] KEY Up
+[01:34:50] SHOT f7x-x2-p2up strict-md5=90856a3e2e35
+[01:34:50] KEY Down
+[01:34:52] SHOT f7x-x2-p2down strict-md5=4206dc850efb
+[01:34:52] KEY Return
+[01:34:53] SHOT f7x-x2-submitted strict-md5=d88b61e6037e
+[01:34:56] SHOT f7x-x2-submitted2 strict-md5=e124272c43a9
+[01:34:56] KEY Down
+[01:34:57] SHOT f7x-x2-endprep strict-md5=cd1d889b6b3c
+[01:34:57] KEY Return
+[01:34:58] SHOT f7x-x2-menua strict-md5=b9bf8deae9ed
+[01:34:58] KEY Down
+[01:35:00] SHOT f7x-x2-end strict-md5=a63143f321b8
+[01:35:00] KEY Return
+[01:35:01] SHOT f7x-x2-dlg strict-md5=a0f7fed19180
+[01:35:01] KEY Left
+[01:35:03] SHOT f7x-x2-yes strict-md5=326d689803bb
+[01:35:03] KEY Return
+[01:35:05] SHOT f7x-x2-go strict-md5=ec3d455f7205
+[01:35:12] SHOT f7x-x2-e1 strict-md5=1b8011e6cf18
+[01:35:20] SHOT f7x-x2-e2 strict-md5=4244fde5dbf0
+[01:35:28] SHOT f7x-x2-e3 strict-md5=588371d2def5
+[01:35:36] SHOT f7x-x2-e4 strict-md5=4244fde5dbf0
+[01:35:39] SHOT f7x-x2-e5 strict-md5=fa1b3be5e82f
+[01:35:45] SHOT f7x-x2-t2map strict-md5=4244fde5dbf0
+[01:35:45] DIFF f7x-x2-map -> f7x-x2-map2 = 1622 px
+[01:35:45] DIFFBOX f7x-x2-map -> f7x-x2-map2 = 1622 px x[124,194] y[142,195]
+[01:35:45] DIFF f7x-x2-map2 -> f7x-x2-l1 = 2259 px
+[01:35:45] DIFFBOX f7x-x2-map2 -> f7x-x2-l1 = 2259 px x[11,194] y[124,195]
+[01:35:45] DIFF f7x-x2-l1 -> f7x-x2-d1 = 820 px
+[01:35:45] DIFFBOX f7x-x2-l1 -> f7x-x2-d1 = 820 px x[11,147] y[124,189]
+[01:35:45] DIFF f7x-x2-d1 -> f7x-x2-d2 = 35996 px
+[01:35:45] DIFFBOX f7x-x2-d1 -> f7x-x2-d2 = 35996 px x[4,315] y[4,195]
+[01:35:45] DIFF f7x-x2-d2 -> f7x-x2-status = 24315 px
+[01:35:45] DIFFBOX f7x-x2-d2 -> f7x-x2-status = 24315 px x[4,308] y[9,189]
+[01:35:45] DIFF f7x-x2-status -> f7x-x2-p1 = 22570 px
+[01:35:45] DIFFBOX f7x-x2-status -> f7x-x2-p1 = 22570 px x[4,308] y[9,189]
+[01:35:45] DIFF f7x-x2-p1 -> f7x-x2-p1b = 15638 px
+[01:35:45] DIFFBOX f7x-x2-p1 -> f7x-x2-p1b = 15638 px x[4,243] y[28,171]
+[01:35:45] DIFF f7x-x2-p1b -> f7x-x2-p1L1 = 18418 px
+[01:35:45] DIFFBOX f7x-x2-p1b -> f7x-x2-p1L1 = 18418 px x[4,243] y[28,189]
+[01:35:45] DIFF f7x-x2-p1L1 -> f7x-x2-p1L1b = 17928 px
+[01:35:45] DIFFBOX f7x-x2-p1L1 -> f7x-x2-p1L1b = 17928 px x[4,243] y[28,189]
+[01:35:45] DIFF f7x-x2-p1L1b -> f7x-x2-p1U1 = 3024 px
+[01:35:45] DIFFBOX f7x-x2-p1L1b -> f7x-x2-p1U1 = 3024 px x[16,195] y[100,189]
+[01:35:45] DIFF f7x-x2-p1U1 -> f7x-x2-p1U2 = 17775 px
+[01:35:45] DIFFBOX f7x-x2-p1U1 -> f7x-x2-p1U2 = 17775 px x[4,243] y[28,189]
+[01:35:45] DIFF f7x-x2-p1U2 -> f7x-x2-p1U3 = 19947 px
+[01:35:45] DIFFBOX f7x-x2-p1U2 -> f7x-x2-p1U3 = 19947 px x[4,243] y[28,189]
+[01:35:45] DIFF f7x-x2-p1U3 -> f7x-x2-p1U4 = 18173 px
+[01:35:45] DIFFBOX f7x-x2-p1U3 -> f7x-x2-p1U4 = 18173 px x[4,243] y[28,189]
+[01:35:45] DIFF f7x-x2-p1U4 -> f7x-x2-p1U5 = 43731 px
+[01:35:45] DIFFBOX f7x-x2-p1U4 -> f7x-x2-p1U5 = 43731 px x[4,315] y[4,195]
+[01:35:45] DIFF f7x-x2-p1U5 -> f7x-x2-walk1 = 15909 px
+[01:35:45] DIFFBOX f7x-x2-p1U5 -> f7x-x2-walk1 = 15909 px x[4,243] y[52,195]
+[01:35:45] DIFF f7x-x2-walk1 -> f7x-x2-walk2 = 15909 px
+[01:35:45] DIFFBOX f7x-x2-walk1 -> f7x-x2-walk2 = 15909 px x[4,243] y[52,195]
+[01:35:45] DIFF f7x-x2-walk2 -> f7x-x2-walk3 = 6206 px
+[01:35:45] DIFFBOX f7x-x2-walk2 -> f7x-x2-walk3 = 6206 px x[4,243] y[52,141]
+[01:35:45] DIFF f7x-x2-walk3 -> f7x-x2-p2 = 16224 px
+[01:35:45] DIFFBOX f7x-x2-walk3 -> f7x-x2-p2 = 16224 px x[4,243] y[52,195]
+[01:35:45] DIFF f7x-x2-p2 -> f7x-x2-p2up = 36986 px
+[01:35:45] DIFFBOX f7x-x2-p2 -> f7x-x2-p2up = 36986 px x[4,315] y[4,195]
+[01:35:46] DIFF f7x-x2-p2up -> f7x-x2-p2down = 13679 px
+[01:35:46] DIFFBOX f7x-x2-p2up -> f7x-x2-p2down = 13679 px x[4,243] y[28,195]
+[01:35:46] DIFF f7x-x2-p2down -> f7x-x2-submitted = 12947 px
+[01:35:46] DIFFBOX f7x-x2-p2down -> f7x-x2-submitted = 12947 px x[4,243] y[76,195]
+[01:35:46] DIFF f7x-x2-submitted -> f7x-x2-submitted2 = 12947 px
+[01:35:46] DIFFBOX f7x-x2-submitted -> f7x-x2-submitted2 = 12947 px x[4,243] y[76,195]
+[01:35:46] DIFF f7x-x2-submitted2 -> f7x-x2-endprep = 13627 px
+[01:35:46] DIFFBOX f7x-x2-submitted2 -> f7x-x2-endprep = 13627 px x[4,243] y[52,195]
+[01:35:46] DIFF f7x-x2-endprep -> f7x-x2-menua = 42831 px
+[01:35:46] DIFFBOX f7x-x2-endprep -> f7x-x2-menua = 42831 px x[4,315] y[4,195]
+[01:35:46] DIFF f7x-x2-menua -> f7x-x2-end = 4696 px
+[01:35:46] DIFFBOX f7x-x2-menua -> f7x-x2-end = 4696 px x[5,147] y[8,194]
+[01:35:46] DIFF f7x-x2-end -> f7x-x2-dlg = 4723 px
+[01:35:46] DIFFBOX f7x-x2-end -> f7x-x2-dlg = 4723 px x[11,195] y[8,189]
+[01:35:46] DIFF f7x-x2-dlg -> f7x-x2-yes = 927 px
+[01:35:46] DIFFBOX f7x-x2-dlg -> f7x-x2-yes = 927 px x[11,123] y[28,189]
+[01:35:46] DIFF f7x-x2-yes -> f7x-x2-go = 2108 px
+[01:35:46] DIFFBOX f7x-x2-yes -> f7x-x2-go = 2108 px x[52,123] y[8,71]
+[01:35:46] DIFF f7x-x2-go -> f7x-x2-e1 = 556 px
+[01:35:46] DIFFBOX f7x-x2-go -> f7x-x2-e1 = 556 px x[100,193] y[22,189]
+[01:35:46] DIFF f7x-x2-e1 -> f7x-x2-e2 = 2180 px
+[01:35:46] DIFFBOX f7x-x2-e1 -> f7x-x2-e2 = 2180 px x[84,195] y[14,189]
+[01:35:46] DIFF f7x-x2-e2 -> f7x-x2-e3 = 51 px
+[01:35:46] DIFFBOX f7x-x2-e2 -> f7x-x2-e3 = 51 px x[84,97] y[14,24]
+[01:35:46] DIFF f7x-x2-e3 -> f7x-x2-e4 = 51 px
+[01:35:46] DIFFBOX f7x-x2-e3 -> f7x-x2-e4 = 51 px x[84,97] y[14,24]
+[01:35:46] DIFF f7x-x2-e4 -> f7x-x2-e5 = 2129 px
+[01:35:46] DIFFBOX f7x-x2-e4 -> f7x-x2-e5 = 2129 px x[100,195] y[22,189]
+[01:35:46] DIFF f7x-x2-e5 -> f7x-x2-t2map = 2129 px
+[01:35:46] DIFFBOX f7x-x2-e5 -> f7x-x2-t2map = 2129 px x[100,195] y[22,189]
+[01:35:46] X2 PHASE A DONE -- WAITING FOR PLAN FILE /tmp/f7x-x2-plan.txt (timeout 1500s)
+[01:45:11] X2 PLAN FILE FOUND -- executing phase B
+[01:45:11] KEY Down
+[01:45:12] SHOT f7x-x2b-menuend strict-md5=fa1b3be5e82f
+[01:45:12] KEY Return
+[01:45:14] SHOT f7x-x2b-dlg strict-md5=9ac8577e8e56
+[01:45:14] KEY Left
+[01:45:15] SHOT f7x-x2b-yes strict-md5=a51e0d038516
+[01:45:15] KEY Return
+[01:45:17] SHOT f7x-x2b-go strict-md5=b004234f7e1d
+[01:45:17] SLEEP 7.0s
+[01:45:24] SHOT f7x-x2b-e1 strict-md5=f2e33afaacef
+[01:45:24] SLEEP 8.0s
+[01:45:33] SHOT f7x-x2b-e2 strict-md5=c5e4773975fe
+[01:45:33] SLEEP 8.0s
+[01:45:41] SHOT f7x-x2b-e3 strict-md5=8e41c70b0c61
+[01:45:41] SLEEP 7.0s
+[01:45:48] SHOT f7x-x2b-e4 strict-md5=e9df2b385421
+[01:45:48] SLEEP 3.0s
+[01:45:51] SHOT f7x-x2b-e5 strict-md5=e9df2b385421
+[01:45:51] SLEEP 6.0s
+[01:45:57] SHOT f7x-x2b-t2map strict-md5=8e41c70b0c61
+[01:45:57] KEY Down
+[01:45:59] SHOT f7x-x2b-probe1 strict-md5=f34af94f46cb
+[01:45:59] KEY Up
+[01:46:00] SHOT f7x-x2b-probe2 strict-md5=23edf19dd0a2
+[01:46:00] DIFF f7x-x2b-menuend -> f7x-x2b-dlg = 28383 px
+[01:46:00] DIFFBOX f7x-x2b-menuend -> f7x-x2b-dlg = 28383 px x[5,314] y[8,197]
+[01:46:00] DIFF f7x-x2b-dlg -> f7x-x2b-yes = 203 px
+[01:46:00] DIFFBOX f7x-x2b-dlg -> f7x-x2b-yes = 203 px x[25,252] y[146,179]
+[01:46:00] DIFF f7x-x2b-yes -> f7x-x2b-go = 60485 px
+[01:46:00] DIFFBOX f7x-x2b-yes -> f7x-x2b-go = 60485 px x[4,315] y[4,197]
+[01:46:00] DIFF f7x-x2b-go -> f7x-x2b-e1 = 59813 px
+[01:46:00] DIFFBOX f7x-x2b-go -> f7x-x2b-e1 = 59813 px x[4,315] y[4,195]
+[01:46:00] DIFF f7x-x2b-e1 -> f7x-x2b-e2 = 8249 px
+[01:46:00] DIFFBOX f7x-x2b-e1 -> f7x-x2b-e2 = 8249 px x[53,249] y[22,189]
+[01:46:00] DIFF f7x-x2b-e2 -> f7x-x2b-e3 = 41062 px
+[01:46:00] DIFFBOX f7x-x2b-e2 -> f7x-x2b-e3 = 41062 px x[4,315] y[4,195]
+[01:46:00] DIFF f7x-x2b-e3 -> f7x-x2b-e4 = 356 px
+[01:46:00] DIFFBOX f7x-x2b-e3 -> f7x-x2b-e4 = 356 px x[14,193] y[46,195]
+[01:46:00] DIFF f7x-x2b-e4 -> f7x-x2b-e5 = 0 px
+[01:46:00] DIFFBOX f7x-x2b-e4 -> f7x-x2b-e5 = 0 px (identical)
+[01:46:00] DIFF f7x-x2b-e5 -> f7x-x2b-t2map = 356 px
+[01:46:00] DIFFBOX f7x-x2b-e5 -> f7x-x2b-t2map = 356 px x[14,193] y[46,195]
+[01:46:00] DIFF f7x-x2b-t2map -> f7x-x2b-probe1 = 35915 px
+[01:46:00] DIFFBOX f7x-x2b-t2map -> f7x-x2b-probe1 = 35915 px x[4,315] y[4,195]
+[01:46:00] DIFF f7x-x2b-probe1 -> f7x-x2b-probe2 = 606 px
+[01:46:00] DIFFBOX f7x-x2b-probe1 -> f7x-x2b-probe2 = 606 px x[11,171] y[124,189]
+[01:46:00] X2 PHASE B DONE
+[01:46:01] DOSBOX KILLED (own pid only; other agents untouched)
+[01:46:01] ROUND X2 DONE
+[01:49:53] === ROUND X3 START: L walk turns 1-3 -> (9,7), p2 Up attack test ===
+[01:49:53] X3 phase A: turn 1 clean redo L (9,17)->(8,12) cost 7, standby, END, enemy watch, pause plan1
+[01:49:54] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7x-copy)
+[01:49:54] LAUNCH dosbox pid=20755 round=x3 display :98
+[01:49:55] dosbox window id=2097163 (display :98)
+[01:49:56] TITLE POLL 0 geom fail: menu bar not found
+[01:50:01] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:50:01] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[02:00:00] === X2 PHASE B ANALYSIS (frames inspected after round end) ===
+[02:00:00] END confirmed: f7x-x2b-dlg = confirm dialog "要結束本回合的行動嗎？" YES/NO (NO highlighted); f7x-x2b-go = "ENEMY PHASE" banner (full-frame transition, 60485px yes->go, 59813px go->e1).
+[02:00:00] Enemy phase: e1 (+7s) and e2 (+15s) show north area, gray soldier sprites + blue/red mage sprites, still rows ~1-6; e3 (+23s) md5 == t2map md5 (8e41c70b0c61) = turn-2 map already up; e4/e5 identical (e9df2b385421), animation settled. Enemy phase ~15-23s. No battle screen during enemy phase; no enemy reached the south.
+[02:00:00] Turn-2 cursor: t2map HUD = hero portrait + "079" + A +05/D +00 -> cursor starts on hero u0 (10,16). Down probe -> probe1 HUD = red-haired portrait + "051" -> u1 (10,17); Up probe -> probe2 HUD = hero "079" again. Cursor moves 1 tile/key on turn-2 map, HUD shows HP of unit under cursor. Bracket invisible on map frames; HUD is the reliable cursor indicator.
+[02:00:00] STORY B CONFIRMED, STORY A DEAD: L is at (8,12). Proof (sprite-difference, camera-free): in t2map hero-band (x151-169, col 10) dark-blue top y=143, L-band (x105-120, col 8) top y=47; diff 96px = 4 rows exactly; hero (10,16) -> L row 12. probe1: hero 119, L 23, diff 96 again; both shifted -24px (camera north 1 row between t2map and probe1). "end" frame consistent (hero 120, L 24).
+[02:00:00] Consequences: p1 status-Up double-read is real (p1 starts 1 tile north of unit). Cost-7 walk to (8,12) ACCEPTED, so flood-budget MV-1=6 and "115b6 rejects remaining-0" hypotheses are dead. Rejected (8,11) cost 9: reachable iff BFS cost <= MV (7). Rule for X3: use cost<=MV destinations only.
+[02:00:00] X2 phase-B diffs: menuend->dlg 28383, dlg->yes 203, yes->go 60485, go->e1 59813, e1->e2 8249, e2->e3 41062, e3->e4 356, e4->e5 0, e5->t2map 356, t2map->probe1 35915, probe1->probe2 606. menuend md5 == phase-A e5 md5 (fa1b3be5e82f): game sat unchanged in MenuA during 10-min pause.
+[02:00:00] Original FD2.EXE SHA re-verified 02:00 UTC: 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b (unchanged).
+[02:00:00] X3 launched 01:49:54 UTC (pid 20755, :98): turn-1 clean redo -> (8,12), turn 2 -> (8,10), turn 3 -> (9,7) + p2 Up attack test, 3 sentinel pauses.
+[01:50:06] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:50:06] TITLE POLL 2 t=11s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[01:50:11] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[01:50:11] TITLE POLL 3 t=16s strict-diff_vs_ref=63225 geom=(192, 200, 831, 596)
+[01:50:17] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:50:17] TITLE POLL 4 t=22s strict-diff_vs_ref=63999 geom=(192, 200, 831, 564)
+[01:50:22] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:50:22] TITLE POLL 5 t=27s strict-diff_vs_ref=63997 geom=(192, 200, 831, 564)
+[01:50:27] GEOM menu_bottom=199 game=(194,200)-(213,318) size=20x119
+[01:50:27] TITLE POLL 6 t=32s strict-diff_vs_ref=64000 geom=(194, 200, 213, 318)
+[01:50:33] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[01:50:33] TITLE POLL 7 t=38s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[01:50:33] TITLE REACHED
+[01:50:33] KEY Down
+[01:50:34] KEY Down
+[01:50:34] KEY Return
+[01:50:42] SHOT f7x-x3-map strict-md5=ae55054907e7
+[01:50:44] SHOT f7x-x3-map2 strict-md5=ae55054907e7
+[01:50:44] KEY Left
+[01:50:45] SHOT f7x-x3-l1 strict-md5=85ee312c60d0
+[01:50:45] KEY Down
+[01:50:46] SHOT f7x-x3-d1 strict-md5=f636ab1dc6f3
+[01:50:46] KEY Down
+[01:50:48] SHOT f7x-x3-d2 strict-md5=2e90ed583981
+[01:50:48] KEY Return
+[01:50:49] SHOT f7x-x3-status strict-md5=7ae7e0a88d21
+[01:50:49] KEY Up
+[01:50:51] SHOT f7x-x3-p1 strict-md5=4d4bdeed235f
+[01:50:51] KEY Left
+[01:50:52] SHOT f7x-x3-p1L1 strict-md5=c3dcac7bc4b1
+[01:50:52] KEY Up
+[01:50:53] SHOT f7x-x3-p1U1 strict-md5=b1abe1674701
+[01:50:53] KEY Up
+[01:50:54] SHOT f7x-x3-p1U2 strict-md5=4408b8dc2a1c
+[01:50:54] KEY Up
+[01:50:55] SHOT f7x-x3-p1U3 strict-md5=682087869f05
+[01:50:55] KEY Up
+[01:50:57] SHOT f7x-x3-p1U4 strict-md5=3811ed1c3d89
+[01:50:57] KEY Return
+[01:50:58] SHOT f7x-x3-walk1 strict-md5=a6d13a5ef1a4
+[01:51:00] SHOT f7x-x3-walk2 strict-md5=a63143f321b8
+[01:51:03] SHOT f7x-x3-walk3 strict-md5=a63143f321b8
+[01:51:07] SHOT f7x-x3-p2 strict-md5=46820e4efa75
+[01:51:08] KEY Down
+[01:51:09] SHOT f7x-x3-p2down strict-md5=c8d48ee6c5e6
+[01:51:09] KEY Return
+[01:51:10] SHOT f7x-x3-submitted strict-md5=10cc7770621a
+[01:51:13] SHOT f7x-x3-submitted2 strict-md5=10cc7770621a
+[01:51:13] KEY Down
+[01:51:14] SHOT f7x-x3-endprep strict-md5=b8b3ebb288f4
+[01:51:14] KEY Return
+[01:51:16] SHOT f7x-x3-menua strict-md5=9d7905befe51
+[01:51:16] KEY Down
+[01:51:17] SHOT f7x-x3-end strict-md5=f9d76c42e09a
+[01:51:17] KEY Return
+[01:51:19] SHOT f7x-x3-dlg strict-md5=875c2b22c753
+[01:51:19] KEY Left
+[01:51:20] SHOT f7x-x3-yes strict-md5=5e8d27acc180
+[01:51:20] KEY Return
+[01:51:22] SHOT f7x-x3-go strict-md5=453a36ec5fc2
+[01:51:29] SHOT f7x-x3-e1 strict-md5=adca6d983dc9
+[01:51:37] SHOT f7x-x3-e2 strict-md5=390052022677
+[01:51:45] SHOT f7x-x3-e3 strict-md5=4854321d22b6
+[01:51:53] SHOT f7x-x3-e4 strict-md5=4854321d22b6
+[01:51:56] SHOT f7x-x3-e5 strict-md5=8e41c70b0c61
+[01:52:02] SHOT f7x-x3-t2map strict-md5=4854321d22b6
+[01:52:02] DIFF f7x-x3-map -> f7x-x3-map2 = 0 px
+[01:52:02] DIFFBOX f7x-x3-map -> f7x-x3-map2 = 0 px (identical)
+[01:52:02] DIFF f7x-x3-map2 -> f7x-x3-l1 = 641 px
+[01:52:02] DIFFBOX f7x-x3-map2 -> f7x-x3-l1 = 641 px x[11,171] y[124,188]
+[01:52:02] DIFF f7x-x3-l1 -> f7x-x3-d1 = 822 px
+[01:52:02] DIFFBOX f7x-x3-l1 -> f7x-x3-d1 = 822 px x[11,147] y[124,189]
+[01:52:02] DIFF f7x-x3-d1 -> f7x-x3-d2 = 35981 px
+[01:52:02] DIFFBOX f7x-x3-d1 -> f7x-x3-d2 = 35981 px x[4,315] y[4,195]
+[01:52:02] DIFF f7x-x3-d2 -> f7x-x3-status = 26332 px
+[01:52:02] DIFFBOX f7x-x3-d2 -> f7x-x3-status = 26332 px x[4,308] y[9,189]
+[01:52:02] DIFF f7x-x3-status -> f7x-x3-p1 = 24275 px
+[01:52:02] DIFFBOX f7x-x3-status -> f7x-x3-p1 = 24275 px x[4,308] y[9,189]
+[01:52:02] DIFF f7x-x3-p1 -> f7x-x3-p1L1 = 17747 px
+[01:52:02] DIFFBOX f7x-x3-p1 -> f7x-x3-p1L1 = 17747 px x[4,243] y[28,183]
+[01:52:02] DIFF f7x-x3-p1L1 -> f7x-x3-p1U1 = 20077 px
+[01:52:02] DIFFBOX f7x-x3-p1L1 -> f7x-x3-p1U1 = 20077 px x[4,243] y[28,189]
+[01:52:02] DIFF f7x-x3-p1U1 -> f7x-x3-p1U2 = 14687 px
+[01:52:02] DIFFBOX f7x-x3-p1U1 -> f7x-x3-p1U2 = 14687 px x[4,243] y[60,189]
+[01:52:02] DIFF f7x-x3-p1U2 -> f7x-x3-p1U3 = 17802 px
+[01:52:02] DIFFBOX f7x-x3-p1U2 -> f7x-x3-p1U3 = 17802 px x[4,243] y[28,189]
+[01:52:02] DIFF f7x-x3-p1U3 -> f7x-x3-p1U4 = 18085 px
+[01:52:02] DIFFBOX f7x-x3-p1U3 -> f7x-x3-p1U4 = 18085 px x[4,243] y[28,189]
+[01:52:02] DIFF f7x-x3-p1U4 -> f7x-x3-walk1 = 22287 px
+[01:52:02] DIFFBOX f7x-x3-p1U4 -> f7x-x3-walk1 = 22287 px x[4,243] y[28,194]
+[01:52:02] DIFF f7x-x3-walk1 -> f7x-x3-walk2 = 7082 px
+[01:52:02] DIFFBOX f7x-x3-walk1 -> f7x-x3-walk2 = 7082 px x[5,195] y[8,194]
+[01:52:02] DIFF f7x-x3-walk2 -> f7x-x3-walk3 = 0 px
+[01:52:02] DIFFBOX f7x-x3-walk2 -> f7x-x3-walk3 = 0 px (identical)
+[01:52:02] DIFF f7x-x3-walk3 -> f7x-x3-p2 = 2782 px
+[01:52:02] DIFFBOX f7x-x3-walk3 -> f7x-x3-p2 = 2782 px x[11,195] y[22,189]
+[01:52:02] DIFF f7x-x3-p2 -> f7x-x3-p2down = 91 px
+[01:52:02] DIFFBOX f7x-x3-p2 -> f7x-x3-p2down = 91 px x[127,142] y[32,47]
+[01:52:02] DIFF f7x-x3-p2down -> f7x-x3-submitted = 2975 px
+[01:52:02] DIFFBOX f7x-x3-p2down -> f7x-x3-submitted = 2975 px x[11,193] y[8,189]
+[01:52:02] DIFF f7x-x3-submitted -> f7x-x3-submitted2 = 0 px
+[01:52:02] DIFFBOX f7x-x3-submitted -> f7x-x3-submitted2 = 0 px (identical)
+[01:52:02] DIFF f7x-x3-submitted2 -> f7x-x3-endprep = 900 px
+[01:52:02] DIFFBOX f7x-x3-submitted2 -> f7x-x3-endprep = 900 px x[11,123] y[28,189]
+[01:52:02] DIFF f7x-x3-endprep -> f7x-x3-menua = 2669 px
+[01:52:02] DIFFBOX f7x-x3-endprep -> f7x-x3-menua = 2669 px x[76,193] y[22,189]
+[01:52:02] DIFF f7x-x3-menua -> f7x-x3-end = 2037 px
+[01:52:02] DIFFBOX f7x-x3-menua -> f7x-x3-end = 2037 px x[124,195] y[118,189]
+[01:52:02] DIFF f7x-x3-end -> f7x-x3-dlg = 28381 px
+[01:52:02] DIFFBOX f7x-x3-end -> f7x-x3-dlg = 28381 px x[5,314] y[32,197]
+[01:52:02] DIFF f7x-x3-dlg -> f7x-x3-yes = 60 px
+[01:52:02] DIFFBOX f7x-x3-dlg -> f7x-x3-yes = 60 px x[235,252] y[173,179]
+[01:52:02] DIFF f7x-x3-yes -> f7x-x3-go = 60472 px
+[01:52:02] DIFFBOX f7x-x3-yes -> f7x-x3-go = 60472 px x[4,315] y[4,197]
+[01:52:02] DIFF f7x-x3-go -> f7x-x3-e1 = 59790 px
+[01:52:02] DIFFBOX f7x-x3-go -> f7x-x3-e1 = 59790 px x[4,315] y[4,195]
+[01:52:02] DIFF f7x-x3-e1 -> f7x-x3-e2 = 6482 px
+[01:52:02] DIFFBOX f7x-x3-e1 -> f7x-x3-e2 = 6482 px x[53,253] y[22,165]
+[01:52:02] DIFF f7x-x3-e2 -> f7x-x3-e3 = 40992 px
+[01:52:02] DIFFBOX f7x-x3-e2 -> f7x-x3-e3 = 40992 px x[4,315] y[4,195]
+[01:52:02] DIFF f7x-x3-e3 -> f7x-x3-e4 = 0 px
+[01:52:02] DIFFBOX f7x-x3-e3 -> f7x-x3-e4 = 0 px (identical)
+[01:52:02] DIFF f7x-x3-e4 -> f7x-x3-e5 = 1953 px
+[01:52:02] DIFFBOX f7x-x3-e4 -> f7x-x3-e5 = 1953 px x[11,194] y[46,195]
+[01:52:03] DIFF f7x-x3-e5 -> f7x-x3-t2map = 1953 px
+[01:52:03] DIFFBOX f7x-x3-e5 -> f7x-x3-t2map = 1953 px x[11,194] y[46,195]
+[01:52:03] X3 PHASE A DONE
+[01:52:03] X3 PHASE B (turn 2) -- WAITING FOR PLAN FILE /tmp/f7x-x3-plan1.txt (timeout 1500s)
+[01:53:23] X3 PHASE B (turn 2) PLAN FILE FOUND -- executing
+[01:53:23] KEY Left
+[01:53:24] SHOT f7x-x3b-nav1 strict-md5=83713f56dd7a
+[01:53:24] KEY Left
+[01:53:25] SHOT f7x-x3b-nav2 strict-md5=09ca51398614
+[01:53:25] KEY Up
+[01:53:26] SHOT f7x-x3b-nav3 strict-md5=53d63ed2d02b
+[01:53:26] KEY Up
+[01:53:28] SHOT f7x-x3b-nav4 strict-md5=b3584890cec6
+[01:53:28] KEY Up
+[01:53:29] SHOT f7x-x3b-nav5 strict-md5=c0e164170f1c
+[01:53:29] KEY Up
+[01:53:30] SHOT f7x-x3b-nav6 strict-md5=abfe0c222931
+[01:53:30] KEY Return
+[01:53:32] SHOT f7x-x3b-status strict-md5=5a66bf834b0b
+[01:53:32] KEY Up
+[01:53:33] SHOT f7x-x3b-p1 strict-md5=073a12325b8e
+[01:53:33] KEY Up
+[01:53:34] SHOT f7x-x3b-p1U1 strict-md5=34fc74582796
+[01:53:34] KEY Return
+[01:53:35] SHOT f7x-x3b-walk1 strict-md5=5ed5395175f3
+[01:53:35] SLEEP 2.0s
+[01:53:38] SHOT f7x-x3b-walk2 strict-md5=5ed5395175f3
+[01:53:38] SLEEP 3.0s
+[01:53:41] SHOT f7x-x3b-p2 strict-md5=5ed5395175f3
+[01:53:41] KEY Down
+[01:53:42] SHOT f7x-x3b-p2down strict-md5=9f519435c156
+[01:53:42] KEY Return
+[01:53:44] SHOT f7x-x3b-submitted strict-md5=9850cc920c12
+[01:53:44] KEY Down
+[01:53:45] SHOT f7x-x3b-endprep strict-md5=38798cdf97d1
+[01:53:45] KEY Return
+[01:53:47] SHOT f7x-x3b-menua strict-md5=9a4ccd5af7aa
+[01:53:47] KEY Down
+[01:53:48] SHOT f7x-x3b-end strict-md5=d8f317e4a878
+[01:53:48] KEY Return
+[01:53:50] SHOT f7x-x3b-dlg strict-md5=b0d71198d049
+[01:53:50] KEY Left
+[01:53:51] SHOT f7x-x3b-yes strict-md5=01a838b86744
+[01:53:51] KEY Return
+[01:53:53] SHOT f7x-x3b-go strict-md5=7addac365fa3
+[01:53:53] SLEEP 7.0s
+[01:54:11] === RUNTIME RESTART RECOVERY ===
+[01:54:11] Runtime restarted ~01:54 UTC. X3 script (proc_9c1d024bdddf) killed mid-phase-B: last log line 01:53:53 SLEEP 7.0s (after go, before e1). No dosbox/Xvfb/python processes survived. /tmp wiped (plan files + title ref gone). Workspace files intact.
+[01:54:11] Phase B progress preserved in frames: turn-2 walk verified BEFORE the restart (nav6 HUD 086 on L (8,12); p1U1 bracket (8,10) grass HUD +00/+00; p2 L at (8,10) attack RED; standby submitted; END dlg+yes+go shot, go md5 7addac365fa3). Enemy watch e1-e5 + t3map NOT taken; turn-3 state unobserved. This run's phase A + B evidence stands; X3 will be relaunched from scratch (deterministic: phase A md5s reproduced X2 exactly).
+[01:54:11] Recovery: title ref restored from workspace copy f7x-x3-title-strict.png (md5 e2c50a08d7c50bdcc9e5b5aa1f38c099). Xvfb :98 restarted (pid 2779). dosbox-x/xdotool/imagemagick MISSING after VM replacement (apt reinstall in progress); python3+PIL+numpy OK, Xvfb OK.
+[02:19:00] RECOVERY DONE: apt lists fetched with curl in 20s (apt http method stalls via proxy; curl is fast). apt-get install -y dosbox-x xdotool imagemagick EXIT 0: dosbox-x 2024.03.01 SDL2, xdotool, imagemagick all present; dosbox-x --version OK. Xvfb :98 pid 2779 still up. Title ref + plan1 intact in /tmp. Relaunching X3 from scratch.
+[02:17:00] === ROUND X3 START: L walk turns 1-3 -> (9,7), p2 Up attack test ===
+[02:17:00] X3 phase A: turn 1 clean redo L (9,17)->(8,12) cost 7, standby, END, enemy watch, pause plan1
+[02:17:00] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7x-copy)
+[02:17:00] LAUNCH dosbox pid=6397 round=x3 display :98
+[02:17:01] dosbox window id=2097163 (display :98)
+[02:17:02] TITLE POLL 0 geom fail: menu bar not found
+[02:17:07] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[02:17:07] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[02:17:13] GEOM menu_bottom=199 game=(230,200)-(773,574) size=544x375
+[02:17:13] TITLE POLL 2 t=11s strict-diff_vs_ref=63984 geom=(230, 200, 773, 574)
+[02:17:18] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[02:17:18] TITLE POLL 3 t=16s strict-diff_vs_ref=63747 geom=(192, 200, 831, 564)
+[02:17:23] GEOM menu_bottom=199 game=(298,200)-(721,494) size=424x295
+[02:17:23] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(298, 200, 721, 494)
+[02:17:28] GEOM menu_bottom=199 game=(196,200)-(781,548) size=586x349
+[02:17:28] TITLE POLL 5 t=27s strict-diff_vs_ref=63997 geom=(196, 200, 781, 548)
+[02:17:34] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[02:17:34] TITLE POLL 6 t=32s strict-diff_vs_ref=63981 geom=(194, 200, 829, 600)
+[02:17:39] GEOM menu_bottom=199 game=(194,200)-(829,598) size=636x399
+[02:17:39] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(194, 200, 829, 598)
+[02:17:44] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[02:17:44] TITLE POLL 8 t=43s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[02:17:44] TITLE REACHED
+[02:17:44] KEY Down
+[02:17:45] KEY Down
+[02:17:46] KEY Return
+[02:17:53] SHOT f7x-x3-map strict-md5=3c0f02088b1f
+[02:17:55] SHOT f7x-x3-map2 strict-md5=3c0f02088b1f
+[02:17:55] KEY Left
+[02:17:57] SHOT f7x-x3-l1 strict-md5=4cb4ebaeabb7
+[02:17:57] KEY Down
+[02:17:58] SHOT f7x-x3-d1 strict-md5=f636ab1dc6f3
+[02:17:58] KEY Down
+[02:17:59] SHOT f7x-x3-d2 strict-md5=2e90ed583981
+[02:17:59] KEY Return
+[02:18:01] SHOT f7x-x3-status strict-md5=2129898f924e
+[02:18:01] KEY Up
+[02:18:02] SHOT f7x-x3-p1 strict-md5=3af1682c5025
+[02:18:02] KEY Left
+[02:18:03] SHOT f7x-x3-p1L1 strict-md5=4c5b53741bcb
+[02:18:03] KEY Up
+[02:18:04] SHOT f7x-x3-p1U1 strict-md5=1279b5607859
+[02:18:04] KEY Up
+[02:18:06] SHOT f7x-x3-p1U2 strict-md5=2d1f05bff53d
+[02:18:06] KEY Up
+[02:18:07] SHOT f7x-x3-p1U3 strict-md5=687412038c3a
+[02:18:07] KEY Up
+[02:18:08] SHOT f7x-x3-p1U4 strict-md5=7de2f4601127
+[02:18:08] KEY Return
+[02:18:09] SHOT f7x-x3-walk1 strict-md5=a6c4598ff228
+[02:18:11] SHOT f7x-x3-walk2 strict-md5=c8d48ee6c5e6
+[02:18:15] SHOT f7x-x3-walk3 strict-md5=40e171768c2e
+[02:18:19] SHOT f7x-x3-p2 strict-md5=f05139352d55
+[02:18:19] KEY Down
+[02:18:20] SHOT f7x-x3-p2down strict-md5=a1c134ed82ff
+[02:18:20] KEY Return
+[02:18:22] SHOT f7x-x3-submitted strict-md5=a0f7fed19180
+[02:18:24] SHOT f7x-x3-submitted2 strict-md5=a0f7fed19180
+[02:18:24] KEY Down
+[02:18:25] SHOT f7x-x3-endprep strict-md5=be5c9a1341b5
+[02:18:25] KEY Return
+[02:18:27] SHOT f7x-x3-menua strict-md5=4a269425d08b
+[02:18:27] KEY Down
+[02:18:28] SHOT f7x-x3-end strict-md5=a62ef14f75cc
+[02:18:28] KEY Return
+[02:18:30] SHOT f7x-x3-dlg strict-md5=bb2d0d2a8358
+[02:18:30] KEY Left
+[02:18:31] SHOT f7x-x3-yes strict-md5=aff422dbdd88
+[02:18:31] KEY Return
+[02:18:33] SHOT f7x-x3-go strict-md5=51e1452f13a5
+[02:18:40] SHOT f7x-x3-e1 strict-md5=a9f3c68dd3ab
+[02:18:48] SHOT f7x-x3-e2 strict-md5=e442b3402c11
+[02:18:57] SHOT f7x-x3-e3 strict-md5=24d77997b644
+[02:19:04] SHOT f7x-x3-e4 strict-md5=8e41c70b0c61
+[02:19:07] SHOT f7x-x3-e5 strict-md5=8e41c70b0c61
+[02:19:13] SHOT f7x-x3-t2map strict-md5=e9df2b385421
+[02:19:13] DIFF f7x-x3-map -> f7x-x3-map2 = 0 px
+[02:19:13] DIFFBOX f7x-x3-map -> f7x-x3-map2 = 0 px (identical)
+[02:19:13] DIFF f7x-x3-map2 -> f7x-x3-l1 = 637 px
+[02:19:13] DIFFBOX f7x-x3-map2 -> f7x-x3-l1 = 637 px x[11,171] y[124,188]
+[02:19:13] DIFF f7x-x3-l1 -> f7x-x3-d1 = 2462 px
+[02:19:13] DIFFBOX f7x-x3-l1 -> f7x-x3-d1 = 2462 px x[11,194] y[124,195]
+[02:19:13] DIFF f7x-x3-d1 -> f7x-x3-d2 = 35981 px
+[02:19:13] DIFFBOX f7x-x3-d1 -> f7x-x3-d2 = 35981 px x[4,315] y[4,195]
+[02:19:13] DIFF f7x-x3-d2 -> f7x-x3-status = 23732 px
+[02:19:13] DIFFBOX f7x-x3-d2 -> f7x-x3-status = 23732 px x[4,308] y[9,171]
+[02:19:13] DIFF f7x-x3-status -> f7x-x3-p1 = 24348 px
+[02:19:13] DIFFBOX f7x-x3-status -> f7x-x3-p1 = 24348 px x[4,308] y[9,189]
+[02:19:13] DIFF f7x-x3-p1 -> f7x-x3-p1L1 = 17812 px
+[02:19:13] DIFFBOX f7x-x3-p1 -> f7x-x3-p1L1 = 17812 px x[4,243] y[28,183]
+[02:19:13] DIFF f7x-x3-p1L1 -> f7x-x3-p1U1 = 17772 px
+[02:19:13] DIFFBOX f7x-x3-p1L1 -> f7x-x3-p1U1 = 17772 px x[4,243] y[28,189]
+[02:19:13] DIFF f7x-x3-p1U1 -> f7x-x3-p1U2 = 20072 px
+[02:19:13] DIFFBOX f7x-x3-p1U1 -> f7x-x3-p1U2 = 20072 px x[4,243] y[28,189]
+[02:19:13] DIFF f7x-x3-p1U2 -> f7x-x3-p1U3 = 17737 px
+[02:19:13] DIFFBOX f7x-x3-p1U2 -> f7x-x3-p1U3 = 17737 px x[4,243] y[28,189]
+[02:19:13] DIFF f7x-x3-p1U3 -> f7x-x3-p1U4 = 18020 px
+[02:19:13] DIFFBOX f7x-x3-p1U3 -> f7x-x3-p1U4 = 18020 px x[4,243] y[28,189]
+[02:19:13] DIFF f7x-x3-p1U4 -> f7x-x3-walk1 = 20270 px
+[02:19:13] DIFFBOX f7x-x3-p1U4 -> f7x-x3-walk1 = 20270 px x[4,243] y[28,194]
+[02:19:13] DIFF f7x-x3-walk1 -> f7x-x3-walk2 = 5040 px
+[02:19:13] DIFFBOX f7x-x3-walk1 -> f7x-x3-walk2 = 5040 px x[5,147] y[8,194]
+[02:19:13] DIFF f7x-x3-walk2 -> f7x-x3-walk3 = 314 px
+[02:19:13] DIFFBOX f7x-x3-walk2 -> f7x-x3-walk3 = 314 px x[100,142] y[22,47]
+[02:19:14] DIFF f7x-x3-walk3 -> f7x-x3-p2 = 928 px
+[02:19:14] DIFFBOX f7x-x3-walk3 -> f7x-x3-p2 = 928 px x[11,193] y[22,189]
+[02:19:14] DIFF f7x-x3-p2 -> f7x-x3-p2down = 91 px
+[02:19:14] DIFFBOX f7x-x3-p2 -> f7x-x3-p2down = 91 px x[127,142] y[32,47]
+[02:19:14] DIFF f7x-x3-p2down -> f7x-x3-submitted = 2974 px
+[02:19:14] DIFFBOX f7x-x3-p2down -> f7x-x3-submitted = 2974 px x[11,193] y[8,189]
+[02:19:14] DIFF f7x-x3-submitted -> f7x-x3-submitted2 = 0 px
+[02:19:14] DIFFBOX f7x-x3-submitted -> f7x-x3-submitted2 = 0 px (identical)
+[02:19:14] DIFF f7x-x3-submitted2 -> f7x-x3-endprep = 899 px
+[02:19:14] DIFFBOX f7x-x3-submitted2 -> f7x-x3-endprep = 899 px x[11,123] y[28,189]
+[02:19:14] DIFF f7x-x3-endprep -> f7x-x3-menua = 2669 px
+[02:19:14] DIFFBOX f7x-x3-endprep -> f7x-x3-menua = 2669 px x[76,193] y[22,189]
+[02:19:14] DIFF f7x-x3-menua -> f7x-x3-end = 1502 px
+[02:19:14] DIFFBOX f7x-x3-menua -> f7x-x3-end = 1502 px x[108,195] y[38,189]
+[02:19:14] DIFF f7x-x3-end -> f7x-x3-dlg = 28381 px
+[02:19:14] DIFFBOX f7x-x3-end -> f7x-x3-dlg = 28381 px x[5,314] y[32,197]
+[02:19:14] DIFF f7x-x3-dlg -> f7x-x3-yes = 335 px
+[02:19:14] DIFFBOX f7x-x3-dlg -> f7x-x3-yes = 335 px x[25,252] y[146,179]
+[02:19:14] DIFF f7x-x3-yes -> f7x-x3-go = 60485 px
+[02:19:14] DIFFBOX f7x-x3-yes -> f7x-x3-go = 60485 px x[4,315] y[4,197]
+[02:19:14] DIFF f7x-x3-go -> f7x-x3-e1 = 59793 px
+[02:19:14] DIFFBOX f7x-x3-go -> f7x-x3-e1 = 59793 px x[4,315] y[4,195]
+[02:19:14] DIFF f7x-x3-e1 -> f7x-x3-e2 = 8174 px
+[02:19:14] DIFFBOX f7x-x3-e1 -> f7x-x3-e2 = 8174 px x[53,253] y[22,189]
+[02:19:14] DIFF f7x-x3-e2 -> f7x-x3-e3 = 40583 px
+[02:19:14] DIFFBOX f7x-x3-e2 -> f7x-x3-e3 = 40583 px x[4,315] y[4,195]
+[02:19:14] DIFF f7x-x3-e3 -> f7x-x3-e4 = 38249 px
+[02:19:14] DIFFBOX f7x-x3-e3 -> f7x-x3-e4 = 38249 px x[4,315] y[4,195]
+[02:19:14] DIFF f7x-x3-e4 -> f7x-x3-e5 = 0 px
+[02:19:14] DIFFBOX f7x-x3-e4 -> f7x-x3-e5 = 0 px (identical)
+[02:19:14] DIFF f7x-x3-e5 -> f7x-x3-t2map = 356 px
+[02:19:14] DIFFBOX f7x-x3-e5 -> f7x-x3-t2map = 356 px x[14,193] y[46,195]
+[02:19:14] X3 PHASE A DONE
+[02:19:14] X3 PHASE B (turn 2) -- WAITING FOR PLAN FILE /tmp/f7x-x3-plan1.txt (timeout 1500s)
+[02:19:14] X3 PHASE B (turn 2) PLAN FILE FOUND -- executing
+[02:19:14] KEY Left
+[02:19:15] SHOT f7x-x3b-nav1 strict-md5=83713f56dd7a
+[02:19:15] KEY Left
+[02:19:16] SHOT f7x-x3b-nav2 strict-md5=96ac490676b4
+[02:19:16] KEY Up
+[02:19:17] SHOT f7x-x3b-nav3 strict-md5=6dc1e3622e66
+[02:19:17] KEY Up
+[02:19:19] SHOT f7x-x3b-nav4 strict-md5=b3584890cec6
+[02:19:19] KEY Up
+[02:19:20] SHOT f7x-x3b-nav5 strict-md5=4a597e81bb33
+[02:19:20] KEY Up
+[02:19:21] SHOT f7x-x3b-nav6 strict-md5=abfe0c222931
+[02:19:21] KEY Return
+[02:19:23] SHOT f7x-x3b-status strict-md5=d0e988d44f8d
+[02:19:23] KEY Up
+[02:19:24] SHOT f7x-x3b-p1 strict-md5=63b14c9e6eac
+[02:19:24] KEY Up
+[02:19:25] SHOT f7x-x3b-p1U1 strict-md5=8e38a7dad1f9
+[02:19:25] KEY Return
+[02:19:27] SHOT f7x-x3b-walk1 strict-md5=621dcd5df7a5
+[02:19:27] SLEEP 2.0s
+[02:19:29] SHOT f7x-x3b-walk2 strict-md5=621dcd5df7a5
+[02:19:29] SLEEP 3.0s
+[02:19:32] SHOT f7x-x3b-p2 strict-md5=5ed5395175f3
+[02:19:32] KEY Down
+[02:19:33] SHOT f7x-x3b-p2down strict-md5=5ed5395175f3
+[02:19:33] KEY Return
+[02:19:35] SHOT f7x-x3b-submitted strict-md5=9850cc920c12
+[02:19:35] KEY Down
+[02:19:36] SHOT f7x-x3b-endprep strict-md5=38798cdf97d1
+[02:19:36] KEY Return
+[02:19:38] SHOT f7x-x3b-menua strict-md5=6ba54689a973
+[02:19:38] KEY Down
+[02:19:39] SHOT f7x-x3b-end strict-md5=e25e84278d63
+[02:19:39] KEY Return
+[02:19:41] SHOT f7x-x3b-dlg strict-md5=a9d8c5587af1
+[02:19:41] KEY Left
+[02:19:42] SHOT f7x-x3b-yes strict-md5=a9d8c5587af1
+[02:19:42] KEY Return
+[02:19:44] SHOT f7x-x3b-go strict-md5=caee659fe461
+[02:19:44] SLEEP 7.0s
+[02:19:51] SHOT f7x-x3b-e1 strict-md5=724286137d0b
+[02:19:51] SLEEP 8.0s
+[02:20:00] SHOT f7x-x3b-e2 strict-md5=928d1836fc86
+[02:20:00] SLEEP 8.0s
+[02:20:08] SHOT f7x-x3b-e3 strict-md5=86c4000ca24d
+[02:20:08] SLEEP 7.0s
+[02:20:15] SHOT f7x-x3b-e4 strict-md5=bedf90da48a3
+[02:20:15] SLEEP 3.0s
+[02:20:18] SHOT f7x-x3b-e5 strict-md5=00dccaabf22a
+[02:20:18] SLEEP 6.0s
+[02:20:24] SHOT f7x-x3b-t3map strict-md5=02d96a0c83d5
+[02:20:24] DIFF f7x-x3b-nav1 -> f7x-x3b-nav2 = 2309 px
+[02:20:24] DIFFBOX f7x-x3b-nav1 -> f7x-x3b-nav2 = 2309 px x[11,194] y[46,195]
+[02:20:24] DIFF f7x-x3b-nav2 -> f7x-x3b-nav3 = 630 px
+[02:20:24] DIFFBOX f7x-x3b-nav2 -> f7x-x3b-nav3 = 630 px x[16,123] y[124,189]
+[02:20:24] DIFF f7x-x3b-nav3 -> f7x-x3b-nav4 = 625 px
+[02:20:24] DIFFBOX f7x-x3b-nav3 -> f7x-x3b-nav4 = 625 px x[15,123] y[100,189]
+[02:20:24] DIFF f7x-x3b-nav4 -> f7x-x3b-nav5 = 2276 px
+[02:20:24] DIFFBOX f7x-x3b-nav4 -> f7x-x3b-nav5 = 2276 px x[12,194] y[46,195]
+[02:20:24] DIFF f7x-x3b-nav5 -> f7x-x3b-nav6 = 900 px
+[02:20:24] DIFFBOX f7x-x3b-nav5 -> f7x-x3b-nav6 = 900 px x[11,123] y[52,189]
+[02:20:24] DIFF f7x-x3b-nav6 -> f7x-x3b-status = 25460 px
+[02:20:24] DIFFBOX f7x-x3b-nav6 -> f7x-x3b-status = 25460 px x[4,308] y[4,195]
+[02:20:24] DIFF f7x-x3b-status -> f7x-x3b-p1 = 25762 px
+[02:20:24] DIFFBOX f7x-x3b-status -> f7x-x3b-p1 = 25762 px x[4,308] y[4,195]
+[02:20:24] DIFF f7x-x3b-p1 -> f7x-x3b-p1U1 = 42459 px
+[02:20:24] DIFFBOX f7x-x3b-p1 -> f7x-x3b-p1U1 = 42459 px x[4,315] y[4,195]
+[02:20:24] DIFF f7x-x3b-p1U1 -> f7x-x3b-walk1 = 15740 px
+[02:20:24] DIFFBOX f7x-x3b-p1U1 -> f7x-x3b-walk1 = 15740 px x[4,219] y[4,195]
+[02:20:24] DIFF f7x-x3b-walk1 -> f7x-x3b-walk2 = 0 px
+[02:20:24] DIFFBOX f7x-x3b-walk1 -> f7x-x3b-walk2 = 0 px (identical)
+[02:20:24] DIFF f7x-x3b-walk2 -> f7x-x3b-p2 = 1186 px
+[02:20:24] DIFFBOX f7x-x3b-walk2 -> f7x-x3b-p2 = 1186 px x[11,193] y[22,195]
+[02:20:24] DIFF f7x-x3b-p2 -> f7x-x3b-p2down = 0 px
+[02:20:24] DIFFBOX f7x-x3b-p2 -> f7x-x3b-p2down = 0 px (identical)
+[02:20:24] DIFF f7x-x3b-p2down -> f7x-x3b-submitted = 2491 px
+[02:20:24] DIFFBOX f7x-x3b-p2down -> f7x-x3b-submitted = 2491 px x[11,168] y[8,189]
+[02:20:25] DIFF f7x-x3b-submitted -> f7x-x3b-endprep = 871 px
+[02:20:25] DIFFBOX f7x-x3b-submitted -> f7x-x3b-endprep = 871 px x[11,123] y[28,189]
+[02:20:25] DIFF f7x-x3b-endprep -> f7x-x3b-menua = 2651 px
+[02:20:25] DIFFBOX f7x-x3b-endprep -> f7x-x3b-menua = 2651 px x[76,193] y[22,195]
+[02:20:25] DIFF f7x-x3b-menua -> f7x-x3b-end = 255 px
+[02:20:25] DIFFBOX f7x-x3b-menua -> f7x-x3b-end = 255 px x[100,123] y[22,94]
+[02:20:25] DIFF f7x-x3b-end -> f7x-x3b-dlg = 28444 px
+[02:20:25] DIFFBOX f7x-x3b-end -> f7x-x3b-dlg = 28444 px x[5,314] y[32,197]
+[02:20:25] DIFF f7x-x3b-dlg -> f7x-x3b-yes = 0 px
+[02:20:25] DIFFBOX f7x-x3b-dlg -> f7x-x3b-yes = 0 px (identical)
+[02:20:25] DIFF f7x-x3b-yes -> f7x-x3b-go = 60500 px
+[02:20:25] DIFFBOX f7x-x3b-yes -> f7x-x3b-go = 60500 px x[4,315] y[4,197]
+[02:20:25] DIFF f7x-x3b-go -> f7x-x3b-e1 = 60798 px
+[02:20:25] DIFFBOX f7x-x3b-go -> f7x-x3b-e1 = 60798 px x[0,319] y[4,198]
+[02:20:25] DIFF f7x-x3b-e1 -> f7x-x3b-e2 = 46249 px
+[02:20:25] DIFFBOX f7x-x3b-e1 -> f7x-x3b-e2 = 46249 px x[0,319] y[4,198]
+[02:20:25] DIFF f7x-x3b-e2 -> f7x-x3b-e3 = 58174 px
+[02:20:25] DIFFBOX f7x-x3b-e2 -> f7x-x3b-e3 = 58174 px x[4,315] y[4,195]
+[02:20:25] DIFF f7x-x3b-e3 -> f7x-x3b-e4 = 48941 px
+[02:20:25] DIFFBOX f7x-x3b-e3 -> f7x-x3b-e4 = 48941 px x[4,315] y[4,195]
+[02:20:25] DIFF f7x-x3b-e4 -> f7x-x3b-e5 = 49963 px
+[02:20:25] DIFFBOX f7x-x3b-e4 -> f7x-x3b-e5 = 49963 px x[4,315] y[4,195]
+[02:20:25] DIFF f7x-x3b-e5 -> f7x-x3b-t3map = 41626 px
+[02:20:25] DIFFBOX f7x-x3b-e5 -> f7x-x3b-t3map = 41626 px x[4,315] y[4,195]
+[02:20:25] X3 PHASE B (turn 2) DONE
+[02:20:25] X3 PHASE C (turn 3) -- WAITING FOR PLAN FILE /tmp/f7x-x3-plan2.txt (timeout 1500s)
+[02:20:25] X3 PHASE C (turn 3) PLAN FILE FOUND -- executing
+[02:20:25] KEY Left
+[02:20:26] SHOT f7x-x3c-nav1 strict-md5=6ab75e12ebc0
+[02:20:26] KEY Left
+[02:20:27] SHOT f7x-x3c-nav2 strict-md5=f17cc61d5d23
+[02:20:27] KEY Up
+[02:20:28] SHOT f7x-x3c-nav3 strict-md5=c2bba7f75895
+[02:20:28] KEY Up
+[02:20:30] SHOT f7x-x3c-nav4 strict-md5=1fe389465015
+[02:20:30] KEY Up
+[02:20:31] SHOT f7x-x3c-nav5 strict-md5=67a9871934ae
+[02:20:31] KEY Up
+[02:20:32] SHOT f7x-x3c-nav6 strict-md5=2f82897876cd
+[02:20:32] KEY Up
+[02:20:33] SHOT f7x-x3c-nav7 strict-md5=d2013af258ba
+[02:20:33] KEY Up
+[02:20:34] SHOT f7x-x3c-nav8 strict-md5=ba3b2919d8a0
+[02:20:34] KEY Return
+[02:20:36] SHOT f7x-x3c-status strict-md5=bb9c58ca2e98
+[02:20:36] KEY Up
+[02:20:37] SHOT f7x-x3c-p1 strict-md5=27c42e846c51
+[02:20:37] KEY Up
+[02:20:39] SHOT f7x-x3c-p1U1 strict-md5=04a6c7711eac
+[02:20:39] KEY Up
+[02:20:40] SHOT f7x-x3c-p1U2 strict-md5=1d90ce52deb1
+[02:20:40] KEY Right
+[02:20:41] SHOT f7x-x3c-p1R1 strict-md5=823a5b858c3e
+[02:20:41] KEY Return
+[02:20:42] SHOT f7x-x3c-walk1 strict-md5=41bca301de0e
+[02:20:42] SLEEP 2.0s
+[02:20:44] SHOT f7x-x3c-walk2 strict-md5=823a5b858c3e
+[02:20:44] SLEEP 3.0s
+[02:20:48] SHOT f7x-x3c-p2 strict-md5=78ef4b0e0402
+[02:20:48] KEY Up
+[02:20:49] SHOT f7x-x3c-p2up strict-md5=383642291bac
+[02:20:49] SLEEP 2.0s
+[02:20:51] SHOT f7x-x3c-p2up2 strict-md5=beff94db75f3
+[02:20:51] DIFF f7x-x3c-nav1 -> f7x-x3c-nav2 = 662 px
+[02:20:51] DIFFBOX f7x-x3c-nav1 -> f7x-x3c-nav2 = 662 px x[11,147] y[148,183]
+[02:20:51] DIFF f7x-x3c-nav2 -> f7x-x3c-nav3 = 2444 px
+[02:20:51] DIFFBOX f7x-x3c-nav2 -> f7x-x3c-nav3 = 2444 px x[16,219] y[4,195]
+[02:20:51] DIFF f7x-x3c-nav3 -> f7x-x3c-nav4 = 625 px
+[02:20:51] DIFFBOX f7x-x3c-nav3 -> f7x-x3c-nav4 = 625 px x[15,123] y[100,189]
+[02:20:51] DIFF f7x-x3c-nav4 -> f7x-x3c-nav5 = 652 px
+[02:20:51] DIFFBOX f7x-x3c-nav4 -> f7x-x3c-nav5 = 652 px x[12,123] y[76,189]
+[02:20:51] DIFF f7x-x3c-nav5 -> f7x-x3c-nav6 = 2765 px
+[02:20:51] DIFFBOX f7x-x3c-nav5 -> f7x-x3c-nav6 = 2765 px x[11,219] y[4,195]
+[02:20:51] DIFF f7x-x3c-nav6 -> f7x-x3c-nav7 = 884 px
+[02:20:51] DIFFBOX f7x-x3c-nav6 -> f7x-x3c-nav7 = 884 px x[11,123] y[28,189]
+[02:20:51] DIFF f7x-x3c-nav7 -> f7x-x3c-nav8 = 35916 px
+[02:20:51] DIFFBOX f7x-x3c-nav7 -> f7x-x3c-nav8 = 35916 px x[4,315] y[4,195]
+[02:20:51] DIFF f7x-x3c-nav8 -> f7x-x3c-status = 13112 px
+[02:20:51] DIFFBOX f7x-x3c-nav8 -> f7x-x3c-status = 13112 px x[11,308] y[4,189]
+[02:20:51] DIFF f7x-x3c-status -> f7x-x3c-p1 = 41580 px
+[02:20:51] DIFFBOX f7x-x3c-status -> f7x-x3c-p1 = 41580 px x[4,315] y[4,195]
+[02:20:51] DIFF f7x-x3c-p1 -> f7x-x3c-p1U1 = 38884 px
+[02:20:51] DIFFBOX f7x-x3c-p1 -> f7x-x3c-p1U1 = 38884 px x[4,315] y[4,195]
+[02:20:51] DIFF f7x-x3c-p1U1 -> f7x-x3c-p1U2 = 37132 px
+[02:20:51] DIFFBOX f7x-x3c-p1U1 -> f7x-x3c-p1U2 = 37132 px x[4,315] y[4,195]
+[02:20:51] DIFF f7x-x3c-p1U2 -> f7x-x3c-p1R1 = 4751 px
+[02:20:51] DIFFBOX f7x-x3c-p1U2 -> f7x-x3c-p1R1 = 4751 px x[11,147] y[28,195]
+[02:20:51] DIFF f7x-x3c-p1R1 -> f7x-x3c-walk1 = 4246 px
+[02:20:51] DIFFBOX f7x-x3c-p1R1 -> f7x-x3c-walk1 = 4246 px x[76,147] y[100,195]
+[02:20:51] DIFF f7x-x3c-walk1 -> f7x-x3c-walk2 = 4246 px
+[02:20:51] DIFFBOX f7x-x3c-walk1 -> f7x-x3c-walk2 = 4246 px x[76,147] y[100,195]
+[02:20:51] DIFF f7x-x3c-walk2 -> f7x-x3c-p2 = 7928 px
+[02:20:51] DIFFBOX f7x-x3c-walk2 -> f7x-x3c-p2 = 7928 px x[12,243] y[4,195]
+[02:20:51] DIFF f7x-x3c-p2 -> f7x-x3c-p2up = 38029 px
+[02:20:51] DIFFBOX f7x-x3c-p2 -> f7x-x3c-p2up = 38029 px x[4,315] y[4,195]
+[02:20:51] DIFF f7x-x3c-p2up -> f7x-x3c-p2up2 = 8741 px
+[02:20:51] DIFFBOX f7x-x3c-p2up -> f7x-x3c-p2up2 = 8741 px x[76,243] y[4,195]
+[02:20:51] X3 PHASE C (turn 3) DONE
+[02:20:51] X3 PHASE D (attack/fallback) -- WAITING FOR PLAN FILE /tmp/f7x-x3-plan3.txt (timeout 1500s)
+[02:24:30] dosbox window id=2097163 (display :98)
+[02:24:30] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:24:31] SHOT f7x-x3c-now strict-md5=3ee6fa514291
+[02:24:46] X3 PHASE D (attack/fallback) PLAN FILE FOUND -- executing
+[02:24:46] KEY Left
+[02:24:48] SHOT f7x-x3d-nav1 strict-md5=1ffc6c40fa27
+[02:24:48] KEY Down
+[02:24:49] SHOT f7x-x3d-nav2 strict-md5=dfe4e2e742f6
+[02:24:49] KEY Down
+[02:24:50] SHOT f7x-x3d-nav3 strict-md5=e8f4d7210fe9
+[02:24:50] KEY Down
+[02:24:51] SHOT f7x-x3d-nav4 strict-md5=76ca5a8a6958
+[02:24:51] KEY Down
+[02:24:52] SHOT f7x-x3d-nav5 strict-md5=463a26eb5368
+[02:24:52] KEY Return
+[02:24:54] SHOT f7x-x3d-p2 strict-md5=859db0344fa3
+[02:24:54] SLEEP 2.0s
+[02:24:56] SHOT f7x-x3d-p2b strict-md5=859db0344fa3
+[02:24:56] KEY Up
+[02:24:58] SHOT f7x-x3d-p2up strict-md5=70fa90fc7757
+[02:24:58] SLEEP 2.0s
+[02:25:00] SHOT f7x-x3d-p2up2 strict-md5=70fa90fc7757
+[02:25:00] SLEEP 600.0s
+[02:26:15] dosbox window id=2097163 (display :98)
+[02:26:15] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:15] KEY Return
+[02:26:17] dosbox window id=2097163 (display :98)
+[02:26:17] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:18] SHOT f7x-x3d-atk1 strict-md5=6a7a23430230
+[02:26:20] dosbox window id=2097163 (display :98)
+[02:26:20] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:20] SHOT f7x-x3d-atk1b strict-md5=4da7765afe0c
+[02:26:29] dosbox window id=2097163 (display :98)
+[02:26:30] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:30] KEY Return
+[02:26:31] dosbox window id=2097163 (display :98)
+[02:26:32] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[02:26:32] SHOT f7x-x3d-c1 strict-md5=b0503e1d3cf3
+[02:26:34] dosbox window id=2097163 (display :98)
+[02:26:34] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:34] SHOT f7x-x3d-c2 strict-md5=b78e2520205b
+[02:26:38] dosbox window id=2097163 (display :98)
+[02:26:38] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:38] SHOT f7x-x3d-c3 strict-md5=292f677d2693
+[02:26:43] dosbox window id=2097163 (display :98)
+[02:26:44] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:44] SHOT f7x-x3d-c4 strict-md5=d35f57b92889
+[02:26:49] dosbox window id=2097163 (display :98)
+[02:26:50] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:26:50] SHOT f7x-x3d-c5 strict-md5=be6c13433f30
+[02:27:52] dosbox window id=2097163 (display :98)
+[02:27:53] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:27:53] SHOT f7x-x3d-after strict-md5=292f677d2693
+[02:27:53] dosbox window id=2097163 (display :98)
+[02:27:54] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:27:54] KEY Down
+[02:27:55] dosbox window id=2097163 (display :98)
+[02:27:55] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:27:55] SHOT f7x-x3d-hp1 strict-md5=40f814cd2de7
+[02:28:02] dosbox window id=2097163 (display :98)
+[02:28:02] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:02] KEY Down
+[02:28:03] dosbox window id=2097163 (display :98)
+[02:28:04] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:04] KEY Down
+[02:28:05] dosbox window id=2097163 (display :98)
+[02:28:06] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:06] KEY Down
+[02:28:07] dosbox window id=2097163 (display :98)
+[02:28:07] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:07] KEY Left
+[02:28:08] dosbox window id=2097163 (display :98)
+[02:28:09] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:09] SHOT f7x-x3d-hpL strict-md5=2b3541a65ec0
+[02:28:33] dosbox window id=2097163 (display :98)
+[02:28:34] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:34] KEY Return
+[02:28:35] dosbox window id=2097163 (display :98)
+[02:28:36] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:36] SHOT f7x-x3d-hpL2 strict-md5=83083988e864
+[02:28:54] dosbox window id=2097163 (display :98)
+[02:28:55] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:55] KEY Escape
+[02:28:56] dosbox window id=2097163 (display :98)
+[02:28:57] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:57] SHOT f7x-x3d-esc1 strict-md5=598f11f89b37
+[02:28:57] dosbox window id=2097163 (display :98)
+[02:28:57] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:57] KEY Up
+[02:28:58] dosbox window id=2097163 (display :98)
+[02:28:59] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:28:59] SHOT f7x-x3d-u1 strict-md5=bdd5752ff7bd
+[02:29:13] dosbox window id=2097163 (display :98)
+[02:29:14] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:14] KEY Up
+[02:29:15] dosbox window id=2097163 (display :98)
+[02:29:16] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:16] SHOT f7x-x3d-u2 strict-md5=de971dd774dc
+[02:29:16] dosbox window id=2097163 (display :98)
+[02:29:16] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:16] KEY Up
+[02:29:17] dosbox window id=2097163 (display :98)
+[02:29:18] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:18] SHOT f7x-x3d-u3 strict-md5=39bfba6bf28c
+[02:29:27] dosbox window id=2097163 (display :98)
+[02:29:27] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:27] KEY Return
+[02:29:29] dosbox window id=2097163 (display :98)
+[02:29:29] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:29] SHOT f7x-x3d-hpL3 strict-md5=d252ceb2ead5
+[02:29:42] dosbox window id=2097163 (display :98)
+[02:29:42] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:42] KEY Escape
+[02:29:44] dosbox window id=2097163 (display :98)
+[02:29:45] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:45] KEY Up
+[02:29:46] dosbox window id=2097163 (display :98)
+[02:29:46] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:29:46] SHOT f7x-x3d-u4 strict-md5=b07fc59ffaf5
+[02:26:00] === X3 PHASE D + MANUAL ATTACK (turn 3) ===
+[02:26:00] Phase D: p1 (9,6) -> Left,Down x4 -> L (8,10) -> Return Case A -> p2 (HUD 086) -> Up -> p2up. ICONS: attack TOP BLUE (enabled!), magic RED, item BLUE, standby BLUE (4x zoom f7x-x3d-p2up-icons4.png). STATIC PREDICTION CONFIRMED: enemies in spear range -> attack enabled.
+[02:26:00] Manual attack (script in SLEEP 600): Return in p2 -> TARGET SELECT, bracket on soldier39 (8,9) dist 1, HUD 039. Return again -> BATTLE SCREEN c1 (red attacker silhouette + enemy soldier, status box "盜賊" Thief, HP/MP bars full). c2 (+2s) back to map; c3-c5 stable: soldier39 GONE from (8,9) (target bracket empty), L rendered as GRAY STATUE at (8,10) = acted-unit rendering (identical to X2 dlg standby statue, verified by direct comparison f7x-x2-dlg-Larea.png). Blue-cap px: 85 before combat -> 0 after. L ALIVE (acted), soldier39 (HP 39) KILLED.
+[02:26:00] NOT captured: per-hit damage number (battle lasted ~2s between c1 and c2, no damage frame caught); whether soldier counterattacked (L post-combat HP not read - cursor navigation hit intermittent key double-reads, could not reliably land on L for a status read). Bound: soldier HP 39 -> killed. Overall battle win/loss not reached (mid-fight, turn 3).
+[02:26:00] Key new facts: (1) enemies ADVANCE SOUTH during enemy phases - vanguard reached rows 7-9 by turn 3: (8,9)=soldier39, (8,8)=soldier70, (8,7)=mage30 (hooded portrait), (9,7)=soldier70. This is why (9,7) walk was rejected (OCCUPIED), not cost. (2) HUD shows enemy portrait+HP under p1 cursor; acted (gray) units show terrain-only HUD (no portrait/HP). (3) p1 cursor moves onto enemy tiles freely. (4) MenuA opens on Return over empty tile.
+[02:26:00] X3 phase D diffs pending (logged at script end after SLEEP 600).
+[02:35:00] DIFF f7x-x3d-nav1 -> f7x-x3d-nav2 = 3573 px
+[02:35:00] DIFFBOX f7x-x3d-nav1 -> f7x-x3d-nav2 = 3573 px x[11,147] y[28,195]
+[02:35:00] DIFF f7x-x3d-nav2 -> f7x-x3d-nav3 = 9225 px
+[02:35:00] DIFFBOX f7x-x3d-nav2 -> f7x-x3d-nav3 = 9225 px x[11,243] y[4,195]
+[02:35:00] DIFF f7x-x3d-nav3 -> f7x-x3d-nav4 = 1217 px
+[02:35:00] DIFFBOX f7x-x3d-nav3 -> f7x-x3d-nav4 = 1217 px x[11,147] y[76,195]
+[02:35:00] DIFF f7x-x3d-nav4 -> f7x-x3d-nav5 = 3564 px
+[02:35:00] DIFFBOX f7x-x3d-nav4 -> f7x-x3d-nav5 = 3564 px x[11,147] y[100,195]
+[02:35:00] DIFF f7x-x3d-nav5 -> f7x-x3d-p2 = 6029 px
+[02:35:00] DIFFBOX f7x-x3d-nav5 -> f7x-x3d-p2 = 6029 px x[11,242] y[5,195]
+[02:35:00] DIFF f7x-x3d-p2 -> f7x-x3d-p2b = 0 px
+[02:35:00] DIFFBOX f7x-x3d-p2 -> f7x-x3d-p2b = 0 px (identical)
+[02:35:00] DIFF f7x-x3d-p2b -> f7x-x3d-p2up = 39 px
+[02:35:00] DIFFBOX f7x-x3d-p2b -> f7x-x3d-p2up = 39 px x[112,121] y[106,117]
+[02:35:00] DIFF f7x-x3d-p2up -> f7x-x3d-p2up2 = 0 px
+[02:35:00] DIFFBOX f7x-x3d-p2up -> f7x-x3d-p2up2 = 0 px (identical)
+[02:35:00] X3 PHASE D (attack/fallback) DONE
+[02:35:01] DOSBOX KILLED (own pid only; other agents untouched)
+[02:35:01] ROUND X3 DONE
+[02:35:01] === ROUND X3 DONE (EXIT 0) ===
+[02:35:01] Phase D diffs: nav1->nav2 3573, nav2->nav3 9225, nav3->nav4 1217, nav4->nav5 3564, nav5->p2 6029, p2->p2b 0, p2b->p2up 39 (selection highlight only, x[112,121] y[106,117]), p2up->p2up2 0. Attack icon was ALREADY blue in p2 (enemies in range); Up only moved selection.
+[02:35:01] DOSBOX KILLED (own pid only). No processes remain. No email sent. No writes to src/, PLAN.md, F7-ACCEPTANCE.md, Win32 target, or original ~/workspace/fd2 (test copies only).
+[02:35:01] Final: original FD2.EXE SHA verified below (must equal 8f4fdf4a...).
+[02:39:39] === ROUND X4 START: F7 DAMAGE capture (burst <1s/frame) ===
+[02:39:39] X4 plan: turn1 L->(8,12), turn2 L->(8,10), turn3 L attacks adjacent enemy w/ burst, then turns 4+ other friendlies attack w/ burst
+[02:39:39] X4 env: rea 7.0.0 reinstalled (npm i -g rea-agents@latest, was missing after VM replace); dosbox-x/xdotool/imagemagick present; Xvfb :98 pid 2779 running; orig FD2.EXE sha verified 8f4fdf4a...
+[02:39:39] X4 formula baseline (FUN_0002f7b6, decompile-menu4): hit iff rand%100 < HIT-EV; dmg=((AP-DP)*9)/10 + rand%(dmg/9), floor 0; crit iff rand%100 < table[unit+0x20 - 1] (eff: hero5 u1:3 L:3 u3:0 u4:3 u5:5 u6:5 soldier:0) -> DP halved; terrain: AP +5% grass / -5% tree, DP +10% tree (tables obj2 0x1a12/0x1a2a verified); counter iff dist==1 and target weapon byte0xb==1 (all except u5)
+[02:39:39] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7x-copy)
+[02:39:39] LAUNCH dosbox pid=9221 round=x4 display :98
+[02:39:40] dosbox window id=2097163 (display :98)
+[02:39:41] TITLE POLL 0 geom fail: menu bar not found
+[02:39:46] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[02:39:46] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[02:39:51] GEOM menu_bottom=199 game=(228,200)-(777,532) size=550x333
+[02:39:51] TITLE POLL 2 t=11s strict-diff_vs_ref=63983 geom=(228, 200, 777, 532)
+[02:39:56] GEOM menu_bottom=199 game=(316,200)-(723,356) size=408x157
+[02:39:56] TITLE POLL 3 t=16s strict-diff_vs_ref=63979 geom=(316, 200, 723, 356)
+[02:40:02] GEOM menu_bottom=199 game=(298,200)-(727,410) size=430x211
+[02:40:02] TITLE POLL 4 t=21s strict-diff_vs_ref=63996 geom=(298, 200, 727, 410)
+[02:40:07] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[02:40:07] TITLE POLL 5 t=27s strict-diff_vs_ref=63997 geom=(192, 200, 831, 596)
+[02:40:12] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[02:40:12] TITLE POLL 6 t=32s strict-diff_vs_ref=63997 geom=(192, 200, 831, 564)
+[02:40:18] GEOM menu_bottom=199 game=(386,200)-(637,496) size=252x297
+[02:40:18] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(386, 200, 637, 496)
+[02:40:23] GEOM menu_bottom=199 game=(242,200)-(793,466) size=552x267
+[02:40:23] TITLE POLL 8 t=42s strict-diff_vs_ref=63744 geom=(242, 200, 793, 466)
+[02:40:28] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[02:40:28] TITLE POLL 9 t=48s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[02:40:28] TITLE REACHED
+[02:40:28] KEY Down
+[02:40:29] KEY Down
+[02:40:30] KEY Return
+[02:40:37] SHOT f7x-x4-map strict-md5=3c0f02088b1f
+[02:40:37] X4 PHASE A (turn 1) -- WAITING FOR PLAN FILE /tmp/f7x-x4-planA.txt (timeout 1500s)
+[02:40:37] X4 PHASE A (turn 1) PLAN FILE FOUND -- executing
+[02:40:37] KEY Left
+[02:40:38] SHOT f7x-x4-l1 strict-md5=4cb4ebaeabb7
+[02:40:38] KEY Down
+[02:40:40] SHOT f7x-x4-d1 strict-md5=f636ab1dc6f3
+[02:40:40] KEY Down
+[02:40:41] SHOT f7x-x4-d2 strict-md5=2e90ed583981
+[02:40:41] KEY Return
+[02:40:43] SHOT f7x-x4-status strict-md5=871dac9a9dc1
+[02:40:43] KEY Up
+[02:40:44] SHOT f7x-x4-p1 strict-md5=e77b531146b2
+[02:40:44] KEY Left
+[02:40:45] SHOT f7x-x4-p1L1 strict-md5=91f36e060884
+[02:40:45] KEY Up
+[02:40:46] SHOT f7x-x4-p1U1 strict-md5=6731a6ad896f
+[02:40:46] KEY Up
+[02:40:47] SHOT f7x-x4-p1U2 strict-md5=68738900059b
+[02:40:47] KEY Up
+[02:40:49] SHOT f7x-x4-p1U3 strict-md5=03b14b5050a4
+[02:40:49] KEY Up
+[02:40:50] SHOT f7x-x4-p1U4 strict-md5=028798758358
+[02:40:50] KEY Return
+[02:40:51] SHOT f7x-x4-walk1 strict-md5=9b52bf3d9600
+[02:40:51] SLEEP 2.0s
+[02:40:53] SHOT f7x-x4-walk2 strict-md5=a63143f321b8
+[02:40:53] SLEEP 3.0s
+[02:40:56] SHOT f7x-x4-walk3 strict-md5=c8d48ee6c5e6
+[02:40:56] SLEEP 4.0s
+[02:41:01] SHOT f7x-x4-p2 strict-md5=ef7ef403368f
+[02:41:01] KEY Down
+[02:41:02] SHOT f7x-x4-p2down strict-md5=a63143f321b8
+[02:41:02] KEY Return
+[02:41:03] SHOT f7x-x4-submitted strict-md5=8bc5ed15c131
+[02:41:03] SLEEP 2.0s
+[02:41:06] SHOT f7x-x4-submitted2 strict-md5=8bc5ed15c131
+[02:41:06] KEY Down
+[02:41:07] SHOT f7x-x4-endprep strict-md5=3e9242bbdca2
+[02:41:07] KEY Return
+[02:41:09] SHOT f7x-x4-menua strict-md5=9d7905befe51
+[02:41:09] KEY Down
+[02:41:10] SHOT f7x-x4-end strict-md5=9d7905befe51
+[02:41:10] KEY Return
+[02:41:12] SHOT f7x-x4-dlg strict-md5=e66c69a678ff
+[02:41:12] KEY Left
+[02:41:13] SHOT f7x-x4-yes strict-md5=ef5c7688561e
+[02:41:13] KEY Return
+[02:41:15] SHOT f7x-x4-go strict-md5=1db128dc8993
+[02:41:15] SLEEP 7.0s
+[02:41:22] SHOT f7x-x4-e1 strict-md5=a12ce3d361be
+[02:41:22] SLEEP 8.0s
+[02:41:30] SHOT f7x-x4-e2 strict-md5=7574ae9bb811
+[02:41:30] SLEEP 8.0s
+[02:41:39] SHOT f7x-x4-e3 strict-md5=e7131b6f0729
+[02:41:39] SLEEP 7.0s
+[02:41:46] SHOT f7x-x4-e4 strict-md5=4854321d22b6
+[02:41:46] SLEEP 3.0s
+[02:41:49] SHOT f7x-x4-e5 strict-md5=e9df2b385421
+[02:41:49] SLEEP 6.0s
+[02:41:55] SHOT f7x-x4-t2map strict-md5=4854321d22b6
+[02:41:55] DIFF f7x-x4-l1 -> f7x-x4-d1 = 2462 px
+[02:41:55] DIFFBOX f7x-x4-l1 -> f7x-x4-d1 = 2462 px x[11,194] y[124,195]
+[02:41:55] DIFF f7x-x4-d1 -> f7x-x4-d2 = 35981 px
+[02:41:55] DIFFBOX f7x-x4-d1 -> f7x-x4-d2 = 35981 px x[4,315] y[4,195]
+[02:41:55] DIFF f7x-x4-d2 -> f7x-x4-status = 23732 px
+[02:41:55] DIFFBOX f7x-x4-d2 -> f7x-x4-status = 23732 px x[4,308] y[9,171]
+[02:41:55] DIFF f7x-x4-status -> f7x-x4-p1 = 24348 px
+[02:41:55] DIFFBOX f7x-x4-status -> f7x-x4-p1 = 24348 px x[4,308] y[9,189]
+[02:41:55] DIFF f7x-x4-p1 -> f7x-x4-p1L1 = 20098 px
+[02:41:55] DIFFBOX f7x-x4-p1 -> f7x-x4-p1L1 = 20098 px x[4,243] y[28,189]
+[02:41:55] DIFF f7x-x4-p1L1 -> f7x-x4-p1U1 = 17715 px
+[02:41:55] DIFFBOX f7x-x4-p1L1 -> f7x-x4-p1U1 = 17715 px x[4,243] y[28,189]
+[02:41:55] DIFF f7x-x4-p1U1 -> f7x-x4-p1U2 = 17710 px
+[02:41:55] DIFFBOX f7x-x4-p1U1 -> f7x-x4-p1U2 = 17710 px x[4,243] y[28,189]
+[02:41:55] DIFF f7x-x4-p1U2 -> f7x-x4-p1U3 = 17737 px
+[02:41:55] DIFFBOX f7x-x4-p1U2 -> f7x-x4-p1U3 = 17737 px x[4,243] y[28,189]
+[02:41:55] DIFF f7x-x4-p1U3 -> f7x-x4-p1U4 = 3458 px
+[02:41:55] DIFFBOX f7x-x4-p1U3 -> f7x-x4-p1U4 = 3458 px x[11,195] y[28,189]
+[02:41:55] DIFF f7x-x4-p1U4 -> f7x-x4-walk1 = 20330 px
+[02:41:55] DIFFBOX f7x-x4-p1U4 -> f7x-x4-walk1 = 20330 px x[4,243] y[28,194]
+[02:41:55] DIFF f7x-x4-walk1 -> f7x-x4-walk2 = 5060 px
+[02:41:55] DIFFBOX f7x-x4-walk1 -> f7x-x4-walk2 = 5060 px x[5,147] y[8,194]
+[02:41:55] DIFF f7x-x4-walk2 -> f7x-x4-walk3 = 2691 px
+[02:41:55] DIFFBOX f7x-x4-walk2 -> f7x-x4-walk3 = 2691 px x[11,195] y[22,189]
+[02:41:55] DIFF f7x-x4-walk3 -> f7x-x4-p2 = 2782 px
+[02:41:55] DIFFBOX f7x-x4-walk3 -> f7x-x4-p2 = 2782 px x[11,195] y[22,189]
+[02:41:55] DIFF f7x-x4-p2 -> f7x-x4-p2down = 91 px
+[02:41:55] DIFFBOX f7x-x4-p2 -> f7x-x4-p2down = 91 px x[127,142] y[32,47]
+[02:41:55] DIFF f7x-x4-p2down -> f7x-x4-submitted = 2381 px
+[02:41:55] DIFFBOX f7x-x4-p2down -> f7x-x4-submitted = 2381 px x[76,147] y[8,71]
+[02:41:55] DIFF f7x-x4-submitted -> f7x-x4-submitted2 = 0 px
+[02:41:55] DIFFBOX f7x-x4-submitted -> f7x-x4-submitted2 = 0 px (identical)
+[02:41:55] DIFF f7x-x4-submitted2 -> f7x-x4-endprep = 903 px
+[02:41:55] DIFFBOX f7x-x4-submitted2 -> f7x-x4-endprep = 903 px x[11,123] y[28,189]
+[02:41:55] DIFF f7x-x4-endprep -> f7x-x4-menua = 4294 px
+[02:41:55] DIFFBOX f7x-x4-endprep -> f7x-x4-menua = 4294 px x[76,195] y[22,189]
+[02:41:55] DIFF f7x-x4-menua -> f7x-x4-end = 0 px
+[02:41:55] DIFFBOX f7x-x4-menua -> f7x-x4-end = 0 px (identical)
+[02:41:55] DIFF f7x-x4-end -> f7x-x4-dlg = 28538 px
+[02:41:55] DIFFBOX f7x-x4-end -> f7x-x4-dlg = 28538 px x[5,314] y[22,197]
+[02:41:55] DIFF f7x-x4-dlg -> f7x-x4-yes = 326 px
+[02:41:55] DIFFBOX f7x-x4-dlg -> f7x-x4-yes = 326 px x[25,252] y[146,178]
+[02:41:55] DIFF f7x-x4-yes -> f7x-x4-go = 60476 px
+[02:41:55] DIFFBOX f7x-x4-yes -> f7x-x4-go = 60476 px x[4,315] y[4,197]
+[02:41:55] DIFF f7x-x4-go -> f7x-x4-e1 = 59774 px
+[02:41:55] DIFFBOX f7x-x4-go -> f7x-x4-e1 = 59774 px x[4,315] y[4,195]
+[02:41:55] DIFF f7x-x4-e1 -> f7x-x4-e2 = 8237 px
+[02:41:55] DIFFBOX f7x-x4-e1 -> f7x-x4-e2 = 8237 px x[53,253] y[22,189]
+[02:41:55] DIFF f7x-x4-e2 -> f7x-x4-e3 = 39212 px
+[02:41:55] DIFFBOX f7x-x4-e2 -> f7x-x4-e3 = 39212 px x[4,315] y[4,195]
+[02:41:55] DIFF f7x-x4-e3 -> f7x-x4-e4 = 38788 px
+[02:41:56] DIFFBOX f7x-x4-e3 -> f7x-x4-e4 = 38788 px x[4,315] y[4,195]
+[02:41:56] DIFF f7x-x4-e4 -> f7x-x4-e5 = 1923 px
+[02:41:56] DIFFBOX f7x-x4-e4 -> f7x-x4-e5 = 1923 px x[11,194] y[46,195]
+[02:41:56] DIFF f7x-x4-e5 -> f7x-x4-t2map = 1923 px
+[02:41:56] DIFFBOX f7x-x4-e5 -> f7x-x4-t2map = 1923 px x[11,194] y[46,195]
+[02:41:56] X4 PHASE A (turn 1) DONE
+[02:41:56] X4 PHASE B (turn 2) -- WAITING FOR PLAN FILE /tmp/f7x-x4-planB.txt (timeout 1500s)
+[02:41:56] X4 PHASE B (turn 2) PLAN FILE FOUND -- executing
+[02:41:56] KEY Left
+[02:41:57] SHOT f7x-x4b-nav1 strict-md5=97e43e9f7585
+[02:41:57] KEY Left
+[02:41:58] SHOT f7x-x4b-nav2 strict-md5=959c24af42d3
+[02:41:58] KEY Up
+[02:41:59] SHOT f7x-x4b-nav3 strict-md5=6dc1e3622e66
+[02:41:59] KEY Up
+[02:42:00] SHOT f7x-x4b-nav4 strict-md5=b3584890cec6
+[02:42:00] KEY Up
+[02:42:02] SHOT f7x-x4b-nav5 strict-md5=c0e164170f1c
+[02:42:02] KEY Up
+[02:42:03] SHOT f7x-x4b-nav6 strict-md5=0213f646ff44
+[02:42:03] KEY Return
+[02:42:05] SHOT f7x-x4b-status strict-md5=f4403581b09c
+[02:42:05] KEY Up
+[02:42:06] SHOT f7x-x4b-p1 strict-md5=aec9dfaa39e1
+[02:42:06] KEY Up
+[02:42:07] SHOT f7x-x4b-p1U1 strict-md5=4facc67f34ea
+[02:42:07] KEY Return
+[02:42:08] SHOT f7x-x4b-walk1 strict-md5=f8271c94211b
+[02:42:08] SLEEP 2.0s
+[02:42:10] SHOT f7x-x4b-walk2 strict-md5=f8271c94211b
+[02:42:10] SLEEP 3.0s
+[02:42:14] SHOT f7x-x4b-p2 strict-md5=621dcd5df7a5
+[02:42:14] KEY Down
+[02:42:15] SHOT f7x-x4b-p2down strict-md5=621dcd5df7a5
+[02:42:15] KEY Return
+[02:42:16] SHOT f7x-x4b-submitted strict-md5=cb3664bded8b
+[02:42:16] KEY Down
+[02:42:18] SHOT f7x-x4b-endprep strict-md5=649f1b8684e4
+[02:42:18] KEY Return
+[02:42:19] SHOT f7x-x4b-menua strict-md5=da835d3a0cac
+[02:42:19] KEY Down
+[02:42:21] SHOT f7x-x4b-end strict-md5=e3c8718bfca8
+[02:42:21] KEY Return
+[02:42:22] SHOT f7x-x4b-dlg strict-md5=b71926b62763
+[02:42:22] KEY Left
+[02:42:24] SHOT f7x-x4b-yes strict-md5=e9e2a5812d6a
+[02:42:24] KEY Return
+[02:42:26] SHOT f7x-x4b-go strict-md5=a0e4bec8bf99
+[02:42:26] SLEEP 7.0s
+[02:42:33] SHOT f7x-x4b-e1 strict-md5=6fef6caf8aff
+[02:42:33] SLEEP 8.0s
+[02:42:41] SHOT f7x-x4b-e2 strict-md5=4545ce29f484
+[02:42:41] SLEEP 8.0s
+[02:42:49] SHOT f7x-x4b-e3 strict-md5=5156432dc117
+[02:42:49] SLEEP 7.0s
+[02:42:57] SHOT f7x-x4b-e4 strict-md5=7241134306f2
+[02:42:57] SLEEP 3.0s
+[02:43:00] SHOT f7x-x4b-e5 strict-md5=3c436c83366d
+[02:43:00] SLEEP 6.0s
+[02:43:06] SHOT f7x-x4b-t3map strict-md5=02d96a0c83d5
+[02:43:06] DIFF f7x-x4b-nav1 -> f7x-x4b-nav2 = 662 px
+[02:43:06] DIFFBOX f7x-x4b-nav1 -> f7x-x4b-nav2 = 662 px x[11,147] y[148,183]
+[02:43:06] DIFF f7x-x4b-nav2 -> f7x-x4b-nav3 = 2254 px
+[02:43:06] DIFFBOX f7x-x4b-nav2 -> f7x-x4b-nav3 = 2254 px x[16,194] y[46,195]
+[02:43:06] DIFF f7x-x4b-nav3 -> f7x-x4b-nav4 = 625 px
+[02:43:06] DIFFBOX f7x-x4b-nav3 -> f7x-x4b-nav4 = 625 px x[15,123] y[100,189]
+[02:43:06] DIFF f7x-x4b-nav4 -> f7x-x4b-nav5 = 652 px
+[02:43:06] DIFFBOX f7x-x4b-nav4 -> f7x-x4b-nav5 = 652 px x[12,123] y[76,189]
+[02:43:06] DIFF f7x-x4b-nav5 -> f7x-x4b-nav6 = 903 px
+[02:43:06] DIFFBOX f7x-x4b-nav5 -> f7x-x4b-nav6 = 903 px x[11,123] y[52,189]
+[02:43:06] DIFF f7x-x4b-nav6 -> f7x-x4b-status = 25171 px
+[02:43:06] DIFFBOX f7x-x4b-nav6 -> f7x-x4b-status = 25171 px x[4,308] y[4,195]
+[02:43:06] DIFF f7x-x4b-status -> f7x-x4b-p1 = 27367 px
+[02:43:06] DIFFBOX f7x-x4b-status -> f7x-x4b-p1 = 27367 px x[4,308] y[4,195]
+[02:43:06] DIFF f7x-x4b-p1 -> f7x-x4b-p1U1 = 40901 px
+[02:43:06] DIFFBOX f7x-x4b-p1 -> f7x-x4b-p1U1 = 40901 px x[4,315] y[4,195]
+[02:43:06] DIFF f7x-x4b-p1U1 -> f7x-x4b-walk1 = 19073 px
+[02:43:06] DIFFBOX f7x-x4b-p1U1 -> f7x-x4b-walk1 = 19073 px x[4,219] y[4,195]
+[02:43:06] DIFF f7x-x4b-walk1 -> f7x-x4b-walk2 = 0 px
+[02:43:06] DIFFBOX f7x-x4b-walk1 -> f7x-x4b-walk2 = 0 px (identical)
+[02:43:06] DIFF f7x-x4b-walk2 -> f7x-x4b-p2 = 1170 px
+[02:43:06] DIFFBOX f7x-x4b-walk2 -> f7x-x4b-p2 = 1170 px x[11,193] y[22,195]
+[02:43:06] DIFF f7x-x4b-p2 -> f7x-x4b-p2down = 0 px
+[02:43:06] DIFFBOX f7x-x4b-p2 -> f7x-x4b-p2down = 0 px (identical)
+[02:43:06] DIFF f7x-x4b-p2down -> f7x-x4b-submitted = 3210 px
+[02:43:06] DIFFBOX f7x-x4b-p2down -> f7x-x4b-submitted = 3210 px x[11,193] y[8,195]
+[02:43:06] DIFF f7x-x4b-submitted -> f7x-x4b-endprep = 1208 px
+[02:43:06] DIFFBOX f7x-x4b-submitted -> f7x-x4b-endprep = 1208 px x[11,123] y[22,189]
+[02:43:06] DIFF f7x-x4b-endprep -> f7x-x4b-menua = 2185 px
+[02:43:06] DIFFBOX f7x-x4b-endprep -> f7x-x4b-menua = 2185 px x[76,168] y[22,189]
+[02:43:06] DIFF f7x-x4b-menua -> f7x-x4b-end = 106 px
+[02:43:06] DIFFBOX f7x-x4b-menua -> f7x-x4b-end = 106 px x[105,121] y[38,94]
+[02:43:06] DIFF f7x-x4b-end -> f7x-x4b-dlg = 28445 px
+[02:43:06] DIFFBOX f7x-x4b-end -> f7x-x4b-dlg = 28445 px x[5,314] y[32,197]
+[02:43:06] DIFF f7x-x4b-dlg -> f7x-x4b-yes = 60 px
+[02:43:06] DIFFBOX f7x-x4b-dlg -> f7x-x4b-yes = 60 px x[235,252] y[173,179]
+[02:43:06] DIFF f7x-x4b-yes -> f7x-x4b-go = 60511 px
+[02:43:06] DIFFBOX f7x-x4b-yes -> f7x-x4b-go = 60511 px x[4,315] y[4,197]
+[02:43:06] DIFF f7x-x4b-go -> f7x-x4b-e1 = 60921 px
+[02:43:06] DIFFBOX f7x-x4b-go -> f7x-x4b-e1 = 60921 px x[0,319] y[4,198]
+[02:43:06] DIFF f7x-x4b-e1 -> f7x-x4b-e2 = 34500 px
+[02:43:06] DIFFBOX f7x-x4b-e1 -> f7x-x4b-e2 = 34500 px x[0,319] y[7,198]
+[02:43:06] DIFF f7x-x4b-e2 -> f7x-x4b-e3 = 60343 px
+[02:43:06] DIFFBOX f7x-x4b-e2 -> f7x-x4b-e3 = 60343 px x[0,319] y[4,198]
+[02:43:06] DIFF f7x-x4b-e3 -> f7x-x4b-e4 = 7176 px
+[02:43:06] DIFFBOX f7x-x4b-e3 -> f7x-x4b-e4 = 7176 px x[4,315] y[4,189]
+[02:43:06] DIFF f7x-x4b-e4 -> f7x-x4b-e5 = 11023 px
+[02:43:06] DIFFBOX f7x-x4b-e4 -> f7x-x4b-e5 = 11023 px x[4,315] y[23,189]
+[02:43:06] DIFF f7x-x4b-e5 -> f7x-x4b-t3map = 41586 px
+[02:43:06] DIFFBOX f7x-x4b-e5 -> f7x-x4b-t3map = 41586 px x[4,315] y[4,195]
+[02:43:06] X4 PHASE B (turn 2) DONE
+[02:43:06] X4 PHASE C (turn 3 L attack burst) -- WAITING FOR PLAN FILE /tmp/f7x-x4-planC.txt (timeout 1500s)
+[02:43:06] X4 PHASE C (turn 3 L attack burst) PLAN FILE FOUND -- executing
+[02:43:06] KEY Left
+[02:43:08] SHOT f7x-x4c-nav1 strict-md5=6ab75e12ebc0
+[02:43:08] KEY Left
+[02:43:09] SHOT f7x-x4c-nav2 strict-md5=f17cc61d5d23
+[02:43:09] KEY Up
+[02:43:10] SHOT f7x-x4c-nav3 strict-md5=cb5c3c3f3d42
+[02:43:10] KEY Up
+[02:43:11] SHOT f7x-x4c-nav4 strict-md5=1fe389465015
+[02:43:11] KEY Up
+[02:43:13] SHOT f7x-x4c-nav5 strict-md5=67a9871934ae
+[02:43:13] KEY Up
+[02:43:14] SHOT f7x-x4c-nav6 strict-md5=835bc0adbdf4
+[02:43:14] KEY Up
+[02:43:15] SHOT f7x-x4c-nav7 strict-md5=aa604c9d7171
+[02:43:15] KEY Up
+[02:43:16] SHOT f7x-x4c-nav8 strict-md5=ba3b2919d8a0
+[02:43:16] KEY Return
+[02:43:18] SHOT f7x-x4c-status strict-md5=eef4eefc5217
+[02:43:18] KEY Up
+[02:43:19] SHOT f7x-x4c-p1 strict-md5=122aca22ab9c
+[02:43:19] KEY Up
+[02:43:20] SHOT f7x-x4c-p1U1 strict-md5=c7a5a3b1a7ee
+[02:43:20] KEY Up
+[02:43:21] SHOT f7x-x4c-p1U2 strict-md5=4fd1a31d68b2
+[02:43:21] KEY Right
+[02:43:23] SHOT f7x-x4c-p1R1 strict-md5=907ff98cbf3c
+[02:43:23] KEY Left
+[02:43:24] SHOT f7x-x4c-back1 strict-md5=efe83d9d7ece
+[02:43:24] KEY Down
+[02:43:25] SHOT f7x-x4c-back2 strict-md5=57a4bb62c0c7
+[02:43:25] KEY Down
+[02:43:26] SHOT f7x-x4c-back3 strict-md5=c410a8f7940f
+[02:43:26] KEY Down
+[02:43:28] SHOT f7x-x4c-back4 strict-md5=e1e4b8178154
+[02:43:28] KEY Return
+[02:43:29] SHOT f7x-x4c-p2 strict-md5=6fd70a8d82be
+[02:43:29] KEY Up
+[02:43:31] SHOT f7x-x4c-p2up strict-md5=3a77d3e05d78
+[02:43:31] KEY Return
+[02:43:32] SHOT f7x-x4c-atk1 strict-md5=b67029cffa31
+[02:43:32] KEY Return
+[02:43:37] BURST f7x-x4c-combat n=20 wall=4.59s avg=0.23s/frame
+[02:43:37] BURSTFRAME f7x-x4c-combat-b00 strict-md5=89d7c5bf30f4
+[02:43:37] BURSTFRAME f7x-x4c-combat-b01 strict-md5=7fd3a78eb39d
+[02:43:37] BURSTFRAME f7x-x4c-combat-b02 strict-md5=adfbe2d9f3a1
+[02:43:37] BURSTFRAME f7x-x4c-combat-b03 strict-md5=6277ccf2ad33
+[02:43:37] BURSTFRAME f7x-x4c-combat-b04 strict-md5=d40155fe91c1
+[02:43:37] BURSTFRAME f7x-x4c-combat-b05 strict-md5=5268a62b6da0
+[02:43:37] BURSTFRAME f7x-x4c-combat-b06 strict-md5=38a561ed9624
+[02:43:37] BURSTFRAME f7x-x4c-combat-b07 strict-md5=1d1f20335d71
+[02:43:37] BURSTFRAME f7x-x4c-combat-b08 strict-md5=fd147d40c6bb
+[02:43:37] BURSTFRAME f7x-x4c-combat-b09 strict-md5=2edcd1ec33a5
+[02:43:37] BURSTFRAME f7x-x4c-combat-b10 strict-md5=5753d012de32
+[02:43:37] BURSTFRAME f7x-x4c-combat-b11 strict-md5=8cb6574abdd3
+[02:43:37] BURSTFRAME f7x-x4c-combat-b12 strict-md5=8297e86cc56b
+[02:43:37] BURSTFRAME f7x-x4c-combat-b13 strict-md5=6b7020031d38
+[02:43:37] BURSTFRAME f7x-x4c-combat-b14 strict-md5=368e8fab0b36
+[02:43:37] BURSTFRAME f7x-x4c-combat-b15 strict-md5=9edb96542ec4
+[02:43:37] BURSTFRAME f7x-x4c-combat-b16 strict-md5=d918f7a22368
+[02:43:37] BURSTFRAME f7x-x4c-combat-b17 strict-md5=da24ed1d588a
+[02:43:37] BURSTFRAME f7x-x4c-combat-b18 strict-md5=30abc6ace38e
+[02:43:37] BURSTFRAME f7x-x4c-combat-b19 strict-md5=30abc6ace38e
+[02:43:37] BURSTDIFF f7x-x4c-combat-b00 -> f7x-x4c-combat-b01 = 56046 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b01 -> f7x-x4c-combat-b02 = 46712 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b02 -> f7x-x4c-combat-b03 = 13118 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b03 -> f7x-x4c-combat-b04 = 7095 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b04 -> f7x-x4c-combat-b05 = 7436 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b05 -> f7x-x4c-combat-b06 = 10137 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b06 -> f7x-x4c-combat-b07 = 12272 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b07 -> f7x-x4c-combat-b08 = 27396 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b08 -> f7x-x4c-combat-b09 = 20985 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b09 -> f7x-x4c-combat-b10 = 1873 px
+[02:43:37] BURSTDIFF f7x-x4c-combat-b10 -> f7x-x4c-combat-b11 = 9958 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b11 -> f7x-x4c-combat-b12 = 5024 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b12 -> f7x-x4c-combat-b13 = 46699 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b13 -> f7x-x4c-combat-b14 = 3202 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b14 -> f7x-x4c-combat-b15 = 8852 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b15 -> f7x-x4c-combat-b16 = 55880 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b16 -> f7x-x4c-combat-b17 = 56661 px
+[02:43:38] BURSTDIFF f7x-x4c-combat-b17 -> f7x-x4c-combat-b18 = 348 px
+[02:43:38] SLEEP 1.0s
+[02:43:39] SHOT f7x-x4c-after1 strict-md5=96554b0cd229
+[02:43:39] SLEEP 2.0s
+[02:43:41] SHOT f7x-x4c-after2 strict-md5=5423b7331b6e
+[02:43:41] SLEEP 2.0s
+[02:43:43] SHOT f7x-x4c-after3 strict-md5=d3bf3bc30d7e
+[02:43:43] DIFF f7x-x4c-nav1 -> f7x-x4c-nav2 = 662 px
+[02:43:43] DIFFBOX f7x-x4c-nav1 -> f7x-x4c-nav2 = 662 px x[11,147] y[148,183]
+[02:43:43] DIFF f7x-x4c-nav2 -> f7x-x4c-nav3 = 630 px
+[02:43:43] DIFFBOX f7x-x4c-nav2 -> f7x-x4c-nav3 = 630 px x[16,123] y[124,189]
+[02:43:43] DIFF f7x-x4c-nav3 -> f7x-x4c-nav4 = 2439 px
+[02:43:43] DIFFBOX f7x-x4c-nav3 -> f7x-x4c-nav4 = 2439 px x[15,219] y[4,195]
+[02:43:43] DIFF f7x-x4c-nav4 -> f7x-x4c-nav5 = 652 px
+[02:43:43] DIFFBOX f7x-x4c-nav4 -> f7x-x4c-nav5 = 652 px x[12,123] y[76,189]
+[02:43:43] DIFF f7x-x4c-nav5 -> f7x-x4c-nav6 = 935 px
+[02:43:43] DIFFBOX f7x-x4c-nav5 -> f7x-x4c-nav6 = 935 px x[11,123] y[52,189]
+[02:43:43] DIFF f7x-x4c-nav6 -> f7x-x4c-nav7 = 884 px
+[02:43:43] DIFFBOX f7x-x4c-nav6 -> f7x-x4c-nav7 = 884 px x[11,123] y[28,189]
+[02:43:43] DIFF f7x-x4c-nav7 -> f7x-x4c-nav8 = 35900 px
+[02:43:43] DIFFBOX f7x-x4c-nav7 -> f7x-x4c-nav8 = 35900 px x[4,315] y[4,195]
+[02:43:43] DIFF f7x-x4c-nav8 -> f7x-x4c-status = 13112 px
+[02:43:43] DIFFBOX f7x-x4c-nav8 -> f7x-x4c-status = 13112 px x[11,308] y[4,189]
+[02:43:43] DIFF f7x-x4c-status -> f7x-x4c-p1 = 41349 px
+[02:43:43] DIFFBOX f7x-x4c-status -> f7x-x4c-p1 = 41349 px x[4,315] y[4,195]
+[02:43:43] DIFF f7x-x4c-p1 -> f7x-x4c-p1U1 = 37530 px
+[02:43:43] DIFFBOX f7x-x4c-p1 -> f7x-x4c-p1U1 = 37530 px x[4,315] y[4,195]
+[02:43:43] DIFF f7x-x4c-p1U1 -> f7x-x4c-p1U2 = 37304 px
+[02:43:43] DIFFBOX f7x-x4c-p1U1 -> f7x-x4c-p1U2 = 37304 px x[4,315] y[4,195]
+[02:43:43] DIFF f7x-x4c-p1U2 -> f7x-x4c-p1R1 = 4766 px
+[02:43:43] DIFFBOX f7x-x4c-p1U2 -> f7x-x4c-p1R1 = 4766 px x[11,147] y[28,195]
+[02:43:43] DIFF f7x-x4c-p1R1 -> f7x-x4c-back1 = 9570 px
+[02:43:43] DIFFBOX f7x-x4c-p1R1 -> f7x-x4c-back1 = 9570 px x[11,243] y[4,195]
+[02:43:43] DIFF f7x-x4c-back1 -> f7x-x4c-back2 = 4156 px
+[02:43:43] DIFFBOX f7x-x4c-back1 -> f7x-x4c-back2 = 4156 px x[11,147] y[28,195]
+[02:43:43] DIFF f7x-x4c-back2 -> f7x-x4c-back3 = 4543 px
+[02:43:43] DIFFBOX f7x-x4c-back2 -> f7x-x4c-back3 = 4543 px x[11,147] y[52,195]
+[02:43:43] DIFF f7x-x4c-back3 -> f7x-x4c-back4 = 4695 px
+[02:43:43] DIFFBOX f7x-x4c-back3 -> f7x-x4c-back4 = 4695 px x[11,147] y[76,195]
+[02:43:43] DIFF f7x-x4c-back4 -> f7x-x4c-p2 = 5564 px
+[02:43:43] DIFFBOX f7x-x4c-back4 -> f7x-x4c-p2 = 5564 px x[11,219] y[80,195]
+[02:43:43] DIFF f7x-x4c-p2 -> f7x-x4c-p2up = 4452 px
+[02:43:43] DIFFBOX f7x-x4c-p2 -> f7x-x4c-p2up = 4452 px x[76,243] y[4,110]
+[02:43:43] DIFF f7x-x4c-p2up -> f7x-x4c-atk1 = 8132 px
+[02:43:43] DIFFBOX f7x-x4c-p2up -> f7x-x4c-atk1 = 8132 px x[11,242] y[5,189]
+[02:43:43] DIFF f7x-x4c-atk1 -> f7x-x4c-after1 = 33383 px
+[02:43:43] DIFFBOX f7x-x4c-atk1 -> f7x-x4c-after1 = 33383 px x[5,314] y[4,197]
+[02:43:43] DIFF f7x-x4c-after1 -> f7x-x4c-after2 = 26481 px
+[02:43:43] DIFFBOX f7x-x4c-after1 -> f7x-x4c-after2 = 26481 px x[5,314] y[112,197]
+[02:43:43] DIFF f7x-x4c-after2 -> f7x-x4c-after3 = 4461 px
+[02:43:43] DIFFBOX f7x-x4c-after2 -> f7x-x4c-after3 = 4461 px x[76,243] y[4,117]
+[02:43:43] X4 PHASE C (turn 3 L attack burst) DONE
+[02:43:43] X4 PHASE C2 (turn 3 END + enemy watch) -- WAITING FOR PLAN FILE /tmp/f7x-x4-planC2.txt (timeout 1500s)
+[02:46:23] X4 PHASE C2 (turn 3 END + enemy watch) PLAN FILE FOUND -- executing
+[02:46:23] KEY Return
+[02:46:25] SHOT f7x-x4c2-menua strict-md5=c805aba57eda
+[02:46:25] KEY Down
+[02:46:26] SHOT f7x-x4c2-end strict-md5=92373c3274a8
+[02:46:26] KEY Return
+[02:46:28] SHOT f7x-x4c2-dlg strict-md5=ee428faeb720
+[02:46:28] KEY Left
+[02:46:29] SHOT f7x-x4c2-yes strict-md5=ee428faeb720
+[02:46:30] KEY Return
+[02:46:32] SHOT f7x-x4c2-go strict-md5=569d861e0a52
+[02:46:32] SLEEP 7.0s
+[02:46:39] SHOT f7x-x4c2-e1 strict-md5=067897387b1e
+[02:46:39] SLEEP 8.0s
+[02:46:47] SHOT f7x-x4c2-e2 strict-md5=06d8facfdce0
+[02:46:47] SLEEP 8.0s
+[02:46:55] SHOT f7x-x4c2-e3 strict-md5=4845843955fa
+[02:46:55] SLEEP 7.0s
+[02:47:03] SHOT f7x-x4c2-e4 strict-md5=cd2a47fd3958
+[02:47:03] SLEEP 3.0s
+[02:47:06] SHOT f7x-x4c2-e5 strict-md5=3cda17524970
+[02:47:06] SLEEP 6.0s
+[02:47:12] SHOT f7x-x4c2-t4map strict-md5=2ec3d5679431
+[02:47:12] DIFF f7x-x4c2-menua -> f7x-x4c2-end = 3800 px
+[02:47:12] DIFFBOX f7x-x4c2-menua -> f7x-x4c2-end = 3800 px x[76,243] y[4,118]
+[02:47:12] DIFF f7x-x4c2-end -> f7x-x4c2-dlg = 31916 px
+[02:47:12] DIFFBOX f7x-x4c2-end -> f7x-x4c2-dlg = 31916 px x[5,314] y[4,197]
+[02:47:12] DIFF f7x-x4c2-dlg -> f7x-x4c2-yes = 0 px
+[02:47:12] DIFFBOX f7x-x4c2-dlg -> f7x-x4c2-yes = 0 px (identical)
+[02:47:12] DIFF f7x-x4c2-yes -> f7x-x4c2-go = 59144 px
+[02:47:12] DIFFBOX f7x-x4c2-yes -> f7x-x4c2-go = 59144 px x[4,315] y[4,197]
+[02:47:12] DIFF f7x-x4c2-go -> f7x-x4c2-e1 = 58956 px
+[02:47:12] DIFFBOX f7x-x4c2-go -> f7x-x4c2-e1 = 58956 px x[4,315] y[4,195]
+[02:47:12] DIFF f7x-x4c2-e1 -> f7x-x4c2-e2 = 39983 px
+[02:47:12] DIFFBOX f7x-x4c2-e1 -> f7x-x4c2-e2 = 39983 px x[4,315] y[4,195]
+[02:47:12] DIFF f7x-x4c2-e2 -> f7x-x4c2-e3 = 9132 px
+[02:47:12] DIFFBOX f7x-x4c2-e2 -> f7x-x4c2-e3 = 9132 px x[39,281] y[4,189]
+[02:47:12] DIFF f7x-x4c2-e3 -> f7x-x4c2-e4 = 42635 px
+[02:47:12] DIFFBOX f7x-x4c2-e3 -> f7x-x4c2-e4 = 42635 px x[4,315] y[4,195]
+[02:47:12] DIFF f7x-x4c2-e4 -> f7x-x4c2-e5 = 3892 px
+[02:47:12] DIFFBOX f7x-x4c2-e4 -> f7x-x4c2-e5 = 3892 px x[11,218] y[4,195]
+[02:47:12] DIFF f7x-x4c2-e5 -> f7x-x4c2-t4map = 3901 px
+[02:47:12] DIFFBOX f7x-x4c2-e5 -> f7x-x4c2-t4map = 3901 px x[11,219] y[4,195]
+[02:47:12] X4 PHASE C2 (turn 3 END + enemy watch) DONE
+[02:47:12] X4 PHASE D (turn 4 attacks) -- WAITING FOR PLAN FILE /tmp/f7x-x4-planD.txt (timeout 1500s)
+[02:48:02] X4 PHASE D (turn 4 attacks) PLAN FILE FOUND -- executing
+[02:48:02] KEY Left
+[02:48:03] SHOT f7x-x4d-nav1 strict-md5=fae2c04a1459
+[02:48:03] KEY Left
+[02:48:05] SHOT f7x-x4d-nav2 strict-md5=a7deab14906a
+[02:48:05] KEY Up
+[02:48:06] SHOT f7x-x4d-nav3 strict-md5=3f5b4f80d207
+[02:48:06] KEY Up
+[02:48:07] SHOT f7x-x4d-nav4 strict-md5=b8d63f5ad0be
+[02:48:07] KEY Up
+[02:48:08] SHOT f7x-x4d-nav5 strict-md5=e05332fd3686
+[02:48:08] KEY Up
+[02:48:10] SHOT f7x-x4d-nav6 strict-md5=870691fbd611
+[02:48:10] KEY Up
+[02:48:11] SHOT f7x-x4d-nav7 strict-md5=3aad55db99ea
+[02:48:11] KEY Up
+[02:48:12] SHOT f7x-x4d-nav8 strict-md5=6de13d7dca9e
+[02:48:12] KEY Return
+[02:48:14] SHOT f7x-x4d-statusL strict-md5=a4aef9b37b21
+[02:48:14] KEY Up
+[02:48:15] SHOT f7x-x4d-p1 strict-md5=6de13d7dca9e
+[02:48:15] KEY Up
+[02:48:16] SHOT f7x-x4d-p1U1 strict-md5=cd59d637a7b9
+[02:48:16] KEY Up
+[02:48:17] SHOT f7x-x4d-p1U2 strict-md5=6fc667b427ba
+[02:48:17] KEY Right
+[02:48:19] SHOT f7x-x4d-p1R1 strict-md5=02ad241d3dc0
+[02:48:19] KEY Left
+[02:48:20] SHOT f7x-x4d-back1 strict-md5=6fc667b427ba
+[02:48:20] KEY Down
+[02:48:21] SHOT f7x-x4d-back2 strict-md5=63aaa6a12895
+[02:48:21] KEY Down
+[02:48:22] SHOT f7x-x4d-back3 strict-md5=54e91eb699f5
+[02:48:22] KEY Down
+[02:48:23] SHOT f7x-x4d-back4 strict-md5=35f88ab8a794
+[02:48:24] KEY Down
+[02:48:25] SHOT f7x-x4d-back5 strict-md5=2d1485d36077
+[02:48:25] KEY Down
+[02:48:26] SHOT f7x-x4d-back6 strict-md5=135f974dd580
+[02:48:26] KEY Down
+[02:48:27] SHOT f7x-x4d-back7 strict-md5=a5f49804a359
+[02:48:27] KEY Down
+[02:48:28] SHOT f7x-x4d-back8 strict-md5=c575d3ae9bfe
+[02:48:28] KEY Right
+[02:48:30] SHOT f7x-x4d-back9 strict-md5=381d006afdd3
+[02:48:30] KEY Right
+[02:48:31] SHOT f7x-x4d-back10 strict-md5=c2c982c49604
+[02:48:31] KEY Down
+[02:48:32] SHOT f7x-x4d-u1 strict-md5=2ec3d5679431
+[02:48:32] KEY Return
+[02:48:34] SHOT f7x-x4d-statusU1 strict-md5=135a75348ac7
+[02:48:34] DIFF f7x-x4d-nav1 -> f7x-x4d-nav2 = 4255 px
+[02:48:34] DIFFBOX f7x-x4d-nav1 -> f7x-x4d-nav2 = 4255 px x[11,218] y[4,195]
+[02:48:34] DIFF f7x-x4d-nav2 -> f7x-x4d-nav3 = 630 px
+[02:48:34] DIFFBOX f7x-x4d-nav2 -> f7x-x4d-nav3 = 630 px x[16,123] y[124,189]
+[02:48:34] DIFF f7x-x4d-nav3 -> f7x-x4d-nav4 = 625 px
+[02:48:34] DIFFBOX f7x-x4d-nav3 -> f7x-x4d-nav4 = 625 px x[15,123] y[100,189]
+[02:48:34] DIFF f7x-x4d-nav4 -> f7x-x4d-nav5 = 1942 px
+[02:48:34] DIFFBOX f7x-x4d-nav4 -> f7x-x4d-nav5 = 1942 px x[12,194] y[76,195]
+[02:48:34] DIFF f7x-x4d-nav5 -> f7x-x4d-nav6 = 3195 px
+[02:48:34] DIFFBOX f7x-x4d-nav5 -> f7x-x4d-nav6 = 3195 px x[11,219] y[4,189]
+[02:48:34] DIFF f7x-x4d-nav6 -> f7x-x4d-nav7 = 271 px
+[02:48:34] DIFFBOX f7x-x4d-nav6 -> f7x-x4d-nav7 = 271 px x[11,123] y[28,189]
+[02:48:34] DIFF f7x-x4d-nav7 -> f7x-x4d-nav8 = 36094 px
+[02:48:34] DIFFBOX f7x-x4d-nav7 -> f7x-x4d-nav8 = 36094 px x[4,315] y[4,195]
+[02:48:34] DIFF f7x-x4d-nav8 -> f7x-x4d-statusL = 56274 px
+[02:48:34] DIFFBOX f7x-x4d-nav8 -> f7x-x4d-statusL = 56274 px x[5,314] y[7,192]
+[02:48:34] DIFF f7x-x4d-statusL -> f7x-x4d-p1 = 56274 px
+[02:48:34] DIFFBOX f7x-x4d-statusL -> f7x-x4d-p1 = 56274 px x[5,314] y[7,192]
+[02:48:34] DIFF f7x-x4d-p1 -> f7x-x4d-p1U1 = 34304 px
+[02:48:34] DIFFBOX f7x-x4d-p1 -> f7x-x4d-p1U1 = 34304 px x[4,315] y[4,195]
+[02:48:34] DIFF f7x-x4d-p1U1 -> f7x-x4d-p1U2 = 35128 px
+[02:48:34] DIFFBOX f7x-x4d-p1U1 -> f7x-x4d-p1U2 = 35128 px x[4,315] y[4,195]
+[02:48:34] DIFF f7x-x4d-p1U2 -> f7x-x4d-p1R1 = 560 px
+[02:48:34] DIFFBOX f7x-x4d-p1U2 -> f7x-x4d-p1R1 = 560 px x[11,147] y[28,189]
+[02:48:34] DIFF f7x-x4d-p1R1 -> f7x-x4d-back1 = 560 px
+[02:48:34] DIFFBOX f7x-x4d-p1R1 -> f7x-x4d-back1 = 560 px x[11,147] y[28,189]
+[02:48:34] DIFF f7x-x4d-back1 -> f7x-x4d-back2 = 222 px
+[02:48:34] DIFFBOX f7x-x4d-back1 -> f7x-x4d-back2 = 222 px x[11,123] y[28,189]
+[02:48:34] DIFF f7x-x4d-back2 -> f7x-x4d-back3 = 5162 px
+[02:48:34] DIFFBOX f7x-x4d-back2 -> f7x-x4d-back3 = 5162 px x[11,219] y[4,189]
+[02:48:34] DIFF f7x-x4d-back3 -> f7x-x4d-back4 = 209 px
+[02:48:34] DIFFBOX f7x-x4d-back3 -> f7x-x4d-back4 = 209 px x[13,123] y[76,189]
+[02:48:34] DIFF f7x-x4d-back4 -> f7x-x4d-back5 = 278 px
+[02:48:34] DIFFBOX f7x-x4d-back4 -> f7x-x4d-back5 = 278 px x[11,123] y[100,189]
+[02:48:34] DIFF f7x-x4d-back5 -> f7x-x4d-back6 = 5601 px
+[02:48:34] DIFFBOX f7x-x4d-back5 -> f7x-x4d-back6 = 5601 px x[11,219] y[4,189]
+[02:48:34] DIFF f7x-x4d-back6 -> f7x-x4d-back7 = 33590 px
+[02:48:34] DIFFBOX f7x-x4d-back6 -> f7x-x4d-back7 = 33590 px x[4,315] y[4,195]
+[02:48:34] DIFF f7x-x4d-back7 -> f7x-x4d-back8 = 34086 px
+[02:48:34] DIFFBOX f7x-x4d-back7 -> f7x-x4d-back8 = 34086 px x[4,315] y[4,195]
+[02:48:34] DIFF f7x-x4d-back8 -> f7x-x4d-back9 = 864 px
+[02:48:34] DIFFBOX f7x-x4d-back8 -> f7x-x4d-back9 = 864 px x[11,147] y[148,189]
+[02:48:34] DIFF f7x-x4d-back9 -> f7x-x4d-back10 = 637 px
+[02:48:34] DIFFBOX f7x-x4d-back9 -> f7x-x4d-back10 = 637 px x[11,171] y[148,188]
+[02:48:34] DIFF f7x-x4d-back10 -> f7x-x4d-u1 = 34954 px
+[02:48:34] DIFFBOX f7x-x4d-back10 -> f7x-x4d-u1 = 34954 px x[4,315] y[4,195]
+[02:48:34] DIFF f7x-x4d-u1 -> f7x-x4d-statusU1 = 19471 px
+[02:48:34] DIFFBOX f7x-x4d-u1 -> f7x-x4d-statusU1 = 19471 px x[14,308] y[5,195]
+[02:48:34] X4 PHASE D (turn 4 attacks) DONE
+[02:48:34] X4 PHASE E (turn 5 attacks) -- WAITING FOR PLAN FILE /tmp/f7x-x4-planE.txt (timeout 900s)
+[02:51:09] X4 PHASE E (turn 5 attacks) PLAN FILE FOUND -- executing
+[02:51:09] KEY Up
+[02:51:10] SHOT f7x-x4e-p1 strict-md5=639fb0f36098
+[02:51:10] KEY Up
+[02:51:12] SHOT f7x-x4e-p1U1 strict-md5=d3a1db7184d8
+[02:51:12] KEY Up
+[02:51:13] SHOT f7x-x4e-p1U2 strict-md5=57df971ce38b
+[02:51:13] KEY Up
+[02:51:14] SHOT f7x-x4e-p1U3 strict-md5=c4b32a1f04cb
+[02:51:14] KEY Return
+[02:51:15] SHOT f7x-x4e-walk1 strict-md5=fb864685cd50
+[02:51:15] SLEEP 2.0s
+[02:51:17] SHOT f7x-x4e-walk2 strict-md5=2c012b11a110
+[02:51:17] SLEEP 3.0s
+[02:51:21] SHOT f7x-x4e-p2 strict-md5=f2419127387a
+[02:51:21] KEY Down
+[02:51:22] SHOT f7x-x4e-p2down strict-md5=3a2e3cad26be
+[02:51:22] KEY Return
+[02:51:24] SHOT f7x-x4e-submitted strict-md5=bb7ceefdcc07
+[02:51:24] KEY Down
+[02:51:25] SHOT f7x-x4e-d1 strict-md5=cbe68dc633b6
+[02:51:25] KEY Down
+[02:51:26] SHOT f7x-x4e-d2 strict-md5=41bf0c4e84be
+[02:51:26] KEY Down
+[02:51:27] SHOT f7x-x4e-d3 strict-md5=736a55a50309
+[02:51:27] KEY Down
+[02:51:29] SHOT f7x-x4e-d4 strict-md5=14ed2785a580
+[02:51:29] KEY Down
+[02:51:30] SHOT f7x-x4e-d5 strict-md5=c5b5a2c14143
+[02:51:30] KEY Down
+[02:51:31] SHOT f7x-x4e-d6 strict-md5=c5b5a2c14143
+[02:51:31] KEY Down
+[02:51:32] SHOT f7x-x4e-d7 strict-md5=cbe68dc633b6
+[02:51:32] KEY Down
+[02:51:33] SHOT f7x-x4e-d8 strict-md5=41bf0c4e84be
+[02:51:33] KEY Up
+[02:51:35] SHOT f7x-x4e-u1a strict-md5=3519db5dc973
+[02:51:35] KEY Up
+[02:51:36] SHOT f7x-x4e-u1b strict-md5=3519db5dc973
+[02:51:36] KEY Return
+[02:51:38] SHOT f7x-x4e-statusU1 strict-md5=b944e5696140
+[02:51:38] KEY Up
+[02:51:39] SHOT f7x-x4e-u1p1 strict-md5=1eec16678be6
+[02:51:39] KEY Up
+[02:51:40] SHOT f7x-x4e-u1p1U1 strict-md5=50a2f362dde2
+[02:51:40] KEY Up
+[02:51:41] SHOT f7x-x4e-u1p1U2 strict-md5=6a06ad511d1d
+[02:51:41] KEY Up
+[02:51:43] SHOT f7x-x4e-u1p1U3 strict-md5=ee5411074e7a
+[02:51:43] KEY Return
+[02:51:44] SHOT f7x-x4e-u1walk1 strict-md5=7124d9d5c3f9
+[02:51:44] SLEEP 2.0s
+[02:51:46] SHOT f7x-x4e-u1walk2 strict-md5=ee5411074e7a
+[02:51:46] SLEEP 3.0s
+[02:51:49] SHOT f7x-x4e-u1p2 strict-md5=d1cdb4a803cf
+[02:51:49] KEY Down
+[02:51:50] SHOT f7x-x4e-u1p2down strict-md5=fa90e1d8f6df
+[02:51:50] KEY Return
+[02:51:52] SHOT f7x-x4e-u1submitted strict-md5=59e264827452
+[02:51:52] KEY Down
+[02:51:53] SHOT f7x-x4e-e1 strict-md5=9d8e5551712a
+[02:51:53] KEY Down
+[02:51:54] SHOT f7x-x4e-e2 strict-md5=2c77b288b293
+[02:51:55] KEY Down
+[02:51:56] SHOT f7x-x4e-e3 strict-md5=b76cb478904e
+[02:51:56] KEY Down
+[02:51:57] SHOT f7x-x4e-e4 strict-md5=b8eb8593546a
+[02:51:57] KEY Down
+[02:51:58] SHOT f7x-x4e-e5 strict-md5=7262b07ee483
+[02:51:58] KEY Down
+[02:51:59] SHOT f7x-x4e-e6 strict-md5=bf8ef1de5497
+[02:51:59] KEY Down
+[02:52:01] SHOT f7x-x4e-e7 strict-md5=e229328d1360
+[02:52:01] KEY Down
+[02:52:02] SHOT f7x-x4e-e8 strict-md5=8ce4eee93ff3
+[02:52:02] KEY Up
+[02:52:03] SHOT f7x-x4e-u4a strict-md5=4e723608d0c4
+[02:52:03] KEY Up
+[02:52:04] SHOT f7x-x4e-u4b strict-md5=091c940097f3
+[02:52:04] KEY Right
+[02:52:05] SHOT f7x-x4e-u4c strict-md5=78b0531c0be2
+[02:52:05] KEY Return
+[02:52:07] SHOT f7x-x4e-statusU4 strict-md5=85bca6f7047c
+[02:52:07] KEY Up
+[02:52:08] SHOT f7x-x4e-u4p1 strict-md5=ab324874bbaf
+[02:52:08] KEY Up
+[02:52:10] SHOT f7x-x4e-u4p1U1 strict-md5=7561a1816523
+[02:52:10] KEY Up
+[02:52:11] SHOT f7x-x4e-u4p1U2 strict-md5=300c4e3d05dd
+[02:52:11] KEY Up
+[02:52:12] SHOT f7x-x4e-u4p1U3 strict-md5=9ec4662c5712
+[02:52:12] KEY Return
+[02:52:13] SHOT f7x-x4e-u4walk1 strict-md5=8246c136017f
+[02:52:13] SLEEP 2.0s
+[02:52:15] SHOT f7x-x4e-u4walk2 strict-md5=9ec4662c5712
+[02:52:15] SLEEP 3.0s
+[02:52:19] SHOT f7x-x4e-u4p2 strict-md5=b3a64b8256d2
+[02:52:19] KEY Down
+[02:52:20] SHOT f7x-x4e-u4p2down strict-md5=e1675474d090
+[02:52:20] KEY Return
+[02:52:22] SHOT f7x-x4e-u4submitted strict-md5=005ecd65d7f5
+[02:52:22] KEY Down
+[02:52:23] SHOT f7x-x4e-f1 strict-md5=c8ffee385c40
+[02:52:23] KEY Down
+[02:52:24] SHOT f7x-x4e-f2 strict-md5=f51d655bdca6
+[02:52:24] KEY Down
+[02:52:25] SHOT f7x-x4e-f3 strict-md5=98ae75a7cb79
+[02:52:25] KEY Down
+[02:52:26] SHOT f7x-x4e-f4 strict-md5=1334d1bfd596
+[02:52:26] KEY Down
+[02:52:28] SHOT f7x-x4e-f5 strict-md5=d7772a860b5b
+[02:52:28] KEY Down
+[02:52:29] SHOT f7x-x4e-f6 strict-md5=fabc1b040f40
+[02:52:29] KEY Down
+[02:52:30] SHOT f7x-x4e-f7 strict-md5=c1a585afc492
+[02:52:30] KEY Down
+[02:52:31] SHOT f7x-x4e-f8 strict-md5=1ce8f785858d
+[02:52:31] KEY Left
+[02:52:32] SHOT f7x-x4e-u3a strict-md5=2cad6da9a612
+[02:52:32] KEY Left
+[02:52:34] SHOT f7x-x4e-u3b strict-md5=7d15a6c976d4
+[02:52:34] KEY Up
+[02:52:35] SHOT f7x-x4e-u3c strict-md5=604162be0607
+[02:52:35] KEY Return
+[02:52:37] SHOT f7x-x4e-statusU3 strict-md5=d0d12a33a5a1
+[02:52:37] KEY Up
+[02:52:38] SHOT f7x-x4e-u3p1 strict-md5=b3b19e184afe
+[02:52:38] KEY Up
+[02:52:39] SHOT f7x-x4e-u3p1U1 strict-md5=a3f0143d647f
+[02:52:39] KEY Up
+[02:52:40] SHOT f7x-x4e-u3p1U2 strict-md5=79b25e631c9c
+[02:52:40] KEY Up
+[02:52:42] SHOT f7x-x4e-u3p1U3 strict-md5=ea9ff8a29a64
+[02:52:42] KEY Return
+[02:52:43] SHOT f7x-x4e-u3walk1 strict-md5=39f90d206d40
+[02:52:43] SLEEP 2.0s
+[02:52:45] SHOT f7x-x4e-u3walk2 strict-md5=ea9ff8a29a64
+[02:52:45] SLEEP 3.0s
+[02:52:48] SHOT f7x-x4e-u3p2 strict-md5=79295b5f1ce7
+[02:52:48] KEY Down
+[02:52:49] SHOT f7x-x4e-u3p2down strict-md5=42c2f4dca990
+[02:52:49] KEY Return
+[02:52:51] SHOT f7x-x4e-u3submitted strict-md5=dfa0b4710b33
+[02:52:51] KEY Down
+[02:52:52] SHOT f7x-x4e-g1 strict-md5=60d83a2a2ba4
+[02:52:52] KEY Down
+[02:52:54] SHOT f7x-x4e-g2 strict-md5=14171045dc90
+[02:52:54] KEY Down
+[02:52:55] SHOT f7x-x4e-g3 strict-md5=506a057cd106
+[02:52:55] KEY Down
+[02:52:56] SHOT f7x-x4e-g4 strict-md5=4352195f2323
+[02:52:56] KEY Down
+[02:52:57] SHOT f7x-x4e-g5 strict-md5=81da484afe49
+[02:52:57] KEY Down
+[02:52:58] SHOT f7x-x4e-g6 strict-md5=a830a3e486b5
+[02:52:58] KEY Down
+[02:53:00] SHOT f7x-x4e-g7 strict-md5=8eafe66b69fa
+[02:53:00] KEY Down
+[02:53:01] SHOT f7x-x4e-g8 strict-md5=93850fd12f96
+[02:53:01] KEY Right
+[02:53:02] SHOT f7x-x4e-u6a strict-md5=bba7e80cad85
+[02:53:02] KEY Up
+[02:53:03] SHOT f7x-x4e-u6b strict-md5=8ce4eee93ff3
+[02:53:03] KEY Return
+[02:53:05] SHOT f7x-x4e-statusU6 strict-md5=51d41af24d81
+[02:53:05] KEY Up
+[02:53:06] SHOT f7x-x4e-u6p1 strict-md5=76f72e3d596b
+[02:53:06] KEY Up
+[02:53:07] SHOT f7x-x4e-u6p1U1 strict-md5=44c2dcf35ce3
+[02:53:07] KEY Up
+[02:53:09] SHOT f7x-x4e-u6p1U2 strict-md5=5aeb31bf9f7b
+[02:53:09] KEY Up
+[02:53:10] SHOT f7x-x4e-u6p1U3 strict-md5=b1a03ce7d147
+[02:53:10] KEY Return
+[02:53:11] SHOT f7x-x4e-u6walk1 strict-md5=06fbdeffb991
+[02:53:11] SLEEP 2.0s
+[02:53:13] SHOT f7x-x4e-u6walk2 strict-md5=b1a03ce7d147
+[02:53:13] SLEEP 3.0s
+[02:53:16] SHOT f7x-x4e-u6p2 strict-md5=53a458c6299b
+[02:53:16] KEY Down
+[02:53:18] SHOT f7x-x4e-u6p2down strict-md5=abf6f32f2413
+[02:53:18] KEY Return
+[02:53:19] SHOT f7x-x4e-u6submitted strict-md5=3ac9ff131208
+[02:53:19] KEY Down
+[02:53:21] SHOT f7x-x4e-h1 strict-md5=1f3cf15bf719
+[02:53:21] KEY Down
+[02:53:22] SHOT f7x-x4e-h2 strict-md5=2c1520c3377b
+[02:53:22] KEY Down
+[02:53:23] SHOT f7x-x4e-h3 strict-md5=c8b4e608e653
+[02:53:23] KEY Down
+[02:53:24] SHOT f7x-x4e-h4 strict-md5=e62a720683e1
+[02:53:24] KEY Down
+[02:53:25] SHOT f7x-x4e-h5 strict-md5=d86420c6ef39
+[02:53:25] KEY Down
+[02:53:27] SHOT f7x-x4e-h6 strict-md5=c79fa9cfa920
+[02:53:27] KEY Down
+[02:53:28] SHOT f7x-x4e-h7 strict-md5=c004b89e444f
+[02:53:28] KEY Down
+[02:53:29] SHOT f7x-x4e-h8 strict-md5=9a53b03f4d1f
+[02:53:29] KEY Right
+[02:53:31] SHOT f7x-x4e-u5a strict-md5=5cbbdf53f30f
+[02:53:31] KEY Up
+[02:53:32] SHOT f7x-x4e-u5b strict-md5=0b2468a3ddf4
+[02:53:32] KEY Return
+[02:53:33] SHOT f7x-x4e-statusU5 strict-md5=9501e44c305b
+[02:53:34] KEY Up
+[02:53:35] SHOT f7x-x4e-u5p1 strict-md5=93d2813b227c
+[02:53:35] KEY Up
+[02:53:36] SHOT f7x-x4e-u5p1U1 strict-md5=847bc264dcbf
+[02:53:36] KEY Up
+[02:53:37] SHOT f7x-x4e-u5p1U2 strict-md5=621df4c61ea5
+[02:53:37] KEY Up
+[02:53:38] SHOT f7x-x4e-u5p1U3 strict-md5=7561a1816523
+[02:53:38] KEY Return
+[02:53:40] SHOT f7x-x4e-u5walk1 strict-md5=896c517a45a7
+[02:53:40] SLEEP 2.0s
+[02:53:42] SHOT f7x-x4e-u5walk2 strict-md5=204939d8c83f
+[02:53:42] SLEEP 3.0s
+[02:53:45] SHOT f7x-x4e-u5p2 strict-md5=7561a1816523
+[02:53:45] KEY Down
+[02:53:46] SHOT f7x-x4e-u5p2down strict-md5=a7d2177db602
+[02:53:46] KEY Return
+[02:53:48] SHOT f7x-x4e-u5submitted strict-md5=9abe28946307
+[02:53:48] KEY Down
+[02:53:49] SHOT f7x-x4e-endprep strict-md5=4a644ab53844
+[02:53:49] KEY Return
+[02:53:51] SHOT f7x-x4e-menua strict-md5=c6e88b9734db
+[02:53:51] KEY Down
+[02:53:52] SHOT f7x-x4e-end strict-md5=9640447f5c9d
+[02:53:52] KEY Return
+[02:53:54] SHOT f7x-x4e-dlg strict-md5=9bdcad9313e9
+[02:53:54] KEY Left
+[02:53:55] SHOT f7x-x4e-yes strict-md5=8f4e46429750
+[02:53:55] KEY Return
+[02:53:57] SHOT f7x-x4e-go strict-md5=85463f240fcd
+[02:53:57] SLEEP 7.0s
+[02:54:04] SHOT f7x-x4e-e1 strict-md5=e35e3090ba6c
+[02:54:04] SLEEP 8.0s
+[02:54:13] SHOT f7x-x4e-e2 strict-md5=2c1520c3377b
+[02:54:13] SLEEP 8.0s
+[02:54:21] SHOT f7x-x4e-e3 strict-md5=5c837fa12fc0
+[02:54:21] SLEEP 7.0s
+[02:54:28] SHOT f7x-x4e-e4 strict-md5=b667181c9599
+[02:54:28] SLEEP 3.0s
+[02:54:31] SHOT f7x-x4e-e5 strict-md5=e63ddf49e3b2
+[02:54:31] SLEEP 6.0s
+[02:54:37] SHOT f7x-x4e-t5map strict-md5=5c837fa12fc0
+[02:54:37] SLEEP 600.0s
+[02:55:26] dosbox window id=2097163 (display :98)
+[02:55:27] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:55:27] SHOT f7x-x4m-now strict-md5=a772954d7e37
+[02:55:51] dosbox window id=2097163 (display :98)
+[02:55:52] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:55:52] KEY Return
+[02:55:54] dosbox window id=2097163 (display :98)
+[02:55:54] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:55:54] SHOT f7x-x4m-stU4 strict-md5=79bf13fef681
+[02:56:24] dosbox window id=2097163 (display :98)
+[02:56:24] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:24] KEY Up
+[02:56:26] dosbox window id=2097163 (display :98)
+[02:56:26] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:26] KEY Up
+[02:56:27] dosbox window id=2097163 (display :98)
+[02:56:28] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:28] SHOT f7x-x4m-n2 strict-md5=bfbc05b8f1e8
+[02:56:43] dosbox window id=2097163 (display :98)
+[02:56:43] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:43] KEY Escape
+[02:56:44] dosbox window id=2097163 (display :98)
+[02:56:45] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:45] KEY Escape
+[02:56:46] dosbox window id=2097163 (display :98)
+[02:56:46] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:46] KEY Escape
+[02:56:47] dosbox window id=2097163 (display :98)
+[02:56:48] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:56:48] SHOT f7x-x4m-esc3 strict-md5=808a08c35a01
+[02:57:10] dosbox window id=2097163 (display :98)
+[02:57:10] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:10] KEY Up
+[02:57:11] dosbox window id=2097163 (display :98)
+[02:57:12] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:12] KEY Up
+[02:57:13] dosbox window id=2097163 (display :98)
+[02:57:13] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:13] KEY Up
+[02:57:14] dosbox window id=2097163 (display :98)
+[02:57:15] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:15] SHOT f7x-x4m-n5 strict-md5=2e1745608aa3
+[02:57:43] dosbox window id=2097163 (display :98)
+[02:57:43] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:43] KEY Return
+[02:57:45] dosbox window id=2097163 (display :98)
+[02:57:45] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:46] SHOT f7x-x4m-menua2 strict-md5=dc72be041396
+[02:57:55] dosbox window id=2097163 (display :98)
+[02:57:56] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:56] KEY Down
+[02:57:57] dosbox window id=2097163 (display :98)
+[02:57:58] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:57:58] KEY Return
+[02:57:59] dosbox window id=2097163 (display :98)
+[02:58:00] GEOM menu_bottom=199 game=(200,200)-(823,596) size=624x397
+[02:58:00] SHOT f7x-x4m-dlg2 strict-md5=71348a18dce3
+[02:58:05] dosbox window id=2097163 (display :98)
+[02:58:05] GEOM menu_bottom=199 game=(200,200)-(823,596) size=624x397
+[02:58:05] KEY Left
+[02:58:06] dosbox window id=2097163 (display :98)
+[02:58:07] GEOM menu_bottom=199 game=(200,200)-(823,596) size=624x397
+[02:58:07] KEY Return
+[02:58:09] dosbox window id=2097163 (display :98)
+[02:58:09] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:10] SHOT f7x-x4m-go2 strict-md5=ae86d300b272
+[02:58:32] dosbox window id=2097163 (display :98)
+[02:58:32] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:32] SHOT f7x-x4m-e2a strict-md5=ae86d300b272
+[02:58:36] dosbox window id=2097163 (display :98)
+[02:58:37] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:37] KEY Return
+[02:58:39] dosbox window id=2097163 (display :98)
+[02:58:39] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:39] SHOT f7x-x4m-dlg3 strict-md5=0bffd72d1ae3
+[02:58:44] dosbox window id=2097163 (display :98)
+[02:58:44] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:44] KEY Return
+[02:58:46] dosbox window id=2097163 (display :98)
+[02:58:46] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:47] SHOT f7x-x4m-dlg4 strict-md5=e14904624d71
+[02:58:47] dosbox window id=2097163 (display :98)
+[02:58:47] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:47] KEY Return
+[02:58:49] dosbox window id=2097163 (display :98)
+[02:58:49] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:49] SHOT f7x-x4m-dlg5 strict-md5=d56ce01dfaf7
+[02:58:55] dosbox window id=2097163 (display :98)
+[02:58:56] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:56] KEY Return
+[02:58:57] dosbox window id=2097163 (display :98)
+[02:58:58] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:58] SHOT f7x-x4m-dlg6 strict-md5=e1e405d000a3
+[02:58:58] dosbox window id=2097163 (display :98)
+[02:58:58] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:58:58] KEY Return
+[02:59:00] dosbox window id=2097163 (display :98)
+[02:59:00] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:59:01] SHOT f7x-x4m-dlg7 strict-md5=5d5005b1fba8
+[02:59:30] dosbox window id=2097163 (display :98)
+[02:59:31] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[02:59:31] SHOT f7x-x4m-t5map strict-md5=5e90ecf4f402
+[03:02:00] === X4 DAMAGE CAPTURE (subagent) CLOSING ===
+[03:02:00] Sample 1: L (AP56->58 grass, spear) vs soldier (8,9) HP39/DP13: burst 20f @0.23s/f, target HP 039->030 (b02-b07) ->000 (b08+), KILLED; L HP 015 unchanged (no counterattack, target died). Formula FUN_0002f7b6 predicts non-crit 40-43 / crit 46-50: CONSISTENT (weak: kill only proves D>=39).
+[03:02:00] L pre-combat HP was 015/086 (turn-3 status): -71 over two enemy phases; only simple no-terrain decomposition is 35+36 (two captain hits, each in predicted 34-36 band) -- hypothesis, not proven.
+[03:02:00] planE (turn 4) FAILED: hero standby Down+Return did not submit (p2down=map, submitted=p2 menu, likely p2 Down double-read back to disabled attack); subsequent unit walks ran in wrong state; END failed. Manual recovery: Esc x3, manual MenuA->END->YES->Return OK.
+[03:02:00] Story event at turn 4->5 boundary: beast NPC dialogues (go2/dlg3/dlg4/dlg5), then ENEMY PHASE; turn-5 map shows red beast unit on west side + friendlies back near start positions (hero 079/079 at (10,16)).
+[03:02:00] Only 1 of 3 required damage samples obtained; no counterattack/crit/miss samples. Formula verdict: PARTIALLY CONFIRMED (weak). Report: verification/f7-battle/F7-DAMAGE-2026-12-03.md.
+[03:02:00] Env: rea 7.0.0 reinstalled (was missing after VM replace); dosbox-x 2024.03.01, xdotool, imagemagick present; Xvfb :98 ok. No email sent. No writes to src/, PLAN.md, F7-ACCEPTANCE.md, Win32 target.
+[03:04:37] DIFF f7x-x4e-p1 -> f7x-x4e-p1U1 = 16433 px
+[03:04:37] DIFFBOX f7x-x4e-p1 -> f7x-x4e-p1U1 = 16433 px x[11,243] y[4,195]
+[03:04:37] DIFF f7x-x4e-p1U1 -> f7x-x4e-p1U2 = 12743 px
+[03:04:37] DIFFBOX f7x-x4e-p1U1 -> f7x-x4e-p1U2 = 12743 px x[11,243] y[76,195]
+[03:04:37] DIFF f7x-x4e-p1U2 -> f7x-x4e-p1U3 = 16538 px
+[03:04:37] DIFFBOX f7x-x4e-p1U2 -> f7x-x4e-p1U3 = 16538 px x[11,243] y[4,195]
+[03:04:37] DIFF f7x-x4e-p1U3 -> f7x-x4e-walk1 = 10998 px
+[03:04:37] DIFFBOX f7x-x4e-p1U3 -> f7x-x4e-walk1 = 10998 px x[52,243] y[76,195]
+[03:04:38] DIFF f7x-x4e-walk1 -> f7x-x4e-walk2 = 4284 px
+[03:04:38] DIFFBOX f7x-x4e-walk1 -> f7x-x4e-walk2 = 4284 px x[76,219] y[4,195]
+[03:04:38] DIFF f7x-x4e-walk2 -> f7x-x4e-p2 = 1935 px
+[03:04:38] DIFFBOX f7x-x4e-walk2 -> f7x-x4e-p2 = 1935 px x[76,194] y[176,195]
+[03:04:38] DIFF f7x-x4e-p2 -> f7x-x4e-p2down = 11664 px
+[03:04:38] DIFFBOX f7x-x4e-p2 -> f7x-x4e-p2down = 11664 px x[11,243] y[52,195]
+[03:04:38] DIFF f7x-x4e-p2down -> f7x-x4e-submitted = 15081 px
+[03:04:38] DIFFBOX f7x-x4e-p2down -> f7x-x4e-submitted = 15081 px x[12,243] y[5,195]
+[03:04:38] DIFF f7x-x4e-submitted -> f7x-x4e-d1 = 3770 px
+[03:04:38] DIFFBOX f7x-x4e-submitted -> f7x-x4e-d1 = 3770 px x[11,218] y[4,195]
+[03:04:38] DIFF f7x-x4e-d1 -> f7x-x4e-d2 = 77 px
+[03:04:38] DIFFBOX f7x-x4e-d1 -> f7x-x4e-d2 = 77 px x[149,169] y[106,118]
+[03:04:38] DIFF f7x-x4e-d2 -> f7x-x4e-d3 = 1311 px
+[03:04:38] DIFFBOX f7x-x4e-d2 -> f7x-x4e-d3 = 1311 px x[11,194] y[106,195]
+[03:04:38] DIFF f7x-x4e-d3 -> f7x-x4e-d4 = 2433 px
+[03:04:38] DIFFBOX f7x-x4e-d3 -> f7x-x4e-d4 = 2433 px x[77,219] y[4,93]
+[03:04:38] DIFF f7x-x4e-d4 -> f7x-x4e-d5 = 77 px
+[03:04:38] DIFFBOX f7x-x4e-d4 -> f7x-x4e-d5 = 77 px x[149,169] y[106,118]
+[03:04:38] DIFF f7x-x4e-d5 -> f7x-x4e-d6 = 0 px
+[03:04:38] DIFFBOX f7x-x4e-d5 -> f7x-x4e-d6 = 0 px (identical)
+[03:04:38] DIFF f7x-x4e-d6 -> f7x-x4e-d7 = 3744 px
+[03:04:38] DIFFBOX f7x-x4e-d6 -> f7x-x4e-d7 = 3744 px x[11,219] y[4,195]
+[03:04:38] DIFF f7x-x4e-d7 -> f7x-x4e-d8 = 77 px
+[03:04:38] DIFFBOX f7x-x4e-d7 -> f7x-x4e-d8 = 77 px x[149,169] y[106,118]
+[03:04:38] DIFF f7x-x4e-d8 -> f7x-x4e-u1a = 43 px
+[03:04:38] DIFFBOX f7x-x4e-d8 -> f7x-x4e-u1a = 43 px x[160,169] y[58,70]
+[03:04:38] DIFF f7x-x4e-u1a -> f7x-x4e-u1b = 0 px
+[03:04:38] DIFFBOX f7x-x4e-u1a -> f7x-x4e-u1b = 0 px (identical)
+[03:04:38] DIFF f7x-x4e-u1b -> f7x-x4e-statusU1 = 2506 px
+[03:04:38] DIFFBOX f7x-x4e-u1b -> f7x-x4e-statusU1 = 2506 px x[11,195] y[52,189]
+[03:04:38] DIFF f7x-x4e-statusU1 -> f7x-x4e-u1p1 = 6103 px
+[03:04:38] DIFFBOX f7x-x4e-statusU1 -> f7x-x4e-u1p1 = 6103 px x[11,219] y[4,195]
+[03:04:38] DIFF f7x-x4e-u1p1 -> f7x-x4e-u1p1U1 = 2669 px
+[03:04:38] DIFFBOX f7x-x4e-u1p1 -> f7x-x4e-u1p1U1 = 2669 px x[11,195] y[28,189]
+[03:04:38] DIFF f7x-x4e-u1p1U1 -> f7x-x4e-u1p1U2 = 35340 px
+[03:04:38] DIFFBOX f7x-x4e-u1p1U1 -> f7x-x4e-u1p1U2 = 35340 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-u1p1U2 -> f7x-x4e-u1p1U3 = 36646 px
+[03:04:38] DIFFBOX f7x-x4e-u1p1U2 -> f7x-x4e-u1p1U3 = 36646 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-u1p1U3 -> f7x-x4e-u1walk1 = 1855 px
+[03:04:38] DIFFBOX f7x-x4e-u1p1U3 -> f7x-x4e-u1walk1 = 1855 px x[124,195] y[100,171]
+[03:04:38] DIFF f7x-x4e-u1walk1 -> f7x-x4e-u1walk2 = 1855 px
+[03:04:38] DIFFBOX f7x-x4e-u1walk1 -> f7x-x4e-u1walk2 = 1855 px x[124,195] y[100,171]
+[03:04:38] DIFF f7x-x4e-u1walk2 -> f7x-x4e-u1p2 = 5403 px
+[03:04:38] DIFFBOX f7x-x4e-u1walk2 -> f7x-x4e-u1p2 = 5403 px x[77,219] y[4,171]
+[03:04:38] DIFF f7x-x4e-u1p2 -> f7x-x4e-u1p2down = 2424 px
+[03:04:38] DIFFBOX f7x-x4e-u1p2 -> f7x-x4e-u1p2down = 2424 px x[11,195] y[28,189]
+[03:04:38] DIFF f7x-x4e-u1p2down -> f7x-x4e-u1submitted = 3400 px
+[03:04:38] DIFFBOX f7x-x4e-u1p2down -> f7x-x4e-u1submitted = 3400 px x[77,219] y[4,171]
+[03:04:38] DIFF f7x-x4e-u1submitted -> f7x-x4e-e1 = 40401 px
+[03:04:38] DIFFBOX f7x-x4e-u1submitted -> f7x-x4e-e1 = 40401 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-e1 -> f7x-x4e-e2 = 2369 px
+[03:04:38] DIFFBOX f7x-x4e-e1 -> f7x-x4e-e2 = 2369 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-e2 -> f7x-x4e-e3 = 1994 px
+[03:04:38] DIFFBOX f7x-x4e-e2 -> f7x-x4e-e3 = 1994 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-e3 -> f7x-x4e-e4 = 2876 px
+[03:04:38] DIFFBOX f7x-x4e-e3 -> f7x-x4e-e4 = 2876 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-e4 -> f7x-x4e-e5 = 3169 px
+[03:04:38] DIFFBOX f7x-x4e-e4 -> f7x-x4e-e5 = 3169 px x[11,218] y[4,189]
+[03:04:38] DIFF f7x-x4e-e5 -> f7x-x4e-e6 = 38971 px
+[03:04:38] DIFFBOX f7x-x4e-e5 -> f7x-x4e-e6 = 38971 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-e6 -> f7x-x4e-e7 = 36853 px
+[03:04:38] DIFFBOX f7x-x4e-e6 -> f7x-x4e-e7 = 36853 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-e7 -> f7x-x4e-e8 = 37613 px
+[03:04:38] DIFFBOX f7x-x4e-e7 -> f7x-x4e-e8 = 37613 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-e8 -> f7x-x4e-u4a = 4847 px
+[03:04:38] DIFFBOX f7x-x4e-e8 -> f7x-x4e-u4a = 4847 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-u4a -> f7x-x4e-u4b = 2581 px
+[03:04:38] DIFFBOX f7x-x4e-u4a -> f7x-x4e-u4b = 2581 px x[11,195] y[4,189]
+[03:04:38] DIFF f7x-x4e-u4b -> f7x-x4e-u4c = 2582 px
+[03:04:38] DIFFBOX f7x-x4e-u4b -> f7x-x4e-u4c = 2582 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-u4c -> f7x-x4e-statusU4 = 1855 px
+[03:04:38] DIFFBOX f7x-x4e-u4c -> f7x-x4e-statusU4 = 1855 px x[124,195] y[4,75]
+[03:04:38] DIFF f7x-x4e-statusU4 -> f7x-x4e-u4p1 = 2857 px
+[03:04:38] DIFFBOX f7x-x4e-statusU4 -> f7x-x4e-u4p1 = 2857 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-u4p1 -> f7x-x4e-u4p1U1 = 5626 px
+[03:04:38] DIFFBOX f7x-x4e-u4p1 -> f7x-x4e-u4p1U1 = 5626 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-u4p1U1 -> f7x-x4e-u4p1U2 = 2740 px
+[03:04:38] DIFFBOX f7x-x4e-u4p1U1 -> f7x-x4e-u4p1U2 = 2740 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-u4p1U2 -> f7x-x4e-u4p1U3 = 37599 px
+[03:04:38] DIFFBOX f7x-x4e-u4p1U2 -> f7x-x4e-u4p1U3 = 37599 px x[4,315] y[4,195]
+[03:04:38] DIFF f7x-x4e-u4p1U3 -> f7x-x4e-u4walk1 = 1568 px
+[03:04:38] DIFFBOX f7x-x4e-u4p1U3 -> f7x-x4e-u4walk1 = 1568 px x[124,195] y[28,99]
+[03:04:38] DIFF f7x-x4e-u4walk1 -> f7x-x4e-u4walk2 = 1568 px
+[03:04:38] DIFFBOX f7x-x4e-u4walk1 -> f7x-x4e-u4walk2 = 1568 px x[124,195] y[28,99]
+[03:04:38] DIFF f7x-x4e-u4walk2 -> f7x-x4e-u4p2 = 570 px
+[03:04:38] DIFFBOX f7x-x4e-u4walk2 -> f7x-x4e-u4p2 = 570 px x[124,195] y[28,99]
+[03:04:38] DIFF f7x-x4e-u4p2 -> f7x-x4e-u4p2down = 2652 px
+[03:04:38] DIFFBOX f7x-x4e-u4p2 -> f7x-x4e-u4p2down = 2652 px x[11,219] y[28,189]
+[03:04:38] DIFF f7x-x4e-u4p2down -> f7x-x4e-u4submitted = 3050 px
+[03:04:38] DIFFBOX f7x-x4e-u4p2down -> f7x-x4e-u4submitted = 3050 px x[101,219] y[5,189]
+[03:04:38] DIFF f7x-x4e-u4submitted -> f7x-x4e-f1 = 6320 px
+[03:04:38] DIFFBOX f7x-x4e-u4submitted -> f7x-x4e-f1 = 6320 px x[11,219] y[4,189]
+[03:04:38] DIFF f7x-x4e-f1 -> f7x-x4e-f2 = 2715 px
+[03:04:38] DIFFBOX f7x-x4e-f1 -> f7x-x4e-f2 = 2715 px x[11,219] y[28,189]
+[03:04:39] DIFF f7x-x4e-f2 -> f7x-x4e-f3 = 1806 px
+[03:04:39] DIFFBOX f7x-x4e-f2 -> f7x-x4e-f3 = 1806 px x[11,219] y[28,189]
+[03:04:39] DIFF f7x-x4e-f3 -> f7x-x4e-f4 = 2598 px
+[03:04:39] DIFFBOX f7x-x4e-f3 -> f7x-x4e-f4 = 2598 px x[19,219] y[28,189]
+[03:04:39] DIFF f7x-x4e-f4 -> f7x-x4e-f5 = 37614 px
+[03:04:39] DIFFBOX f7x-x4e-f4 -> f7x-x4e-f5 = 37614 px x[4,315] y[4,195]
+[03:04:39] DIFF f7x-x4e-f5 -> f7x-x4e-f6 = 3824 px
+[03:04:39] DIFFBOX f7x-x4e-f5 -> f7x-x4e-f6 = 3824 px x[11,219] y[4,195]
+[03:04:39] DIFF f7x-x4e-f6 -> f7x-x4e-f7 = 1850 px
+[03:04:39] DIFFBOX f7x-x4e-f6 -> f7x-x4e-f7 = 1850 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-f7 -> f7x-x4e-f8 = 1850 px
+[03:04:39] DIFFBOX f7x-x4e-f7 -> f7x-x4e-f8 = 1850 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-f8 -> f7x-x4e-u3a = 2820 px
+[03:04:39] DIFFBOX f7x-x4e-f8 -> f7x-x4e-u3a = 2820 px x[11,219] y[4,195]
+[03:04:39] DIFF f7x-x4e-u3a -> f7x-x4e-u3b = 3731 px
+[03:04:39] DIFFBOX f7x-x4e-u3a -> f7x-x4e-u3b = 3731 px x[11,219] y[4,195]
+[03:04:39] DIFF f7x-x4e-u3b -> f7x-x4e-u3c = 2717 px
+[03:04:39] DIFFBOX f7x-x4e-u3b -> f7x-x4e-u3c = 2717 px x[11,195] y[4,195]
+[03:04:39] DIFF f7x-x4e-u3c -> f7x-x4e-statusU3 = 1855 px
+[03:04:39] DIFFBOX f7x-x4e-u3c -> f7x-x4e-statusU3 = 1855 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-statusU3 -> f7x-x4e-u3p1 = 5355 px
+[03:04:39] DIFFBOX f7x-x4e-statusU3 -> f7x-x4e-u3p1 = 5355 px x[11,219] y[4,189]
+[03:04:39] DIFF f7x-x4e-u3p1 -> f7x-x4e-u3p1U1 = 2614 px
+[03:04:39] DIFFBOX f7x-x4e-u3p1 -> f7x-x4e-u3p1U1 = 2614 px x[11,195] y[4,189]
+[03:04:39] DIFF f7x-x4e-u3p1U1 -> f7x-x4e-u3p1U2 = 2714 px
+[03:04:39] DIFFBOX f7x-x4e-u3p1U1 -> f7x-x4e-u3p1U2 = 2714 px x[11,195] y[4,189]
+[03:04:39] DIFF f7x-x4e-u3p1U2 -> f7x-x4e-u3p1U3 = 2637 px
+[03:04:39] DIFFBOX f7x-x4e-u3p1U2 -> f7x-x4e-u3p1U3 = 2637 px x[11,195] y[4,189]
+[03:04:39] DIFF f7x-x4e-u3p1U3 -> f7x-x4e-u3walk1 = 4562 px
+[03:04:39] DIFFBOX f7x-x4e-u3p1U3 -> f7x-x4e-u3walk1 = 4562 px x[101,219] y[4,165]
+[03:04:39] DIFF f7x-x4e-u3walk1 -> f7x-x4e-u3walk2 = 4562 px
+[03:04:39] DIFFBOX f7x-x4e-u3walk1 -> f7x-x4e-u3walk2 = 4562 px x[101,219] y[4,165]
+[03:04:39] DIFF f7x-x4e-u3walk2 -> f7x-x4e-u3p2 = 1380 px
+[03:04:39] DIFFBOX f7x-x4e-u3walk2 -> f7x-x4e-u3p2 = 1380 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-u3p2 -> f7x-x4e-u3p2down = 2637 px
+[03:04:39] DIFFBOX f7x-x4e-u3p2 -> f7x-x4e-u3p2down = 2637 px x[11,195] y[4,189]
+[03:04:39] DIFF f7x-x4e-u3p2down -> f7x-x4e-u3submitted = 2297 px
+[03:04:39] DIFFBOX f7x-x4e-u3p2down -> f7x-x4e-u3submitted = 2297 px x[101,219] y[4,165]
+[03:04:39] DIFF f7x-x4e-u3submitted -> f7x-x4e-g1 = 1673 px
+[03:04:39] DIFFBOX f7x-x4e-u3submitted -> f7x-x4e-g1 = 1673 px x[11,195] y[4,189]
+[03:04:39] DIFF f7x-x4e-g1 -> f7x-x4e-g2 = 5484 px
+[03:04:39] DIFFBOX f7x-x4e-g1 -> f7x-x4e-g2 = 5484 px x[11,218] y[4,189]
+[03:04:39] DIFF f7x-x4e-g2 -> f7x-x4e-g3 = 2480 px
+[03:04:39] DIFFBOX f7x-x4e-g2 -> f7x-x4e-g3 = 2480 px x[11,195] y[4,189]
+[03:04:39] DIFF f7x-x4e-g3 -> f7x-x4e-g4 = 1666 px
+[03:04:39] DIFFBOX f7x-x4e-g3 -> f7x-x4e-g4 = 1666 px x[11,195] y[4,195]
+[03:04:39] DIFF f7x-x4e-g4 -> f7x-x4e-g5 = 1855 px
+[03:04:39] DIFFBOX f7x-x4e-g4 -> f7x-x4e-g5 = 1855 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-g5 -> f7x-x4e-g6 = 1855 px
+[03:04:39] DIFFBOX f7x-x4e-g5 -> f7x-x4e-g6 = 1855 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-g6 -> f7x-x4e-g7 = 4766 px
+[03:04:39] DIFFBOX f7x-x4e-g6 -> f7x-x4e-g7 = 4766 px x[101,219] y[4,165]
+[03:04:39] DIFF f7x-x4e-g7 -> f7x-x4e-g8 = 1850 px
+[03:04:39] DIFFBOX f7x-x4e-g7 -> f7x-x4e-g8 = 1850 px x[124,195] y[4,75]
+[03:04:39] DIFF f7x-x4e-g8 -> f7x-x4e-u6a = 2641 px
+[03:04:39] DIFFBOX f7x-x4e-g8 -> f7x-x4e-u6a = 2641 px x[11,195] y[4,195]
+[03:04:39] DIFF f7x-x4e-u6a -> f7x-x4e-u6b = 2665 px
+[03:04:39] DIFFBOX f7x-x4e-u6a -> f7x-x4e-u6b = 2665 px x[11,195] y[4,195]
+[03:04:39] DIFF f7x-x4e-u6b -> f7x-x4e-statusU6 = 4862 px
+[03:04:39] DIFFBOX f7x-x4e-u6b -> f7x-x4e-statusU6 = 4862 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-statusU6 -> f7x-x4e-u6p1 = 607 px
+[03:04:40] DIFFBOX f7x-x4e-statusU6 -> f7x-x4e-u6p1 = 607 px x[11,195] y[124,189]
+[03:04:40] DIFF f7x-x4e-u6p1 -> f7x-x4e-u6p1U1 = 2581 px
+[03:04:40] DIFFBOX f7x-x4e-u6p1 -> f7x-x4e-u6p1U1 = 2581 px x[11,195] y[4,189]
+[03:04:40] DIFF f7x-x4e-u6p1U1 -> f7x-x4e-u6p1U2 = 2496 px
+[03:04:40] DIFFBOX f7x-x4e-u6p1U1 -> f7x-x4e-u6p1U2 = 2496 px x[11,195] y[4,189]
+[03:04:40] DIFF f7x-x4e-u6p1U2 -> f7x-x4e-u6p1U3 = 5701 px
+[03:04:40] DIFFBOX f7x-x4e-u6p1U2 -> f7x-x4e-u6p1U3 = 5701 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-u6p1U3 -> f7x-x4e-u6walk1 = 1850 px
+[03:04:40] DIFFBOX f7x-x4e-u6p1U3 -> f7x-x4e-u6walk1 = 1850 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-u6walk1 -> f7x-x4e-u6walk2 = 1850 px
+[03:04:40] DIFFBOX f7x-x4e-u6walk1 -> f7x-x4e-u6walk2 = 1850 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-u6walk2 -> f7x-x4e-u6p2 = 3890 px
+[03:04:40] DIFFBOX f7x-x4e-u6walk2 -> f7x-x4e-u6p2 = 3890 px x[101,219] y[4,165]
+[03:04:40] DIFF f7x-x4e-u6p2 -> f7x-x4e-u6p2down = 2790 px
+[03:04:40] DIFFBOX f7x-x4e-u6p2 -> f7x-x4e-u6p2down = 2790 px x[11,195] y[4,189]
+[03:04:40] DIFF f7x-x4e-u6p2down -> f7x-x4e-u6submitted = 1855 px
+[03:04:40] DIFFBOX f7x-x4e-u6p2down -> f7x-x4e-u6submitted = 1855 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-u6submitted -> f7x-x4e-h1 = 5358 px
+[03:04:40] DIFFBOX f7x-x4e-u6submitted -> f7x-x4e-h1 = 5358 px x[11,218] y[4,189]
+[03:04:40] DIFF f7x-x4e-h1 -> f7x-x4e-h2 = 2573 px
+[03:04:40] DIFFBOX f7x-x4e-h1 -> f7x-x4e-h2 = 2573 px x[11,195] y[4,189]
+[03:04:40] DIFF f7x-x4e-h2 -> f7x-x4e-h3 = 1429 px
+[03:04:40] DIFFBOX f7x-x4e-h2 -> f7x-x4e-h3 = 1429 px x[11,195] y[4,189]
+[03:04:40] DIFF f7x-x4e-h3 -> f7x-x4e-h4 = 4307 px
+[03:04:40] DIFFBOX f7x-x4e-h3 -> f7x-x4e-h4 = 4307 px x[11,195] y[4,195]
+[03:04:40] DIFF f7x-x4e-h4 -> f7x-x4e-h5 = 3068 px
+[03:04:40] DIFFBOX f7x-x4e-h4 -> f7x-x4e-h5 = 3068 px x[101,218] y[4,75]
+[03:04:40] DIFF f7x-x4e-h5 -> f7x-x4e-h6 = 804 px
+[03:04:40] DIFFBOX f7x-x4e-h5 -> f7x-x4e-h6 = 804 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-h6 -> f7x-x4e-h7 = 2395 px
+[03:04:40] DIFFBOX f7x-x4e-h6 -> f7x-x4e-h7 = 2395 px x[124,195] y[4,165]
+[03:04:40] DIFF f7x-x4e-h7 -> f7x-x4e-h8 = 4226 px
+[03:04:40] DIFFBOX f7x-x4e-h7 -> f7x-x4e-h8 = 4226 px x[101,219] y[4,152]
+[03:04:40] DIFF f7x-x4e-h8 -> f7x-x4e-u5a = 2820 px
+[03:04:40] DIFFBOX f7x-x4e-h8 -> f7x-x4e-u5a = 2820 px x[11,219] y[4,195]
+[03:04:40] DIFF f7x-x4e-u5a -> f7x-x4e-u5b = 3872 px
+[03:04:40] DIFFBOX f7x-x4e-u5a -> f7x-x4e-u5b = 3872 px x[11,219] y[4,195]
+[03:04:40] DIFF f7x-x4e-u5b -> f7x-x4e-statusU5 = 1350 px
+[03:04:40] DIFFBOX f7x-x4e-u5b -> f7x-x4e-statusU5 = 1350 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-statusU5 -> f7x-x4e-u5p1 = 2725 px
+[03:04:40] DIFFBOX f7x-x4e-statusU5 -> f7x-x4e-u5p1 = 2725 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-u5p1 -> f7x-x4e-u5p1U1 = 5509 px
+[03:04:40] DIFFBOX f7x-x4e-u5p1 -> f7x-x4e-u5p1U1 = 5509 px x[19,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-u5p1U1 -> f7x-x4e-u5p1U2 = 2852 px
+[03:04:40] DIFFBOX f7x-x4e-u5p1U1 -> f7x-x4e-u5p1U2 = 2852 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-u5p1U2 -> f7x-x4e-u5p1U3 = 2702 px
+[03:04:40] DIFFBOX f7x-x4e-u5p1U2 -> f7x-x4e-u5p1U3 = 2702 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-u5p1U3 -> f7x-x4e-u5walk1 = 1850 px
+[03:04:40] DIFFBOX f7x-x4e-u5p1U3 -> f7x-x4e-u5walk1 = 1850 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-u5walk1 -> f7x-x4e-u5walk2 = 1850 px
+[03:04:40] DIFFBOX f7x-x4e-u5walk1 -> f7x-x4e-u5walk2 = 1850 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-u5walk2 -> f7x-x4e-u5p2 = 864 px
+[03:04:40] DIFFBOX f7x-x4e-u5walk2 -> f7x-x4e-u5p2 = 864 px x[124,195] y[4,75]
+[03:04:40] DIFF f7x-x4e-u5p2 -> f7x-x4e-u5p2down = 2710 px
+[03:04:40] DIFFBOX f7x-x4e-u5p2 -> f7x-x4e-u5p2down = 2710 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-u5p2down -> f7x-x4e-u5submitted = 2804 px
+[03:04:40] DIFFBOX f7x-x4e-u5p2down -> f7x-x4e-u5submitted = 2804 px x[101,219] y[4,165]
+[03:04:40] DIFF f7x-x4e-u5submitted -> f7x-x4e-endprep = 2852 px
+[03:04:40] DIFFBOX f7x-x4e-u5submitted -> f7x-x4e-endprep = 2852 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-endprep -> f7x-x4e-menua = 2297 px
+[03:04:40] DIFFBOX f7x-x4e-endprep -> f7x-x4e-menua = 2297 px x[101,219] y[4,165]
+[03:04:40] DIFF f7x-x4e-menua -> f7x-x4e-end = 2311 px
+[03:04:40] DIFFBOX f7x-x4e-menua -> f7x-x4e-end = 2311 px x[19,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-end -> f7x-x4e-dlg = 4170 px
+[03:04:40] DIFFBOX f7x-x4e-end -> f7x-x4e-dlg = 4170 px x[101,219] y[4,165]
+[03:04:40] DIFF f7x-x4e-dlg -> f7x-x4e-yes = 3550 px
+[03:04:40] DIFFBOX f7x-x4e-dlg -> f7x-x4e-yes = 3550 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-yes -> f7x-x4e-go = 2370 px
+[03:04:40] DIFFBOX f7x-x4e-yes -> f7x-x4e-go = 2370 px x[101,218] y[4,75]
+[03:04:40] DIFF f7x-x4e-go -> f7x-x4e-e1 = 4641 px
+[03:04:40] DIFFBOX f7x-x4e-go -> f7x-x4e-e1 = 4641 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-e1 -> f7x-x4e-e2 = 2369 px
+[03:04:40] DIFFBOX f7x-x4e-e1 -> f7x-x4e-e2 = 2369 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-e2 -> f7x-x4e-e3 = 1994 px
+[03:04:40] DIFFBOX f7x-x4e-e2 -> f7x-x4e-e3 = 1994 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-e3 -> f7x-x4e-e4 = 2876 px
+[03:04:40] DIFFBOX f7x-x4e-e3 -> f7x-x4e-e4 = 2876 px x[11,219] y[4,189]
+[03:04:40] DIFF f7x-x4e-e4 -> f7x-x4e-e5 = 3169 px
+[03:04:40] DIFFBOX f7x-x4e-e4 -> f7x-x4e-e5 = 3169 px x[11,218] y[4,189]
+[03:04:40] DIFF f7x-x4e-e5 -> f7x-x4e-t5map = 5044 px
+[03:04:40] DIFFBOX f7x-x4e-e5 -> f7x-x4e-t5map = 5044 px x[11,219] y[4,189]
+[03:04:40] X4 PHASE E (turn 5 attacks) DONE
+[03:04:41] DOSBOX KILLED (own pid only; other agents untouched)
+[03:04:41] ROUND X4 DONE
+
+[2026-12-03 F7 战斗实现轮] 目标：实现 p1/p2/目标选择/战斗结算/END 与敌方回合移动，通过 F7 验收与全部回归。
+[构建] SDL2 dev 包因 VM 重置丢失，重装 libsdl2-dev 2.30.0；cmake --build build 退出码 0。构建期修复：calcDamage 与 CombatRng::next 须为全局作用域定义；battle_p2.inc 生成器缺 f-string 前缀；std::map 下标须 make_pair；补 #include <queue>。
+[实现] src/battle.{h,cpp}：24 单位存档顺序表（战斗字段全）；p1/p2/TargetSelect 状态机；Case C 行走（含 Esc 复位）；p2 flags（无武器/目标计数 0）；目标选择循环；resolveCombat（命中/伤害/暴击/双击 3%/反击距 1+minR==1/已行动标记/死亡擦除）；advanceEnemies（存档顺序贪心、cap 3、moveRec idx 0、只移动不攻击）；applyScenarioX3Turn3；renderP2（battle_p2.inc 美术）。src/map.{h,cpp}：acted 灰色石像（亮度→灰阶 24-31）；src/sprite.{h,cpp}：17 北区敌军补全；src/main.cpp：--battle-scenario x3-turn3、--battle-rng-seed、FDSHAP entry 7 类别加载、combat result trace。
+[关键发现 1：真实分布] 模板扫描原版 p2 帧证实第 3 回合 16 个视野内敌军全部 0 差异：士兵 (8,5)/(9,5)/(7,6)/(8,6)/(13,6)/(9,7)/(7,8)/(8,8)/(9,8)/(7,9)/(8,9)=u11 HP39/(12,10)，队长 (10,8)，法师 B (7,7)/(8,7)，法师 A (12,9)；第 5 行两士兵 54 像素相位残差；另 1 名法师 A 视野外（场景置 (10,4) 猜测）。场景改真实站位后 p2/p2up 全帧差 4787→86（全在 HUD 肖像带 x15-31 y182-189，原版绿系 vs 移植版浅蓝）。
+[关键发现 2：sim bug] 旧验证 sim 泛洪记录敌邻格 rem=0 后仍继续扩展，违反 0x80 语义；修正后 sim 与 port 逐项一致（第 3 回合 3 目标 (8,8)=u11/(9,10)=u22/(7,10)=u23 探针证实）。但修正后模型与真实分布仅 4/14 格（cap3/idx0/2 回合）；最佳变体 cap4/idx0/2 回合 7/14 格。敌方 AI 机制未知，第 6 项未通过。
+[关键发现 3：行军灰像回归] doMarch 曾设主角 acted=true，原版行军后帧主角全彩，致 march-map 909 差；移除后回到 0 差，7 项 UI 回归全部回到记录值。
+[关键发现 4：atk1/c5 漂移] 原版自身帧间漂移（p2 vs atk1 52181、p2 vs c5 51621），移植版稳定（step-03 vs step-05 2175）；atk1/c5 只验确定性项。
+[验收 accept_f7.py] UI 回归 0/60/0/0/0/178/1329 全部通过；p2/p2up 相位 3 差 86；战斗 L→u11 命中伤害 40 击杀 L HP 86；战后 (8,9) 空、L 石像灰-only（蓝 0、灰 464、黑 1）；第二攻击组 L→(8,8) 伤害 40、HP 70→30、无反击；BFS u1 17 格精确通过；主角行军后高亮集 live 29 格 vs 硬编码 26 格交集 13，未通过；全程重放 55 键通过（模型战斗 u11 HP70 伤害 40 HP 70→30）；回归 F6 退出 0、F9 校验和 OK、F1 34/99/66/408/20、F2 START/LOAD 0 差、F3 7 步 0 差、F4 70 步 PASS。accept_f7.py 退出码 1（唯一失败为英雄行军后高亮集）。
+[未证实] 伤害公式 FUN_0002f7b6（无原版伤害数值对照，仅击杀+L 存活证实）；HP39 解读 (a)/(b)；敌军 HUD 数字取 HP；u21 位置；行走路径 port Dijkstra vs 原版 DFS；FIGANI 战斗画面、胜负结算、魔法/道具系统。
+[结论] F7 未全通过（第 6 项敌方 AI、第 7 项伤害数值开放）；F10 不重跑；目标不标完成。证据：verification/f7-battle/F7-IMPLEMENT-2026-12-03.md、F7-ACCEPTANCE.md（已更新）、accept_f7.py、accept_f7_frames.py。
+=== 2026-12-03 F7 ENEMY-AI segment ===
+[11:25 CST] task start; FD2.EXE sha256 check:
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  /home/hatch/workspace/fd2/FD2.EXE
+rea: 7.0.0; ghidra present: /home/hatch/workspace/tools/ghidra_12.2_PUBLIC
+[03:26:06] === ROUND X5 START: F7 DAMAGE precise capture (L vs full-HP soldier HP70) ===
+[03:26:06] X5 plan: turn1 L->(8,12), turn2 L->(8,10), turn3 probe + L attacks full-HP soldier (8,8) HP70 w/ burst, post-combat precise HP read; turn4 2nd sample attempt; enemy positions each turn for AI fitting
+[03:26:06] X5 env: rea/dosbox-x/xdotool/imagemagick present; Xvfb :98 pid 2779 running; orig FD2.EXE sha verified 8f4fdf4a...; p2 submit single-step confirm (X4 planE lesson); probe target tile before walking
+[03:26:06] X5 formula baseline (FUN_0002f7b6): hit iff rand%100 < HIT-EV; dmg=((AP-DP)*9)/10 + rand%(dmg/9); crit (L 3%) halves DP; terrain grass AP+5%/DP+0%; L AP56->58 vs soldier DP13: non-crit 40-43 -> HP70->27-30; crit 46-50 -> HP 20-24; counter soldier AP55 vs L DP30 -> 22-23 if target survives at dist 1
+[03:26:06] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7x-copy)
+[03:26:06] LAUNCH dosbox pid=16210 round=x5 display :98
+[03:26:07] dosbox window id=2097163 (display :98)
+[03:26:08] TITLE POLL 0 geom fail: menu bar not found
+[03:26:13] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[03:26:13] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[03:26:18] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[03:26:18] TITLE POLL 2 t=11s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[03:26:24] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[03:26:24] TITLE POLL 3 t=16s strict-diff_vs_ref=63972 geom=(192, 200, 831, 596)
+[03:26:29] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[03:26:29] TITLE POLL 4 t=22s strict-diff_vs_ref=63997 geom=(192, 200, 831, 596)
+[03:26:34] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[03:26:34] TITLE POLL 5 t=27s strict-diff_vs_ref=63993 geom=(194, 200, 829, 600)
+[03:26:39] TITLE POLL 6 geom fail: zero-size array to reduction operation minimum which has no identity
+[03:26:45] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[03:26:45] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[03:26:45] TITLE REACHED
+[03:26:45] KEY Down
+[03:26:46] KEY Down
+[03:26:46] KEY Return
+[03:26:54] SHOT f7x-x5-map strict-md5=03c22e22003d
+[03:26:54] X5 PHASE A (turn 1) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planA.txt (timeout 1500s)
+[03:26:54] X5 PHASE A (turn 1) PLAN FILE FOUND -- executing
+[03:26:54] KEY Left
+[03:26:55] SHOT f7x-x5-l1 strict-md5=a5524fd96ca6
+[03:26:55] KEY Down
+[03:26:56] SHOT f7x-x5-d1 strict-md5=f636ab1dc6f3
+[03:26:56] KEY Down
+[03:26:57] SHOT f7x-x5-d2 strict-md5=2e90ed583981
+[03:26:57] KEY Return
+[03:26:59] SHOT f7x-x5-status strict-md5=fffe2cab127a
+[03:26:59] KEY Up
+[03:27:00] SHOT f7x-x5-p1 strict-md5=93df93e4a321
+[03:27:00] KEY Left
+[03:27:02] SHOT f7x-x5-p1L1 strict-md5=263195918213
+[03:27:02] KEY Up
+[03:27:03] SHOT f7x-x5-p1U1 strict-md5=1f06b2fb6a9d
+[03:27:03] KEY Up
+[03:27:04] SHOT f7x-x5-p1U2 strict-md5=0d252985f13f
+[03:27:04] KEY Up
+[03:27:05] SHOT f7x-x5-p1U3 strict-md5=3a3e9c275d28
+[03:27:05] KEY Up
+[03:27:07] SHOT f7x-x5-p1U4 strict-md5=f6dde0bc67c5
+[03:27:07] KEY Return
+[03:27:08] SHOT f7x-x5-walk1 strict-md5=9b52bf3d9600
+[03:27:08] SLEEP 2.0s
+[03:27:10] SHOT f7x-x5-walk2 strict-md5=a63143f321b8
+[03:27:10] SLEEP 3.0s
+[03:27:13] SHOT f7x-x5-walk3 strict-md5=a1c134ed82ff
+[03:27:13] SLEEP 4.0s
+[03:27:17] SHOT f7x-x5-p2 strict-md5=ef7ef403368f
+[03:27:17] KEY Down
+[03:27:19] SHOT f7x-x5-p2down strict-md5=eb23a80f6d98
+[03:27:19] KEY Return
+[03:27:20] SHOT f7x-x5-submitted strict-md5=a0f7fed19180
+[03:27:20] SLEEP 2.0s
+[03:27:23] SHOT f7x-x5-submitted2 strict-md5=16816acf2e46
+[03:27:23] KEY Down
+[03:27:24] SHOT f7x-x5-endprep strict-md5=be5c9a1341b5
+[03:27:24] KEY Return
+[03:27:25] SHOT f7x-x5-menua strict-md5=4a269425d08b
+[03:27:25] KEY Down
+[03:27:27] SHOT f7x-x5-end strict-md5=1f7e1a92b322
+[03:27:27] KEY Return
+[03:27:28] SHOT f7x-x5-dlg strict-md5=aff422dbdd88
+[03:27:28] KEY Left
+[03:27:30] SHOT f7x-x5-yes strict-md5=a51e0d038516
+[03:27:30] KEY Return
+[03:27:32] SHOT f7x-x5-go strict-md5=1db128dc8993
+[03:27:32] SLEEP 7.0s
+[03:27:39] SHOT f7x-x5-e1 strict-md5=f2e33afaacef
+[03:27:39] SLEEP 8.0s
+[03:27:47] SHOT f7x-x5-e2 strict-md5=d55e8b8548c9
+[03:27:47] SLEEP 8.0s
+[11:3x] VM replaced again: /usr/lib/jvm gone; apt-get install -y openjdk-25-jdk-headless exit=0, java 25.0.5.1 restored; rea still at /usr/bin/rea 7.0.0
+[03:27:56] SHOT f7x-x5-e3 strict-md5=e0c37ce0506f
+[03:27:56] SLEEP 7.0s
+[03:28:03] SHOT f7x-x5-e4 strict-md5=4854321d22b6
+[03:28:03] SLEEP 3.0s
+[03:28:06] SHOT f7x-x5-e5 strict-md5=4854321d22b6
+[03:28:06] SLEEP 6.0s
+[03:28:13] SHOT f7x-x5-t2map strict-md5=8e41c70b0c61
+[03:28:13] DIFF f7x-x5-l1 -> f7x-x5-d1 = 2442 px
+[03:28:13] DIFFBOX f7x-x5-l1 -> f7x-x5-d1 = 2442 px x[11,194] y[124,195]
+[03:28:13] DIFF f7x-x5-d1 -> f7x-x5-d2 = 35981 px
+[03:28:13] DIFFBOX f7x-x5-d1 -> f7x-x5-d2 = 35981 px x[4,315] y[4,195]
+[03:28:13] DIFF f7x-x5-d2 -> f7x-x5-status = 23732 px
+[03:28:13] DIFFBOX f7x-x5-d2 -> f7x-x5-status = 23732 px x[4,308] y[9,171]
+[03:28:13] DIFF f7x-x5-status -> f7x-x5-p1 = 24348 px
+[03:28:13] DIFFBOX f7x-x5-status -> f7x-x5-p1 = 24348 px x[4,308] y[9,189]
+[03:28:13] DIFF f7x-x5-p1 -> f7x-x5-p1L1 = 17812 px
+[03:28:13] DIFFBOX f7x-x5-p1 -> f7x-x5-p1L1 = 17812 px x[4,243] y[28,183]
+[03:28:13] DIFF f7x-x5-p1L1 -> f7x-x5-p1U1 = 20053 px
+[03:28:13] DIFFBOX f7x-x5-p1L1 -> f7x-x5-p1U1 = 20053 px x[4,243] y[28,189]
+[03:28:13] DIFF f7x-x5-p1U1 -> f7x-x5-p1U2 = 17705 px
+[03:28:13] DIFFBOX f7x-x5-p1U1 -> f7x-x5-p1U2 = 17705 px x[4,243] y[28,189]
+[03:28:13] DIFF f7x-x5-p1U2 -> f7x-x5-p1U3 = 17740 px
+[03:28:13] DIFFBOX f7x-x5-p1U2 -> f7x-x5-p1U3 = 17740 px x[4,243] y[28,189]
+[03:28:13] DIFF f7x-x5-p1U3 -> f7x-x5-p1U4 = 20358 px
+[03:28:13] DIFFBOX f7x-x5-p1U3 -> f7x-x5-p1U4 = 20358 px x[4,243] y[28,189]
+[03:28:13] DIFF f7x-x5-p1U4 -> f7x-x5-walk1 = 20330 px
+[03:28:13] DIFFBOX f7x-x5-p1U4 -> f7x-x5-walk1 = 20330 px x[4,243] y[28,194]
+[03:28:13] DIFF f7x-x5-walk1 -> f7x-x5-walk2 = 5060 px
+[03:28:13] DIFFBOX f7x-x5-walk1 -> f7x-x5-walk2 = 5060 px x[5,147] y[8,194]
+[03:28:13] DIFF f7x-x5-walk2 -> f7x-x5-walk3 = 2657 px
+[03:28:13] DIFFBOX f7x-x5-walk2 -> f7x-x5-walk3 = 2657 px x[11,195] y[22,189]
+[03:28:13] DIFF f7x-x5-walk3 -> f7x-x5-p2 = 2748 px
+[03:28:13] DIFFBOX f7x-x5-walk3 -> f7x-x5-p2 = 2748 px x[11,195] y[22,189]
+[03:28:13] DIFF f7x-x5-p2 -> f7x-x5-p2down = 2825 px
+[03:28:13] DIFFBOX f7x-x5-p2 -> f7x-x5-p2down = 2825 px x[11,195] y[22,189]
+[03:28:13] DIFF f7x-x5-p2down -> f7x-x5-submitted = 2974 px
+[03:28:14] DIFFBOX f7x-x5-p2down -> f7x-x5-submitted = 2974 px x[11,193] y[8,189]
+[03:28:14] DIFF f7x-x5-submitted -> f7x-x5-submitted2 = 347 px
+[03:28:14] DIFFBOX f7x-x5-submitted -> f7x-x5-submitted2 = 347 px x[100,123] y[22,45]
+[03:28:14] DIFF f7x-x5-submitted2 -> f7x-x5-endprep = 1232 px
+[03:28:14] DIFFBOX f7x-x5-submitted2 -> f7x-x5-endprep = 1232 px x[11,123] y[22,189]
+[03:28:14] DIFF f7x-x5-endprep -> f7x-x5-menua = 2669 px
+[03:28:14] DIFFBOX f7x-x5-endprep -> f7x-x5-menua = 2669 px x[76,193] y[22,189]
+[03:28:14] DIFF f7x-x5-menua -> f7x-x5-end = 51 px
+[03:28:14] DIFFBOX f7x-x5-menua -> f7x-x5-end = 51 px x[108,121] y[38,48]
+[03:28:14] DIFF f7x-x5-end -> f7x-x5-dlg = 28383 px
+[03:28:14] DIFFBOX f7x-x5-end -> f7x-x5-dlg = 28383 px x[5,314] y[32,197]
+[03:28:14] DIFF f7x-x5-dlg -> f7x-x5-yes = 60 px
+[03:28:14] DIFFBOX f7x-x5-dlg -> f7x-x5-yes = 60 px x[235,252] y[173,179]
+[03:28:14] DIFF f7x-x5-yes -> f7x-x5-go = 60476 px
+[03:28:14] DIFFBOX f7x-x5-yes -> f7x-x5-go = 60476 px x[4,315] y[4,197]
+[03:28:14] DIFF f7x-x5-go -> f7x-x5-e1 = 59791 px
+[03:28:14] DIFFBOX f7x-x5-go -> f7x-x5-e1 = 59791 px x[4,315] y[4,195]
+[03:28:14] DIFF f7x-x5-e1 -> f7x-x5-e2 = 8319 px
+[03:28:14] DIFFBOX f7x-x5-e1 -> f7x-x5-e2 = 8319 px x[53,249] y[22,189]
+[03:28:14] DIFF f7x-x5-e2 -> f7x-x5-e3 = 36730 px
+[03:28:14] DIFFBOX f7x-x5-e2 -> f7x-x5-e3 = 36730 px x[4,315] y[4,195]
+[03:28:14] DIFF f7x-x5-e3 -> f7x-x5-e4 = 36568 px
+[03:28:14] DIFFBOX f7x-x5-e3 -> f7x-x5-e4 = 36568 px x[4,315] y[4,195]
+[03:28:14] DIFF f7x-x5-e4 -> f7x-x5-e5 = 0 px
+[03:28:14] DIFFBOX f7x-x5-e4 -> f7x-x5-e5 = 0 px (identical)
+[03:28:14] DIFF f7x-x5-e5 -> f7x-x5-t2map = 1953 px
+[03:28:14] DIFFBOX f7x-x5-e5 -> f7x-x5-t2map = 1953 px x[11,194] y[46,195]
+[03:28:14] X5 PHASE A (turn 1) DONE
+[03:28:14] X5 PHASE B (turn 2) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planB.txt (timeout 1500s)
+[03:28:14] X5 PHASE B (turn 2) PLAN FILE FOUND -- executing
+[03:28:14] KEY Left
+[03:28:15] SHOT f7x-x5b-nav1 strict-md5=107629b3d581
+[03:28:15] KEY Left
+[03:28:17] SHOT f7x-x5b-nav2 strict-md5=96ac490676b4
+[03:28:17] KEY Up
+[03:28:18] SHOT f7x-x5b-nav3 strict-md5=6dc1e3622e66
+[03:28:18] KEY Up
+[03:28:20] SHOT f7x-x5b-nav4 strict-md5=b3584890cec6
+[03:28:20] KEY Up
+[03:28:21] SHOT f7x-x5b-nav5 strict-md5=c0e164170f1c
+[03:28:21] KEY Up
+[03:28:22] SHOT f7x-x5b-nav6 strict-md5=0213f646ff44
+[03:28:22] KEY Return
+[03:28:24] SHOT f7x-x5b-status strict-md5=5a66bf834b0b
+[03:28:24] KEY Up
+[03:28:26] SHOT f7x-x5b-p1 strict-md5=223b544bd079
+[03:28:26] KEY Up
+[03:28:27] SHOT f7x-x5b-p1U1 strict-md5=77eaebd3bca1
+[03:28:27] KEY Return
+[03:28:28] SHOT f7x-x5b-walk1 strict-md5=621dcd5df7a5
+[03:28:28] SLEEP 2.0s
+[03:28:30] SHOT f7x-x5b-walk2 strict-md5=1e5b665c855f
+[03:28:30] SLEEP 3.0s
+[03:28:33] SHOT f7x-x5b-p2 strict-md5=4eea04cbc491
+[03:28:33] KEY Down
+[03:28:35] SHOT f7x-x5b-p2down strict-md5=5ed5395175f3
+[03:28:35] KEY Return
+[03:28:36] SHOT f7x-x5b-submitted strict-md5=9850cc920c12
+[03:28:36] KEY Down
+[03:28:38] SHOT f7x-x5b-endprep strict-md5=798eeb6ea03b
+[03:28:38] KEY Return
+[03:28:39] SHOT f7x-x5b-menua strict-md5=79b6093943eb
+[03:28:39] KEY Down
+[03:28:40] SHOT f7x-x5b-end strict-md5=79b6093943eb
+[03:28:41] KEY Return
+[03:28:42] SHOT f7x-x5b-dlg strict-md5=b0d71198d049
+[03:28:42] KEY Left
+[03:28:43] SHOT f7x-x5b-yes strict-md5=b0d71198d049
+[03:28:43] KEY Return
+[03:28:46] SHOT f7x-x5b-go strict-md5=46977982ead0
+[03:28:46] SLEEP 7.0s
+[03:28:53] SHOT f7x-x5b-e1 strict-md5=bc556981086a
+[03:28:53] SLEEP 8.0s
+[03:29:01] SHOT f7x-x5b-e2 strict-md5=93343c4dc541
+[03:29:01] SLEEP 8.0s
+[03:29:09] SHOT f7x-x5b-e3 strict-md5=e7d5873a4293
+[03:29:09] SLEEP 7.0s
+[03:29:16] SHOT f7x-x5b-e4 strict-md5=f42f328327f2
+[03:29:16] SLEEP 3.0s
+[03:29:20] SHOT f7x-x5b-e5 strict-md5=93c84c658001
+[03:29:20] SLEEP 6.0s
+[03:29:26] SHOT f7x-x5b-t3map strict-md5=3494e65f7a10
+[03:29:26] DIFF f7x-x5b-nav1 -> f7x-x5b-nav2 = 662 px
+[03:29:26] DIFFBOX f7x-x5b-nav1 -> f7x-x5b-nav2 = 662 px x[11,147] y[148,183]
+[03:29:26] DIFF f7x-x5b-nav2 -> f7x-x5b-nav3 = 630 px
+[03:29:26] DIFFBOX f7x-x5b-nav2 -> f7x-x5b-nav3 = 630 px x[16,123] y[124,189]
+[03:29:26] DIFF f7x-x5b-nav3 -> f7x-x5b-nav4 = 625 px
+[03:29:26] DIFFBOX f7x-x5b-nav3 -> f7x-x5b-nav4 = 625 px x[15,123] y[100,189]
+[03:29:26] DIFF f7x-x5b-nav4 -> f7x-x5b-nav5 = 652 px
+[03:29:26] DIFFBOX f7x-x5b-nav4 -> f7x-x5b-nav5 = 652 px x[12,123] y[76,189]
+[03:29:26] DIFF f7x-x5b-nav5 -> f7x-x5b-nav6 = 903 px
+[03:29:26] DIFFBOX f7x-x5b-nav5 -> f7x-x5b-nav6 = 903 px x[11,123] y[52,189]
+[03:29:26] DIFF f7x-x5b-nav6 -> f7x-x5b-status = 27022 px
+[03:29:26] DIFFBOX f7x-x5b-nav6 -> f7x-x5b-status = 27022 px x[4,308] y[4,195]
+[03:29:26] DIFF f7x-x5b-status -> f7x-x5b-p1 = 25762 px
+[03:29:26] DIFFBOX f7x-x5b-status -> f7x-x5b-p1 = 25762 px x[4,308] y[4,195]
+[03:29:26] DIFF f7x-x5b-p1 -> f7x-x5b-p1U1 = 42879 px
+[03:29:26] DIFFBOX f7x-x5b-p1 -> f7x-x5b-p1U1 = 42879 px x[4,315] y[4,195]
+[03:29:26] DIFF f7x-x5b-p1U1 -> f7x-x5b-walk1 = 19604 px
+[03:29:26] DIFFBOX f7x-x5b-p1U1 -> f7x-x5b-walk1 = 19604 px x[4,219] y[4,195]
+[03:29:26] DIFF f7x-x5b-walk1 -> f7x-x5b-walk2 = 153 px
+[03:29:26] DIFFBOX f7x-x5b-walk1 -> f7x-x5b-walk2 = 153 px x[100,123] y[22,31]
+[03:29:26] DIFF f7x-x5b-walk2 -> f7x-x5b-p2 = 1072 px
+[03:29:26] DIFFBOX f7x-x5b-walk2 -> f7x-x5b-p2 = 1072 px x[11,193] y[10,195]
+[03:29:26] DIFF f7x-x5b-p2 -> f7x-x5b-p2down = 39 px
+[03:29:26] DIFFBOX f7x-x5b-p2 -> f7x-x5b-p2down = 39 px x[112,121] y[10,21]
+[03:29:26] DIFF f7x-x5b-p2down -> f7x-x5b-submitted = 2491 px
+[03:29:26] DIFFBOX f7x-x5b-p2down -> f7x-x5b-submitted = 2491 px x[11,168] y[8,189]
+[03:29:26] DIFF f7x-x5b-submitted -> f7x-x5b-endprep = 1401 px
+[03:29:26] DIFFBOX f7x-x5b-submitted -> f7x-x5b-endprep = 1401 px x[11,193] y[28,195]
+[03:29:26] DIFF f7x-x5b-endprep -> f7x-x5b-menua = 2250 px
+[03:29:26] DIFFBOX f7x-x5b-endprep -> f7x-x5b-menua = 2250 px x[76,147] y[22,95]
+[03:29:26] DIFF f7x-x5b-menua -> f7x-x5b-end = 0 px
+[03:29:26] DIFFBOX f7x-x5b-menua -> f7x-x5b-end = 0 px (identical)
+[03:29:26] DIFF f7x-x5b-end -> f7x-x5b-dlg = 28593 px
+[03:29:26] DIFFBOX f7x-x5b-end -> f7x-x5b-dlg = 28593 px x[5,314] y[22,197]
+[03:29:26] DIFF f7x-x5b-dlg -> f7x-x5b-yes = 0 px
+[03:29:26] DIFFBOX f7x-x5b-dlg -> f7x-x5b-yes = 0 px (identical)
+[03:29:26] DIFF f7x-x5b-yes -> f7x-x5b-go = 60510 px
+[03:29:26] DIFFBOX f7x-x5b-yes -> f7x-x5b-go = 60510 px x[4,315] y[4,197]
+[03:29:26] DIFF f7x-x5b-go -> f7x-x5b-e1 = 60676 px
+[03:29:26] DIFFBOX f7x-x5b-go -> f7x-x5b-e1 = 60676 px x[0,319] y[0,198]
+[03:29:26] DIFF f7x-x5b-e1 -> f7x-x5b-e2 = 38962 px
+[03:29:26] DIFFBOX f7x-x5b-e1 -> f7x-x5b-e2 = 38962 px x[0,319] y[0,198]
+[03:29:26] DIFF f7x-x5b-e2 -> f7x-x5b-e3 = 60385 px
+[03:29:26] DIFFBOX f7x-x5b-e2 -> f7x-x5b-e3 = 60385 px x[0,319] y[4,198]
+[03:29:26] DIFF f7x-x5b-e3 -> f7x-x5b-e4 = 59788 px
+[03:29:26] DIFFBOX f7x-x5b-e3 -> f7x-x5b-e4 = 59788 px x[4,315] y[4,195]
+[03:29:26] DIFF f7x-x5b-e4 -> f7x-x5b-e5 = 59879 px
+[03:29:26] DIFFBOX f7x-x5b-e4 -> f7x-x5b-e5 = 59879 px x[4,315] y[4,195]
+[03:29:26] DIFF f7x-x5b-e5 -> f7x-x5b-t3map = 38287 px
+[03:29:26] DIFFBOX f7x-x5b-e5 -> f7x-x5b-t3map = 38287 px x[4,315] y[4,195]
+[03:29:26] X5 PHASE B (turn 2) DONE
+[03:29:26] X5 PHASE C (turn 3 probe + target select) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planC.txt (timeout 1500s)
+[03:29:26] X5 PHASE C (turn 3 probe + target select) PLAN FILE FOUND -- executing
+[03:29:26] KEY Left
+[03:29:27] SHOT f7x-x5c-nav1 strict-md5=f5823812f593
+[03:29:27] KEY Left
+[03:29:28] SHOT f7x-x5c-nav2 strict-md5=1688a1626a71
+[03:29:28] KEY Up
+[03:29:30] SHOT f7x-x5c-nav3 strict-md5=bf4c7da2cdba
+[03:29:30] KEY Up
+[03:29:31] SHOT f7x-x5c-nav4 strict-md5=2b214b23c6c5
+[03:29:31] KEY Up
+[03:29:32] SHOT f7x-x5c-nav5 strict-md5=ab57e80c5d97
+[03:29:32] KEY Up
+[03:29:34] SHOT f7x-x5c-nav6 strict-md5=2f82897876cd
+[03:29:34] KEY Up
+[03:29:35] SHOT f7x-x5c-nav7 strict-md5=d2013af258ba
+[03:29:35] KEY Up
+[03:29:36] SHOT f7x-x5c-nav8 strict-md5=ba3b2919d8a0
+[03:29:36] KEY Return
+[03:29:38] SHOT f7x-x5c-status strict-md5=cb928a2e820a
+[03:29:38] KEY Up
+[03:29:40] SHOT f7x-x5c-p1 strict-md5=837ce24f602a
+[03:29:40] KEY Up
+[03:29:41] SHOT f7x-x5c-p1U1 strict-md5=db3a324e8159
+[03:29:41] KEY Up
+[03:29:43] SHOT f7x-x5c-p1U2 strict-md5=7bc4f0869c71
+[03:29:43] KEY Right
+[03:29:44] SHOT f7x-x5c-p1R1 strict-md5=78ef4b0e0402
+[03:29:44] KEY Left
+[03:29:46] SHOT f7x-x5c-back1 strict-md5=8b31017a0d16
+[03:29:46] KEY Down
+[03:29:47] SHOT f7x-x5c-back2 strict-md5=40f28cb25088
+[03:29:47] KEY Down
+[03:29:48] SHOT f7x-x5c-back3 strict-md5=3f693ff2dbc4
+[03:29:48] KEY Down
+[03:29:50] SHOT f7x-x5c-back4 strict-md5=6d656c4e84df
+[03:29:50] KEY Return
+[03:29:52] SHOT f7x-x5c-p2 strict-md5=1a0070e9eac9
+[03:29:52] KEY Up
+[03:29:53] SHOT f7x-x5c-p2up strict-md5=64361c82d2a2
+[03:29:53] KEY Return
+[03:29:55] SHOT f7x-x5c-atk1 strict-md5=67426abc5ced
+[03:29:55] DIFF f7x-x5c-nav1 -> f7x-x5c-nav2 = 1952 px
+[03:29:55] DIFFBOX f7x-x5c-nav1 -> f7x-x5c-nav2 = 1952 px x[11,194] y[142,195]
+[03:29:55] DIFF f7x-x5c-nav2 -> f7x-x5c-nav3 = 1170 px
+[03:29:55] DIFFBOX f7x-x5c-nav2 -> f7x-x5c-nav3 = 1170 px x[16,219] y[4,189]
+[03:29:55] DIFF f7x-x5c-nav3 -> f7x-x5c-nav4 = 625 px
+[03:29:56] DIFFBOX f7x-x5c-nav3 -> f7x-x5c-nav4 = 625 px x[15,123] y[100,189]
+[03:29:56] DIFF f7x-x5c-nav4 -> f7x-x5c-nav5 = 652 px
+[03:29:56] DIFFBOX f7x-x5c-nav4 -> f7x-x5c-nav5 = 652 px x[12,123] y[76,189]
+[03:29:56] DIFF f7x-x5c-nav5 -> f7x-x5c-nav6 = 935 px
+[03:29:56] DIFFBOX f7x-x5c-nav5 -> f7x-x5c-nav6 = 935 px x[11,123] y[52,189]
+[03:29:56] DIFF f7x-x5c-nav6 -> f7x-x5c-nav7 = 884 px
+[03:29:56] DIFFBOX f7x-x5c-nav6 -> f7x-x5c-nav7 = 884 px x[11,123] y[28,189]
+[03:29:56] DIFF f7x-x5c-nav7 -> f7x-x5c-nav8 = 35916 px
+[03:29:56] DIFFBOX f7x-x5c-nav7 -> f7x-x5c-nav8 = 35916 px x[4,315] y[4,195]
+[03:29:56] DIFF f7x-x5c-nav8 -> f7x-x5c-status = 13112 px
+[03:29:56] DIFFBOX f7x-x5c-nav8 -> f7x-x5c-status = 13112 px x[11,308] y[4,189]
+[03:29:56] DIFF f7x-x5c-status -> f7x-x5c-p1 = 41640 px
+[03:29:56] DIFFBOX f7x-x5c-status -> f7x-x5c-p1 = 41640 px x[4,315] y[4,195]
+[03:29:56] DIFF f7x-x5c-p1 -> f7x-x5c-p1U1 = 37685 px
+[03:29:56] DIFFBOX f7x-x5c-p1 -> f7x-x5c-p1U1 = 37685 px x[4,315] y[4,195]
+[03:29:56] DIFF f7x-x5c-p1U1 -> f7x-x5c-p1U2 = 37262 px
+[03:29:56] DIFFBOX f7x-x5c-p1U1 -> f7x-x5c-p1U2 = 37262 px x[4,315] y[4,195]
+[03:29:56] DIFF f7x-x5c-p1U2 -> f7x-x5c-p1R1 = 4766 px
+[03:29:56] DIFFBOX f7x-x5c-p1U2 -> f7x-x5c-p1R1 = 4766 px x[11,147] y[28,195]
+[03:29:56] DIFF f7x-x5c-p1R1 -> f7x-x5c-back1 = 4766 px
+[03:29:56] DIFFBOX f7x-x5c-p1R1 -> f7x-x5c-back1 = 4766 px x[11,147] y[28,195]
+[03:29:56] DIFF f7x-x5c-back1 -> f7x-x5c-back2 = 486 px
+[03:29:56] DIFFBOX f7x-x5c-back1 -> f7x-x5c-back2 = 486 px x[11,123] y[28,189]
+[03:29:56] DIFF f7x-x5c-back2 -> f7x-x5c-back3 = 4556 px
+[03:29:56] DIFFBOX f7x-x5c-back2 -> f7x-x5c-back3 = 4556 px x[11,147] y[52,195]
+[03:29:56] DIFF f7x-x5c-back3 -> f7x-x5c-back4 = 4716 px
+[03:29:56] DIFFBOX f7x-x5c-back3 -> f7x-x5c-back4 = 4716 px x[11,147] y[76,195]
+[03:29:56] DIFF f7x-x5c-back4 -> f7x-x5c-p2 = 7015 px
+[03:29:56] DIFFBOX f7x-x5c-back4 -> f7x-x5c-p2 = 7015 px x[11,242] y[5,195]
+[03:29:56] DIFF f7x-x5c-p2 -> f7x-x5c-p2up = 39 px
+[03:29:56] DIFFBOX f7x-x5c-p2 -> f7x-x5c-p2up = 39 px x[112,121] y[82,93]
+[03:29:56] DIFF f7x-x5c-p2up -> f7x-x5c-atk1 = 8126 px
+[03:29:56] DIFFBOX f7x-x5c-p2up -> f7x-x5c-atk1 = 8126 px x[11,242] y[5,189]
+[03:29:56] X5 PHASE C (turn 3 probe + target select) DONE
+[03:29:56] X5 PHASE C2 (turn 3 attack burst + post reads) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planC2.txt (timeout 1500s)
+[03:30:30] dosbox window id=2097163 (display :98)
+[03:30:31] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:30:31] KEY Down
+[03:30:32] dosbox window id=2097163 (display :98)
+[03:30:32] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:30:32] SHOT f7x-x5c-cyc1 strict-md5=abe0d8011530
+[03:30:39] dosbox window id=2097163 (display :98)
+[03:30:39] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:30:39] KEY Return
+[03:30:44] MBURST f7x-x5c-combat n=20 wall=5.26s avg=0.26s/frame
+[03:30:44] MBURSTFRAME f7x-x5c-combat-b00 strict-md5=ce9180108c5e
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b01 strict-md5=f04ffd95a3a7
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b02 strict-md5=1444c7165b65
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b03 strict-md5=b4cdedfec951
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b04 strict-md5=bfe048c59b9f
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b05 strict-md5=d453883c04c8
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b06 strict-md5=2624af3b8504
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b07 strict-md5=b07050b65ae2
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b08 strict-md5=3b2913ffe637
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b09 strict-md5=da09ef966c6f
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b10 strict-md5=2275b566aa0d
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b11 strict-md5=9ff6227b3438
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b12 strict-md5=17a41affbbfa
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b13 strict-md5=abe0d8011530
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b14 strict-md5=2e63c365a998
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b15 strict-md5=01976ef40a97
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b16 strict-md5=1444c7165b65
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b17 strict-md5=2bcebf1f9bb6
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b18 strict-md5=bfe048c59b9f
+[03:30:45] MBURSTFRAME f7x-x5c-combat-b19 strict-md5=ccf8644953f8
+[03:30:47] dosbox window id=2097163 (display :98)
+[03:30:48] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:30:48] SHOT f7x-x5c-after1 strict-md5=ccf8644953f8
+[03:30:50] dosbox window id=2097163 (display :98)
+[03:30:50] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:30:50] SHOT f7x-x5c-after2 strict-md5=01976ef40a97
+[03:32:04] dosbox window id=2097163 (display :98)
+[03:32:05] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:05] KEY Up
+[03:32:06] dosbox window id=2097163 (display :98)
+[03:32:06] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:07] SHOT f7x-x5c-cyc2 strict-md5=c1b6c1e753b8
+[03:32:12] dosbox window id=2097163 (display :98)
+[03:32:13] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:13] KEY Up
+[03:32:14] dosbox window id=2097163 (display :98)
+[03:32:15] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:15] SHOT f7x-x5c-cyc3 strict-md5=ed429af2edad
+[03:32:19] dosbox window id=2097163 (display :98)
+[03:32:20] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:20] KEY Return
+[03:32:27] MBURST f7x-x5c-combat2 n=20 wall=7.60s avg=0.38s/frame
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b00 strict-md5=9daf660bd69f
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b01 strict-md5=dfc0ab0f7e1f
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b02 strict-md5=05b4aa5997e2
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b03 strict-md5=d806f9fcc74f
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b04 strict-md5=bf8dcf5f1403
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b05 strict-md5=1ed5a65f92e8
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b06 strict-md5=d72a425e5794
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b07 strict-md5=64d88562cdc5
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b08 strict-md5=cd04c035a94f
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b09 strict-md5=d7389899ba32
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b10 strict-md5=40fbae350f6a
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b11 strict-md5=2762ac115bbe
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b12 strict-md5=886a8f237327
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b13 strict-md5=e616e8749411
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b14 strict-md5=9e7f10807683
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b15 strict-md5=280c25b13642
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b16 strict-md5=8a6cd4894056
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b17 strict-md5=daf2d263f98b
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b18 strict-md5=cf75c31e00b4
+[03:32:28] MBURSTFRAME f7x-x5c-combat2-b19 strict-md5=cc8637e1149a
+[03:32:31] dosbox window id=2097163 (display :98)
+[03:32:32] GEOM menu_bottom=199 game=(200,200)-(823,596) size=624x397
+[03:32:32] SHOT f7x-x5c-after1 strict-md5=b46c56658831
+[03:32:34] dosbox window id=2097163 (display :98)
+[03:32:36] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:37] SHOT f7x-x5c-after2 strict-md5=a1bd24dd9cab
+[12:xx] Ghidra rounds enemyai/enemyai2/enemyai3/enemyai4 exit=0; 14b78/14237/1548e/13a9f located
+[03:32:47] dosbox window id=2097163 (display :98)
+[03:32:48] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:48] SHOT f7x-x5c-after3 strict-md5=1e368a185f82
+[03:32:55] dosbox window id=2097163 (display :98)
+[03:32:55] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:55] KEY Down
+[03:32:56] dosbox window id=2097163 (display :98)
+[03:32:57] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:57] SHOT f7x-x5c-post1 strict-md5=d745c025c2d7
+[03:32:57] dosbox window id=2097163 (display :98)
+[03:32:57] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:57] KEY Down
+[03:32:59] dosbox window id=2097163 (display :98)
+[03:32:59] GEOM menu_bottom=199 game=(200,200)-(823,592) size=624x393
+[03:32:59] SHOT f7x-x5c-post2 strict-md5=6346137e75cf
+[03:33:41] X5 PHASE C2 (turn 3 attack burst + post reads) PLAN FILE FOUND -- executing
+[03:33:42] SHOT f7x-x5c2-now strict-md5=ba90569b90af
+[03:33:42] X5 PHASE C2 (turn 3 attack burst + post reads) DONE
+[03:33:42] X5 PHASE D (turn 3 END + enemy watch + turn 4 probe) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planD.txt (timeout 1500s)
+[03:33:42] X5 PHASE D (turn 3 END + enemy watch + turn 4 probe) PLAN FILE FOUND -- executing
+[03:33:42] KEY Down
+[03:33:43] SHOT f7x-x5d-nav1 strict-md5=8c973ab8335e
+[03:33:43] KEY Return
+[03:33:45] SHOT f7x-x5d-menua strict-md5=de2f1e2c12e3
+[03:33:45] KEY Down
+[03:33:46] SHOT f7x-x5d-end strict-md5=4fcd046c0271
+[03:33:46] KEY Return
+[03:33:48] SHOT f7x-x5d-dlg strict-md5=66e5cbfd035f
+[03:33:48] KEY Left
+[03:33:49] SHOT f7x-x5d-yes strict-md5=71e92c044f7b
+[03:33:49] KEY Return
+[03:33:51] SHOT f7x-x5d-go strict-md5=d62445ce4844
+[03:33:51] SLEEP 7.0s
+[03:33:58] SHOT f7x-x5d-e1 strict-md5=57a8343acfd3
+[03:33:58] SLEEP 8.0s
+[03:34:06] SHOT f7x-x5d-e2 strict-md5=689278201f9d
+[03:34:06] SLEEP 8.0s
+[03:34:15] SHOT f7x-x5d-e3 strict-md5=b1a476398b92
+[03:34:15] SLEEP 7.0s
+[03:34:22] SHOT f7x-x5d-e4 strict-md5=451986aa7bcb
+[03:34:22] SLEEP 3.0s
+[03:34:25] SHOT f7x-x5d-e5 strict-md5=451986aa7bcb
+[03:34:25] SLEEP 6.0s
+[03:34:31] SHOT f7x-x5d-t4map strict-md5=451986aa7bcb
+[03:34:31] DIFF f7x-x5d-nav1 -> f7x-x5d-menua = 4012 px
+[03:34:31] DIFFBOX f7x-x5d-nav1 -> f7x-x5d-menua = 4012 px x[76,242] y[5,167]
+[03:34:31] DIFF f7x-x5d-menua -> f7x-x5d-end = 51 px
+[03:34:31] DIFFBOX f7x-x5d-menua -> f7x-x5d-end = 51 px x[108,121] y[110,120]
+[03:34:31] DIFF f7x-x5d-end -> f7x-x5d-dlg = 26206 px
+[03:34:31] DIFFBOX f7x-x5d-end -> f7x-x5d-dlg = 26206 px x[5,314] y[104,197]
+[03:34:31] DIFF f7x-x5d-dlg -> f7x-x5d-yes = 335 px
+[03:34:31] DIFFBOX f7x-x5d-dlg -> f7x-x5d-yes = 335 px x[25,252] y[146,179]
+[03:34:31] DIFF f7x-x5d-yes -> f7x-x5d-go = 59022 px
+[03:34:31] DIFFBOX f7x-x5d-yes -> f7x-x5d-go = 59022 px x[4,315] y[4,197]
+[03:34:31] DIFF f7x-x5d-go -> f7x-x5d-e1 = 59049 px
+[03:34:31] DIFFBOX f7x-x5d-go -> f7x-x5d-e1 = 59049 px x[4,315] y[4,195]
+[03:34:31] DIFF f7x-x5d-e1 -> f7x-x5d-e2 = 37014 px
+[03:34:31] DIFFBOX f7x-x5d-e1 -> f7x-x5d-e2 = 37014 px x[4,315] y[4,195]
+[03:34:31] DIFF f7x-x5d-e2 -> f7x-x5d-e3 = 37893 px
+[03:34:31] DIFFBOX f7x-x5d-e2 -> f7x-x5d-e3 = 37893 px x[4,315] y[4,195]
+[03:34:31] DIFF f7x-x5d-e3 -> f7x-x5d-e4 = 42149 px
+[03:34:31] DIFFBOX f7x-x5d-e3 -> f7x-x5d-e4 = 42149 px x[4,315] y[4,195]
+[03:34:31] DIFF f7x-x5d-e4 -> f7x-x5d-e5 = 0 px
+[03:34:31] DIFFBOX f7x-x5d-e4 -> f7x-x5d-e5 = 0 px (identical)
+[03:34:31] DIFF f7x-x5d-e5 -> f7x-x5d-t4map = 0 px
+[03:34:31] DIFFBOX f7x-x5d-e5 -> f7x-x5d-t4map = 0 px (identical)
+[03:34:31] X5 PHASE D (turn 3 END + enemy watch + turn 4 probe) DONE
+[03:34:31] X5 PHASE E (turn 4 second sample) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planE.txt (timeout 900s)
+[03:35:16] X5 PHASE E (turn 4 second sample) PLAN FILE FOUND -- executing
+[03:35:16] KEY Left
+[03:35:18] SHOT f7x-x5e-nav1 strict-md5=5ec56e5195f6
+[03:35:18] KEY Left
+[03:35:19] SHOT f7x-x5e-nav2 strict-md5=627fff93edff
+[03:35:19] KEY Up
+[03:35:21] SHOT f7x-x5e-nav3 strict-md5=2a68140149a5
+[03:35:21] KEY Up
+[03:35:22] SHOT f7x-x5e-nav4 strict-md5=7588085c8713
+[03:35:22] KEY Up
+[03:35:23] SHOT f7x-x5e-nav5 strict-md5=4cf06b45c406
+[03:35:23] KEY Up
+[03:35:25] SHOT f7x-x5e-nav6 strict-md5=2179a1cea0b7
+[03:35:25] KEY Up
+[03:35:26] SHOT f7x-x5e-nav7 strict-md5=7aa326b9564d
+[03:35:26] KEY Up
+[03:35:28] SHOT f7x-x5e-nav8 strict-md5=38493edd97a5
+[03:35:28] KEY Return
+[03:35:30] SHOT f7x-x5e-statusL strict-md5=4a108fd7a772
+[03:35:30] KEY Up
+[03:35:31] SHOT f7x-x5e-p1 strict-md5=7e8bde6131b8
+[03:35:31] KEY Up
+[03:35:32] SHOT f7x-x5e-p1U1 strict-md5=6967801c2026
+[03:35:33] KEY Up
+[03:35:34] SHOT f7x-x5e-p1U2 strict-md5=941eaac4328a
+[03:35:34] KEY Right
+[03:35:35] SHOT f7x-x5e-p1R1 strict-md5=7534a9321992
+[03:35:35] KEY Left
+[03:35:36] SHOT f7x-x5e-back1 strict-md5=4d62ea198fbd
+[03:35:37] KEY Down
+[03:35:38] SHOT f7x-x5e-back2 strict-md5=bb45f023d90c
+[03:35:38] KEY Down
+[03:35:39] SHOT f7x-x5e-back3 strict-md5=349b674a355a
+[03:35:39] KEY Down
+[03:35:41] SHOT f7x-x5e-back4 strict-md5=c9279a98163e
+[03:35:41] KEY Down
+[03:35:42] SHOT f7x-x5e-back5 strict-md5=1e637debff0a
+[03:35:42] KEY Down
+[03:35:43] SHOT f7x-x5e-back6 strict-md5=d51ea05e27e3
+[03:35:43] KEY Down
+[03:35:44] SHOT f7x-x5e-back7 strict-md5=7e8152504655
+[03:35:44] KEY Down
+[03:35:45] SHOT f7x-x5e-back8 strict-md5=843630ff56a4
+[03:35:45] KEY Right
+[03:35:47] SHOT f7x-x5e-back9 strict-md5=d42d43165a69
+[03:35:47] KEY Right
+[03:35:48] SHOT f7x-x5e-back10 strict-md5=f196f5f3c889
+[03:35:48] KEY Down
+[03:35:49] SHOT f7x-x5e-u1 strict-md5=d8c00d885151
+[03:35:49] KEY Return
+[03:35:51] SHOT f7x-x5e-statusU1 strict-md5=eae8416e5b66
+[03:35:51] DIFF f7x-x5e-nav1 -> f7x-x5e-nav2 = 662 px
+[03:35:51] DIFFBOX f7x-x5e-nav1 -> f7x-x5e-nav2 = 662 px x[11,147] y[148,183]
+[03:35:51] DIFF f7x-x5e-nav2 -> f7x-x5e-nav3 = 630 px
+[03:35:51] DIFFBOX f7x-x5e-nav2 -> f7x-x5e-nav3 = 630 px x[16,123] y[124,189]
+[03:35:51] DIFF f7x-x5e-nav3 -> f7x-x5e-nav4 = 1973 px
+[03:35:51] DIFFBOX f7x-x5e-nav3 -> f7x-x5e-nav4 = 1973 px x[15,194] y[88,195]
+[03:35:51] DIFF f7x-x5e-nav4 -> f7x-x5e-nav5 = 2000 px
+[03:35:51] DIFFBOX f7x-x5e-nav4 -> f7x-x5e-nav5 = 2000 px x[12,194] y[76,195]
+[03:35:51] DIFF f7x-x5e-nav5 -> f7x-x5e-nav6 = 904 px
+[03:35:51] DIFFBOX f7x-x5e-nav5 -> f7x-x5e-nav6 = 904 px x[11,123] y[52,189]
+[03:35:51] DIFF f7x-x5e-nav6 -> f7x-x5e-nav7 = 267 px
+[03:35:51] DIFFBOX f7x-x5e-nav6 -> f7x-x5e-nav7 = 267 px x[11,123] y[28,189]
+[03:35:51] DIFF f7x-x5e-nav7 -> f7x-x5e-nav8 = 36055 px
+[03:35:51] DIFFBOX f7x-x5e-nav7 -> f7x-x5e-nav8 = 36055 px x[4,315] y[4,195]
+[03:35:51] DIFF f7x-x5e-nav8 -> f7x-x5e-statusL = 56480 px
+[03:35:51] DIFFBOX f7x-x5e-nav8 -> f7x-x5e-statusL = 56480 px x[5,314] y[4,195]
+[03:35:51] DIFF f7x-x5e-statusL -> f7x-x5e-p1 = 56294 px
+[03:35:51] DIFFBOX f7x-x5e-statusL -> f7x-x5e-p1 = 56294 px x[5,314] y[7,192]
+[03:35:51] DIFF f7x-x5e-p1 -> f7x-x5e-p1U1 = 33582 px
+[03:35:51] DIFFBOX f7x-x5e-p1 -> f7x-x5e-p1U1 = 33582 px x[4,315] y[4,195]
+[03:35:51] DIFF f7x-x5e-p1U1 -> f7x-x5e-p1U2 = 33093 px
+[03:35:51] DIFFBOX f7x-x5e-p1U1 -> f7x-x5e-p1U2 = 33093 px x[4,315] y[4,195]
+[03:35:51] DIFF f7x-x5e-p1U2 -> f7x-x5e-p1R1 = 5625 px
+[03:35:51] DIFFBOX f7x-x5e-p1U2 -> f7x-x5e-p1R1 = 5625 px x[11,219] y[4,189]
+[03:35:51] DIFF f7x-x5e-p1R1 -> f7x-x5e-back1 = 561 px
+[03:35:51] DIFFBOX f7x-x5e-p1R1 -> f7x-x5e-back1 = 561 px x[11,147] y[28,189]
+[03:35:51] DIFF f7x-x5e-back1 -> f7x-x5e-back2 = 5557 px
+[03:35:51] DIFFBOX f7x-x5e-back1 -> f7x-x5e-back2 = 5557 px x[11,219] y[4,189]
+[03:35:51] DIFF f7x-x5e-back2 -> f7x-x5e-back3 = 5526 px
+[03:35:51] DIFFBOX f7x-x5e-back2 -> f7x-x5e-back3 = 5526 px x[11,219] y[4,189]
+[03:35:51] DIFF f7x-x5e-back3 -> f7x-x5e-back4 = 5557 px
+[03:35:51] DIFFBOX f7x-x5e-back3 -> f7x-x5e-back4 = 5557 px x[12,219] y[4,189]
+[03:35:51] DIFF f7x-x5e-back4 -> f7x-x5e-back5 = 267 px
+[03:35:51] DIFFBOX f7x-x5e-back4 -> f7x-x5e-back5 = 267 px x[11,123] y[100,189]
+[03:35:51] DIFF f7x-x5e-back5 -> f7x-x5e-back6 = 904 px
+[03:35:51] DIFFBOX f7x-x5e-back5 -> f7x-x5e-back6 = 904 px x[11,123] y[124,189]
+[03:35:51] DIFF f7x-x5e-back6 -> f7x-x5e-back7 = 35555 px
+[03:35:51] DIFFBOX f7x-x5e-back6 -> f7x-x5e-back7 = 35555 px x[4,315] y[4,195]
+[03:35:51] DIFF f7x-x5e-back7 -> f7x-x5e-back8 = 33711 px
+[03:35:51] DIFFBOX f7x-x5e-back7 -> f7x-x5e-back8 = 33711 px x[4,315] y[4,195]
+[03:35:51] DIFF f7x-x5e-back8 -> f7x-x5e-back9 = 864 px
+[03:35:51] DIFFBOX f7x-x5e-back8 -> f7x-x5e-back9 = 864 px x[11,147] y[148,189]
+[03:35:51] DIFF f7x-x5e-back9 -> f7x-x5e-back10 = 4554 px
+[03:35:51] DIFFBOX f7x-x5e-back9 -> f7x-x5e-back10 = 4554 px x[11,219] y[4,195]
+[03:35:51] DIFF f7x-x5e-back10 -> f7x-x5e-u1 = 34533 px
+[03:35:51] DIFFBOX f7x-x5e-back10 -> f7x-x5e-u1 = 34533 px x[4,315] y[4,195]
+[03:35:51] DIFF f7x-x5e-u1 -> f7x-x5e-statusU1 = 7638 px
+[03:35:51] DIFFBOX f7x-x5e-u1 -> f7x-x5e-statusU1 = 7638 px x[14,308] y[5,195]
+[03:35:51] X5 PHASE E (turn 4 second sample) DONE
+[03:35:51] X5 PHASE F (turn 4 END + turn 5 probe) -- WAITING FOR PLAN FILE /tmp/f7x-x5-planF.txt (timeout 900s)
+[03:37:21] X5 PHASE F (turn 4 END + turn 5 probe) PLAN FILE FOUND -- executing
+[03:37:21] KEY Escape
+[03:37:22] SHOT f7x-x5f-esc strict-md5=207d51988223
+[03:37:22] KEY Up
+[03:37:24] SHOT f7x-x5f-hero strict-md5=b4f7245ff0f0
+[03:37:24] KEY Return
+[03:37:25] SHOT f7x-x5f-menua strict-md5=ac66cc6ddee0
+[03:37:25] KEY Down
+[03:37:26] SHOT f7x-x5f-end strict-md5=88606fc1a13d
+[03:37:27] KEY Return
+[03:37:28] SHOT f7x-x5f-dlg strict-md5=e9c581bce29a
+[03:37:28] KEY Left
+[03:37:29] SHOT f7x-x5f-yes strict-md5=5cdbe9905f2f
+[03:37:29] KEY Return
+[03:37:32] SHOT f7x-x5f-go strict-md5=cea374f4fa70
+[03:37:32] SLEEP 7.0s
+[03:37:39] SHOT f7x-x5f-e1 strict-md5=cea374f4fa70
+[03:37:39] SLEEP 8.0s
+[03:37:47] SHOT f7x-x5f-e2 strict-md5=cea374f4fa70
+[03:37:47] SLEEP 8.0s
+[03:37:55] SHOT f7x-x5f-e3 strict-md5=cea374f4fa70
+[03:37:55] SLEEP 7.0s
+[03:38:02] SHOT f7x-x5f-e4 strict-md5=cea374f4fa70
+[03:38:02] SLEEP 3.0s
+[03:38:06] SHOT f7x-x5f-e5 strict-md5=cea374f4fa70
+[03:38:06] SLEEP 6.0s
+[03:38:12] SHOT f7x-x5f-t5map strict-md5=cea374f4fa70
+[03:38:12] DIFF f7x-x5f-esc -> f7x-x5f-hero = 826 px
+[03:38:12] DIFFBOX f7x-x5f-esc -> f7x-x5f-hero = 826 px x[11,171] y[124,189]
+[03:38:12] DIFF f7x-x5f-hero -> f7x-x5f-menua = 3160 px
+[03:38:12] DIFFBOX f7x-x5f-hero -> f7x-x5f-menua = 3160 px x[77,219] y[5,195]
+[03:38:12] DIFF f7x-x5f-menua -> f7x-x5f-end = 3763 px
+[03:38:12] DIFFBOX f7x-x5f-menua -> f7x-x5f-end = 3763 px x[77,219] y[4,195]
+[03:38:12] DIFF f7x-x5f-end -> f7x-x5f-dlg = 28817 px
+[03:38:12] DIFFBOX f7x-x5f-end -> f7x-x5f-dlg = 28817 px x[5,314] y[4,197]
+[03:38:12] DIFF f7x-x5f-dlg -> f7x-x5f-yes = 60 px
+[03:38:12] DIFFBOX f7x-x5f-dlg -> f7x-x5f-yes = 60 px x[235,252] y[173,179]
+[03:38:12] DIFF f7x-x5f-yes -> f7x-x5f-go = 58136 px
+[03:38:12] DIFFBOX f7x-x5f-yes -> f7x-x5f-go = 58136 px x[4,315] y[2,197]
+[03:38:12] DIFF f7x-x5f-go -> f7x-x5f-e1 = 0 px
+[03:38:12] DIFFBOX f7x-x5f-go -> f7x-x5f-e1 = 0 px (identical)
+[03:38:12] DIFF f7x-x5f-e1 -> f7x-x5f-e2 = 0 px
+[03:38:12] DIFFBOX f7x-x5f-e1 -> f7x-x5f-e2 = 0 px (identical)
+[03:38:12] DIFF f7x-x5f-e2 -> f7x-x5f-e3 = 0 px
+[03:38:12] DIFFBOX f7x-x5f-e2 -> f7x-x5f-e3 = 0 px (identical)
+[03:38:12] DIFF f7x-x5f-e3 -> f7x-x5f-e4 = 0 px
+[03:38:12] DIFFBOX f7x-x5f-e3 -> f7x-x5f-e4 = 0 px (identical)
+[03:38:12] DIFF f7x-x5f-e4 -> f7x-x5f-e5 = 0 px
+[03:38:12] DIFFBOX f7x-x5f-e4 -> f7x-x5f-e5 = 0 px (identical)
+[03:38:12] DIFF f7x-x5f-e5 -> f7x-x5f-t5map = 0 px
+[03:38:12] DIFFBOX f7x-x5f-e5 -> f7x-x5f-t5map = 0 px (identical)
+[03:38:12] X5 PHASE F (turn 4 END + turn 5 probe) DONE
+[03:38:13] DOSBOX KILLED (own pid only; other agents untouched)
+[03:38:13] ROUND X5 DONE
+
+[2026-12-03 X5 DAMAGE precise capture -- MANUAL OPS APPENDIX (script log is in /tmp/f7x-x5-stdout.log, 538 lines)]
+[X5 env] rea/dosbox-x/xdotool/imagemagick all present at start (no reinstall needed); Xvfb :98 pid 2779 running; orig FD2.EXE sha256 8f4fdf4a... verified before AND after (unchanged). No email sent. src/ PLAN.md F7-ACCEPTANCE.md untouched. Only own dosbox pid killed by script.
+[X5 script] tools/f7u/f7x_round_x5.py; plans /tmp/f7x-x5-planA/B/C/C2/D/E/F.txt; phases A (turn1 L->(8,12)), B (turn2 L->(8,10)), C (turn3 probe + target select) ran scripted; C2/D/E/F partly manual (see below).
+[X5 03:29:56] PHASE C DONE; script waited for planC2. Probe results (HUD crops): p1 (8,9) soldier 039; p1U1 (8,8) soldier 070; p1U2 (8,7) mage 030; p1R1 (9,7) soldier 070; back4 L (8,10) 015 grass A+05/D+00; status L 015/086 (same as X4).
+[X5 03:30:30] MANUAL Down in target select (atk1 was on (8,9) 039) -> cyc1: HUD L 015, bracket on L (8,10). FINDING: target-select cursor moves SPATIALLY (Down = 1 tile south), NOT list cycling as IMPLEMENT-PLAN claimed.
+[X5 03:30:39] MANUAL mburst Return f7x-x5c-combat 20 -> NO combat: all 20 frames map, L not acted. Return on own tile (8,10) in target select is a no-op.
+[X5 03:32:04] MANUAL Up -> cyc2: (8,9) soldier 039. Up again -> cyc3: (8,8) soldier 070 (HUD 070, bracket on (8,8)).
+[X5 03:32:19] MANUAL mburst Return f7x-x5c-combat2 20 (0.38s/frame, 7.6s): b00 target-select map 070; b01 map; b02-b08 dark FIGANI transition; b09-b13 battle scene target HP 070, L HP 015; b14-b19 target HP 030, L HP 015. SAMPLE 1: D = 70-30 = 40 exact.
+[X5 03:32:47] MANUAL post reads: after3 cursor (8,8) HUD 030; post1 (8,9) 039; post2 L (8,10) 015 (no counter, dist 2). L grey stone acted.
+[X5 03:33] planC2 (shot only) + planD (Down to (8,11), MenuA, END, enemy watch, t4map) written; executed. Turn 4 map: hero HUD 079.
+[X5 03:35] planE turn-4 probe DONE: statusL = ENEMY soldier at (8,10) 070/070 (闊劍+AP020/皮甲+DP008) -> L DEAD in turn3->4 enemy phase; p1 (8,10) 070, p1U1 (8,9) 070, p1U2 (8,8) 070, p1R1 (9,8) mage 030, back4 (8,11) tree A-05/D+10 soldier 070 (no status-Up double-read this round, inferred from back4 tree tile); u1 status 029/080, hero 079/079. NO friendly in attack range in turn 4 -> no sample 2.
+[X5 03:38] planF turn-4 END DONE; plot event at 4->5 reproduced (beast NPC line 1, md5 cea374f4fa70 for go==e1==e2==e3==e4==e5==t5map: dialogue frozen awaiting keypress, turn-5 map never reached). Script killed own dosbox 03:38:13. ROUND X5 DONE.
+[X5 verdict] 1 precise sample (D=40, non-crit, formula confirmed at lower bound, crit excluded for this sample). 2nd sample NOT obtained. Report: verification/f7-battle/F7-DAMAGE-X5-2026-12-03.md
+
+[2026-12-03 F7 ENEMY-AI LOCALIZATION -- SUBAGENT ROUND (parent session 837bbece; task 11:25:33 CST)]
+[env] FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b re-verified at task start (unchanged). /usr/lib/jvm had vanished again; apt-get install -y openjdk-25-jdk-headless -> exit 0, Java 25.0.5.1 restored. Ghidra 12.2 ~/workspace/tools/ghidra_12.2_PUBLIC; rea 7.0.0 /usr/bin/rea; Node v24.22.1; JDK 25.0.5.1; project analysis/ghidra-project/FD2 (710 functions). No game launched for behavioural probing (static analysis + re-read of existing frames only). No email sent. src/ PLAN.md F7-ACCEPTANCE.md untouched. Win32 target untouched.
+[cmd] analyzeHeadless <proj> FD2 -process FD2.EXE -noanalysis -scriptPath analysis/ghidra-scripts -postScript DecompileEnemyAI{N}.java -log logs/ghidra-decompile-enemyai{N}.log ; N=1..8, all exit 0 (round 7 first attempt used wrong project path arg, exit 2 "Could not find project", retried with project dir + name, exit 0).
+  N=1: 25bf4 25ebb 26152 25977 22e5c 1e292 13565 17aed 2000a 16f55 11aa8 12d7b 4e381 25a96 11cac 1f04a 2e2b0 2f7b6 4ebe3 + xrefs
+  N=2: 205b4/205be (no function), 20421 203bd 14b78 14121 1bbdc 1cff0 2af28 1a30b 11eee 10010 14237 15055 15311 1567e 1598a 1548e
+  N=3: 13a9f 13e9c 16f55 14b16 37932 205da 20c6f 1088d 13565 1f183 12d7b 1f0dc 1b6b7 1db65 1aa1d
+  N=4: 1d8ba 1d80b 14ef0 13e9c 13fd4 1598a 15311 1debe 12c60 15df3 1bb8c 32975 12263 1f04a
+  N=5: 14818 14b16 1debe 15b77 15880 145cd 146d1 149f8 15311 15055 1b8a6 1c269 4e866 37932
+  N=6: 11011 134e4 13512 13a44 12d7b 37af4 2ff01 15da2 1f183 13488
+  N=7: 1c75e (spell hit + nominal damage), 2facd
+  N=8: 1c81f (spell applied damage)
+[findings-chain] END -> 1a30b (regen, 1d80b NPC, ENEMY PHASE banner, 1d8ba) -> 1d8ba two-pass driver (pass1: 1598a+1567e, act if 3c23>5 or 3c33>5; pass2: all remaining) -> 13a9f mode 0 (all 17 ch3 enemies AI byte +0x34=0x00) -> 14ef0 (14237 physical / 1598a spell / 1567e item scores) -> 14121 -> 13e9c -> 13fd4. Attack executors 1548e (physical, 3af9=save[0xa07]=0) and 15311 (cast, no caster move). Movement 14b78 (stage A DFS mode 0, stage B DFS mode 1 budget 28, stage C flood + Manhattan/||dx|-|dy|| tie-break). 1f183 returns 0 for all 24 live units (no terrain adjustment in 14237 scoring). Item scores 3c33=0 for all enemies (all item records byte 0xd=0, ids 1,0x84,0x85,0x35,0xa5 verified).
+[findings-spell] 1c75e: hit iff rng%100 < record+2 (90 for spell 0); nominal D0=(power*factor[moveRec])/10, factor table obj2:0x1f96 file 0x76faa 28xi32 [10,10,10,10,7,7,10,10,10,10,9,10,5,5,8,10,6,8,10,9,5,5,10,8,8,4,10,7]; L moveRec 3 -> factor 10 -> D0=50. 1c81f: applied=(D0*9)/10 + ((rng%100)*D0)/1000 (second RNG draw); spell 0 on L = 45..49. Spell records obj3:0x19fd file 0x7aa11, 7B/rec: spell0 [50,0,90,5,0,2,0], spell13 [70,0,0,4,0,3,1]. 2ff01 HP write is bar-animation interpolation only; its only RNG call is 4ebe3()%3 (visual).
+[findings-terrain] Terrain tables are i32 (not i16): att (5,0,-5,-5,-5,0) / def (0,0,10,10,-5,0) at file 0x76a26/0x76a3e (obj2 0x1a12/0x1a2a). CATS from sim (FDSHAP e7 + FDFIELD e9): (8,9) cat 0 grass, (9,9)/(9,10) cat 1 road (captain blocked), (8,10) cat 0 grass, (8,12) cat 2 tree (matches nav6 HUD A-05/D+10). Soldier from (8,9) grass: AP'57 vs L DP'30 -> base 24, spread 24-25.
+[findings-save] FD2.SAV decrypted (XOR dx=0x00a5, dx+=0x9014, rol16(dx,3)); all 24 units dumped: L u2 (9,17) cls4 +0x20=3 HP86 AP56 DP30 HIT100 EV10 MV7; soldiers +0x20=7 AP55; captain u19 AP68; mageA +0x20=6; mageB +0x20=5 MP15.
+[sim] analysis/enemyai-sim-2026-12-03.py (1054+ lines; patched this round: SPELL_FACTOR + spell_nominal/spell_actual, real 1c75e/1c81f formula as default, spell_dmg kept as override). Full run ~8.5s, exit 0.
+  seed sweep (real formula, seeds 1-16): L survives 2/16 (seed 8 L hp 16 dmg 70; seed 16 L hp 13 dmg 73), both 16/16 tiles; L dies 14/16 -> 13/16, missing (7,9,96),(9,8,96),(10,8,97). X4/X5 observed 71 dmg (L hp 15) lies inside model range 69-74 for 1 spell (45-49) + 1 soldier (24-25).
+  variants seed 1: greedy 6/16, dfs14121-only 15/16 (miss (7,7,90)), manhattan13e9c-only 12/16, random 0/16.
+  sensitivity seed 1 (flat spell_dmg): 40 -> 15/16 L dead; 50 -> 13/16 L dead; 60 -> 13/16 L dead; 0 -> 16/16 L hp 62; 25 -> 16/16 L hp 12.
+  turn-1-end sim positions (seed 1): u7(10,3) u8(8,3) u9(9,4) u10(7,4) u11(8,8) u12(13,4) u13(8,4) u14(8,6) u15(8,5) u16(11,4) u17(13,7) u18(6,4) u19(9,6) u20(9,3) u21(12,7) u22(8,7) u23(7,7).
+  diagnostics /tmp/diag1.py..diag11.py (ephemeral; durable artifact is the sim file). Mode-1 DFS dircount pruning verified (south-first path pruned at (8,11): equal remaining + equal dircount -> reject).
+[frames] Read f7x-x3b-nav1/nav6 (south friendlies only, no northern enemies), f7x-x3b-e1 (mageB casts spell on L, mage MP 013=15-2, L HP 086 pre-damage -- CONFIRMS cast in X3 turn 2), e2 (black transition), e3/e4 (enemy-phase map, many acted grey statues), f7x-x4c-status (L HP 015 confirmed by direct view; bottom-left HUD also 015).
+[identities] Only u11 verifiable (HP 39, unique; sim matches at (8,9)). u15/u18/u23 labels in applyScenarioX3Turn3 are scenario conventions with no evidence in logs/reports; sim places u22(8,7) u23(7,7) u15(9,8) u18(8,6) vs scenario u23(8,7) u15(8,8) u18(9,7). Tile set 16/16 matches; identity 1/4 is a labelling gap, not a mechanism failure.
+[open] X3 zero damage (p~0.001, all 3 attacks miss; e1 proves a cast happened and missed). u11 HP 39 vs counter formula 40-43 (IMPLEMENT 6.4 open). 14b78 return value = free() leftover EAX (assumed nonzero). Script-engine region 0x205b4-0x20c6f + hook tables 1b19/1b91 unresolved (assumed no-ops in turns 1-2). Real turn-1-end distribution not yet template-scanned from x3b nav frames (they show the south; e3/e4 not scanned tile-by-tile). Spell-table fixup (0x19fd LEA -> obj3) not checked.
+[report] verification/f7-battle/F7-ENEMY-AI-2026-12-03.md written (28363 bytes).
+
+[F7-FIX-AI 2026-12-03 ~12:30 CST] F7 complete round: enemy-AI transliteration + target-select per-tile + spell damage 1c75e/1c81f.
+  Pre-checks: FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b (unchanged).
+  Spell/factor tables re-verified vs EXE via enemyai-sim asserts (srec 0/13, SPELL_FACTOR 28 i32 OK).
+  Save-field dump (via sim loader): enemies ai=0x00, b25=b26=b27=0, b5=0; mageA spells=[13], mageB spells=[0], u1 spells=[0]; all weapons type 0 (no status pre-roll divergence); critIdx==mvrec for all 24 units and both crit tables agree on indices 0..11, so port calcDamage RNG stream aligns with sim.
+  Sim seed sweep (re-run): seeds 1-7,9-15 L DEAD 13/16; seed 8 L hp16 16/16; seed 16 L hp13 16/16. Seed 8 trace: u22 cast spell0, u23 cast spell0, u11 attack -> u2. Seed 8 is the L-surviving branch used for port acceptance.
+[F7-FIX-AI impl] main.cpp CLI bug found + fixed (pre-existing, blocking seed selection AND F8 music):
+  --battle-rng-seed consumed TWO argv entries (2nd into musicId), so `--battle-rng-seed 8 --map 3 ...` died with "unknown argument: 3"; --music had no parse branch at all ("unknown argument: --music") although usage() documents both. Restored separate --music and --battle-rng-seed branches; added --battle-print-units (acceptance harness: prints saveIdx/tile/cls/hp/mp/acted/enemy per unit after the sequence).
+  battle.h/battle.cpp: BattleUnit += aiByte/b1f/b25/b26/b27/mvrec/saveIdx/spells (save-decrypted values set in ctor); transliterated engine added (AiBuf/AiDfs, aiFlood/aiDfsRun mode 0/1/2, aiEvalPhysical/aiEvalSpells/aiEvalItems/aiActInPlace/aiExecAttack/aiExecCast/aiMoveTo/aiMoveNearestDfs/aiMoveNearestManhattan/aiRegen/aiDispatch/aiEnemyPhase, spell tables kSpellRecs[40] + kSpellFactor[28], 1c75e/1c81f); advanceEnemies() now = 1a30b friendly regen + 1d8ba (greedy deleted); TargetSelect = per-tile cursor, Return on non-target tile no-op; moveCost += idx 11/15/19 tables.
+[F7-FIX-AI verify] clean build: cmake exit=0, build exit=0 (only a pre-existing snprintf fortify note in battle.cpp:2229).
+[F7-FIX-AI verify] port-vs-sim seed sweep (41-key prefix, SEQ55): seeds 1-7,9-15 -> 13/16 tiles, L dead; seed 8 -> 16/16, L hp 16; seed 16 -> 16/16, L hp 13. IDENTICAL to sim sweep. Turn-1-end (seed 1, 21-key prefix): 17/17 positions vs sim §2. Seed 8 RNG stream identical: u22 cast miss, u23 cast hit dmg 45, u11 attack 25 + L counter 40, final rngState 0x44c4 == sim final draw 17604.
+[F7-FIX-AI verify] accept_f7.py: first run 48 PASS / 1 FAIL (own check bug: TARGET16 is 16 in-view tiles, full set is 17 incl. off-view u20 (8,4)); fixed check to TARGET16 subset + 17 alive. Second run: exit 0, 48 PASS, 0 FAIL. F7 §7 1-9 all PASS (item 4 march residual unchanged live 29/hard 26/inter 13, mechanism UNVERIFIED; item 7 scope: X5 exact single point D=40, NOT multi-sample verified; replay turn-3 kill dmg 48 crit).

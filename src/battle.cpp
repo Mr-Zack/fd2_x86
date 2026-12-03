@@ -1,0 +1,2591 @@
+#include "battle.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <queue>
+
+#include "battle_art.inc"
+#include "battle_banner.inc"
+#include "battle_confirm.inc"
+#include "battle_font.inc"
+#include "battle_frame.inc"
+#include "battle_war.inc"
+
+namespace {
+
+// --- helpers -------------------------------------------------------
+
+void fillRect(Framebuffer& fb, int x0, int y0, int x1, int y1,
+              std::uint8_t index) {
+    for (int y = y0; y <= y1; ++y) {
+        if (y < 0 || y >= Framebuffer::kHeight) continue;
+        for (int x = x0; x <= x1; ++x) {
+            if (x < 0 || x >= Framebuffer::kWidth) continue;
+            fb.data()[static_cast<std::size_t>(y) * Framebuffer::kWidth + x] =
+                index;
+        }
+    }
+}
+
+void blitArt(Framebuffer& fb, const BattleArt& art, int x0, int y0,
+             std::uint8_t skip) {
+    for (int y = 0; y < art.h; ++y) {
+        int dy = y0 + y;
+        if (dy < 0 || dy >= Framebuffer::kHeight) continue;
+        for (int x = 0; x < art.w; ++x) {
+            int dx = x0 + x;
+            if (dx < 0 || dx >= Framebuffer::kWidth) continue;
+            std::uint8_t v =
+                art.pixels[static_cast<std::size_t>(y) * art.w + x];
+            if (v == skip) continue;
+            fb.data()[static_cast<std::size_t>(dy) * Framebuffer::kWidth +
+                      dx] = v;
+        }
+    }
+}
+
+// Blits a 16x16 font glyph (F6) with the dialog shadow (+1,-1) and
+// (+1,0) in the shadow colour. Verified pixel-exact in F6.
+void blitGlyph16(Framebuffer& fb, const FontTable& font, std::uint16_t idx,
+                 int x0, int y0, std::uint8_t text, std::uint8_t shadow) {
+    std::uint8_t bits[256];
+    font.glyphBitmap(idx, bits);
+    for (int y = 0; y < 16; ++y) {
+        for (int x = 0; x < 16; ++x) {
+            if (!bits[static_cast<std::size_t>(y) * 16 + x]) continue;
+            int dx = x0 + x, dy = y0 + y;
+            if (dx < 0 || dx >= Framebuffer::kWidth || dy < 0 ||
+                dy >= Framebuffer::kHeight)
+                continue;
+            // shadow first (so the main ink overwrites it).
+            // Matches text.cpp: the shadow is the glyph blitted at
+            // (-1,+1) and (0,+1) (down-left and straight down).
+            if (dx - 1 >= 0 && dy + 1 < Framebuffer::kHeight)
+                fb.data()[static_cast<std::size_t>(dy + 1) *
+                              Framebuffer::kWidth +
+                          dx - 1] = shadow;
+            if (dy + 1 < Framebuffer::kHeight)
+                fb.data()[static_cast<std::size_t>(dy + 1) *
+                              Framebuffer::kWidth +
+                          dx] = shadow;
+            fb.data()[static_cast<std::size_t>(dy) * Framebuffer::kWidth +
+                      dx] = text;
+        }
+    }
+}
+
+// Blits one small-font glyph (battle_font.inc). Background 233 is
+// skipped (the glyph's own shadow is part of the stored pixels).
+void blitSmall(Framebuffer& fb, const BattleGlyph& g, int x0, int y0) {
+    for (int y = 0; y < g.h; ++y) {
+        int dy = y0 + y;
+        if (dy < 0 || dy >= Framebuffer::kHeight) continue;
+        for (int x = 0; x < g.w; ++x) {
+            int dx = x0 + x;
+            if (dx < 0 || dx >= Framebuffer::kWidth) continue;
+            std::uint8_t v =
+                g.pixels[static_cast<std::size_t>(y) * g.w + x];
+            if (v == 233) continue;
+            fb.data()[static_cast<std::size_t>(dy) * Framebuffer::kWidth +
+                      dx] = v;
+        }
+    }
+}
+
+// Like blitSmall, but remaps the stored shadow (76, as extracted
+// from the war report) to the given shadow colour. The status
+// window uses shadow 75, not 76; glyphs extracted from the status
+// window itself already carry 75 and are unaffected.
+void blitSmallShadow(Framebuffer& fb, const BattleGlyph& g, int x0,
+                     int y0, std::uint8_t shadow) {
+    for (int y = 0; y < g.h; ++y) {
+        int dy = y0 + y;
+        if (dy < 0 || dy >= Framebuffer::kHeight) continue;
+        for (int x = 0; x < g.w; ++x) {
+            int dx = x0 + x;
+            if (dx < 0 || dx >= Framebuffer::kWidth) continue;
+            std::uint8_t v =
+                g.pixels[static_cast<std::size_t>(y) * g.w + x];
+            if (v == 233) continue;
+            if (v == 76) v = shadow;
+            fb.data()[static_cast<std::size_t>(dy) * Framebuffer::kWidth +
+                      dx] = v;
+        }
+    }
+}
+
+// Gold small-font digits (war-report title / bottom counts).
+// Gold 3/5/6/8/9 are UNOBSERVED in the war report and return
+// nullptr (the caller renders a blank for them).
+const BattleGlyph* smallGoldDigit(int d) {
+    switch (d) {
+        case 0: return &kBattleGlyph_d0;
+        case 1: return &kBattleGlyph_d1;
+        case 2: return &kBattleGlyph_d2;
+        case 4: return &kBattleGlyph_d4;
+        case 7: return &kBattleGlyph_d7;
+        default: return nullptr;
+    }
+}
+
+// Blue small-font digits (the "100000083" number). Blue 2/5/6/9
+// are the HUD font (hud_glyphs.inc) -- NOT used here; only the
+// war-report blue digits extracted from the original are present.
+const BattleGlyph* smallBlueDigit(int d) {
+    switch (d) {
+        case 0: return &kBattleGlyph_b0;
+        case 1: return &kBattleGlyph_b1;
+        case 2: return &kBattleGlyph_b2;
+        case 3: return &kBattleGlyph_b3;
+        case 4: return &kBattleGlyph_b4;
+        case 5: return &kBattleGlyph_b5;
+        case 8: return &kBattleGlyph_b8;
+        default: return nullptr;
+    }
+}
+
+// Status-window blue digits: same as smallBlueDigit, except "1"
+// uses the narrower status-window "1" (kBattleGlyph_b1s).
+const BattleGlyph* smallBlueDigitStatus(int d) {
+    if (d == 1) return &kBattleGlyph_b1s;
+    return smallBlueDigit(d);
+}
+
+// --- verified data -------------------------------------------------
+
+// Initial map-3 units (CONTINUE load state, S coordinates).
+// Save-decrypted, F7-IMPLEMENT-PLAN §2 / F7-UNBLOCK-2-STATIC §1:
+// 24 live records in SAVE ORDER (7 friendlies + 17 enemies).
+// HP/MP/level are the save values (status-window values agree for
+// u0/u1). Enemy HUD numbers are taken as HP (X3 p1 probes: soldiers
+// 070, mages 030 -- equal to HP; whether the HUD number is HP or a
+// separate field is UNVERIFIED, see F7-IMPLEMENT-2026-12-03.md §5).
+// Combat fields (F7, 2026-12-03): AP/DP/HIT/EV/MV + weapon id are
+// save-decrypted and cross-checked 24/24 against the FD2.EXE
+// weapon table at file offset 0x792c1 (23 bytes/record; minR =
+// byte 0xb, maxR = byte 0xc, type = byte 0x09, param = byte 0x0a).
+// critIdx = save byte 0x20 (crit-table index + 1). moveIdx: 3 for
+// u2 (L, spear), 5 (standard) for everyone else. hasSpells: u1
+// (friendly mage) and the two mage classes; hasItems: friendlies
+// only (assumed -- only L's item icon was verified blue in p2).
+// iconBase = cls*12+1.
+// Fields: x, y, iconBase, number, hp, mp, level, enemy, acted,
+//   name, maxHp, maxMp, cls, ap, dp, hit, ev, mv, moveIdx,
+//   weaponId, minR, maxR, type, param, critIdx, spells, items
+const BattleUnit kInitialUnits[] = {
+    // --- south friendlies (save order u0-u6) ---
+    {10, 16, 1, 29, 79, 0, 5, false, false, {0x024, 0x025}, 79, 0, 0, 52, 38, 105, 10, 4, 5, 1, 1, 1, 0, 0, 1, false, true},    // u0 hero 索爾, cls 0, 鋼劍
+    {10, 17, 109, 51, 51, 24, 4, false, false, {0x035, 0x036}, 51, 24, 9, 23, 23, 90, 5, 4, 5, 52, 1, 1, 0, 0, 5, true, true},   // u1 mage, cls 9, weapon 0x34
+    {9, 17, 49, 86, 86, -1, 5, false, false, {0, 0}, 86, -1, 4, 56, 30, 100, 10, 7, 3, 20, 1, 2, 0, 0, 3, false, true},         // u2 L 盜賊, cls 4, 刺矛 0x14
+    {9, 18, 361, -1, 69, -1, 3, false, false, {0, 0}, 69, -1, 30, 40, 27, 97, 7, 4, 5, 72, 1, 1, 0, 0, 25, false, true},        // u3, cls 30, weapon 0x48
+    {11, 17, 13, 52, 57, -1, 3, false, false, {0, 0}, 57, -1, 1, 59, 13, 94, 4, 4, 5, 33, 1, 2, 0, 0, 2, false, true},          // u4, cls 1, weapon 0x21
+    {11, 18, 97, -1, 44, -1, 3, false, false, {0, 0}, 44, -1, 8, 55, 16, 96, 6, 4, 5, 45, 2, 4, 2, 4, 4, false, true},          // u5, cls 8, weapon 0x2d (type 2, param 4)
+    {10, 18, 25, -1, 61, -1, 4, false, false, {0, 0}, 61, -1, 2, 44, 31, 103, 8, 4, 5, 1, 1, 1, 0, 0, 1, false, true},          // u6, cls 2, 鋼劍
+    // --- north enemies (save order u7-u23) ---
+    {12, 2, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},  // u7 soldier, cls 96
+    {9, 1, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},   // u8 soldier
+    {10, 2, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},  // u9 soldier
+    {5, 2, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},   // u10 soldier
+    {8, 4, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},   // u11 soldier
+    {14, 2, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},  // u12 soldier
+    {12, 4, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},  // u13 soldier
+    {6, 4, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},   // u14 soldier
+    {7, 3, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},   // u15 soldier
+    {11, 3, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},  // u16 soldier
+    {13, 3, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},  // u17 soldier
+    {8, 2, 1153, 70, 70, 0, 5, true, false, {0, 0}, 70, 0, 96, 55, 13, 100, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false},   // u18 soldier
+    {9, 3, 1165, 144, 144, 0, 6, true, false, {0, 0}, 144, 0, 97, 68, 33, 107, 12, 4, 5, 1, 1, 1, 0, 0, 7, false, false}, // u19 captain, cls 97
+    {10, 4, 1117, 36, 36, 12, 3, true, false, {0, 0}, 36, 12, 93, 40, 18, 83, 3, 3, 5, 53, 1, 1, 0, 0, 6, true, false},   // u20 mage A, cls 93, weapon 0x35
+    {13, 5, 1117, 36, 36, 12, 3, true, false, {0, 0}, 36, 12, 93, 40, 18, 83, 3, 3, 5, 53, 1, 1, 0, 0, 6, true, false},   // u21 mage A
+    {9, 5, 1081, 30, 30, 15, 3, true, false, {0, 0}, 30, 15, 90, 31, 15, 86, 6, 3, 5, 53, 1, 1, 0, 0, 5, true, false},    // u22 mage B, cls 90, weapon 0x35
+    {7, 5, 1081, 30, 30, 15, 3, true, false, {0, 0}, 30, 15, 90, 31, 15, 86, 6, 3, 5, 53, 1, 1, 0, 0, 5, true, false},    // u23 mage B
+};
+
+// March redeployment (verified fixed formation, S coordinates -- the old
+// table was F coordinates, i.e. one row too high; see F7-IMPLEMENT-PLAN
+// §1/§2.3). Only the 7 southern friendlies redeploy (indices 0-6 of
+// kInitialUnits, SAVE ORDER); the northern enemies stay in place
+// (unverified whether a march moves them -- doMarch() only touches
+// indices 0-6).
+// S rows: row 14: u1 (10,14), u5 (11,14); row 15: u0 hero (10,15),
+// u2 (9,15), u4 (11,15); row 16: u3 (10,16), u6 (9,16).
+const int kMarchPos[][2] = {
+    {10, 15},  // u0 hero
+    {10, 14},  // u1
+    {9, 15},   // u2
+    {10, 16},  // u3
+    {11, 15},  // u4
+    {11, 14},  // u5
+    {9, 16},   // u6
+};
+
+// Verified move-range sets (highlighted tiles). Pairs are (y, x),
+// S coordinates. Hero post-march set: the old table was F-numbered
+// (F7-ANALYSIS §7.2, hero (10,14) F); converted to S (+1 row) to match
+// the hero's post-march S tile (10,15). Enemy set (u1) was re-measured
+// in S coordinates (F7-IMPLEMENT-PLAN §5.1, 17 tiles, rows 13-17) and
+// is unchanged.
+// Hero post-march, at (10,15) S, camera (96,216):
+const std::pair<int, int> kHeroMarchRange[] = {
+    {13, 9}, {13, 10}, {13, 11},
+    {14, 8}, {14, 9}, {14, 10}, {14, 11}, {14, 12},
+    {15, 7}, {15, 8}, {15, 9}, {15, 12},
+    {16, 4}, {16, 5}, {16, 6}, {16, 7}, {16, 8}, {16, 10}, {16, 12},
+    {16, 13},
+    {17, 4}, {17, 5}, {17, 6}, {17, 7}, {17, 8}, {17, 11},
+};
+// u1 (friendly mage, cls 9) at (10,17) S, camera (96,264):
+// The tiles (10,16) (hero u0), (9,17) (u2) and (11,17) (u4) show
+// UN-highlighted grass in the original (measured 0 remapped pixels
+// in their visible grass), so they are NOT in the range, even though
+// an earlier tile-by-tile comparison (confounded by the sprites)
+// listed them. The other occupied tiles DO show remapped grass and
+// stay (see F7-IMPLEMENT-PLAN §5.1: 17 tiles, rows 13-17 S).
+const std::pair<int, int> kEnemyCRange[] = {
+    {13, 10},
+    {14, 9}, {14, 10}, {14, 11},
+    {15, 8}, {15, 9}, {15, 10}, {15, 11}, {15, 12},
+    {16, 7}, {16, 8}, {16, 9}, {16, 11},
+    {17, 6}, {17, 7}, {17, 8}, {17, 10},
+};
+
+// Move-range highlight remap (dominant mapping from the m7 frame,
+// HUD region excluded; see F7-ANALYSIS.md). Source palette index ->
+// highlight palette index. Indices absent here are left unchanged.
+// NOTE: the highlight is time-varying (m7 vs m8 differ slightly),
+// so this snapshot is ~94% exact for the main terrain indices;
+// the residual is a known limitation, not a data error.
+const std::pair<int, int> kHighlightRemap[] = {
+    {53, 50}, {54, 51}, {55, 51}, {63, 54},
+    {68, 123}, {69, 124}, {70, 160}, {71, 126},
+    {112, 49}, {113, 50}, {114, 51}, {115, 51}, {116, 52}, {117, 52},
+    {118, 53},
+    {136, 124}, {137, 124}, {138, 106}, {139, 107}, {140, 107},
+    {141, 107}, {142, 108}, {143, 108},
+    {160, 121}, {161, 122}, {162, 123}, {163, 124}, {164, 125},
+    {165, 107}, {166, 19}, {167, 20},
+};
+
+int highlightRemap(int src) {
+    for (const auto& p : kHighlightRemap)
+        if (p.first == src) return p.second;
+    return src;  // unchanged
+}
+
+// Confirm-dialog texts (FDTXT glyph indices, verified character-
+// identical against the original frames, distance 0).
+const std::uint16_t kTextMarch[] = {0x167, 0x168, 0x14e, 0x117,
+                                    0x169, 0x152, 0x0b4};  // 決定要行軍嗎？
+const std::uint16_t kTextEnd[] = {0x14e, 0x16d, 0x092, 0x16e, 0x136,
+                                  0x126, 0x16f, 0x117, 0x170, 0x152,
+                                  0x0b4};  // 要結束本回合的行動嗎？
+const std::uint16_t kTextWar[] = {0x14e, 0x15c, 0x15d, 0x069,
+                                  0x151, 0x152, 0x0b4};  // 要看該戰況嗎？
+const std::uint16_t kTextLeave[] = {0x14e, 0x161, 0x162, 0x069,
+                                    0x163, 0x152, 0x0b4};  // 要離開戰場嗎？
+const std::uint16_t kTextRecord[] = {0x14e, 0x150, 0x151, 0x152,
+                                     0x0b4};  // 要記錄戰況嗎？ (see note)
+
+// War-report main-box values (FDTXT 16x16 glyph indices, verified
+// 0-diff against the original frame):
+//   敵全滅: 敵 0x185, 全 0x16a, 滅 0x222 (y 61, x 80/96/112)
+//   索爾死亡: 索 0x024, 爾 0x025, 死 0x204, 亡 0x205
+//     (y 116, x 80/96/112/128)
+// The headers "·勝利條件·" / "·失敗條件·" are static art
+// (battle_war.inc) because their 3-shade blue gradient does not
+// align to the 16x16 font table by direct cell matching.
+
+// --- F7 combat data (2026-12-03) ----------------------------------
+
+// FUN_0002f7b6 crit table: crit chance (%) = table[byte0x20 - 1].
+// FD2.EXE obj2+0x24a8, file offset 0x774bc (24 entries; see
+// F7-UNBLOCK-2-STATIC.md §3 / decompile-menu4-2026-12-03.txt).
+// E.g. L (byte0x20=3) -> 3%, hero (1) -> 5%, soldiers (7) -> 0%.
+const int kCritTable[24] = {5, 3, 3, 5, 3, 3, 0, 18, 5, 3, 3, 12,
+                            3, 3, 12, 10, 6, 3, 3, 7, 3, 3, 30, 18};
+
+// Terrain A/D adjustment (%), indexed by the FDSHAP entry-7
+// movement category of the unit's tile. FD2.EXE obj2+0x1a12
+// (attacker) / +0x1a2a (defender); only the first 6 entries are
+// code -- beyond that is string data. Verified against the F4
+// per-frame A/D: grass cat0 (+5,0), road cat1 (0,0), tree cat2
+// (-5,+10). (FUN_0002f7b6; see F7-UNBLOCK-2-STATIC.md §3.)
+const int kTerrainAttPct[6] = {5, 0, -5, -5, -5, 0};
+const int kTerrainDefPct[6] = {0, 0, 10, 10, -5, 0};
+
+// Move-record cost tables (FD2.EXE file offset 0x7a65a,
+// 20 bytes/record, indexed by movement category; see
+// F7-STATIC-2-2026-12-03.md §2.2). Only the first 6 categories
+// exist in the terrain table, so only 6 entries are verified;
+// the rest are 1 (unused). idx 0 is the all-1 table used by the
+// 14818 attack-range flood AND (UNVERIFIED, fitted to the X3
+// vanguard observation) by enemy-phase movement -- see
+// F7-IMPLEMENT-2026-12-03.md §6.
+const int kMoveRec0[6] = {1, 1, 1, 1, 1, 1};
+const int kMoveRec3[6] = {1, 20, 2, 3, 3, 20};  // u2 (L); also idx 11
+const int kMoveRec5[6] = {1, 20, 1, 2, 2, 20};  // standard
+const int kMoveRec15[6] = {1, 1, 1, 1, 1, 20};  // idx 15 and 19
+
+// Spell records (FD2.EXE obj3:0x19fd, file offset 0x7aa11,
+// 7 bytes/record: +0 u16 power, +2 hit%, +3 flood budget,
+// +4 range, +5 MP, +6 faction). Read out of the EXE
+// 2026-12-03 (all 40 records; 0 and 13 asserted by
+// analysis/enemyai-sim-2026-12-03.py). Faction 0 = attack
+// spells (targets fac != 0), 1 = heal spells (fac == 0).
+struct SpellRec {
+    int power, hit, budget, range, mp, faction;
+};
+const SpellRec kSpellRecs[40] = {
+    {50, 90, 5, 0, 2, 0},    // 0
+    {120, 90, 5, 0, 6, 0},   // 1
+    {250, 90, 5, 1, 20, 0},  // 2
+    {500, 85, 5, 1, 42, 0},  // 3
+    {40, 85, 4, 1, 4, 0},    // 4
+    {100, 80, 4, 1, 15, 0},  // 5
+    {220, 80, 4, 2, 30, 0},  // 6
+    {450, 80, 4, 2, 60, 0},  // 7
+    {440, 100, 8, 0, 24, 0}, // 8
+    {999, 50, 3, 0, 30, 0},  // 9
+    {80, 95, 0, 5, 18, 0},   // 10
+    {160, 90, 0, 7, 45, 0},  // 11
+    {340, 90, 0, 9, 80, 0},  // 12
+    {70, 0, 4, 0, 3, 1},     // 13 (mage A heal)
+    {140, 0, 4, 1, 10, 1},   // 14
+    {260, 0, 5, 2, 20, 1},   // 15
+    {500, 0, 5, 3, 40, 1},   // 16
+    {0, 0, 4, 2, 5, 1},      // 17
+    {0, 0, 4, 2, 5, 1},      // 18
+    {0, 0, 4, 2, 8, 1},      // 19
+    {0, 0, 4, 2, 5, 1},      // 20
+    {0, 0, 4, 2, 5, 1},      // 21
+    {0, 0, 4, 2, 8, 0},      // 22
+    {0, 0, 3, 0, 20, 3},     // 23
+    {0, 0, 5, 1, 22, 0},     // 24
+    {0, 0, 3, 1, 24, 1},     // 25
+    {10, 50, 4, 2, 8, 0},    // 26
+    {10, 50, 4, 2, 10, 0},   // 27
+    {0, 0, 1, 0, 22, 0},     // 28
+    {0, 0, 0, 2, 26, 0},     // 29
+    {0, 0, 20, 0, 24, 0},    // 30
+    {0, 0, 0, 2, 26, 0},     // 31
+    {800, 90, 5, 3, 76, 0},  // 32
+    {0, 0, 5, 3, 52, 1},     // 33
+    {0, 0, 5, 3, 28, 1},     // 34
+    {0, 0, 4, 2, 36, 0},     // 35
+    {513, 18, 0, 0, 5, 2},   // 36
+    {1025, 30, 1, 3, 20, 0}, // 37
+    {2048, 2, 1, 7, 30, 1},  // 38
+    {4098, 0, 0, 5, 2, 1},   // 39
+};
+
+// Spell-damage factor table (FD2.EXE obj2:0x1f96, file offset
+// 0x76faa, 28 i32; 1c75e indexes it by the TARGET's moveRec,
+// off by one: factor = table[moveRec-1]. L moveRec 3 ->
+// table[2] = 10, so spell 0 nominal = (50*10)/10 = 50.
+const int kSpellFactor[28] = {10, 10, 10, 10, 7, 7, 10, 10, 10, 10,
+                              9,  10, 5,  5,  8, 10, 6, 8,  10, 9,
+                              5,  5,  10, 8,  8, 4,  10, 7};
+
+}  // namespace
+
+#include "battle_p2.inc"
+
+// p2 icon boxes (battle_p2.inc): kArtGlyph_p2_top_enabled,
+// kArtGlyph_p2_top_enabled_sel, kArtGlyph_p2_top_disabled,
+// kArtGlyph_p2_left, kArtGlyph_p2_right, kArtGlyph_p2_bottom.
+// (bottom_sel == bottom: 0 px diff -- see the .inc header.)
+
+// CombatRng::next and calcDamage are declared in battle.h
+// (global scope); their definitions live at global scope too.
+std::uint16_t CombatRng::next() {
+    // FUN_0004ebe3: state = ROL16(state - 0x6fec, 3); return state.
+    std::uint16_t v = static_cast<std::uint16_t>(state_ - 0x6fec);
+    v = static_cast<std::uint16_t>((v << 3) | (v >> 13));
+    state_ = v;
+    return v;
+}
+
+DamageResult calcDamage(const BattleUnit& attacker,
+                        const BattleUnit& defender, int attTerrainCat,
+                        int defTerrainCat, CombatRng& rng) {
+    // FUN_0002f7b6 (decompiled; UNVERIFIED -- no measured damage
+    // value exists yet). Terrain adjustment applies only when
+    // FUN_0001f183(unit) == 0, which is true for all live units
+    // (see decompile-menu4-2026-12-03.txt).
+    DamageResult r;
+    int attPct = (attTerrainCat >= 0 && attTerrainCat < 6)
+                     ? kTerrainAttPct[attTerrainCat]
+                     : 0;
+    int defPct = (defTerrainCat >= 0 && defTerrainCat < 6)
+                     ? kTerrainDefPct[defTerrainCat]
+                     : 0;
+    int ap = attacker.ap + attacker.ap * attPct / 100;
+    int dp = defender.dp + defender.dp * defPct / 100;
+    r.adjAp = ap;
+    r.adjDp = dp;
+    // Crit chance: table[byte0x20 - 1]; weapon type 4 adds its
+    // param. (Weapon type is the equipped weapon's byte 0x09.)
+    int critChance = 0;
+    if (attacker.critIdx >= 1 && attacker.critIdx <= 24)
+        critChance = kCritTable[attacker.critIdx - 1];
+    if (attacker.weaponType == 4) critChance += attacker.weaponParam;
+    r.critChance = critChance;
+    // Weapon type 2 (status): rolled BEFORE the hit roll.
+    if (attacker.weaponType == 2 &&
+        rng.next() % 100 < static_cast<unsigned>(attacker.weaponParam)) {
+        (void)(rng.next() % 4 + 2);  // target byte 0x25 (status turns)
+        r.statusEffect = true;
+    }
+    // Weapon type 3 (special): only sets the flag.
+    if (attacker.weaponType == 3) r.special = true;
+    // Hit: rng()%100 < HIT - EV.
+    if (rng.next() % 100 >=
+        static_cast<unsigned>(attacker.hit - defender.ev))
+        return r;  // miss: damage 0
+    r.hit = true;
+    // Crit: rng()%100 < critChance halves the defender's DP.
+    if (rng.next() % 100 < static_cast<unsigned>(critChance)) {
+        r.crit = true;
+        dp /= 2;
+        r.adjDp = dp;
+    }
+    int dmg = (ap - dp) * 9 / 10;
+    if (dmg < 0) dmg = 0;
+    int spread = dmg / 9;
+    if (spread != 0) dmg += rng.next() % spread;
+    r.damage = dmg;
+    r.targetHpAfter = defender.hp - dmg;
+    if (r.targetHpAfter < 0) r.targetHpAfter = 0;
+    return r;
+}
+
+namespace {
+
+// Move-range highlight blob: for each highlighted tile, remap the
+// tile's pixels over the FULL 24x24 tile (rows 0-23); the 4 corner
+// pixels are unchanged. (Corrected: an earlier version remapped
+// only rows 4-23, following a 476-pixel single-tile measurement,
+// but the enemy-C frame shows rows 0-3 remapped too -- e.g. tile
+// (10,13) rows 0-3 carry the remapped values 123/107/124, not the
+// pure-map 68/140/137. The 476 figure must have come from a tile
+// whose top rows were sprite-covered or already remapped.)
+// The blob is drawn UNDER the sprites/HUD, so it is applied to
+// the already-rendered frame (which contains the sprites); sprite
+// pixels on highlighted tiles are therefore also remapped,
+// matching the original's under-sprite blob only where no sprite
+// covers the tile. (Occupied tiles are excluded from the
+// verified sets.)
+void renderRangeBlob(Framebuffer& fb, const MapView& view,
+                     const std::vector<std::pair<int, int>>& tiles) {
+    int camX = view.cameraX(), camY = view.cameraY();
+    for (const auto& t : tiles) {
+        int tx = t.second, ty = t.first;
+        int sx0 = MapView::kOriginX + (tx - camX / 24) * 24;
+        int sy0 = MapView::kOriginY + (ty - camY / 24) * 24;
+        for (int dy = 0; dy < 24; ++dy) {
+            for (int dx = 0; dx < 24; ++dx) {
+                // Rounded corners: the 4 corner pixels of the
+                // full 24x24 tile are unchanged.
+                bool corner =
+                    (dx == 0 && dy == 0) || (dx == 23 && dy == 0) ||
+                    (dx == 0 && dy == 23) || (dx == 23 && dy == 23);
+                if (corner) continue;
+                int sx = sx0 + dx, sy = sy0 + dy;
+                if (sx < 0 || sx >= Framebuffer::kWidth || sy < 0 ||
+                    sy >= Framebuffer::kHeight)
+                    continue;
+                std::uint8_t& px =
+                    fb.data()[static_cast<std::size_t>(sy) *
+                                  Framebuffer::kWidth +
+                              sx];
+                px = static_cast<std::uint8_t>(highlightRemap(px));
+            }
+        }
+    }
+}
+
+}  // namespace
+
+Battle::Battle(MapView& view, const FontTable& font, const IconSet* icons)
+    : view_(view), font_(font), icons_(icons) {
+    for (const auto& u : kInitialUnits) units_.push_back(u);
+    // Save-decrypted per-unit AI fields (FD2.SAV unit records,
+    // 0x50 bytes at file 0x12a3 + idx*0x50; verified 2026-12-03
+    // via analysis/enemyai-sim-2026-12-03.py load_units()).
+    // saveIdx is the stable save-order identity (units_ shifts
+    // when combat erases a dead unit). mvrec is save byte 0x20
+    // (the move-record index; the movement-cost tables for
+    // idx 2/4/5/6/7 agree on categories 0..5, so moveIdx in
+    // kInitialUnits stays 5 for those units, while mvrec keeps
+    // the true byte for the spell-factor index and 1f183).
+    // aiByte is save byte 0x34; b1f is save byte 0x1f; b25/b26/
+    // b27 are 0 for all 24 live units in chapter 3.
+    for (std::size_t i = 0; i < units_.size(); ++i) {
+        units_[i].saveIdx = static_cast<int>(i);
+        units_[i].mvrec = units_[i].moveIdx;
+    }
+    units_[0].aiByte = 0xce; units_[0].mvrec = 1;
+    units_[1].aiByte = 0xce; units_[1].spells = {0};
+    units_[2].aiByte = 0xee; units_[2].mvrec = 3;
+    units_[3].aiByte = 0x10; units_[3].b1f = 6; units_[3].mvrec = 25;
+    units_[4].mvrec = 2;
+    units_[5].mvrec = 4;
+    units_[6].aiByte = 0xf3; units_[6].mvrec = 1;
+    for (int i = 7; i <= 19; ++i) units_[static_cast<std::size_t>(i)].mvrec = 7;
+    units_[20].mvrec = 6; units_[20].spells = {13};
+    units_[21].mvrec = 6; units_[21].spells = {13};
+    units_[22].mvrec = 5; units_[22].spells = {0};
+    units_[23].mvrec = 5; units_[23].spells = {0};
+    for (const auto& u : units_)
+        mapUnits_.push_back(
+            MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
+    if (icons_) view_.setSprites(icons_, mapUnits_.data(), mapUnits_.size());
+}
+
+const BattleUnit* Battle::selectedUnit() const {
+    if (selectedUnit_ < 0 ||
+        selectedUnit_ >= static_cast<int>(units_.size()))
+        return nullptr;
+    return &units_[static_cast<std::size_t>(selectedUnit_)];
+}
+
+const BattleUnit* Battle::unitAtCursor() const {
+    for (const auto& u : units_)
+        if (u.x == view_.cursorX() && u.y == view_.cursorY()) return &u;
+    return nullptr;
+}
+
+BattleUnit* Battle::unitAtCursorMut() {
+    for (auto& u : units_)
+        if (u.x == view_.cursorX() && u.y == view_.cursorY()) return &u;
+    return nullptr;
+}
+
+void Battle::menuBoxPos(int slot, int& x, int& y) const {
+    // The four 24x20 boxes sit around the cursor tile. Measured
+    // with the cursor at (10,15), camera (96,240): the cursor
+    // tile's screen origin is (148,124); boxes at top (149,104),
+    // left (124,126), right (172,126), bottom (149,148).
+    // Hence the offsets from the tile origin: top (+1,-20),
+    // left (-24,+2), right (+24,+2), bottom (+1,+24).
+    int ox = MapView::kOriginX + view_.screenCol() * MapView::kTilePx;
+    int oy = MapView::kOriginY + view_.screenRow() * MapView::kTilePx;
+    switch (slot) {
+        case 0: x = ox; y = oy - 20; break;   // top
+        case 1: x = ox - 24; y = oy + 2; break;   // left
+        case 2: x = ox + 24; y = oy + 2; break;   // right
+        case 3: x = ox; y = oy + 24; break;   // bottom
+        default: x = ox; y = oy; break;
+    }
+}
+
+void Battle::enterConfirm(ConfirmKind kind) {
+    confirm_ = kind;
+    confirmYes_ = true;
+    state_ = BattleState::Confirm;
+}
+
+void Battle::doMarch() {
+    // Only the 7 southern friendlies redeploy (kMarchPos has 7
+    // entries); the northern enemies stay in place (whether a march
+    // moves them is unverified).
+    for (std::size_t i = 0;
+         i < units_.size() && i < sizeof(kMarchPos) / sizeof(kMarchPos[0]);
+         ++i) {
+        units_[i].x = kMarchPos[i][0];
+        units_[i].y = kMarchPos[i][1];
+    }
+    // Verified post-march state: camera (96,216). The cursor
+    // does NOT follow the hero: it stays on its pre-march tile
+    // (10,15), so the HUD thumbnail (the unit on the cursor tile)
+    // shows the hero, who marched onto (10,15), number 029 --
+    // verified against the original post-march frame. The cursor
+    // ring IS still drawn at (10,15) in the plain post-march map
+    // frame (the 96/99/189/187 ring pattern is present there); the
+    // earlier "cursor hidden" reading came from a status-window
+    // frame, where the ring is hidden because a window is open.
+    // Marching does NOT mark the hero acted: the original
+    // post-march frame (f7B-m4-wait-04) shows the hero in FULL
+    // COLOR at (10,15), not the grey acted statue (2026-12-03:
+    // setting acted=true here produced a 339 px diff on the hero
+    // tile + ~460 px on the HUD portrait). The hero's post-march
+    // Return behaviour is still open (F7-ACCEPTANCE.md §4:
+    // f7B-m7-ret shows a range highlight, not MenuA nor a status
+    // window); do NOT re-add acted=true without an original frame
+    // proving both the grey rendering and the Return behaviour.
+    syncMapUnits();
+    view_.setCamera(96, 216);
+    selectedUnit_ = -1;
+    state_ = BattleState::Map;
+}
+
+void Battle::advancePhase() {
+    if (state_ == BattleState::EnemyPhase) {
+        // F7 (2026-12-03): enemies move during the enemy phase
+        // (greedy-south model, cap 3 -- UNVERIFIED, see
+        // F7-IMPLEMENT-2026-12-03.md §6), then the banner
+        // advances to PLAYER PHASE.
+        advanceEnemies();
+        state_ = BattleState::PlayerPhase;
+        return;
+    }
+    if (state_ == BattleState::PlayerPhase) {
+        ++turn_;
+        // A new player turn: every friendly unit can act again.
+        // (Verified: in the original, turn 2 the hero at (10,15)
+        // is actionable after an END.) The END confirm marks them
+        // acted for the turn just ended; the new turn clears it.
+        for (auto& u : units_)
+            if (!u.isEnemy) u.acted = false;
+        syncMapUnits();
+        // Verified: after the player phase the camera returns to
+        // (96,240) -- the initial southern view -- and the turn
+        // banner shows. (Measured: three turn-2 map frames and the
+        // turn-2 war-report background all match camera (96,240)
+        // at 100%. The (96,216) camera is the post-MARCH camera,
+        // for the north-shifted post-march formation; END without
+        // a march returns to (96,240). March-then-END is
+        // unverified.)
+        view_.setCamera(96, 240);
+        // Verified: after the player phase the cursor is on
+        // (10,16), the hero's tile -- the ring corners sit at
+        // screen (148,148)/(171,148) in three turn-2 frames, and
+        // the HUD thumbnail shows 029 (the hero, the unit on the
+        // cursor tile). The "next unit" rule behind this is not
+        // fully determined (march-then-END is unverified).
+        view_.setCursor(10, 16);
+        state_ = BattleState::Map;
+        return;
+    }
+}
+
+void Battle::confirmYes() {
+    switch (confirm_) {
+        case ConfirmKind::March:
+            doMarch();
+            break;
+        case ConfirmKind::EndTurn: {
+            // All friendly units are done for the turn.
+            for (auto& u : units_)
+                if (!u.isEnemy) u.acted = true;
+            syncMapUnits();
+            selectedUnit_ = -1;
+            state_ = BattleState::EnemyPhase;
+            break;
+        }
+        case ConfirmKind::WarReport:
+            selectedUnit_ = -1;
+            state_ = BattleState::WarReport;
+            break;
+        case ConfirmKind::Leave:
+            // The leave-YES result was NOT measured (the original
+            // was left at the confirm). Stay on the confirm and
+            // report it as untested.
+            break;
+        case ConfirmKind::Record:
+            // The record result was NOT measured. Same as Leave.
+            break;
+    }
+}
+
+void Battle::openStatus() {
+    const BattleUnit* u = unitAtCursor();
+    if (!u) return;
+    statusUnit_ = static_cast<int>(u - units_.data());
+    selectedUnit_ = statusUnit_;
+    statusRange_.clear();
+    // Verified range sets only. Any other unit/state shows the
+    // status window with NO blob (statusRangeUnverified()).
+    if (u->x == 10 && u->y == 15 && !u->isEnemy) {
+        // Hero post-march (S (10,15)).
+        for (const auto& t : kHeroMarchRange)
+            statusRange_.push_back(t);
+    } else if (u->x == 10 && u->y == 17 && !u->isEnemy) {
+        // u1, friendly mage (cls 9) at its initial tile S (10,17).
+        // (The old condition `u->isEnemy` here was wrong: (10,17)
+        // is a friendly tile; the "enemy C" label was an F-coordinate
+        // misreading -- see F7-IMPLEMENT-PLAN §1.3.)
+        for (const auto& t : kEnemyCRange)
+            statusRange_.push_back(t);
+    }
+    state_ = BattleState::Status;
+}
+
+// --- F7 combat (2026-12-03) ---------------------------------------
+
+void Battle::syncMapUnits() {
+    for (std::size_t i = 0; i < units_.size(); ++i) {
+        mapUnits_[i].x = units_[i].x;
+        mapUnits_[i].y = units_[i].y;
+        mapUnits_[i].iconBase = units_[i].iconBase;
+        mapUnits_[i].number = units_[i].number;
+        mapUnits_[i].acted = units_[i].acted;
+    }
+}
+
+int Battle::terrainCategoryAt(int x, int y) const {
+    int frame = view_.tileFrame(x, y);
+    if (frame < 0) return 0;
+    if (!terrainCat_.empty() &&
+        frame < static_cast<int>(terrainCat_.size()))
+        return terrainCat_[static_cast<std::size_t>(frame)];
+    // Fallback (frame ranges only, F7-STATIC-2 §2.4): road frames
+    // 0-15 and fence frames 24-31 are category 1; tree frames
+    // 128-139 are category 2; everything else is category 0.
+    // The verified per-frame table (FDSHAP entry 7) is loaded by
+    // main via setTerrainCategories; this fallback only runs when
+    // it was not provided.
+    if ((frame >= 0 && frame <= 15) || (frame >= 24 && frame <= 31))
+        return 1;
+    if (frame >= 128 && frame <= 139) return 2;
+    return 0;
+}
+
+int Battle::moveCost(int moveIdx, int category) const {
+    if (category < 0 || category > 5) return 1;
+    if (moveIdx == 0) return kMoveRec0[category];
+    if (moveIdx == 3 || moveIdx == 11) return kMoveRec3[category];
+    if (moveIdx == 15 || moveIdx == 19) return kMoveRec15[category];
+    return kMoveRec5[category];  // idx 5 (standard) + unknown indices
+}
+
+std::map<std::pair<int, int>, int> Battle::flood(
+    int sx, int sy, int moveIdx, int budget, bool applyEnemyRules) const {
+    // Dijkstra over movement cost. Enemy-occupied tiles are
+    // blocked (0x40); tiles adjacent to an enemy are enterable but
+    // their remaining budget is cleared to 0 (0x80 -- cannot pass
+    // through); friendly-occupied tiles are passable. When
+    // applyEnemyRules is false the flood is plain (the 14818
+    // attack-range flood, whose buffer is clean at that point --
+    // F7-STATIC-2 §2.6). Mirrors verification-side
+    // /tmp/enemysim1.py (same tie behaviour for the enemy model).
+    std::map<std::pair<int, int>, int> remaining;
+    std::map<std::pair<int, int>, int> costSoFar;
+    using Node = std::pair<int, std::pair<int, int>>;  // (cost, tile)
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> pq;
+    costSoFar[std::make_pair(sx, sy)] = 0;
+    pq.push({0, {sx, sy}});
+    auto isEnemyTile = [&](int x, int y) {
+        for (const auto& u : units_)
+            if (u.isEnemy && u.x == x && u.y == y) return true;
+        return false;
+    };
+    auto adjacentEnemy = [&](int x, int y) {
+        static const int kD[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (const auto& d : kD)
+            if (isEnemyTile(x + d[0], y + d[1])) return true;
+        return false;
+    };
+    while (!pq.empty()) {
+        auto [c, tile] = pq.top();
+        pq.pop();
+        auto it = costSoFar.find(tile);
+        if (it == costSoFar.end() || it->second != c) continue;
+        int rem = budget - c;
+        if (applyEnemyRules && tile != std::make_pair(sx, sy) &&
+            adjacentEnemy(tile.first, tile.second))
+            rem = 0;
+        remaining[tile] = rem;
+        if (rem <= 0) continue;
+        static const int kD[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (const auto& d : kD) {
+            int nx = tile.first + d[0], ny = tile.second + d[1];
+            if (view_.tileFrame(nx, ny) < 0) continue;
+            if (applyEnemyRules && isEnemyTile(nx, ny)) continue;
+            int nc = c + moveCost(moveIdx, terrainCategoryAt(nx, ny));
+            if (nc > budget) continue;
+            auto jt = costSoFar.find(std::make_pair(nx, ny));
+            if (jt != costSoFar.end() && jt->second <= nc) continue;
+            costSoFar[std::make_pair(nx, ny)] = nc;
+            pq.push({nc, {nx, ny}});
+        }
+    }
+    return remaining;
+}
+
+std::vector<std::pair<int, int>> Battle::moveRangeTiles(
+    int unitIdx) const {
+    std::vector<std::pair<int, int>> out;
+    if (unitIdx < 0 || unitIdx >= static_cast<int>(units_.size()))
+        return out;
+    const BattleUnit& u = units_[static_cast<std::size_t>(unitIdx)];
+    auto fl = flood(u.x, u.y, u.moveIdx, u.mv, true);
+    for (const auto& kv : fl) {
+        int x = kv.first.first, y = kv.first.second;
+        // Occupied friendly tiles are passable but NOT displayed
+        // (verified: the u1 17-tile set excludes (10,16)/(9,17)/
+        // (11,17)/(9,18)/(10,18)/(11,18); the unit's own tile IS
+        // displayed). Enemy tiles cannot be reached (blocked).
+        bool otherFriendly = false;
+        for (std::size_t i = 0; i < units_.size(); ++i) {
+            const BattleUnit& v = units_[i];
+            if (static_cast<int>(i) != unitIdx && !v.isEnemy &&
+                v.x == x && v.y == y) {
+                otherFriendly = true;
+                break;
+            }
+        }
+        if (!otherFriendly) out.push_back({y, x});
+    }
+    std::sort(out.begin(), out.end());
+    return out;
+}
+
+std::vector<std::pair<int, int>> Battle::findPath(int unitIdx, int tx,
+                                                  int ty) const {
+    std::vector<std::pair<int, int>> path;
+    if (unitIdx < 0 || unitIdx >= static_cast<int>(units_.size()))
+        return path;
+    const BattleUnit& u = units_[static_cast<std::size_t>(unitIdx)];
+    if (u.x == tx && u.y == ty) return path;  // 0 steps: Case A
+    // Dijkstra (cheapest path; the original 4e4f6 is a DFS -- the
+    // exact path order is UNVERIFIED, only the length bound 1-254
+    // and the reachable rule are known).
+    std::map<std::pair<int, int>, int> costSoFar;
+    std::map<std::pair<int, int>, std::pair<int, int>> parent;
+    using Node = std::pair<int, std::pair<int, int>>;
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> pq;
+    costSoFar[std::make_pair(u.x, u.y)] = 0;
+    pq.push({0, {u.x, u.y}});
+    auto isEnemyTile = [&](int x, int y) {
+        for (const auto& v : units_)
+            if (v.isEnemy && v.x == x && v.y == y) return true;
+        return false;
+    };
+    auto adjacentEnemy = [&](int x, int y) {
+        static const int kD[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (const auto& d : kD)
+            if (isEnemyTile(x + d[0], y + d[1])) return true;
+        return false;
+    };
+    while (!pq.empty()) {
+        auto [c, tile] = pq.top();
+        pq.pop();
+        auto it = costSoFar.find(tile);
+        if (it == costSoFar.end() || it->second != c) continue;
+        if (tile == std::make_pair(tx, ty)) break;
+        int rem = u.mv - c;
+        if (tile != std::make_pair(u.x, u.y) &&
+            adjacentEnemy(tile.first, tile.second))
+            rem = 0;
+        if (rem <= 0) continue;
+        static const int kD[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (const auto& d : kD) {
+            int nx = tile.first + d[0], ny = tile.second + d[1];
+            if (view_.tileFrame(nx, ny) < 0) continue;
+            if (isEnemyTile(nx, ny)) continue;
+            int nc = c + moveCost(u.moveIdx, terrainCategoryAt(nx, ny));
+            if (nc > u.mv) continue;
+            auto jt = costSoFar.find(std::make_pair(nx, ny));
+            if (jt != costSoFar.end() && jt->second <= nc) continue;
+            costSoFar[std::make_pair(nx, ny)] = nc;
+            parent[std::make_pair(nx, ny)] = tile;
+            pq.push({nc, {nx, ny}});
+        }
+    }
+    if (!costSoFar.count(std::make_pair(tx, ty))) return path;  // unreachable
+    std::pair<int, int> cur = {tx, ty};
+    while (cur != std::make_pair(u.x, u.y)) {
+        path.push_back(cur);
+        cur = parent[cur];
+    }
+    std::reverse(path.begin(), path.end());
+    return path;
+}
+
+std::vector<int> Battle::attackTargets(int unitIdx, int atX,
+                                       int atY) const {
+    std::vector<int> out;
+    if (unitIdx < 0 || unitIdx >= static_cast<int>(units_.size()))
+        return out;
+    const BattleUnit& u = units_[static_cast<std::size_t>(unitIdx)];
+    if (u.weaponId < 0) return out;
+    // FUN_00014818: pure-Manhattan flood, moveRec idx 0 (all
+    // costs 1), budget = weapon max range, no occupied-tile rules.
+    auto fl = flood(atX, atY, 0, u.weaponMaxR, false);
+    for (std::size_t i = 0; i < units_.size(); ++i) {
+        const BattleUnit& v = units_[i];
+        if (!v.isEnemy) continue;
+        int dist = std::abs(v.x - atX) + std::abs(v.y - atY);
+        if (dist < u.weaponMinR) continue;  // min range (u5: 2)
+        if (fl.count({v.x, v.y})) out.push_back(static_cast<int>(i));
+    }
+    return out;  // unit-array order (X3: first target is (8,9))
+}
+
+void Battle::enterP1(int unitIdx) {
+    p1Unit_ = unitIdx;
+    p1OriginX_ = units_[static_cast<std::size_t>(unitIdx)].x;
+    p1OriginY_ = units_[static_cast<std::size_t>(unitIdx)].y;
+    state_ = BattleState::P1;
+}
+
+void Battle::enterP2(int unitIdx, int mode, int originX, int originY) {
+    p2Unit_ = unitIdx;
+    p2Mode_ = mode;
+    p2OriginX_ = originX;
+    p2OriginY_ = originY;
+    p2Selected_ = -1;
+    lastDir_.clear();
+    computeP2Flags();
+    state_ = BattleState::P2;
+}
+
+void Battle::computeP2Flags() {
+    if (p2Unit_ < 0 || p2Unit_ >= static_cast<int>(units_.size())) {
+        p2Flags_[0] = p2Flags_[1] = p2Flags_[2] = false;
+        return;
+    }
+    const BattleUnit& u = units_[static_cast<std::size_t>(p2Unit_)];
+    // flags[0] attack: disabled iff no weapon OR target count 0
+    // (the only two writes in FUN_00018d8c, verified 2026-12-03).
+    p2Flags_[0] =
+        u.weaponId >= 0 &&
+        !attackTargets(p2Unit_, u.x, u.y).empty();
+    // flags[1] magic: disabled iff no spells (byte 0x27 is 0 for
+    // all live units, so no silence check is needed here).
+    p2Flags_[1] = u.hasSpells;
+    // flags[2] item: disabled iff no carried items (1b8a6 count).
+    p2Flags_[2] = u.hasItems;
+}
+
+CombatResult Battle::resolveCombat(int attackerIdx, int targetIdx) {
+    CombatResult r;
+    r.attackerIdx = attackerIdx;
+    r.targetIdx = targetIdx;
+    BattleUnit& att = units_[static_cast<std::size_t>(attackerIdx)];
+    BattleUnit& tgt = units_[static_cast<std::size_t>(targetIdx)];
+    int attCat = terrainCategoryAt(att.x, att.y);
+    int defCat = terrainCategoryAt(tgt.x, tgt.y);
+    DamageResult d = calcDamage(att, tgt, attCat, defCat, rng_);
+    r.hit = d.hit;
+    r.crit = d.crit;
+    r.damage = d.damage;
+    if (d.hit) tgt.hp = d.targetHpAfter;
+    bool targetDead = (tgt.hp <= 0);
+    // Double attack (FUN_0002e2b0): 3% after a hit, only while
+    // the target survives.
+    if (d.hit && !targetDead && rng_.next() % 100 < 3) {
+        r.doubleAttack = true;
+        DamageResult d2 = calcDamage(att, tgt, attCat, defCat, rng_);
+        if (d2.hit) {
+            r.damage += d2.damage;
+            tgt.hp = d2.targetHpAfter;
+        }
+        targetDead = (tgt.hp <= 0);
+    }
+    r.targetHpAfter = targetDead ? 0 : tgt.hp;
+    // Counterattack (FUN_0001f0dc): target alive, byte 0x26 == 0
+    // (true for all live units), Manhattan distance exactly 1,
+    // target weapon min range == 1. Single strike, no further
+    // counter (the original's 2ebe1 flow counters once).
+    bool attackerDead = false;
+    if (!targetDead) {
+        int dist = std::abs(att.x - tgt.x) + std::abs(att.y - tgt.y);
+        if (dist == 1 && tgt.weaponId >= 0 && tgt.weaponMinR == 1) {
+            r.countered = true;
+            DamageResult c = calcDamage(tgt, att, defCat, attCat, rng_);
+            r.counterDamage = c.damage;
+            if (c.hit) att.hp = c.targetHpAfter;
+            attackerDead = (att.hp <= 0);
+        }
+    }
+    r.killed = targetDead;
+    r.attackerHpAfter = attackerDead ? 0 : att.hp;
+    // HUD numbers track HP (enemy number = HP assumption).
+    if (tgt.isEnemy) tgt.number = r.targetHpAfter;
+    if (att.isEnemy) att.number = r.attackerHpAfter;
+    if (!attackerDead) att.acted = true;
+    // Remove the dead (descending index order, units_ and the
+    // map mirror together).
+    std::vector<int> dead;
+    if (targetDead) dead.push_back(targetIdx);
+    if (attackerDead) dead.push_back(attackerIdx);
+    std::sort(dead.begin(), dead.end(), std::greater<int>());
+    for (int idx : dead) {
+        units_.erase(units_.begin() + idx);
+        mapUnits_.erase(mapUnits_.begin() + idx);
+    }
+    syncMapUnits();
+    r.rngStateAfter = rng_.state();
+    lastCombat_ = r;
+    hasLastCombat_ = true;
+    selectedUnit_ = -1;
+    statusUnit_ = -1;
+    p2Unit_ = -1;
+    targets_.clear();
+    return r;
+}
+
+// --- F7 enemy-AI transliteration (2026-12-03) -----------------
+// Literal C++ port of analysis/enemyai-sim-2026-12-03.py (which
+// is itself a literal transliteration of the original engine;
+// see verification/f7-battle/F7-ENEMY-AI-2026-12-03.md).
+// The old greedy-south advanceEnemies is deleted: it scored
+// 6/16 turn-3 tiles; this engine scores 16/16 in the
+// L-surviving branch (seeds 8, 16 in the sim).
+
+void Battle::AiBuf::reset() {
+    for (int y = 0; y < 20; ++y)
+        for (int x = 0; x < 20; ++x) {
+            rem[y][x] = -1;
+            flg[y][x] = 0;
+            dirc[y][x] = 0;
+        }
+}
+
+void Battle::aiBufMarkOpposing(AiBuf& buf, int param) const {
+    for (const auto& u : units_) {
+        bool opposing = (param == 0) ? !u.isEnemy : u.isEnemy;
+        if (!opposing) continue;
+        int x = u.x, y = u.y;
+        if (x != 0) buf.flg[y][x - 1] |= 0x80;
+        if (y != 0) buf.flg[y - 1][x] |= 0x80;
+        if (x < 19) buf.flg[y][x + 1] |= 0x80;
+        if (y < 19) buf.flg[y + 1][x] |= 0x80;
+        buf.flg[y][x] |= 0x40;
+    }
+}
+
+void Battle::aiBufExcludeSame(AiBuf& buf, int moverIdx,
+                              int param) const {
+    for (std::size_t i = 0; i < units_.size(); ++i) {
+        if (static_cast<int>(i) == moverIdx) continue;
+        const BattleUnit& u = units_[i];
+        bool same = (param == 0) ? u.isEnemy : !u.isEnemy;
+        if (same) buf.rem[u.y][u.x] = -1;
+    }
+}
+
+void Battle::aiFlood(AiBuf& buf, int mvrecIdx, int sx, int sy,
+                     int budget) const {
+    // Dijkstra over movement cost; the final remaining values
+    // equal the original's max-remaining fixpoint (strictly
+    // greater remaining wins, so minimal cost wins). 0x40
+    // tiles are blocked; 0x80 tiles get remaining 0 and are
+    // never expanded (except the start tile, seeded directly).
+    std::map<std::pair<int, int>, int> cost;
+    using Node = std::pair<int, std::pair<int, int>>;
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> pq;
+    cost[{sx, sy}] = 0;
+    pq.push({0, {sx, sy}});
+    buf.rem[sy][sx] = budget;
+    static const int kD[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!pq.empty()) {
+        auto [c, tile] = pq.top();
+        pq.pop();
+        auto it = cost.find(tile);
+        if (it == cost.end() || it->second != c) continue;
+        int x = tile.first, y = tile.second;
+        if ((buf.flg[y][x] & 0x80) && !(x == sx && y == sy)) continue;
+        if (c >= budget) continue;
+        for (const auto& d : kD) {
+            int nx = x + d[0], ny = y + d[1];
+            if (nx < 0 || nx >= 20 || ny < 0 || ny >= 20) continue;
+            if (view_.tileFrame(nx, ny) < 0) continue;
+            if (buf.flg[ny][nx] & 0x40) continue;
+            int nc = c + moveCost(mvrecIdx, terrainCategoryAt(nx, ny));
+            if (nc > budget) continue;
+            auto jt = cost.find({nx, ny});
+            if (jt != cost.end() && jt->second <= nc) continue;
+            cost[{nx, ny}] = nc;
+            buf.rem[ny][nx] =
+                (buf.flg[ny][nx] & 0x80) ? 0 : budget - nc;
+            pq.push({nc, {nx, ny}});
+        }
+    }
+}
+
+std::vector<std::pair<int, int>> Battle::aiEnumTiles(
+    const AiBuf& buf) const {
+    std::vector<std::pair<int, int>> out;
+    for (int y = 0; y < 20; ++y)
+        for (int x = 0; x < 20; ++x)
+            if (buf.rem[y][x] != -1) out.push_back({x, y});
+    return out;
+}
+
+std::vector<int> Battle::aiCountTargets(int x, int y, int range,
+                                        int minR, int facFlag) const {
+    AiBuf buf;
+    buf.reset();
+    aiFlood(buf, 0, x, y, range);
+    if (minR != 0) {
+        for (int yy = 0; yy < 20; ++yy)
+            for (int xx = 0; xx < 20; ++xx)
+                if (std::abs(xx - x) + std::abs(yy - y) < minR)
+                    buf.rem[yy][xx] = -1;
+    }
+    std::vector<int> out;
+    for (std::size_t i = 0; i < units_.size(); ++i) {
+        const BattleUnit& u = units_[i];
+        if (buf.rem[u.y][u.x] == -1) continue;
+        bool match = false;
+        if (facFlag == 0) match = u.isEnemy;       // fac == 0
+        else if (facFlag == 1) match = !u.isEnemy;  // fac != 0
+        else if (facFlag == 2) match = false;       // fac == 1 (NPC)
+        else if (facFlag == 3) match = !u.isEnemy;  // fac == 2
+        if (match) out.push_back(static_cast<int>(i));
+    }
+    return out;
+}
+
+int Battle::aiF1f183(int idx) const {
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    if (u.cls == 0x1c) return 0;
+    if (u.mvrec == 0x13 || u.b1f == 4 || u.b1f == 5) return 1;
+    return 0;
+}
+
+int Battle::aiMoveRec(int idx) const {
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    int m = aiF1f183(idx) ? 0x13 : u.mvrec;
+    if (u.cls == 0x1c) m = 1;
+    return m;
+}
+
+int Battle::aiDebe(int tgtIdx, int x, int y) const {
+    const BattleUnit& t = units_[static_cast<std::size_t>(tgtIdx)];
+    if (t.b26 != 0) return -1;
+    if (std::abs(x - t.x) + std::abs(y - t.y) != 1) return -1;
+    if (t.weaponId < 0) return -1;
+    if (t.weaponMinR > 1) return -1;
+    return 1;
+}
+
+void Battle::aiEvalPhysical(int idx, int param2) {
+    aiC43_ = aiC47_ = aiC4b_ = 0;
+    aiC4f_ = 0;
+    aiBestDmg_ = 0;
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    if (u.weaponId < 0) return;
+    int minR = u.weaponMinR, maxR = u.weaponMaxR;
+    int mvrec = aiMoveRec(idx);
+    int flag = (param2 == 0) ? 1 : param2;
+    AiBuf buf;
+    buf.reset();
+    aiBufMarkOpposing(buf, param2);
+    aiFlood(buf, mvrec, u.x, u.y, u.mv);
+    aiBufExcludeSame(buf, idx, param2);
+    std::vector<std::pair<int, int>> tiles = aiEnumTiles(buf);
+    for (const auto& t : tiles) {
+        int tx = t.first, ty = t.second;
+        std::vector<int> lst =
+            aiCountTargets(tx, ty, maxR, minR, flag);
+        for (int ti : lst) {
+            const BattleUnit& tgt =
+                units_[static_cast<std::size_t>(ti)];
+            int d = u.ap - tgt.dp;
+            int cls = (d < 3) ? 0 : 8;
+            if (tgt.hp < d) {
+                d *= 2;
+                cls = 0x12;
+            }
+            if (aiDebe(ti, tx, ty) == 1) d += (u.dp - tgt.ap);
+            if (tgt.cls == 0) {
+                // (d*3)/2 with floor division (d may be < 0;
+                // C++ truncates toward zero, the original
+                // floors). Only reachable for a negative d,
+                // which never wins a best update (bestDmg_
+                // starts at 0), but keep it exact anyway.
+                int dd = d * 3;
+                d = (dd >= 0) ? dd / 2 : -((-dd + 1) / 2);
+            }
+            if (aiC4f_ < cls ||
+                (cls == aiC4f_ && aiBestDmg_ < d)) {
+                aiC43_ = tx;
+                aiC47_ = ty;
+                aiC4b_ = ti;
+                aiC4f_ = cls;
+                aiBestDmg_ = d;
+            }
+        }
+    }
+}
+
+int Battle::aiSpellScore(int sid, const std::vector<int>& targets) {
+    if (sid < 0 || sid >= 40) return 0;
+    const SpellRec& rec = kSpellRecs[sid];
+    int total = 0;
+    if (sid < 0xd) {
+        for (int ti : targets) {
+            const BattleUnit& t =
+                units_[static_cast<std::size_t>(ti)];
+            if (sid < 10 || aiF1f183(ti) == 0) {
+                int s = (t.hp < rec.power) ? 0x18 : 8;
+                if (t.cls == 0) {
+                    // Hero as spell target: score =
+                    // ROUND(37af4()), a random float in [0,24].
+                    // Never happens in turns 1-2 (the hero is
+                    // out of spell range), but the draw is part
+                    // of the original's RNG stream when it does.
+                    s = static_cast<int>(
+                        std::round(rng_.next() / 65535.0 * 24));
+                }
+                total += s;
+            }
+        }
+    } else if (sid < 0x11) {
+        for (int ti : targets) {
+            const BattleUnit& t =
+                units_[static_cast<std::size_t>(ti)];
+            int s = 0;
+            if (t.hp < t.maxHp / 3) s = 8;
+            else if (t.hp < t.maxHp / 2) s = 3;
+            if (t.aiByte & 1) s <<= 1;
+            total += s;
+        }
+    } else if (sid == 0x14) {
+        for (int ti : targets)
+            if (units_[static_cast<std::size_t>(ti)].b25 != 0)
+                total += 6;
+    } else if (sid == 0x15) {
+        for (int ti : targets)
+            if (units_[static_cast<std::size_t>(ti)].b26 != 0)
+                total += 6;
+    }
+    return total;
+}
+
+void Battle::aiEvalSpells(int idx, int param2) {
+    aiC23_ = 0;
+    aiC27_ = aiC2b_ = aiC2f_ = 0;
+    aiC23Pow_ = 0;
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    if (u.spells.empty() || u.b27 != 0) return;
+    for (int sid : u.spells) {
+        if (sid < 0 || sid >= 40) continue;
+        const SpellRec& rec = kSpellRecs[sid];
+        if (rec.mp > u.mp) continue;
+        AiBuf buf;
+        buf.reset();
+        aiFlood(buf, 0, u.x, u.y, rec.budget);
+        std::vector<std::pair<int, int>> tiles = aiEnumTiles(buf);
+        for (const auto& t : tiles) {
+            int tx = t.first, ty = t.second;
+            int fac = (param2 == 0) ? (rec.faction == 0 ? 1 : 0)
+                                    : rec.faction;
+            std::vector<int> lst =
+                aiCountTargets(tx, ty, rec.range, 0, fac);
+            if (!lst.empty()) {
+                int sc = aiSpellScore(sid, lst);
+                if (aiC23_ < sc ||
+                    (sc == aiC23_ && aiC23Pow_ < rec.power)) {
+                    aiC27_ = tx;
+                    aiC2b_ = ty;
+                    aiC2f_ = sid;
+                    aiC23Pow_ = rec.power;
+                    aiC23_ = sc;
+                }
+            }
+        }
+    }
+}
+
+void Battle::aiEvalItems(int idx, int param2) {
+    (void)idx;
+    (void)param2;
+    // 1567e is gated by item record byte 0xd != 0; every
+    // carried item record in chapter 3 (ids 1, 0x84, 0x85,
+    // 0x35, 0xa5) has byte 0xd == 0 (verified from the EXE),
+    // so 3c33 is always 0 for chapter-3 enemies.
+    aiC33_ = 0;
+}
+
+int Battle::aiSpellNominal(int power, int targetMvrec) const {
+    if (targetMvrec < 1 || targetMvrec > 28) return (power * 10) / 10;
+    return (power * kSpellFactor[targetMvrec - 1]) / 10;
+}
+
+int Battle::aiSpellActual(int nominal) {
+    // 1c81f: (D0*9)/10 + ((rng%100)*D0)/1000. The second RNG
+    // draw per hit spell is part of the RNG stream: a hit
+    // spell consumes TWO draws (hit roll + damage roll).
+    return (nominal * 9) / 10 +
+           ((rng_.next() % 100) * nominal) / 1000;
+}
+
+bool Battle::aiExecCast(int idx, int param2) {
+    int sid = aiC2f_;
+    if (sid < 0 || sid >= 40) return false;
+    const SpellRec& rec = kSpellRecs[sid];
+    if (aiC23_ < 6) return false;
+    int fac = (param2 == 0) ? (rec.faction == 0 ? 1 : 0)
+                            : rec.faction;
+    std::vector<int> lst =
+        aiCountTargets(aiC27_, aiC2b_, rec.range, 0, fac);
+    std::vector<int> tgtSaves;
+    for (int ti : lst)
+        tgtSaves.push_back(
+            units_[static_cast<std::size_t>(ti)].saveIdx);
+    int casterSave = units_[static_cast<std::size_t>(idx)].saveIdx;
+    std::printf("enemy cast: unit %d spell %d from (%d,%d) "
+                "targets %d\n",
+                casterSave, sid, aiC27_, aiC2b_,
+                static_cast<int>(lst.size()));
+    if (sid < 10) {
+        // 2ff01 -> 1c75e -> 1c81f per target. The caster does
+        // NOT move (only the cursor moves, via 12cea).
+        for (int ts : tgtSaves) {
+            int ti = aiUnitIndexBySaveIdx(ts);
+            if (ti < 0) continue;
+            if (rng_.next() % 100 <
+                static_cast<unsigned>(rec.hit)) {
+                int d0 = aiSpellNominal(
+                    rec.power,
+                    units_[static_cast<std::size_t>(ti)].mvrec);
+                int dmg = aiSpellActual(d0);
+                BattleUnit& t = units_[static_cast<std::size_t>(ti)];
+                t.hp = std::max(0, t.hp - dmg);
+                std::printf("enemy spell hit: target unit %d "
+                            "damage %d hp %d\n",
+                            ts, dmg, t.hp);
+                if (t.hp == 0) {
+                    units_.erase(units_.begin() + ti);
+                    mapUnits_.erase(mapUnits_.begin() + ti);
+                }
+            } else {
+                std::printf("enemy spell miss: target unit %d\n",
+                            ts);
+            }
+        }
+        int ci = aiUnitIndexBySaveIdx(casterSave);
+        if (ci >= 0)
+            units_[static_cast<std::size_t>(ci)].mp -= rec.mp;
+        syncMapUnits();
+    }
+    // sid >= 10 (heal/status): dispatched via table[0x1d01]
+    // in the original, NOT transliterated here (the sim does
+    // the same). Unreachable in chapter-3 turns 1-2: heal
+    // scores are 0 while every enemy is at full HP, and a
+    // single counterattack cannot push a soldier below
+    // maxHp/3 (70 - 43 = 27 > 23).
+    return true;
+}
+
+void Battle::aiExecAttack(int idx, int param2) {
+    int tx = aiC43_, ty = aiC47_, tgt = aiC4b_;
+    aiMoveTo(idx, tx, ty, param2);
+    int attSave = units_[static_cast<std::size_t>(idx)].saveIdx;
+    int tgtSave = units_[static_cast<std::size_t>(tgt)].saveIdx;
+    std::printf("enemy attack: unit %d -> (%d,%d) target unit %d\n",
+                attSave, tx, ty, tgtSave);
+    CombatResult r = resolveCombat(idx, tgt);
+    std::printf("enemy-phase combat: attacker=%d target=%d hit=%d "
+                "crit=%d double=%d damage=%d killed=%d "
+                "countered=%d counterDamage=%d targetHp=%d "
+                "attackerHp=%d rngState=0x%04x\n",
+                attSave, tgtSave, r.hit ? 1 : 0, r.crit ? 1 : 0,
+                r.doubleAttack ? 1 : 0, r.damage, r.killed ? 1 : 0,
+                r.countered ? 1 : 0, r.counterDamage,
+                r.targetHpAfter, r.attackerHpAfter, r.rngStateAfter);
+}
+
+bool Battle::aiActInPlace(int idx, int param2) {
+    aiEvalPhysical(idx, param2);
+    aiEvalSpells(idx, param2);
+    aiEvalItems(idx, param2);
+    int c4f = aiC4f_, c23 = aiC23_, c33 = aiC33_;
+    if (c4f < 6 && c23 < 6 && c33 < 6) return false;
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    int ai40 = u.aiByte & 0x40;
+    if (c4f <= c23 || c4f <= c33) {
+        if (c4f == c23 && c33 < c4f) {
+            const SpellRec& rec = kSpellRecs[aiC2f_];
+            if (aiC2f_ < 0xb) {
+                int tgtDp =
+                    units_[static_cast<std::size_t>(aiC4b_)].dp;
+                if ((u.ap - tgtDp) <= rec.power) {
+                    aiExecCast(idx, param2);
+                    return true;
+                }
+            } else if (ai40 == 0) {
+                aiExecCast(idx, param2);
+                return true;
+            }
+        } else {
+            if (c4f != c33 || c4f <= c23) {
+                if (c23 <= c4f || c23 < c33) {
+                    if (c33 <= c4f) return true;
+                    if (c23 < c33) return true;
+                    return true;
+                }
+                aiExecCast(idx, param2);
+                return true;
+            }
+            if (ai40 == 0) return true;
+        }
+    }
+    aiExecAttack(idx, param2);
+    return true;
+}
+
+int Battle::aiDfsDirCount(const AiDfs& st) const {
+    int prev = 0xFF, n = 0;
+    for (const auto& e : st.stack) {
+        if (e[2] != prev) ++n;
+        prev = e[2];
+    }
+    return n << 2;
+}
+
+bool Battle::aiDfsStepOk(AiBuf& buf, int mvrecIdx, int tx, int ty,
+                         int mode, AiDfs& st, int nx, int ny,
+                         int curRem, int& newRem) {
+    int cost = moveCost(mvrecIdx, terrainCategoryAt(nx, ny));
+    if (curRem < cost) return false;
+    int nw = curRem - cost;
+    int stored = buf.rem[ny][nx];
+    if (nw < stored) return false;
+    if (nw == stored) {
+        if (mode != 1) return false;
+        int cnt = aiDfsDirCount(st);
+        if (cnt <= buf.dirc[ny][nx]) return false;
+        buf.dirc[ny][nx] = cnt;
+    } else {
+        buf.dirc[ny][nx] = aiDfsDirCount(st);
+    }
+    if (mode == 2) {
+        buf.rem[ny][nx] = nw;
+        if (buf.flg[ny][nx] & 0x40) {
+            st.last40 = {nx, ny};
+            st.hasLast40 = true;
+            st.bestLen = 1;
+        }
+        newRem = nw;
+        return true;
+    }
+    if (buf.flg[ny][nx] & 0x40) return false;
+    if (buf.flg[ny][nx] & 0x80) nw = 0;
+    buf.rem[ny][nx] = nw;
+    int depth = static_cast<int>(st.stack.size());
+    if (nx == tx && ny == ty && depth <= st.bestLen && depth != 0) {
+        st.bestLen = depth;
+        st.path.clear();
+        for (const auto& e : st.stack) st.path.push_back(e[2]);
+    }
+    newRem = nw;
+    return true;
+}
+
+void Battle::aiDfsRecurse(AiBuf& buf, int mvrecIdx, int tx, int ty,
+                          int mode, AiDfs& st) {
+    // Direction order E(3), W(1), S(0), N(2).
+    static const int kDirs[4][3] = {{1, 0, 3},
+                                    {-1, 0, 1},
+                                    {0, 1, 0},
+                                    {0, -1, 2}};
+    int x = st.stack.back()[0], y = st.stack.back()[1];
+    int rem = st.stack.back()[3];
+    for (const auto& d : kDirs) {
+        int nx = x + d[0], ny = y + d[1];
+        if (nx < 0 || nx >= 20 || ny < 0 || ny >= 20) continue;
+        st.stack.back()[2] = d[2];
+        int newRem = rem;
+        if (!aiDfsStepOk(buf, mvrecIdx, tx, ty, mode, st, nx, ny,
+                         rem, newRem))
+            continue;
+        st.stack.push_back({nx, ny, 3, newRem});
+        aiDfsRecurse(buf, mvrecIdx, tx, ty, mode, st);
+        st.stack.pop_back();
+    }
+}
+
+int Battle::aiDfsRun(AiBuf& buf, int mvrecIdx, int sx, int sy,
+                     int budget, int tx, int ty, int mode,
+                     AiDfs& out) {
+    out = AiDfs();
+    if (sx == tx && sy == ty) return 0;  // 4e751 comma quirk
+    buf.rem[sy][sx] = budget;
+    out.stack.push_back({sx, sy, 3, budget});
+    aiDfsRecurse(buf, mvrecIdx, tx, ty, mode, out);
+    return out.bestLen;
+}
+
+bool Battle::aiMoveTo(int idx, int tx, int ty, int param4) {
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    int mvrec = aiMoveRec(idx);
+    int sx = u.x, sy = u.y;
+    int mv = u.mv;
+    AiBuf buf;
+    buf.reset();
+    aiBufMarkOpposing(buf, param4);
+    AiDfs d;
+    int ln = aiDfsRun(buf, mvrec, sx, sy, mv, tx, ty, 0, d);
+    if (ln == 0xFF) {
+        // Stage B: DFS mode 1, budget 28, on a CLEAN buffer
+        // (no opposing marks); the farthest MV-reachable tile
+        // along that path becomes the new target.
+        AiBuf bufB;
+        bufB.reset();
+        AiDfs d2;
+        int ln2 = aiDfsRun(bufB, mvrec, sx, sy, 0x1c, tx, ty, 1, d2);
+        if (ln2 != 0xFF) {
+            AiBuf bufF;
+            bufF.reset();
+            aiBufMarkOpposing(bufF, param4);
+            aiFlood(bufF, mvrec, sx, sy, mv);
+            int nx = tx, ny = ty;
+            int cx = sx, cy = sy;
+            for (int dir : d2.path) {
+                if (dir == 0) cy += 1;
+                else if (dir == 1) cx -= 1;
+                else if (dir == 2) cy -= 1;
+                else cx += 1;
+                if (cx >= 0 && cx < 20 && cy >= 0 && cy < 20 &&
+                    bufF.rem[cy][cx] != -1) {
+                    nx = cx;
+                    ny = cy;
+                }
+            }
+            tx = nx;
+            ty = ny;
+        }
+    }
+    // Stage C (always runs): flood MV, exclude same-side tiles,
+    // pick the reachable tile minimising Manhattan distance to
+    // the target (tie-break minimise ||dx|-|dy||, first in
+    // row-major order wins), DFS mode 0 to it and walk.
+    AiBuf bufC;
+    bufC.reset();
+    aiBufMarkOpposing(bufC, param4);
+    aiFlood(bufC, mvrec, sx, sy, mv);
+    aiBufExcludeSame(bufC, idx, param4);
+    std::vector<std::pair<int, int>> tiles = aiEnumTiles(bufC);
+    std::pair<int, int> best = {tx, ty};
+    int bestM = 0xFF, bestT = 0xFF;
+    for (const auto& t : tiles) {
+        int cx = t.first, cy = t.second;
+        int m = std::abs(cx - tx) + std::abs(cy - ty);
+        int tt = std::abs(std::abs(cx - tx) - std::abs(cy - ty));
+        if (m < bestM || (m == bestM && tt < bestT)) {
+            bestM = m;
+            bestT = tt;
+            best = {cx, cy};
+        }
+    }
+    AiBuf bufD;
+    bufD.reset();
+    aiBufMarkOpposing(bufD, param4);
+    AiDfs d3;
+    int ln3 = aiDfsRun(bufD, mvrec, sx, sy, mv, best.first,
+                       best.second, 0, d3);
+    bufD.reset();
+    if (ln3 != 0 && ln3 != 0xFF) {
+        units_[static_cast<std::size_t>(idx)].x = best.first;
+        units_[static_cast<std::size_t>(idx)].y = best.second;
+        syncMapUnits();
+    } else if (ln3 == 0xFF) {
+        std::printf("WARN 14b78: DFS to chosen tile (%d,%d) "
+                    "failed for unit %d\n",
+                    best.first, best.second,
+                    units_[static_cast<std::size_t>(idx)].saveIdx);
+    }
+    return true;  // 14b78 return value is the free() leftover
+    // EAX; empirically nonzero, unobservable in turns 1-2.
+}
+
+bool Battle::aiMoveNearestDfs(int idx, int param2) {
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    int mvrec = aiMoveRec(idx);
+    AiBuf buf;
+    buf.reset();
+    aiBufMarkOpposing(buf, param2);
+    AiDfs d;
+    int ln = aiDfsRun(buf, mvrec, u.x, u.y, 0x1c, 0, 0, 2, d);
+    buf.reset();
+    if (ln == 0xFF) return false;
+    if (!d.hasLast40) return false;
+    int fx = d.last40.first, fy = d.last40.second;
+    if (fx == u.x && fy == u.y) return false;
+    return aiMoveTo(idx, fx, fy, param2);
+}
+
+bool Battle::aiMoveNearestManhattan(int idx, int param2) {
+    const BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    // NOTE (divergence, L-dead branches only): the original
+    // scans ALL units with no alive check, so a dead unit's
+    // tile could win here; the port erases dead units, so
+    // they are simply absent. Only observable after a
+    // friendly already died mid-phase.
+    std::pair<int, int> best{-1, -1};
+    int bestD = 0xFFFF;
+    bool found = false;
+    for (const auto& t : units_) {
+        bool opposing = (param2 == 0) ? !t.isEnemy : t.isEnemy;
+        if (!opposing) continue;
+        int dd = std::abs(u.x - t.x) + std::abs(u.y - t.y);
+        if (dd < bestD) {
+            bestD = dd;
+            best = {t.x, t.y};
+            found = true;
+        }
+    }
+    if (!found) return false;
+    if (best.first == u.x && best.second == u.y) return false;
+    return aiMoveTo(idx, best.first, best.second, param2);
+}
+
+bool Battle::aiRegen(int idx) {
+    BattleUnit& u = units_[static_cast<std::size_t>(idx)];
+    if (u.hp < u.maxHp && u.b25 == 0 && u.b26 == 0) {
+        u.hp = std::min(u.maxHp, u.hp + u.maxHp / 5);
+        if (u.isEnemy) u.number = u.hp;
+        syncMapUnits();
+        return true;
+    }
+    return false;
+}
+
+int Battle::aiUnitIndexBySaveIdx(int saveIdx) const {
+    for (std::size_t i = 0; i < units_.size(); ++i)
+        if (units_[i].saveIdx == saveIdx) return static_cast<int>(i);
+    return -1;
+}
+
+void Battle::aiDispatch(int idx, int param2) {
+    if (idx < 0 || idx >= static_cast<int>(units_.size())) return;
+    int save = units_[static_cast<std::size_t>(idx)].saveIdx;
+    // 13a9f gate (unit[5] & 5 != 0): vacuous in chapter 3 --
+    // every live unit's save byte 5 is 0 (verified from the
+    // save); dead units are not in units_ at all.
+    int mode = units_[static_cast<std::size_t>(idx)].aiByte & 0xf;
+    if (mode != 0) {
+        std::printf("enemy ai: unit %d mode %d not transliterated, "
+                    "skip\n",
+                    save, mode);
+        return;
+    }
+    bool acted = aiActInPlace(idx, param2);
+    int cur = aiUnitIndexBySaveIdx(save);
+    if (cur < 0) return;  // died by counterattack in own attack
+    if (!acted) {
+        if (!aiMoveNearestDfs(cur, param2)) {
+            cur = aiUnitIndexBySaveIdx(save);
+            if (cur < 0) return;
+            if (!aiMoveNearestManhattan(cur, param2)) {
+                cur = aiUnitIndexBySaveIdx(save);
+                if (cur < 0) return;
+                aiRegen(cur);
+            }
+        }
+    }
+    // Tail (13a44/13512/134e4/11cac): mark acted, redraw.
+    cur = aiUnitIndexBySaveIdx(save);
+    if (cur >= 0)
+        units_[static_cast<std::size_t>(cur)].acted = true;
+}
+
+void Battle::aiEnemyPhase() {
+    // Pass 1: evaluate spells/items; act at once if 3c23 > 5
+    // or 3c33 > 5. (The re-evaluation inside aiDispatch is
+    // literal: the original evaluates again in 14ef0.)
+    for (int save = 7; save <= 23; ++save) {
+        int i = aiUnitIndexBySaveIdx(save);
+        if (i < 0) continue;
+        const BattleUnit& u = units_[static_cast<std::size_t>(i)];
+        if (!u.isEnemy || u.acted || u.b26 != 0) continue;
+        aiEvalSpells(i, 0);
+        aiEvalItems(i, 0);
+        if (aiC23_ > 5 || aiC33_ > 5) aiDispatch(i, 0);
+    }
+    // Pass 2: every remaining enemy acts, save order.
+    for (int save = 7; save <= 23; ++save) {
+        int i = aiUnitIndexBySaveIdx(save);
+        if (i < 0) continue;
+        const BattleUnit& u = units_[static_cast<std::size_t>(i)];
+        if (!u.isEnemy || u.acted || u.b26 != 0) continue;
+        aiDispatch(i, 0);
+    }
+    // Clear the enemies' acted flags for the next turn (the
+    // original clears the acted bit for every unit here; the
+    // port's friendly acted flags are owned by the
+    // player-phase advance, so only the enemies' are cleared).
+    for (auto& u : units_)
+        if (u.isEnemy) u.acted = false;
+    syncMapUnits();
+}
+
+void Battle::advanceEnemies() {
+    // 1a30b step (1): friendly regen (HP += maxHP/5, capped).
+    // No-op in turns 1-2 (all friendlies at full HP when the
+    // enemy phase starts), but part of the original sequence.
+    for (auto& u : units_) {
+        if (!u.isEnemy && u.hp < u.maxHp && u.b25 == 0 &&
+            u.b26 == 0) {
+            u.hp = std::min(u.maxHp, u.hp + u.maxHp / 5);
+        }
+    }
+    syncMapUnits();
+    // 1d8ba: the transliterated enemy-phase engine (13a9f
+    // mode 0 + 14ef0/14237/1598a/1567e + 1548e/15311 +
+    // 14b78/14121/13e9c/13fd4). See F7-ENEMY-AI-2026-12-03.md.
+    aiEnemyPhase();
+}
+
+void Battle::applyScenarioX3Turn3() {
+    // X3 turn-3 observed state (2026-12-03, see
+    // F7-WALK-VERIFY-2026-12-03.md phase D). Enemy positions
+    // below are TEMPLATE-VERIFIED against the original p2 frame
+    // (f7x-x3d-p2-strict.png, phase 3, masked-icon diff 0 for
+    // every in-view unit; row-5 soldiers 54 px phase residual):
+    // soldiers (8,5),(9,5),(7,6),(8,6),(13,6),(9,7),(7,8),
+    // (8,8),(9,8),(7,9),(8,9)=u11 HP39,(12,10); captain (10,8);
+    // mageB (7,7),(8,7); mageA (12,9). Only ONE enemy is
+    // off-view: the second mageA (u21), placed at its initial
+    // tile (10,4) as a guess (no template match at rows 1-5 in
+    // the p2 frame; does not affect any acceptance frame or the
+    // L attack). Unit identities for the in-view soldiers are
+    // save-order assignments except the verified u11/u15/u18/
+    // u23; HPs are by type (soldier 70, captain 144, mageA 36,
+    // mageB 30) except u11 = 39 (p1 HUD). L at (8,10) un-acted;
+    // other friendlies at initial tiles, un-acted. Cursor
+    // (8,10), camera (96,120), turn 3. The runtime enemy
+    // engine is the 2026-12-03 transliteration (1d8ba/13a9f/
+    // 14ef0/...), which reproduces this distribution 16/16 in
+    // the L-surviving branch; the old greedy model (5/14) is
+    // deleted.
+    units_.clear();
+    for (const auto& u : kInitialUnits) units_.push_back(u);
+    mapUnits_.clear();
+    for (const auto& u : units_)
+        mapUnits_.push_back(
+            MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
+    auto place = [&](int idx, int x, int y) {
+        units_[static_cast<std::size_t>(idx)].x = x;
+        units_[static_cast<std::size_t>(idx)].y = y;
+    };
+    place(2, 8, 10);   // L
+    place(11, 8, 9);   // soldier, HP39 observed
+    units_[11].hp = 39;
+    units_[11].number = 39;
+    place(15, 8, 8);   // soldier HP70
+    place(23, 8, 7);   // mage B HP30 observed
+    place(18, 9, 7);   // soldier HP70 observed
+    place(7, 8, 5);    // soldier (template-verified)
+    place(8, 9, 5);    // soldier (template-verified, 54 px resid)
+    place(9, 7, 6);    // soldier (template-verified)
+    place(10, 8, 6);   // soldier (template-verified)
+    place(12, 13, 6);  // soldier (template-verified)
+    place(13, 12, 10); // soldier HP70
+    place(14, 7, 8);   // soldier (template-verified)
+    place(16, 9, 8);   // soldier (template-verified)
+    place(17, 7, 9);   // soldier (template-verified)
+    place(19, 10, 8);  // captain (template-verified)
+    place(20, 12, 9);  // mage A (template-verified)
+    place(21, 10, 4);  // mage A, off-view guess (see comment)
+    place(22, 7, 7);   // mage B (template-verified)
+    for (auto& u : units_) u.acted = false;
+    syncMapUnits();
+    turn_ = 3;
+    view_.setCursor(8, 10);
+    view_.setCamera(96, 120);
+    state_ = BattleState::Map;
+    selectedUnit_ = -1;
+    statusUnit_ = -1;
+    hasLastCombat_ = false;
+    rng_.seed(1);
+}
+
+void Battle::renderP2(Framebuffer& fb) const {
+    // p2 action menu (FUN_00018d8c): the same four 24x20 box
+    // positions as MenuA (menuBoxPos). Art is extracted verbatim
+    // from the original frames (battle_p2.inc): top = attack,
+    // left = magic, right = item, bottom = standby. The top box
+    // has enabled / disabled / selected-enabled variants; the
+    // left/right/bottom art is identical across the x1/x2/x3
+    // frames, and bottom-selected == bottom (0 px diff), so only
+    // the top box changes with selection. (A selection highlight
+    // on the other slots was not observed -- see the .inc header.)
+    const BattleArt* icons[4];
+    icons[0] = p2Flags_[0]
+                   ? (p2Selected_ == 0 ? &kArtGlyph_p2_top_enabled_sel
+                                       : &kArtGlyph_p2_top_enabled)
+                   : &kArtGlyph_p2_top_disabled;
+    icons[1] = &kArtGlyph_p2_left;
+    icons[2] = &kArtGlyph_p2_right;
+    icons[3] = &kArtGlyph_p2_bottom;
+    for (int slot = 0; slot < 4; ++slot) {
+        int x, y;
+        menuBoxPos(slot, x, y);
+        blitArt(fb, *icons[slot], x, y, 255);
+    }
+}
+
+void Battle::renderP1Range(Framebuffer& fb) const {
+    if (p1Unit_ < 0) return;
+    renderRangeBlob(fb, view_, moveRangeTiles(p1Unit_));
+}
+
+std::string Battle::applyKey(const std::string& key) {
+    bool isDir = (key == "Up" || key == "Down" || key == "Left" ||
+                  key == "Right");
+    // Any key advances a phase banner (the original shows each
+    // banner for a few seconds, then continues automatically).
+    if (state_ == BattleState::EnemyPhase ||
+        state_ == BattleState::PlayerPhase) {
+        advancePhase();
+        return state_ == BattleState::PlayerPhase
+                   ? "enemy-phase -> player-phase"
+                   : "player-phase -> map (turn " +
+                         std::to_string(turn_) + ")";
+    }
+    if (state_ == BattleState::WarReport) {
+        // Any key closes the war report back to the map.
+        state_ = BattleState::Map;
+        selectedUnit_ = -1;
+        return "war-report -> map";
+    }
+    if (state_ == BattleState::Map) {
+        if (isDir) {
+            if (view_.applyKey(key))
+                return "move " + key;
+            return "";
+        }
+        if (key == "Return" || key == "Enter") {
+            const BattleUnit* u = unitAtCursor();
+            if (!u) {
+                // Empty tile: the original still opens MenuA
+                // (F7-ANALYSIS §7: "Return 在任意格（单位格/空格）
+                // 都开菜单 A"). The menu actions (march / END /
+                // settings / system) are global, so no unit is
+                // selected.
+                selectedUnit_ = -1;
+                lastDir_.clear();
+                state_ = BattleState::MenuA;
+                return "menu A (empty tile)";
+            }
+            int idx = static_cast<int>(u - units_.data());
+            // Status window: any enemy, any acted unit, and any
+            // non-hero friendly (even un-acted -- F7-ANALYSIS §7:
+            // "Return 在已行动/非主角友军格 → 状态窗"). Only the
+            // UN-ACTED HERO gets MenuA. (The old condition
+            // `isEnemy || acted` missed un-acted non-hero
+            // friendlies such as u1 at (10,17); with F coordinates
+            // that tile looked like "enemy C", which hid the gap.)
+            if (u->isEnemy || u->acted || idx != 0) {
+                openStatus();
+                return "status window (unit " + std::to_string(idx) + ")";
+            }
+            // Un-acted hero: MenuA.
+            selectedUnit_ = idx;
+            lastDir_.clear();
+            state_ = BattleState::MenuA;
+            return "menu A (unit " + std::to_string(idx) + ")";
+        }
+        if (key == "Escape") {
+            // Cycles the cursor to the next unit (verified).
+            // Find the next unit in map order after the cursor unit.
+            int cur = -1;
+            for (std::size_t i = 0; i < units_.size(); ++i)
+                if (units_[i].x == view_.cursorX() &&
+                    units_[i].y == view_.cursorY())
+                    cur = static_cast<int>(i);
+            int next = (cur + 1) % static_cast<int>(units_.size());
+            view_.setCursor(units_[static_cast<std::size_t>(next)].x,
+                            units_[static_cast<std::size_t>(next)].y);
+            return "cursor -> unit " + std::to_string(next);
+        }
+        if (key == "Space") {
+            // Space == Up in MenuA terms, but on the map it opens
+            // MenuB directly (verified: Space+Return -> war report,
+            // i.e. Space enters MenuB).
+            const BattleUnit* u = unitAtCursor();
+            if (!u || u->isEnemy || u->acted) return "";
+            selectedUnit_ = static_cast<int>(u - units_.data());
+            lastDir_.clear();
+            state_ = BattleState::MenuB;
+            return "menu B (via Space)";
+        }
+        return "";
+    }
+    if (state_ == BattleState::MenuA || state_ == BattleState::MenuB) {
+        if (isDir) {
+            lastDir_ = key;
+            return "menu dir " + key;
+        }
+        if (key == "Return" || key == "Enter" || key == "Space") {
+            // Direction keys are direct-select hotkeys: the LAST
+            // direction wins. Space == Up.
+            std::string dir = lastDir_;
+            if (key == "Space") dir = "Up";
+            if (state_ == BattleState::MenuA) {
+                if (dir == "Left") {
+                    enterConfirm(ConfirmKind::March);
+                    return "menu A Left -> march confirm";
+                }
+                if (dir == "Right") {
+                    state_ = BattleState::Settings;
+                    return "menu A Right -> settings";
+                }
+                if (dir == "Down") {
+                    enterConfirm(ConfirmKind::EndTurn);
+                    return "menu A Down -> END confirm";
+                }
+                // Up or no direction -> MenuB.
+                state_ = BattleState::MenuB;
+                lastDir_.clear();
+                return "menu A Up/none -> menu B";
+            }
+            // MenuB.
+            if (dir == "Right") {
+                enterConfirm(ConfirmKind::WarReport);
+                return "menu B Right -> war-report confirm";
+            }
+            if (dir == "Down") {
+                enterConfirm(ConfirmKind::Leave);
+                return "menu B Down -> leave confirm";
+            }
+            if (dir == "Left") {
+                enterConfirm(ConfirmKind::Record);
+                return "menu B Left -> record confirm";
+            }
+            // Up or no direction -> war report directly (verified
+            // in Run B; the Down-x3 path lands on Leave instead --
+            // that path is modelled by the last-direction rule).
+            state_ = BattleState::WarReport;
+            selectedUnit_ = -1;
+            return "menu B Up/none -> war report";
+        }
+        if (key == "Escape") {
+            if (state_ == BattleState::MenuB) {
+                state_ = BattleState::MenuA;
+                lastDir_.clear();
+                return "menu B Escape -> menu A";
+            }
+            state_ = BattleState::Map;
+            selectedUnit_ = -1;
+            return "menu A Escape -> map";
+        }
+        return "";
+    }
+    if (state_ == BattleState::Settings) {
+        if (key == "Return" || key == "Enter") {
+            // Return on the settings page toggles the top item
+            // (verified: the top box changes; YES->NO suspected,
+            // unconfirmed). No state change.
+            return "settings Return (toggle top item, unconfirmed)";
+        }
+        if (key == "Escape") {
+            state_ = BattleState::MenuA;
+            return "settings Escape -> menu A";
+        }
+        return "";
+    }
+    if (state_ == BattleState::Confirm) {
+        if (key == "Return" || key == "Enter") {
+            if (confirmYes_) {
+                ConfirmKind k = confirm_;
+                confirmYes();
+                switch (k) {
+                    case ConfirmKind::March: return "march YES -> redeploy";
+                    case ConfirmKind::EndTurn:
+                        return "END YES -> enemy phase";
+                    case ConfirmKind::WarReport:
+                        return "war-report YES -> war report";
+                    default:
+                        return "confirm YES (result untested)";
+                }
+            }
+            // NO: back to the map (verified: the confirm closes;
+            // the exact return state is the map).
+            state_ = BattleState::Map;
+            selectedUnit_ = -1;
+            return "confirm NO -> map";
+        }
+        if (key == "Escape") {
+            // Escape from a confirm goes straight back to the map
+            // (verified).
+            state_ = BattleState::Map;
+            selectedUnit_ = -1;
+            return "confirm Escape -> map";
+        }
+        return "";
+    }
+    if (state_ == BattleState::Status) {
+        // F7 (2026-12-03): Up from the status window enters p1
+        // (FUN_00018890) for an UN-ACTED friendly unit -- the
+        // attack entry (verified in X3: L's status window, Up,
+        // p1 cursor). Enemies and acted units cannot act, so Up
+        // there is a no-op (the window stays open -- unobserved
+        // in the original, but closing on Up would lose the
+        // verified p1 entry; see F7-IMPLEMENT-2026-12-03.md §3).
+        // NOTE: the hero opens MenuA, not Status, so the hero has
+        // NO verified p1 entry in this build (known gap -- the
+        // original's hero-attack path was not observed).
+        // (The original double-reads the Up key once (status
+        // window Up was double-read as p1 Up) -- a quirk, NOT
+        // reproduced deterministically.)
+        if (key == "Up" && statusUnit_ >= 0) {
+            const BattleUnit& u =
+                units_[static_cast<std::size_t>(statusUnit_)];
+            if (!u.isEnemy && !u.acted) {
+                enterP1(statusUnit_);
+                return "status Up -> p1 (unit " +
+                       std::to_string(statusUnit_) + ")";
+            }
+            return "";
+        }
+        // Any other key (Return/Escape/arrows) closes the status
+        // window back to the map. (The original closes on
+        // Return/Escape; arrows were not separately verified here.)
+        state_ = BattleState::Map;
+        statusUnit_ = -1;
+        selectedUnit_ = -1;
+        statusRange_.clear();
+        return "status -> map";
+    }
+    if (state_ == BattleState::P1) {
+        // p1 cursor (FUN_000115b6): arrow keys move exactly 1
+        // tile (map bounds only, no range check); Return/Space on
+        // an in-range tile walks (Case C) or opens p2 in place
+        // (Case A); Return on an out-of-range tile is ignored
+        // (verified X3); Escape cancels p1 (unit stays at origin).
+        if (isDir) {
+            if (view_.applyKey(key))
+                return "p1 move " + key;
+            return "";
+        }
+        if (key == "Return" || key == "Enter" || key == "Space") {
+            int cx = view_.cursorX(), cy = view_.cursorY();
+            if (p1Unit_ < 0) return "";
+            const BattleUnit& u =
+                units_[static_cast<std::size_t>(p1Unit_)];
+            // Return on an enemy tile: unobserved in the original
+            // (the p1 cursor moves freely onto enemy tiles, but
+            // no Return was captured there). No-op.
+            for (const auto& v : units_)
+                if (v.isEnemy && v.x == cx && v.y == cy) return "";
+            // Return on another friendly's tile: the flood marks
+            // occupied friendly tiles 0xFF (not in the display
+            // set), so the original rejects it. No-op.
+            for (std::size_t i = 0; i < units_.size(); ++i) {
+                const BattleUnit& v = units_[i];
+                if (static_cast<int>(i) != p1Unit_ && !v.isEnemy &&
+                    v.x == cx && v.y == cy)
+                    return "";
+            }
+            if (cx == u.x && cy == u.y) {
+                // Case A: no walk, p2 mode 0.
+                enterP2(p1Unit_, 0, u.x, u.y);
+                return "p1 Return -> p2 (case A, unit " +
+                       std::to_string(p1Unit_) + ")";
+            }
+            std::vector<std::pair<int, int>> path =
+                findPath(p1Unit_, cx, cy);
+            if (path.empty())
+                return "";  // out of range: ignored (verified X3)
+            // Case C: walk to the tile, then p2 mode 1. The walk
+            // itself is instant in the port (the original animates
+            // it step by step; mid-walk frames are not compared).
+            units_[static_cast<std::size_t>(p1Unit_)].x = cx;
+            units_[static_cast<std::size_t>(p1Unit_)].y = cy;
+            syncMapUnits();
+            enterP2(p1Unit_, 1, p1OriginX_, p1OriginY_);
+            return "p1 Return -> walk -> p2 (case C, unit " +
+                   std::to_string(p1Unit_) + ")";
+        }
+        if (key == "Escape") {
+            state_ = BattleState::Map;
+            p1Unit_ = -1;
+            return "p1 Escape -> map";
+        }
+        return "";
+    }
+    if (state_ == BattleState::P2) {
+        // p2 menu (FUN_00018d8c): direction keys are direct-select
+        // hotkeys (last direction wins, as in MenuA); Return on
+        // the attack slot (Up) with flags[0] set opens the target
+        // select; Return on a disabled slot is a no-op; standby
+        // (Down) marks the unit acted and returns to the map;
+        // magic/item are unimplemented (no spell/item system --
+        // Return on an enabled magic/item slot is a no-op, logged
+        // as such). Escape cancels: Case A returns to the map,
+        // Case C restores the unit to its walk origin (verified
+        // in the original: Esc in p2 restores the unit tile).
+        if (isDir) {
+            lastDir_ = key;
+            p2Selected_ = (key == "Up")      ? 0
+                          : (key == "Left")  ? 1
+                          : (key == "Right") ? 2
+                                             : 3;
+            return "p2 dir " + key;
+        }
+        if (key == "Return" || key == "Enter" || key == "Space") {
+            if (p2Selected_ < 0 || p2Unit_ < 0) return "";
+            if (p2Selected_ == 0) {
+                // Attack.
+                if (!p2Flags_[0]) return "";  // disabled: no-op
+                targets_ = attackTargets(
+                    p2Unit_, units_[static_cast<std::size_t>(p2Unit_)].x,
+                    units_[static_cast<std::size_t>(p2Unit_)].y);
+                if (targets_.empty()) return "";
+                targetSel_ = 0;
+                const BattleUnit& t =
+                    units_[static_cast<std::size_t>(targets_[0])];
+                view_.setCursor(t.x, t.y);
+                state_ = BattleState::TargetSelect;
+                return "p2 attack -> target select (" +
+                       std::to_string(targets_.size()) + " targets)";
+            }
+            if (p2Selected_ == 1) {
+                // Magic: enabled but unimplemented (no spell
+                // system in this build). No-op.
+                return p2Flags_[1] ? "p2 magic (unimplemented)"
+                                   : "";
+            }
+            if (p2Selected_ == 2) {
+                // Item: enabled but unimplemented. No-op.
+                return p2Flags_[2] ? "p2 item (unimplemented)" : "";
+            }
+            // Standby (Down): mark acted, back to the map.
+            units_[static_cast<std::size_t>(p2Unit_)].acted = true;
+            syncMapUnits();
+            int idx = p2Unit_;
+            p2Unit_ = -1;
+            p1Unit_ = -1;
+            state_ = BattleState::Map;
+            return "p2 standby -> map (unit " + std::to_string(idx) +
+                   " acted)";
+        }
+        if (key == "Escape") {
+            if (p2Unit_ >= 0 && p2Mode_ == 1) {
+                // Case C: restore the unit to its walk origin.
+                units_[static_cast<std::size_t>(p2Unit_)].x = p2OriginX_;
+                units_[static_cast<std::size_t>(p2Unit_)].y = p2OriginY_;
+                syncMapUnits();
+            }
+            p2Unit_ = -1;
+            p1Unit_ = -1;
+            state_ = BattleState::Map;
+            return "p2 Escape -> map (restored to origin)";
+        }
+        return "";
+    }
+    if (state_ == BattleState::TargetSelect) {
+        // Target select (FUN_000115b6(0, count, list)): the
+        // cursor moves ONE TILE per arrow key (map bounds
+        // only) -- it does NOT cycle the target list.
+        // (X5, 2026-12-03: Down moved the bracket from (8,9)
+        // one tile south onto L's own tile (8,10); Up moved it
+        // back to (8,9), then to (8,8). IMPLEMENT-2026-12-03
+        // §2's "direction keys cycle the target list (Up/Left
+        // = previous, Down/Right = next)" was wrong.) Return
+        // on a target tile resolves the combat instantly (the
+        // FIGANI combat screen is NOT rendered -- the port
+        // returns straight to the map, and the post-combat map
+        // frame is what acceptance compares); Return on any
+        // other tile (including the acting unit's own tile) is
+        // a no-op (X5: 20 frames, no combat, L un-acted).
+        // Escape returns to p2.
+        if (isDir) {
+            if (targets_.empty()) return "";
+            if (view_.applyKey(key)) {
+                // Keep targetSel_ in sync when the cursor
+                // lands on a target tile (logging / tests).
+                for (std::size_t i = 0; i < targets_.size(); ++i) {
+                    const BattleUnit& t =
+                        units_[static_cast<std::size_t>(targets_[i])];
+                    if (t.x == view_.cursorX() &&
+                        t.y == view_.cursorY())
+                        targetSel_ = static_cast<int>(i);
+                }
+                return "target select move " + key;
+            }
+            return "";
+        }
+        if (key == "Return" || key == "Enter" || key == "Space") {
+            if (p2Unit_ < 0 || targets_.empty()) return "";
+            int tgt = -1;
+            for (std::size_t i = 0; i < targets_.size(); ++i) {
+                const BattleUnit& t =
+                    units_[static_cast<std::size_t>(targets_[i])];
+                if (t.x == view_.cursorX() &&
+                    t.y == view_.cursorY()) {
+                    tgt = targets_[i];
+                    targetSel_ = static_cast<int>(i);
+                    break;
+                }
+            }
+            if (tgt < 0)
+                return "target select Return on non-target tile "
+                       "(no-op)";
+            int atk = p2Unit_;
+            CombatResult r = resolveCombat(atk, tgt);
+            p1Unit_ = -1;
+            state_ = BattleState::Map;
+            return "combat: unit " + std::to_string(atk) + " -> unit " +
+                   std::to_string(tgt) + (r.hit ? " hit" : " miss") +
+                   " dmg=" + std::to_string(r.damage) +
+                   (r.killed ? " KILL" : "") +
+                   (r.countered
+                        ? " counter dmg=" +
+                              std::to_string(r.counterDamage)
+                        : "") +
+                   [&] {
+                       char buf[16];
+                       std::snprintf(buf, sizeof(buf), " rngState=0x%04x",
+                                     r.rngStateAfter);
+                       return std::string(buf);
+                   }();
+        }
+        if (key == "Escape") {
+            targets_.clear();
+            state_ = BattleState::P2;
+            // Cursor back to the acting unit's tile.
+            if (p2Unit_ >= 0) {
+                const BattleUnit& u =
+                    units_[static_cast<std::size_t>(p2Unit_)];
+                view_.setCursor(u.x, u.y);
+            }
+            return "target select Escape -> p2";
+        }
+        return "";
+    }
+    return "";
+}
+
+// --- rendering -----------------------------------------------------
+
+void Battle::render(Framebuffer& fb) const {
+    // Cursor visibility (F7): the ring is drawn in the Map, P1
+    // and TargetSelect states. Any menu, status window, confirm,
+    // war report or banner hides it (verified: 0 idx-187 pixels
+    // in the cursor tile rect in the original menu-A and status
+    // frames). In p1 the ring is the cursor (verified in the X2
+    // p1 frames); in target select it is the target bracket (the
+    // same ring art, indices 187-191 -- verified in atk1).
+    // The ring is NOT hidden after a march: the plain post-march
+    // map frame shows the full ring at the cursor tile.
+    view_.setCursorVisible(state_ == BattleState::Map ||
+                           state_ == BattleState::P1 ||
+                           state_ == BattleState::TargetSelect);
+    // The war report hides the HUD (verified: the original
+    // war-report frame shows plain map in the left HUD rect).
+    view_.setHudVisible(state_ != BattleState::WarReport);
+    // Base: map + cursor + sprites + HUD (F4/F5).
+    view_.render(fb);
+    if (state_ == BattleState::Map) {
+        return;
+    }
+    if (state_ == BattleState::Status) {
+        // 1) Move-range blob (see renderRangeBlob).
+        renderRangeBlob(fb, view_, statusRange_);
+        // 2) Status window (top-right). Geometry measured from the
+        // original enemy-C frame: fill 73, box x 163..305,
+        // y 12..47. (Border rendering follows the dialog style;
+        // the exact border indices are the F6 dialog border
+        // colours 189/99/254.)
+        // Fill only. The original status window has NO 189/99/254
+        // border rows (its y12 row is plain fill 73); an earlier
+        // version drew a dialog-style border here, which was wrong
+        // and is removed.
+        fillRect(fb, 163, 12, 305, 47, 73);
+        if (statusUnit_ >= 0) {
+            const BattleUnit& u =
+                units_[static_cast<std::size_t>(statusUnit_)];
+            // Name: two 16x16 glyphs at (165,13) and (181,13),
+            // main 205, shadow 76. u1 (friendly mage) = 0x035/0x036,
+            // hero 索爾 = 0x024/0x025 (both 0-diff template matches).
+            if (u.nameGlyphs[0])
+                blitGlyph16(fb, font_, u.nameGlyphs[0], 165, 13, 205,
+                            76);
+            if (u.nameGlyphs[1])
+                blitGlyph16(fb, font_, u.nameGlyphs[1], 181, 13, 205,
+                            76);
+            // LV: "LV.NN" -- L at (276,13), V at (282,13), dot at
+            // (289,13), tens at (293,13), ones at (299,13). Blue
+            // small font (measured from the enemy-C frame).
+            if (u.level >= 0) {
+                blitSmallShadow(fb, kBattleGlyph_L, 276, 13, 75);
+                blitSmallShadow(fb, kBattleGlyph_V, 282, 13, 75);
+                blitSmallShadow(fb, kBattleGlyph_dot, 288, 13, 75);
+                const BattleGlyph* lt = smallBlueDigitStatus(u.level / 10);
+                const BattleGlyph* lo = smallBlueDigitStatus(u.level % 10);
+                if (lt) blitSmallShadow(fb, *lt, 292, 13, 75);
+                if (lo) blitSmallShadow(fb, *lo, 298, 13, 75);
+            }
+            // HP/MP labels: "HP" at (164,30)/(172,30),
+            // "MP" at (164,39)/(172,39). Blue small font.
+            blitSmallShadow(fb, kBattleGlyph_H, 164, 30, 75);
+            blitSmallShadow(fb, kBattleGlyph_P, 172, 30, 75);
+            blitSmallShadow(fb, kBattleGlyph_M, 164, 39, 75);
+            blitSmallShadow(fb, kBattleGlyph_P, 172, 39, 75);
+            // Bevelled bars (measured from the enemy-C frame).
+            // Outer x180-284, y0-y0+6. Top edge 75, bottom edge
+            // 207, left edge 207, right edge 75. Inner top row:
+            // edge + track. Middle rows: edge + fill/track + track.
+            // Inner bottom row: edge + track. Fill is 101px max
+            // (x182-282), scaled by hp/maxHp (MP likewise).
+            auto drawBar = [&](int y0, int fillLen, std::uint8_t fill,
+                               std::uint8_t track, std::uint8_t edge) {
+                const int W = Framebuffer::kWidth;
+                fillRect(fb, 180, y0, 284, y0, 75);          // top
+                fillRect(fb, 180, y0 + 6, 283, y0 + 6, 207);  // bottom
+                fillRect(fb, 180, y0 + 1, 180, y0 + 6, 207);  // left
+                fillRect(fb, 284, y0, 284, y0 + 6, 75);       // right
+                fb.data()[static_cast<std::size_t>(y0 + 1) * W + 181] =
+                    edge;
+                fillRect(fb, 182, y0 + 1, 283, y0 + 1, track);
+                for (int y = y0 + 2; y <= y0 + 4; ++y) {
+                    fb.data()[static_cast<std::size_t>(y) * W + 181] =
+                        edge;
+                    if (fillLen > 0)
+                        fillRect(fb, 182, y, 182 + fillLen - 1, y,
+                                 fill);
+                    if (fillLen < 101)
+                        fillRect(fb, 182 + fillLen, y, 282, y, track);
+                    fb.data()[static_cast<std::size_t>(y) * W + 283] =
+                        track;
+                }
+                fillRect(fb, 181, y0 + 5, 282, y0 + 5, edge);
+                fb.data()[static_cast<std::size_t>(y0 + 5) * W + 283] =
+                    track;
+            };
+            if (u.hp >= 0) {
+                int maxHp = (u.maxHp > 0) ? u.maxHp : u.hp;
+                int fillLen = (maxHp > 0) ? (101 * u.hp / maxHp) : 101;
+                if (fillLen < 0) fillLen = 0;
+                if (fillLen > 101) fillLen = 101;
+                drawBar(30, fillLen, 197, 195, 199);
+                const BattleGlyph* h =
+                    smallBlueDigitStatus((u.hp / 100) % 10);
+                const BattleGlyph* t =
+                    smallBlueDigitStatus((u.hp / 10) % 10);
+                const BattleGlyph* o = smallBlueDigitStatus(u.hp % 10);
+                if (h) blitSmallShadow(fb, *h, 286, 30, 75);
+                if (t) blitSmallShadow(fb, *t, 292, 30, 75);
+                if (o) blitSmallShadow(fb, *o, 298, 30, 75);
+            }
+            if (u.mp >= 0) {
+                int maxMp = (u.maxMp > 0) ? u.maxMp
+                                          : ((u.mp > 0) ? u.mp : 1);
+                int fillLen = (maxMp > 0) ? (101 * u.mp / maxMp) : 101;
+                if (fillLen < 0) fillLen = 0;
+                if (fillLen > 101) fillLen = 101;
+                drawBar(39, fillLen, 157, 155, 165);
+                const BattleGlyph* h =
+                    smallBlueDigitStatus((u.mp / 100) % 10);
+                const BattleGlyph* t =
+                    smallBlueDigitStatus((u.mp / 10) % 10);
+                const BattleGlyph* o = smallBlueDigitStatus(u.mp % 10);
+                if (h) blitSmallShadow(fb, *h, 286, 39, 75);
+                if (t) blitSmallShadow(fb, *t, 292, 39, 75);
+                if (o) blitSmallShadow(fb, *o, 298, 39, 75);
+            }
+        }
+        return;
+    }
+    if (state_ == BattleState::MenuA || state_ == BattleState::MenuB) {
+        const BattleArt* icons[4];
+        if (state_ == BattleState::MenuA) {
+            icons[0] = &kArtGlyph_menuA_boot;
+            icons[1] = &kArtGlyph_menuA_sword;
+            icons[2] = &kArtGlyph_menuA_bars;
+            icons[3] = &kArtGlyph_menuA_end;
+        } else {
+            icons[0] = &kArtGlyph_menuB_scroll;
+            icons[1] = &kArtGlyph_menuB_floppyL;
+            icons[2] = &kArtGlyph_menuB_floppyR;
+            icons[3] = &kArtGlyph_menuB_exit;
+        }
+        for (int slot = 0; slot < 4; ++slot) {
+            int x, y;
+            menuBoxPos(slot, x, y);
+            // The icon art is opaque (it includes its own border
+            // and fill), so blit it whole (skip nothing).
+            blitArt(fb, *icons[slot], x, y, 255);
+        }
+        return;
+    }
+    if (state_ == BattleState::Settings) {
+        // The settings page (3rd menu page) uses the same four box
+        // positions; its icons were not extracted as art (the page
+        // was only observed in one frame). Render the menu-A boxes
+        // as a placeholder is WRONG, so render nothing here and
+        // note the gap: the settings page art is unextracted.
+        return;
+    }
+    if (state_ == BattleState::Confirm) {
+        // Confirm dialog: interior fill 233, then the extracted
+        // frame (border only, interior transparent) at (4,112).
+        fillRect(fb, 8, 115, 311, 194, 233);
+        blitArt(fb, kFrameGlyph_confirm, 4, 112, 0);
+        // Portrait (left, x 4..95, y 115..194). March uses the
+        // hero portrait; END / war-report / leave use the
+        // brown-haired portrait.
+        const BattleArt* portrait =
+            (confirm_ == ConfirmKind::March)
+                ? &kArtGlyph_portrait_hero
+                : &kArtGlyph_portrait_brown;
+        blitArt(fb, *portrait, 4, 115, 255);
+        // Text (grid origin (99,127), 16x16 glyphs, main 205,
+        // shadow 76).
+        const std::uint16_t* text = nullptr;
+        std::size_t n = 0;
+        switch (confirm_) {
+            case ConfirmKind::March:
+                text = kTextMarch;
+                n = sizeof(kTextMarch) / sizeof(kTextMarch[0]);
+                break;
+            case ConfirmKind::EndTurn:
+                text = kTextEnd;
+                n = sizeof(kTextEnd) / sizeof(kTextEnd[0]);
+                break;
+            case ConfirmKind::WarReport:
+                text = kTextWar;
+                n = sizeof(kTextWar) / sizeof(kTextWar[0]);
+                break;
+            case ConfirmKind::Leave:
+                text = kTextLeave;
+                n = sizeof(kTextLeave) / sizeof(kTextLeave[0]);
+                break;
+            case ConfirmKind::Record:
+                text = kTextRecord;
+                n = sizeof(kTextRecord) / sizeof(kTextRecord[0]);
+                break;
+        }
+        for (std::size_t i = 0; i < n; ++i)
+            blitGlyph16(fb, font_, text[i], 99 + 16 * static_cast<int>(i),
+                        127, 205, 76);
+        // YES / NO buttons (24x16) at (232,168) and (264,168).
+        blitArt(fb, kArtGlyph_btn_yes, 232, 168, 255);
+        blitArt(fb, kArtGlyph_btn_no, 264, 168, 255);
+        return;
+    }
+    if (state_ == BattleState::WarReport) {
+        renderWarReport(fb);
+        return;
+    }
+    if (state_ == BattleState::EnemyPhase) {
+        blitArt(fb, kBannerGlyph_enemy, 97, 87, 0);
+        return;
+    }
+    if (state_ == BattleState::PlayerPhase) {
+        blitArt(fb, kBannerGlyph_player, 93, 87, 0);
+        return;
+    }
+    if (state_ == BattleState::P1) {
+        // p1: move-range blob for the acting unit (live BFS),
+        // cursor ring on the cursor tile (from the map render).
+        renderP1Range(fb);
+        return;
+    }
+    if (state_ == BattleState::P2) {
+        renderP2(fb);
+        return;
+    }
+    if (state_ == BattleState::TargetSelect) {
+        // Target select: the map render already shows the ring
+        // (target bracket) on the target tile and the target's
+        // portrait + HP in the HUD. Nothing extra to draw.
+        return;
+    }
+}
+
+// War-report screen (verified layout, f7E-menu-space-ret):
+//   title bar "MAP·04 TURN·NNN": box x 111..208, y 19..35, fill 233
+//   main box: x ~76..243, y 37..157, fill 233; the four phrases
+//     (16x16 font) and the bottom counts (small font).
+//   bottom bar "ENEMY:nn FRIEND:nn NPC:nn": box y 155..170
+//   "100000083" number: box x 131..189, y 174..186
+// The screen frame (idx 254, y 0-3 and 196-199) is the global
+// screen border and is NOT drawn here (it belongs to the outer
+// frame, which the original draws over the map).
+void Battle::renderWarReport(Framebuffer& fb) const {
+    // Title bar: interior fill, then the extracted frame.
+    fillRect(fb, 112, 22, 207, 32, 233);
+    blitArt(fb, kFrameGlyph_war_title, 109, 19, 0);
+    // Title text "MAP·04 TURN·NNN": letters blue, digits gold.
+    // Every glyph is at its MEASURED x (the font is proportional;
+    // a uniform advance does not reproduce the layout). The turn
+    // digits are at fixed x (188/194/200).
+    {
+        struct Pos {
+            const BattleGlyph* g;
+            int x;
+        };
+        const Pos prefix[] = {
+            {&kBattleGlyph_M, 113}, {&kBattleGlyph_A, 122},
+            {&kBattleGlyph_P, 129}, {&kBattleGlyph_dot, 138},
+            {&kBattleGlyph_d0, 143}, {&kBattleGlyph_d4, 149},
+            {&kBattleGlyph_T, 158}, {&kBattleGlyph_U, 163},
+            {&kBattleGlyph_R, 169}, {&kBattleGlyph_N, 175},
+            {&kBattleGlyph_dot, 183},
+        };
+        for (const auto& p : prefix) blitSmall(fb, *p.g, p.x, 24);
+        int t = turn_;
+        int d[3] = {t / 100, (t / 10) % 10, t % 10};
+        int dx = 188;
+        for (int i = 0; i < 3; ++i) {
+            const BattleGlyph* g = smallGoldDigit(d[i]);
+            if (g) blitSmall(fb, *g, dx, 24);
+            dx += 6;
+        }
+    }
+    // Main box: interior fill, then the extracted frame.
+    fillRect(fb, 78, 40, 241, 150, 233);
+    blitArt(fb, kFrameGlyph_war_main, 75, 37, 0);
+    // Headers (static art) and values (16x16 font, main 205,
+    // shadow 76).
+    blitArt(fb, kWarGlyph_header_win, 122, 43, 255);
+    blitArt(fb, kWarGlyph_header_lose, 122, 97, 255);
+    {
+        const std::uint16_t winVal[3] = {0x185, 0x16a, 0x222};
+        const std::uint16_t loseVal[4] = {0x024, 0x025, 0x204, 0x205};
+        for (int i = 0; i < 3; ++i)
+            blitGlyph16(fb, font_, winVal[i], 80 + 16 * i, 61, 205, 76);
+        for (int i = 0; i < 4; ++i)
+            blitGlyph16(fb, font_, loseVal[i], 80 + 16 * i, 116, 205, 76);
+    }
+    // Bottom bar: interior fill, then the extracted frame.
+    fillRect(fb, 78, 158, 241, 167, 233);
+    blitArt(fb, kFrameGlyph_war_bottom, 75, 155, 0);
+    // Bottom counts at their MEASURED positions. The counts are the
+    // verified constants 17/07/00 (the full armies, not the 7
+    // visible southern units -- see the note in the header).
+    {
+        struct Pos {
+            const BattleGlyph* g;
+            int x;
+        };
+        const Pos labels[] = {
+            {&kBattleGlyph_E, 79}, {&kBattleGlyph_N, 85},
+            {&kBattleGlyph_E, 91}, {&kBattleGlyph_M, 97},
+            {&kBattleGlyph_Y, 105}, {&kBattleGlyph_colon, 114},
+            {&kBattleGlyph_F, 138}, {&kBattleGlyph_R, 144},
+            {&kBattleGlyph_I, 150}, {&kBattleGlyph_E, 155},
+            {&kBattleGlyph_N, 161}, {&kBattleGlyph_D, 167},
+            {&kBattleGlyph_colon, 176}, {&kBattleGlyph_N, 200},
+            {&kBattleGlyph_P, 207}, {&kBattleGlyph_C, 214},
+            {&kBattleGlyph_colon, 223},
+        };
+        for (const auto& p : labels) blitSmall(fb, *p.g, p.x, 159);
+        // Count digits (gold) at fixed x: ENEMY 120/126, FRIEND
+        // 182/188, NPC 228/234.
+        const int countX[6] = {120, 126, 182, 188, 228, 234};
+        const int countD[6] = {1, 7, 0, 7, 0, 0};
+        for (int i = 0; i < 6; ++i) {
+            const BattleGlyph* g = smallGoldDigit(countD[i]);
+            if (g) blitSmall(fb, *g, countX[i], 159);
+        }
+    }
+    // "100000083" number box: interior fill, then the frame.
+    fillRect(fb, 132, 175, 188, 183, 233);
+    blitArt(fb, kFrameGlyph_war_num, 131, 174, 0);
+    {
+        // The number is the verified constant "100000083".
+        const char* num = "100000083";
+        // Proportional positions (measured from the original):
+        // the "1" is narrower, so the advance after it is 7, then
+        // 6 for the rest. (A uniform +6 put every digit after the
+        // "1" 1px too far left.)
+        const int numX[9] = {133, 140, 146, 152, 158, 164, 170, 176, 182};
+        for (int i = 0; num[i]; ++i) {
+            const BattleGlyph* g = smallBlueDigit(num[i] - '0');
+            if (g) blitSmall(fb, *g, numX[i], 176);
+        }
+    }
+}

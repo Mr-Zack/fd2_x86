@@ -1,0 +1,576 @@
+=== F9 start Wed Dec  2 20:52:54 UTC 2026 ===
+[20:55:57] === F9 L1 LOAD menu baseline ===
+[20:55:59] === F9 L1 LOAD menu baseline ===
+[20:56:00] FRESH COPY OK sha256=8f4fdf4a...
+[20:56:00] PRE SAV sha=1ed49d725b5efb66 size=22987 TMP sha=9bce91a08c0e3551 size=207360
+[20:56:01] FRESH COPY OK sha256=8f4fdf4a...
+[20:56:01] LAUNCH dosbox pid=18921 round=L1
+[20:56:02] dosbox window id=2097163
+[20:56:03] TITLE POLL 0 geom fail: menu bar not found
+[20:56:08] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[20:56:08] TITLE POLL 1 t=5s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[20:56:13] GEOM menu_bottom=199 game=(228,200)-(775,566) size=548x367
+[20:56:13] TITLE POLL 2 t=11s strict-diff_vs_ref=63984 geom=(228, 200, 775, 566)
+[20:56:19] GEOM menu_bottom=199 game=(316,200)-(723,354) size=408x155
+[20:56:19] TITLE POLL 3 t=16s strict-diff_vs_ref=63979 geom=(316, 200, 723, 354)
+[20:56:24] GEOM menu_bottom=199 game=(298,200)-(727,600) size=430x401
+[20:56:24] TITLE POLL 4 t=21s strict-diff_vs_ref=63993 geom=(298, 200, 727, 600)
+[20:56:29] GEOM menu_bottom=199 game=(192,200)-(831,594) size=640x395
+[20:56:29] TITLE POLL 5 t=27s strict-diff_vs_ref=63957 geom=(192, 200, 831, 594)
+[20:56:34] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[20:56:35] TITLE POLL 6 t=32s strict-diff_vs_ref=63942 geom=(192, 200, 831, 564)
+[20:56:40] TITLE POLL 7 geom fail: zero-size array to reduction operation minimum which has no identity
+[20:56:45] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[20:56:45] TITLE POLL 8 t=42s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[20:56:45] TITLE REACHED
+[20:56:45] title ok=True
+[20:56:45] KEY Down
+[20:56:46] SHOT f9-L1-loadsel strict-md5=2bfaa0ac4adb
+[20:56:46] KEY Return
+[20:56:49] SHOT f9-L1-slotlist strict-md5=b65dd56815e5
+[20:56:55] SHOT f9-L1-slotlist-8s strict-md5=b65dd56815e5
+[20:56:55] POST SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[20:56:56] DOSBOX KILLED
+[20:56:56] === F9 L1 done ===
+[21:07:00] === F9 L2 LOAD slot 1 ===
+[21:07:01] FRESH COPY OK sha256=8f4fdf4a...
+[21:07:01] PRE SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:07:02] FRESH COPY OK sha256=8f4fdf4a...
+[21:07:02] LAUNCH dosbox pid=20476 round=L2
+[21:07:03] dosbox window id=2097163
+[21:07:04] TITLE POLL 0 geom fail: menu bar not found
+[21:07:10] TITLE POLL 1 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:07:15] GEOM menu_bottom=199 game=(226,200)-(781,408) size=556x209
+[21:07:15] TITLE POLL 2 t=12s strict-diff_vs_ref=63989 geom=(226, 200, 781, 408)
+[21:07:20] GEOM menu_bottom=199 game=(236,200)-(767,200) size=532x1
+[21:07:20] TITLE POLL 3 t=17s strict-diff_vs_ref=64000 geom=(236, 200, 767, 200)
+[21:07:26] GEOM menu_bottom=199 game=(298,200)-(727,416) size=430x217
+[21:07:26] TITLE POLL 4 t=22s strict-diff_vs_ref=63997 geom=(298, 200, 727, 416)
+[21:07:31] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:07:31] TITLE POLL 5 t=27s strict-diff_vs_ref=63997 geom=(192, 200, 831, 564)
+[21:07:36] GEOM menu_bottom=199 game=(192,200)-(831,584) size=640x385
+[21:07:36] TITLE POLL 6 t=33s strict-diff_vs_ref=63785 geom=(192, 200, 831, 584)
+[21:07:41] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:07:41] TITLE POLL 7 t=38s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:07:41] TITLE REACHED
+[21:07:41] KEY Down
+[21:07:42] KEY Return
+[21:07:45] SHOT f9-L2-slotlist strict-md5=b65dd56815e5
+[21:07:45] KEY Return
+[21:07:50] SHOT f9-L2-after-ret strict-md5=0bf4465f6899
+[21:07:56] SHOT f9-L2-after-ret-9s strict-md5=0bf4465f6899
+[21:07:56] POST SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:07:57] DOSBOX KILLED
+[21:07:57] === F9 L2 done ===
+[21:08:10] === F9 L3 LOAD slot 2 ===
+[21:08:11] FRESH COPY OK sha256=8f4fdf4a...
+[21:08:11] PRE SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:08:12] FRESH COPY OK sha256=8f4fdf4a...
+[21:08:12] LAUNCH dosbox pid=20657 round=L3
+[21:08:13] dosbox window id=2097163
+[21:08:14] TITLE POLL 0 geom fail: menu bar not found
+[21:08:19] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:08:19] TITLE POLL 1 t=5s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:08:24] GEOM menu_bottom=199 game=(228,200)-(773,592) size=546x393
+[21:08:24] TITLE POLL 2 t=11s strict-diff_vs_ref=63985 geom=(228, 200, 773, 592)
+[21:08:30] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[21:08:30] TITLE POLL 3 t=16s strict-diff_vs_ref=63916 geom=(192, 200, 831, 596)
+[21:08:35] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:08:35] TITLE POLL 4 t=21s strict-diff_vs_ref=60914 geom=(192, 200, 831, 564)
+[21:08:40] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:08:40] TITLE POLL 5 t=27s strict-diff_vs_ref=63997 geom=(192, 200, 831, 564)
+[21:08:45] GEOM menu_bottom=199 game=(200,200)-(207,600) size=8x401
+[21:08:45] TITLE POLL 6 t=32s strict-diff_vs_ref=63849 geom=(200, 200, 207, 600)
+[21:08:51] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:08:51] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:08:51] TITLE REACHED
+[21:08:51] KEY Down
+[21:08:51] KEY Return
+[21:08:55] SHOT f9-L3-slotlist strict-md5=b65dd56815e5
+[21:08:55] KEY Return
+[21:08:59] SHOT f9-L3-after-ret strict-md5=e193848a3d6e
+[21:09:05] SHOT f9-L3-after-ret-9s strict-md5=e193848a3d6e
+[21:09:05] POST SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:09:06] DOSBOX KILLED
+[21:09:06] === F9 L3 done ===
+[21:09:19] === F9 L3 LOAD slot 2 ===
+[21:09:20] FRESH COPY OK sha256=8f4fdf4a...
+[21:09:20] PRE SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:09:21] FRESH COPY OK sha256=8f4fdf4a...
+[21:09:21] LAUNCH dosbox pid=20805 round=L3
+[21:09:22] dosbox window id=2097163
+[21:09:22] TITLE POLL 0 geom fail: menu bar not found
+[21:09:28] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:09:28] TITLE POLL 1 t=6s strict-diff_vs_ref=64000 geom=(192, 200, 831, 564)
+[21:09:33] GEOM menu_bottom=199 game=(228,200)-(771,600) size=544x401
+[21:09:33] TITLE POLL 2 t=11s strict-diff_vs_ref=63991 geom=(228, 200, 771, 600)
+[21:09:38] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[21:09:38] TITLE POLL 3 t=16s strict-diff_vs_ref=63225 geom=(192, 200, 831, 596)
+[21:09:43] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:09:43] TITLE POLL 4 t=21s strict-diff_vs_ref=63999 geom=(192, 200, 831, 564)
+[21:09:49] GEOM menu_bottom=199 game=(194,200)-(781,600) size=588x401
+[21:09:49] TITLE POLL 5 t=27s strict-diff_vs_ref=63943 geom=(194, 200, 781, 600)
+[21:09:54] GEOM menu_bottom=199 game=(196,200)-(829,596) size=634x397
+[21:09:54] TITLE POLL 6 t=32s strict-diff_vs_ref=63998 geom=(196, 200, 829, 596)
+[21:09:59] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:09:59] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:09:59] TITLE REACHED
+[21:09:59] KEY Down
+[21:10:00] KEY Return
+[21:10:03] SHOT f9-L3-slotlist strict-md5=b65dd56815e5
+[21:10:03] KEY Down
+[21:10:04] SHOT f9-L3-slot2sel strict-md5=44fd21a5ee6b
+[21:10:04] KEY Return
+[21:10:08] SHOT f9-L3-after-ret strict-md5=a6f4c28815a7
+[21:10:15] SHOT f9-L3-after-ret-9s strict-md5=a6f4c28815a7
+[21:10:15] POST SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:10:16] DOSBOX KILLED
+[21:10:16] === F9 L3 done ===
+[21:10:37] === F9 L4 camp scene probe (slot 2) ===
+[21:10:38] FRESH COPY OK sha256=8f4fdf4a...
+[21:10:39] FRESH COPY OK sha256=8f4fdf4a...
+[21:10:39] LAUNCH dosbox pid=20983 round=L4
+[21:10:40] dosbox window id=2097163
+[21:10:40] TITLE POLL 0 geom fail: menu bar not found
+[21:10:46] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:10:46] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:10:51] GEOM menu_bottom=199 game=(240,200)-(763,200) size=524x1
+[21:10:51] TITLE POLL 2 t=11s strict-diff_vs_ref=64000 geom=(240, 200, 763, 200)
+[21:10:56] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:10:56] TITLE POLL 3 t=16s strict-diff_vs_ref=63998 geom=(192, 200, 831, 564)
+[21:11:02] GEOM menu_bottom=199 game=(318,200)-(723,546) size=406x347
+[21:11:02] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(318, 200, 723, 546)
+[21:11:07] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[21:11:07] TITLE POLL 5 t=27s strict-diff_vs_ref=63996 geom=(194, 200, 829, 600)
+[21:11:12] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[21:11:12] TITLE POLL 6 t=32s strict-diff_vs_ref=63980 geom=(194, 200, 829, 600)
+[21:11:17] GEOM menu_bottom=199 game=(194,200)-(209,330) size=16x131
+[21:11:17] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(194, 200, 209, 330)
+[21:11:23] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:11:23] TITLE POLL 8 t=42s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:11:23] TITLE REACHED
+[21:11:23] KEY Down
+[21:11:24] KEY Return
+[21:11:27] KEY Down
+[21:11:27] KEY Return
+[21:11:32] SHOT f9-L4-camp strict-md5=a6f4c28815a7
+[21:11:32] KEY Right
+[21:11:33] SHOT f9-L4-right strict-md5=be83fe1a1ea0
+[21:11:33] KEY Right
+[21:11:34] SHOT f9-L4-right strict-md5=94c1995e5453
+[21:11:34] KEY Left
+[21:11:36] SHOT f9-L4-left strict-md5=be83fe1a1ea0
+[21:11:36] KEY Down
+[21:11:37] SHOT f9-L4-down strict-md5=d608fe8e6d19
+[21:11:37] KEY Up
+[21:11:39] SHOT f9-L4-up strict-md5=be83fe1a1ea0
+[21:11:39] KEY Return
+[21:11:42] SHOT f9-L4-ret strict-md5=14eea7f451dc
+[21:11:45] SHOT f9-L4-ret2 strict-md5=7df19c09ecf1
+[21:11:45] KEY Escape
+[21:11:48] SHOT f9-L4-esc strict-md5=be83fe1a1ea0
+[21:11:48] POST SAV sha=1ed49d725b5efb66 TMP sha=9bce91a08c0e3551
+[21:11:49] DOSBOX KILLED
+[21:11:49] === F9 L4 done ===
+[21:14:04] === F9 L5 save-entry hunt (menu A p2 Left) ===
+[21:14:06] FRESH COPY OK sha256=8f4fdf4a...
+[21:14:06] HASH PRE SAV=1ed49d725b5efb66 TMP=9bce91a08c0e3551
+[21:14:07] FRESH COPY OK sha256=8f4fdf4a...
+[21:14:07] LAUNCH dosbox pid=21396 round=L5
+[21:14:08] dosbox window id=2097163
+[21:14:08] TITLE POLL 0 geom fail: menu bar not found
+[21:14:13] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:14:13] TITLE POLL 1 t=6s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[21:14:19] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:14:19] TITLE POLL 2 t=11s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[21:14:24] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:14:24] TITLE POLL 3 t=16s strict-diff_vs_ref=63998 geom=(192, 200, 831, 564)
+[21:14:29] GEOM menu_bottom=199 game=(304,200)-(723,536) size=420x337
+[21:14:29] TITLE POLL 4 t=21s strict-diff_vs_ref=63999 geom=(304, 200, 723, 536)
+[21:14:34] GEOM menu_bottom=199 game=(194,200)-(781,544) size=588x345
+[21:14:34] TITLE POLL 5 t=27s strict-diff_vs_ref=64000 geom=(194, 200, 781, 544)
+[21:14:40] GEOM menu_bottom=199 game=(194,200)-(267,600) size=74x401
+[21:14:40] TITLE POLL 6 t=32s strict-diff_vs_ref=63996 geom=(194, 200, 267, 600)
+[21:14:45] GEOM menu_bottom=199 game=(200,200)-(207,338) size=8x139
+[21:14:45] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(200, 200, 207, 338)
+[21:14:50] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:14:50] TITLE POLL 8 t=42s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:14:50] TITLE REACHED
+[21:14:50] KEY Down
+[21:14:51] KEY Down
+[21:14:52] KEY Return
+[21:14:59] SHOT f9-L5-map strict-md5=3c0f02088b1f
+[21:14:59] HASH AFTER-CONTINUE SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:14:59] KEY Return
+[21:15:01] SHOT f9-L5-menua-p1 strict-md5=7a60c746f459
+[21:15:01] KEY Return
+[21:15:03] SHOT f9-L5-menua-p2 strict-md5=e4a58afe52b0
+[21:15:03] KEY Left
+[21:15:04] SHOT f9-L5-p2-left strict-md5=b1db7f9e5e7c
+[21:15:04] KEY Return
+[21:15:05] SHOT f9-L5-save-dlg strict-md5=62e4afc16546
+[21:15:05] HASH AFTER-SAVE-DLG SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:15:05] KEY Left
+[21:15:07] SHOT f9-L5-save-yes strict-md5=7e04d3ccf8f0
+[21:15:07] KEY Return
+[21:15:09] SHOT f9-L5-save-done strict-md5=ae55054907e7
+[21:15:11] SHOT f9-L5-save-done2 strict-md5=ae55054907e7
+[21:15:11] HASH AFTER-SAVE SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:15:11] KEY Escape
+[21:15:13] SHOT f9-L5-esc1 strict-md5=ed81a13bd148
+[21:15:13] KEY Escape
+[21:15:16] SHOT f9-L5-esc2 strict-md5=e5b0de1f6e28
+[21:15:16] HASH FINAL SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:15:17] DOSBOX KILLED
+[21:15:17] === F9 L5 done ===
+[21:16:53] === F9 L6 save with moved cursor ===
+[21:16:54] FRESH COPY OK sha256=8f4fdf4a...
+[21:16:54] HASH PRE SAV=1ed49d725b5efb66 TMP=9bce91a08c0e3551
+[21:16:55] FRESH COPY OK sha256=8f4fdf4a...
+[21:16:55] LAUNCH dosbox pid=21697 round=L6
+[21:16:56] dosbox window id=2097163
+[21:16:56] TITLE POLL 0 geom fail: menu bar not found
+[21:17:02] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:17:02] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:17:07] TITLE POLL 2 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:17:12] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:17:12] TITLE POLL 3 t=16s strict-diff_vs_ref=63747 geom=(192, 200, 831, 564)
+[21:17:17] GEOM menu_bottom=199 game=(298,200)-(721,510) size=424x311
+[21:17:17] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(298, 200, 721, 510)
+[21:17:23] GEOM menu_bottom=199 game=(194,200)-(781,562) size=588x363
+[21:17:23] TITLE POLL 5 t=26s strict-diff_vs_ref=63997 geom=(194, 200, 781, 562)
+[21:17:28] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[21:17:28] TITLE POLL 6 t=32s strict-diff_vs_ref=63980 geom=(194, 200, 829, 600)
+[21:17:33] GEOM menu_bottom=199 game=(382,200)-(643,582) size=262x383
+[21:17:33] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(382, 200, 643, 582)
+[21:17:38] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:17:38] TITLE POLL 8 t=42s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:17:38] TITLE REACHED
+[21:17:38] KEY Down
+[21:17:39] KEY Down
+[21:17:40] KEY Return
+[21:17:47] SHOT f9-L6-map strict-md5=ae55054907e7
+[21:17:47] KEY Right
+[21:17:48] KEY Right
+[21:17:49] KEY Right
+[21:17:50] KEY Down
+[21:17:50] KEY Down
+[21:17:51] SHOT f9-L6-moved strict-md5=e5608205c8ee
+[21:17:51] KEY Return
+[21:17:53] KEY Return
+[21:17:55] KEY Left
+[21:17:56] KEY Return
+[21:17:57] SHOT f9-L6-save-dlg strict-md5=9597a78a115a
+[21:17:57] KEY Left
+[21:17:58] KEY Return
+[21:18:00] SHOT f9-L6-save-done strict-md5=f2c5ecfd1c6d
+[21:18:01] HASH AFTER-SAVE SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:18:01] KEY Escape
+[21:18:04] SHOT f9-L6-esc1 strict-md5=8da68d8ab08c
+[21:18:05] DOSBOX KILLED
+[21:18:05] === F9 L6 done ===
+[21:18:05] DIFF-RESULT sizes: 22987 22987 identical: False | sha before: 1ed49d725b5efb66 after: eef05af22c1f71ae | diff byte count: 6 | diff offsets: ['0x30c7', '0x30c8', '0x30c9', '0x30ca', '0x30cb', '0x59c7'] | 
+[21:18:51] === F9 L7 load consistency (reuse L6 copy) ===
+[21:18:51] HASH PRE SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:18:52] FRESH COPY OK sha256=8f4fdf4a...
+[21:18:52] LAUNCH dosbox pid=22061 round=L7
+[21:18:53] dosbox window id=2097163
+[21:18:54] TITLE POLL 0 geom fail: menu bar not found
+[21:18:59] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:18:59] TITLE POLL 1 t=5s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:19:04] GEOM menu_bottom=199 game=(228,200)-(771,600) size=544x401
+[21:19:04] TITLE POLL 2 t=11s strict-diff_vs_ref=63996 geom=(228, 200, 771, 600)
+[21:19:09] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[21:19:10] TITLE POLL 3 t=16s strict-diff_vs_ref=63856 geom=(192, 200, 831, 596)
+[21:19:15] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[21:19:15] TITLE POLL 4 t=21s strict-diff_vs_ref=63997 geom=(192, 200, 831, 596)
+[21:19:20] TITLE POLL 5 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:19:25] GEOM menu_bottom=199 game=(194,200)-(829,598) size=636x399
+[21:19:25] TITLE POLL 6 t=32s strict-diff_vs_ref=64000 geom=(194, 200, 829, 598)
+[21:19:31] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:19:31] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:19:31] TITLE REACHED
+[21:19:31] KEY Down
+[21:19:31] KEY Down
+[21:19:32] KEY Return
+[21:19:40] SHOT f9-L7-map-saved-cursor strict-md5=ae55054907e7
+[21:19:40] HASH AFTER-CONTINUE SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:19:40] KEY Left
+[21:19:40] KEY Left
+[21:19:41] KEY Up
+[21:19:42] SHOT f9-L7-moved-away strict-md5=339cd9f76212
+[21:19:42] KEY Return
+[21:19:44] KEY Return
+[21:19:45] KEY Right
+[21:19:46] KEY Return
+[21:19:48] SHOT f9-L7-load-dlg strict-md5=6169085e8160
+[21:19:48] HASH AFTER-LOAD-DLG SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:19:48] KEY Left
+[21:19:49] KEY Return
+[21:19:59] SHOT f9-L7-reload-8s strict-md5=03c22e22003d
+[21:20:05] SHOT f9-L7-reload-14s strict-md5=3c0f02088b1f
+[21:20:05] HASH AFTER-LOAD SAV=1ed49d725b5efb66 TMP=441ab4c106b0180d
+[21:20:06] DOSBOX KILLED
+[21:20:06] === F9 L7 done ===
+[21:20:42] === F9 L7b load consistency (L6-saved SAV restored after launch) ===
+[21:20:44] FRESH COPY OK sha256=8f4fdf4a...
+[21:20:44] LAUNCH dosbox pid=22424 round=L7b
+[21:20:45] dosbox window id=2097163
+[21:20:45] HASH PRE-RESTORED SAV=eef05af22c1f71ae TMP=9bce91a08c0e3551
+[21:20:45] TITLE POLL 0 geom fail: menu bar not found
+[21:20:51] GEOM menu_bottom=199 game=(514,200)-(535,406) size=22x207
+[21:20:51] TITLE POLL 1 t=6s strict-diff_vs_ref=64000 geom=(514, 200, 535, 406)
+[21:20:57] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:20:57] TITLE POLL 2 t=12s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[21:21:02] GEOM menu_bottom=199 game=(226,200)-(781,430) size=556x231
+[21:21:02] TITLE POLL 3 t=17s strict-diff_vs_ref=63989 geom=(226, 200, 781, 430)
+[21:21:07] GEOM menu_bottom=199 game=(228,200)-(781,498) size=554x299
+[21:21:08] TITLE POLL 4 t=22s strict-diff_vs_ref=63986 geom=(228, 200, 781, 498)
+[21:21:13] TITLE POLL 5 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:21:19] GEOM menu_bottom=199 game=(238,200)-(761,280) size=524x81
+[21:21:19] TITLE POLL 6 t=34s strict-diff_vs_ref=63922 geom=(238, 200, 761, 280)
+[21:21:24] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[21:21:24] TITLE POLL 7 t=39s strict-diff_vs_ref=63974 geom=(192, 200, 831, 596)
+[21:21:29] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[21:21:29] TITLE POLL 8 t=44s strict-diff_vs_ref=63970 geom=(192, 200, 831, 596)
+[21:21:35] GEOM menu_bottom=199 game=(194,200)-(267,600) size=74x401
+[21:21:35] TITLE POLL 9 t=50s strict-diff_vs_ref=63996 geom=(194, 200, 267, 600)
+[21:21:40] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:21:40] TITLE POLL 10 t=55s strict-diff_vs_ref=64000 geom=(192, 200, 831, 600)
+[21:21:45] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:21:45] TITLE POLL 11 t=60s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:21:45] TITLE REACHED
+[21:21:45] KEY Down
+[21:21:46] KEY Down
+[21:21:47] KEY Return
+[21:21:54] SHOT f9-L7b-map-saved-cursor strict-md5=de97789ccba8
+[21:21:54] HASH AFTER-CONTINUE SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:21:54] KEY Left
+[21:21:55] KEY Left
+[21:21:56] KEY Up
+[21:21:57] SHOT f9-L7b-moved-away strict-md5=b1b1993b97e6
+[21:21:57] KEY Return
+[21:21:58] KEY Return
+[21:22:00] KEY Right
+[21:22:01] KEY Return
+[21:22:03] SHOT f9-L7b-load-dlg strict-md5=b9c881a0ff47
+[21:22:03] HASH AFTER-LOAD-DLG SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:22:03] KEY Left
+[21:22:04] KEY Return
+[21:22:14] SHOT f9-L7b-reload-8s strict-md5=f2c5ecfd1c6d
+[21:22:20] SHOT f9-L7b-reload-14s strict-md5=e5608205c8ee
+[21:22:20] HASH AFTER-LOAD SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:22:21] DOSBOX KILLED
+[21:22:21] === F9 L7b done ===
+[21:23:50] === F9 L8 slot save to slot 3 ===
+[21:23:51] FRESH COPY OK sha256=8f4fdf4a...
+[21:23:51] HASH PRE SAV=1ed49d725b5efb66 TMP=9bce91a08c0e3551
+[21:23:52] FRESH COPY OK sha256=8f4fdf4a...
+[21:23:52] LAUNCH dosbox pid=22813 round=L8
+[21:23:53] dosbox window id=2097163
+[21:23:54] TITLE POLL 0 geom fail: menu bar not found
+[21:23:59] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:23:59] TITLE POLL 1 t=5s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:24:04] GEOM menu_bottom=199 game=(244,200)-(761,200) size=518x1
+[21:24:04] TITLE POLL 2 t=11s strict-diff_vs_ref=64000 geom=(244, 200, 761, 200)
+[21:24:10] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:24:10] TITLE POLL 3 t=16s strict-diff_vs_ref=63918 geom=(192, 200, 831, 564)
+[21:24:15] GEOM menu_bottom=199 game=(318,200)-(723,564) size=406x365
+[21:24:15] TITLE POLL 4 t=21s strict-diff_vs_ref=63999 geom=(318, 200, 723, 564)
+[21:24:20] GEOM menu_bottom=199 game=(194,200)-(781,540) size=588x341
+[21:24:20] TITLE POLL 5 t=27s strict-diff_vs_ref=64000 geom=(194, 200, 781, 540)
+[21:24:25] GEOM menu_bottom=199 game=(194,200)-(267,600) size=74x401
+[21:24:26] TITLE POLL 6 t=32s strict-diff_vs_ref=63981 geom=(194, 200, 267, 600)
+[21:24:31] GEOM menu_bottom=199 game=(200,200)-(207,338) size=8x139
+[21:24:31] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(200, 200, 207, 338)
+[21:24:36] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:24:36] TITLE POLL 8 t=42s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:24:36] TITLE REACHED
+[21:24:36] KEY Down
+[21:24:37] KEY Return
+[21:24:42] SHOT f9-L8-slotlist strict-md5=b65dd56815e5
+[21:24:42] KEY Down
+[21:24:43] SHOT f9-L8-slot2sel strict-md5=44fd21a5ee6b
+[21:24:43] KEY Return
+[21:24:49] SHOT f9-L8-camp strict-md5=e27e246e04c2
+[21:24:49] KEY Return
+[21:24:51] SHOT f9-L8-sysmenu strict-md5=1cfe2874aece
+[21:24:51] KEY Right
+[21:24:52] SHOT f9-L8-sysmenu-save strict-md5=cecc0a941b1a
+[21:24:52] KEY Return
+[21:24:54] SHOT f9-L8-slotui strict-md5=814ba155d5a8
+[21:24:54] KEY Down
+[21:24:55] KEY Down
+[21:24:56] SHOT f9-L8-slot3sel strict-md5=e534b2e69195
+[21:24:56] KEY Return
+[21:24:58] SHOT f9-L8-slot-saved strict-md5=de8ace1c3b4c
+[21:25:00] SHOT f9-L8-slot-saved2 strict-md5=de8ace1c3b4c
+[21:25:00] HASH AFTER-SLOT-SAVE SAV=0314c17f2328eda4 TMP=9bce91a08c0e3551
+[21:25:01] DOSBOX KILLED
+[21:25:01] === F9 L8 done ===
+[21:25:01] DIFF-RESULT sizes: 22987 22987 identical: False | sha before: 1ed49d725b5efb66 after: 0314c17f2328eda4 | diff byte count: 2572 | diff range: 0x457b - 0x59c9 | ranges: [('0x457b', '0x4746', 460), ('0x4748', '0x4f84', 2109), ('0x59c7', '0x59c9', 3)] | 
+[21:25:27] === F9 L9 load slot 3 (saved by L8) ===
+[21:25:28] FRESH COPY OK sha256=8f4fdf4a...
+[21:25:28] LAUNCH dosbox pid=23037 round=L9
+[21:25:29] dosbox window id=2097163
+[21:25:29] HASH PRE-RESTORED SAV=0314c17f2328eda4 TMP=9bce91a08c0e3551
+[21:25:30] TITLE POLL 0 geom fail: menu bar not found
+[21:25:35] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:25:35] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:25:40] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:25:40] TITLE POLL 2 t=11s strict-diff_vs_ref=63893 geom=(192, 200, 831, 564)
+[21:25:46] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:25:46] TITLE POLL 3 t=16s strict-diff_vs_ref=63998 geom=(192, 200, 831, 564)
+[21:25:51] GEOM menu_bottom=199 game=(318,200)-(723,550) size=406x351
+[21:25:51] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(318, 200, 723, 550)
+[21:25:56] GEOM menu_bottom=199 game=(194,200)-(781,584) size=588x385
+[21:25:56] TITLE POLL 5 t=27s strict-diff_vs_ref=63996 geom=(194, 200, 781, 584)
+[21:26:02] GEOM menu_bottom=199 game=(194,200)-(261,586) size=68x387
+[21:26:02] TITLE POLL 6 t=32s strict-diff_vs_ref=63939 geom=(194, 200, 261, 586)
+[21:26:07] GEOM menu_bottom=199 game=(194,200)-(213,320) size=20x121
+[21:26:07] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(194, 200, 213, 320)
+[21:26:12] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:26:12] TITLE POLL 8 t=42s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:26:12] TITLE REACHED
+[21:26:12] KEY Down
+[21:26:13] KEY Return
+[21:26:18] SHOT f9-L9-slotlist strict-md5=1ea539a4c5aa
+[21:26:18] KEY Down
+[21:26:19] KEY Down
+[21:26:20] SHOT f9-L9-slot3sel strict-md5=a650a9ca3ee0
+[21:26:20] KEY Return
+[21:26:26] SHOT f9-L9-camp strict-md5=e27e246e04c2
+[21:26:26] HASH AFTER-LOAD-SLOT3 SAV=0314c17f2328eda4 TMP=9bce91a08c0e3551
+[21:26:27] DOSBOX KILLED
+[21:26:27] === F9 L9 done ===
+[21:29:08] === F9 L10 port-written SAV in original (CONTINUE) ===
+[21:29:10] FRESH COPY OK sha256=8f4fdf4a...
+[21:29:10] LAUNCH dosbox pid=23434 round=L10
+[21:29:11] dosbox window id=2097163
+[21:29:11] HASH PRE-RESTORED SAV=eef05af22c1f71ae TMP=9bce91a08c0e3551
+[21:29:11] PORT-SAV sha prefix: eef05af22c1f71ae
+[21:29:11] TITLE POLL 0 geom fail: menu bar not found
+[21:29:16] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:29:16] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:29:22] TITLE POLL 2 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:29:27] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:29:27] TITLE POLL 3 t=16s strict-diff_vs_ref=63998 geom=(192, 200, 831, 564)
+[21:29:32] GEOM menu_bottom=199 game=(300,200)-(721,522) size=422x323
+[21:29:32] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(300, 200, 721, 522)
+[21:29:37] GEOM menu_bottom=199 game=(196,200)-(781,546) size=586x347
+[21:29:37] TITLE POLL 5 t=27s strict-diff_vs_ref=63995 geom=(196, 200, 781, 546)
+[21:29:43] GEOM menu_bottom=199 game=(194,200)-(829,600) size=636x401
+[21:29:43] TITLE POLL 6 t=32s strict-diff_vs_ref=63988 geom=(194, 200, 829, 600)
+[21:29:48] TITLE POLL 7 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:29:53] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:29:53] TITLE POLL 8 t=43s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:29:53] TITLE REACHED
+[21:29:53] KEY Down
+[21:29:54] KEY Down
+[21:29:55] KEY Return
+[21:30:02] SHOT f9-L10-map-port-saved strict-md5=f2c5ecfd1c6d
+[21:30:02] HASH AFTER-CONTINUE SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:30:04] SHOT f9-L10-map-port-saved2 strict-md5=f2c5ecfd1c6d
+[21:30:04] HASH FINAL SAV=eef05af22c1f71ae TMP=441ab4c106b0180d
+[21:30:05] DOSBOX KILLED
+[21:30:05] === F9 L10 done ===
+[21:34:05] === F9 L11 port file -> original operates -> original saves ===
+[21:34:06] FRESH COPY OK sha256=8f4fdf4a...
+[21:34:06] LAUNCH dosbox pid=11264 round=L11
+[21:34:07] dosbox window id=2097163
+[21:34:18] === F9 L11 port file -> original operates -> original saves ===
+[21:34:19] FRESH COPY OK sha256=8f4fdf4a...
+[21:34:19] LAUNCH dosbox pid=11310 round=L11
+[21:34:19] dosbox window id=2097163
+[21:34:19] HASH PRE-RESTORED SAV=eef05af22c1f71ae TMP=9bce91a08c0e3551
+[21:34:20] DOSBOX KILLED
+[21:34:31] === regen title ref ===
+[21:34:32] FRESH COPY OK sha256=8f4fdf4a...
+[21:34:33] FRESH COPY OK sha256=8f4fdf4a...
+[21:34:33] LAUNCH dosbox pid=11363 round=REFGEN
+[21:34:33] dosbox window id=2097163
+[21:35:22] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:35:22] title ref regenerated
+[21:35:23] DOSBOX KILLED
+[21:35:25] === F9 L11 port file -> original operates -> original saves ===
+[21:35:26] FRESH COPY OK sha256=8f4fdf4a...
+[21:35:26] LAUNCH dosbox pid=11449 round=L11
+[21:35:26] dosbox window id=2097163
+[21:35:26] HASH PRE-RESTORED SAV=eef05af22c1f71ae TMP=9bce91a08c0e3551
+[21:35:27] TITLE POLL 0 geom fail: zero-size array to reduction operation minimum which has no identity
+[21:35:32] GEOM menu_bottom=199 game=(514,200)-(535,406) size=22x207
+[21:35:32] TITLE POLL 1 t=6s strict-diff_vs_ref=64000 geom=(514, 200, 535, 406)
+[21:35:37] GEOM menu_bottom=199 game=(228,200)-(775,572) size=548x373
+[21:35:37] TITLE POLL 2 t=11s strict-diff_vs_ref=63983 geom=(228, 200, 775, 572)
+[21:35:43] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:35:43] TITLE POLL 3 t=16s strict-diff_vs_ref=63747 geom=(192, 200, 831, 564)
+[21:35:48] GEOM menu_bottom=199 game=(304,200)-(721,530) size=418x331
+[21:35:48] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(304, 200, 721, 530)
+[21:35:53] GEOM menu_bottom=199 game=(194,200)-(781,584) size=588x385
+[21:35:53] TITLE POLL 5 t=27s strict-diff_vs_ref=63996 geom=(194, 200, 781, 584)
+[21:35:58] GEOM menu_bottom=199 game=(194,200)-(261,600) size=68x401
+[21:35:58] TITLE POLL 6 t=32s strict-diff_vs_ref=63958 geom=(194, 200, 261, 600)
+[21:36:04] GEOM menu_bottom=199 game=(194,200)-(829,598) size=636x399
+[21:36:04] TITLE POLL 7 t=37s strict-diff_vs_ref=64000 geom=(194, 200, 829, 598)
+[21:36:09] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:36:09] TITLE POLL 8 t=43s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:36:09] TITLE REACHED
+[21:36:09] KEY Down
+[21:36:10] KEY Down
+[21:36:11] KEY Return
+[21:36:18] SHOT f9-L11-map-port strict-md5=e2c50a08d7c5
+[21:36:18] KEY Left
+[21:36:19] KEY Up
+[21:36:20] SHOT f9-L11-moved strict-md5=e2c50a08d7c5
+[21:36:20] KEY Return
+[21:36:21] KEY Return
+[21:36:23] KEY Left
+[21:36:24] KEY Return
+[21:36:26] KEY Left
+[21:36:27] KEY Return
+[21:36:29] SHOT f9-L11-save-done strict-md5=e2c50a08d7c5
+[21:36:29] HASH AFTER-RESAVE SAV=eef05af22c1f71ae TMP=9bce91a08c0e3551
+[21:36:31] DOSBOX KILLED
+[21:36:31] === F9 L11 done ===
+[21:37:39] === F9 L11 port file -> original operates -> original saves ===
+[21:37:40] FRESH COPY OK sha256=8f4fdf4a...
+[21:37:40] LAUNCH dosbox pid=11712 round=L11
+[21:37:41] dosbox window id=2097163
+[21:37:41] HASH PRE-RESTORED SAV=eef05af22c1f71ae TMP=9bce91a08c0e3551
+[21:37:41] TITLE POLL 0 geom fail: menu bar not found
+[21:37:46] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:37:46] TITLE POLL 1 t=6s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[21:37:52] GEOM menu_bottom=199 game=(236,200)-(767,200) size=532x1
+[21:37:52] TITLE POLL 2 t=11s strict-diff_vs_ref=64000 geom=(236, 200, 767, 200)
+[21:37:57] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:37:57] TITLE POLL 3 t=16s strict-diff_vs_ref=63747 geom=(192, 200, 831, 564)
+[21:38:02] GEOM menu_bottom=199 game=(298,200)-(721,502) size=424x303
+[21:38:02] TITLE POLL 4 t=21s strict-diff_vs_ref=64000 geom=(298, 200, 721, 502)
+[21:38:08] GEOM menu_bottom=199 game=(196,200)-(781,548) size=586x349
+[21:38:08] TITLE POLL 5 t=27s strict-diff_vs_ref=63995 geom=(196, 200, 781, 548)
+[21:38:13] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[21:38:13] TITLE POLL 6 t=32s strict-diff_vs_ref=63997 geom=(192, 200, 831, 564)
+[21:38:18] GEOM menu_bottom=199 game=(416,200)-(599,464) size=184x265
+[21:38:18] TITLE POLL 7 t=37s strict-diff_vs_ref=63990 geom=(416, 200, 599, 464)
+[21:38:23] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:38:24] TITLE POLL 8 t=43s strict-diff_vs_ref=64000 geom=(192, 200, 831, 600)
+[21:38:29] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[21:38:29] TITLE POLL 9 t=48s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[21:38:29] TITLE REACHED
+[21:38:29] KEY Down
+[21:38:30] KEY Down
+[21:38:31] KEY Return
+[21:38:38] SHOT f9-L11-map-port strict-md5=499b80dc9a32
+[21:38:38] KEY Left
+[21:38:39] KEY Up
+[21:38:40] SHOT f9-L11-moved strict-md5=060471681ebc
+[21:38:40] KEY Return
+[21:38:41] KEY Return
+[21:38:43] KEY Left
+[21:38:44] KEY Return
+[21:38:45] KEY Left
+[21:38:46] KEY Return
+[21:38:48] SHOT f9-L11-save-done strict-md5=060471681ebc
+[21:38:48] HASH AFTER-RESAVE SAV=e28e6a76191d9760 TMP=441ab4c106b0180d
+[21:38:49] DOSBOX KILLED
+[21:38:49] === F9 L11 done ===
