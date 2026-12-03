@@ -1,0 +1,170 @@
+=== Thu Dec  3 07:21:07 UTC 2026 START opening-walk verification ===
+--- clean rebuilds ---
+build-final: exit 0 (built above)
+build: exit 0 (built above)
+[1] launch title window
+[1] title window OK
+[2] Return on START -> opening walk
+[2] walk started (hero at map-3 tile, y=118)
+[2] walk mid-frame (~0.5 s in, hero partway up)
+[2] walk complete (hero at top, y=42, idling)
+fd2x86: opening walk: hero (148,142) -> (148,66), 76 px, 4 px/tick, icons 6/7/8
+fd2x86: opening walk complete: 19 steps, 76 px, 1022 ms
+[3] idle until the ~7.8 s dialogue mark
+[3] dialogue block 1 showing (hero frozen at top, icon 8)
+[4] advance through the dialogue with Return
+[4] entered map 3
+[5] move the cursor in map 3
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=1
+fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
+[6] wait for the program to exit on its own (--quit-after-ms)
+program exit code: 0
+fd2x86: menu action: START (new game)
+fd2x86: opening walk: hero (148,142) -> (148,66), 76 px, 4 px/tick, icons 6/7/8
+fd2x86: opening walk complete: 19 steps, 76 px, 1022 ms
+fd2x86: opening walk: hero at top (148,66) on icon 8, dialogue at 7773 ms
+fd2x86: opening dialogue complete (6 blocks), entering map 3
+fd2x86: ok (--map 3)
+START-FLOW TEST DONE
+test script exit: 0
+=== regressions ===
+f6-text-test: FDTXT: 34 entries, 1016 sub-strings
+f6-text-test: font table FDOTHER entry 4: 58368 bytes, 1824 glyphs
+f6-text-test: glyph map: 229 known indices
+== e33 s0: 6 blocks ==
+ block 0: header=0xffee speaker=0 lines=2
+   L0: 『兒臣索爾，晉見父王陛下。
+   L1: 』
+   FULL: 『兒臣索爾，晉見父王陛下。』
+ block 1: header=0xffed speaker=0 lines=2
+   L0: 『你來啦！起來起來，這裡沒
+   L1: 有別人，不用多禮。』
+   FULL: 『你來啦！起來起來，這裡沒有別人，不用多禮。』
+ block 2: header=0xffee speaker=0 lines=1
+   L0: 『多謝父王。』
+   FULL: 『多謝父王。』
+ block 3: header=0xffed speaker=0 lines=4
+   L0: 『到這裡來，讓父王好好看看
+   L1: 你。這一陣子國務繁忙，我
+   L2 [pause]: 們父子兩個也很久沒聚聚了
+   L3: 。』
+   FULL: 『到這裡來，讓父王好好看看你。這一陣子國務繁忙，我們父子兩個也很久沒聚聚了。』
+ block 4: header=0xffed speaker=1 lines=2
+   L0: 『是啊！我們一家人，難得這
+   L1: 樣在一起。』
+   FULL: 『是啊！我們一家人，難得這樣在一起。』
+ block 5: header=0xffee speaker=0 lines=1
+   L0: 『是。』
+   FULL: 『是。』
+== e33 s1: 13 blocks ==
+ block 0: header=0xffed speaker=0 lines=5
+   L0: 『索爾，時間過得真快，你已
+   L1: 經長得這麼高了。大臣和將
+   L2 [pause]: 領們對你的武藝和能力也讚
+   L3: 譽有加，我想，也該是決定
+   L4: 王位繼承人的時候了。』
+   FULL: 『索爾，時間過得真快，你已經長得這麼高了。大臣和將領們對你的武藝和能力也讚譽有加，我想，也該是決定王位繼承人的時候了。』
+ block 1: header=0xffee speaker=0 lines=3
+   L0: 『是的，父王，想必是由皇弟
+   L1: 迪恩接任王位，兒臣不勝欣
+   L2: 喜。』
+   FULL: 『是的，父王，想必是由皇弟迪恩接任王位，兒臣不勝欣喜。』
+ block 2: header=0xffed speaker=0 lines=2
+   L0: 『錯了，索爾，朕希望能由你
+   L1: 來接任羅特帝亞的王位。』
+   FULL: 『錯了，索爾，朕希望能由你來接任羅特帝亞的王位。』
+ block 3: header=0xffee speaker=0 lines=2
+   L0: 『啊？兒…兒臣我來接任王位
+   L1: ？』
+   FULL: 『啊？兒…兒臣我來接任王位？』
+ block 4: header=0xffed speaker=0 lines=2
+   L0: 『是的，索爾。你對朕的決定
+   L1: 有什麼疑問嗎？』
+   FULL: 『是的，索爾。你對朕的決定有什麼疑問嗎？』
+ block 5: header=0xffee speaker=0 lines=5
+   L0: 『兒臣不敢。但………但是，
+   L1: 父王，兒臣並未繼承羅特帝
+   L2 [pause]: 亞王家的血脈，照理來說，
+   L3: 兒臣以為應該由皇弟迪恩
+   L4: 來繼承王位……』
+   FULL: 『兒臣不敢。但………但是，父王，兒臣並未繼承羅特帝亞王家的血脈，照理來說，兒臣以為應該由皇弟迪恩來繼承王位……』
+ block 6: header=0xffed speaker=0 lines=8
+   L0: 『索爾，這是一個屬於強者的
+   L1: 時代。只有強者才能掌握軍
+   L2 [pause]: 隊、統治國家，維持世界的
+   L3: 和平和人民的福祉。羅特帝
+   L4: 亞需要一個強有力的統治者
+   L5 [pause]: 我相信你能接替我繼承王位
+   L6: ——而且也只有你才能繼承
+   L7: 王位。』
+   FULL: 『索爾，這是一個屬於強者的時代。只有強者才能掌握軍隊、統治國家，維持世界的和平和人民的福祉。羅特帝亞需要一個強有力的統治者我相信你能接替我繼承王位——而且也只有你才能繼承王位。』
+ block 7: header=0xffee speaker=0 lines=1
+   L0: 『可是，皇弟他……』
+   FULL: 『可是，皇弟他……』
+ block 8: header=0xffed speaker=0 lines=10
+   L0: 『迪恩他和你不一樣。迪恩是
+   L1: 個聰明的孩子，可以成為賢
+   L2 [pause]: 明的君主，但是他長得太文
+   L3: 弱了，無法穿著重甲、統率
+   L4: 大軍在戰場上奔馳。我還記
+   L5 [pause]: 得當我還是個孩子時所發生
+   L6: 的事情，所以…為了羅特帝
+   L7: 亞王族，為了羅特帝亞王國
+   L8 [pause]: 的人民，我希望你能成為王
+   L9: 位繼承人。』
+   FULL: 『迪恩他和你不一樣。迪恩是個聰明的孩子，可以成為賢明的君主，但是他長得太文弱了，無法穿著重甲、統率大軍在戰場上奔馳。我還記得當我還是個孩子時所發生的事情，所以…為了羅特帝亞王族，為了羅特帝亞王國的人民，我希望你能成為王位繼承人。』
+ block 9: header=0xffed speaker=1 lines=5
+   L0: 『是的。索爾，這些年來，我
+   L1: 們把你當成自己親生的孩子
+   L2 [pause]: 撫養長大，這件事也是經過
+   L3: 慎重考慮之後才決定的，希
+   L4: 望你能夠答應。』
+   FULL: 『是的。索爾，這些年來，我們把你當成自己親生的孩子撫養長大，這件事也是經過慎重考慮之後才決定的，希望你能夠答應。』
+ block 10: header=0xffee speaker=0 lines=1
+   L0: 『兒臣…兒臣…』
+   FULL: 『兒臣…兒臣…』
+ block 11: header=0xffed speaker=0 lines=5
+   L0: 『我就知道你會一時無法接受
+   L1: 這樣吧，三天之後，你再給
+   L2 [pause]: 我考慮的結果，當然了，我
+   L3: 希望能夠聽到肯定的答覆。
+   L4: 你先回去休息吧。』
+   FULL: 『我就知道你會一時無法接受這樣吧，三天之後，你再給我考慮的結果，當然了，我希望能夠聽到肯定的答覆。你先回去休息吧。』
+ block 12: header=0xffee speaker=0 lines=1
+   L0: 『…是的。兒臣告退。』
+   FULL: 『…是的。兒臣告退。』
+f6 exit: 0
+== RESULT: PASS (camera/cursor independent check OK, 0 frame failures)
+f4 exit: 0
+
+ALL CHECKS PASSED.
+f7 exit: 0
+/bin/bash: line 1: 23392 Killed                  ./build-final/fd2x86 --menu-sequence START 2> /dev/null
+fd2x86: menu action: CONTINUE
+fd2x86: ok (--menu-sequence)
+=== --menu-sequence (no-window) ===
+fd2x86: menu action: START
+fd2x86: ok (--menu-sequence)
+seq [Return] exit: 0
+fd2x86: menu action: LOAD
+fd2x86: ok (--menu-sequence)
+seq [Down,Return] exit: 0
+fd2x86: menu action: CONTINUE
+fd2x86: ok (--menu-sequence)
+seq [Down,Down,Return] exit: 0
+=== original + data untouched ===
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  data/FD2.EXE
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  data/FD2.SAV
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  /home/hatch/workspace/fd2/FD2.EXE
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  /home/hatch/workspace/fd2/FD2.SAV
+
+=== summary (2026-12-03) ===
+changed: src/main.cpp (HeroPose, playOpeningWalk, dialogue hero pose, START dispatch, FD2X86_WALK_DUMP_DIR hook), src/map.{h,cpp} (MapView hero override), verification/start-flow/test-start-flow.sh, verification/start-flow/measure_walk.py (new), docs/RUN.md, docs/PLAN.md
+builds: build-final + build clean, exit 0
+live run: title -> walk -> dialogue 6/6 -> map 3, exit 0
+walk measured: 19 steps, 76 px, 1054 ms (recorded ~1.02 s); dialogue at 7799 ms (recorded ~7.8 s)
+frame match: measure_walk.py 20/20 frames, expected icon + y, 0 diff
+regressions: f6 exit 0, accept_f4 PASS, accept_f7 ALL CHECKS PASSED, --menu-sequence START/LOAD/CONTINUE unchanged
+residuals: hall background unlocated (walk on map-3 scene, start y=142 vs original 98; displacement/speed/timing match); 1.02-7.8 s gap is idle only (no confirmed intermediate events); icon-per-step rate is an assumption; other 6 map-3 units idle during the walk (original hall has 4 guards, not reproduced)

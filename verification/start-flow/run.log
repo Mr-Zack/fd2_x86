@@ -1,4 +1,4 @@
-launched pid 20211
+launched pid 23021
 fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
 fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
 fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
@@ -23,6 +23,9 @@ ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directo
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
 fd2x86: menu action: START (new game)
+fd2x86: opening walk: hero (148,142) -> (148,66), 76 px, 4 px/tick, icons 6/7/8
+fd2x86: opening walk complete: 19 steps, 76 px, 1054 ms
+fd2x86: opening walk: hero at top (148,66) on icon 8, dialogue at 7799 ms
 fd2x86: opening dialogue: FDTXT entry 33 sub 0, 6 blocks
 fd2x86: opening dialogue block 1/6 (header=0xffee speaker=0, 2 lines, 14 glyphs)
 fd2x86: opening dialogue block 2/6 (header=0xffed speaker=0, 2 lines, 23 glyphs)
@@ -47,7 +50,30 @@ ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned err
 ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
-fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=3
-fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=1
+fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=2
 fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
 fd2x86: ok (--map 3)
+step  icon  y     exp_y  exp_icon  diff  (best match)
+00    6     142   142    6         0     OK
+01    7     138   138    7         0     OK
+02    8     134   134    8         0     OK
+03    6     130   130    6         0     OK
+04    7     126   126    7         0     OK
+05    8     122   122    8         0     OK
+06    6     118   118    6         0     OK
+07    7     114   114    7         0     OK
+08    8     110   110    8         0     OK
+09    6     106   106    6         0     OK
+10    7     102   102    7         0     OK
+11    8     98    98     8         0     OK
+12    6     94    94     6         0     OK
+13    7     90    90     7         0     OK
+14    8     86    86     8         0     OK
+15    6     82    82     6         0     OK
+16    7     78    78     7         0     OK
+17    8     74    74     8         0     OK
+18    6     70    70     6         0     OK
+19    7     66    66     7         0     OK
+displacement: step-00 y=142 -> step-19 y=66 = 76 px (expected 76)
+PASS: all 20 frames match expected icon and y (0 diff)

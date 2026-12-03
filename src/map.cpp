@@ -355,8 +355,15 @@ void MapView::render(Framebuffer& fb) const {
             const MapUnit& u = units_[i];
             int sx = kOriginX + u.x * kTilePx - ox_;
             int sy = kOriginY + (u.y - 1) * kTilePx - oy_ + 18;
-            const Image& icon =
-                icons_->icon(animator_.iconIndex(u.iconBase));
+            int iconIdx = animator_.iconIndex(u.iconBase);
+            if (heroOverride_ && i == 0) {
+                // Cutscene hero: fixed screen pose, not the tile
+                // position / animator icon (see setHeroOverride).
+                sx = heroX_;
+                sy = heroY_;
+                iconIdx = heroIcon_;
+            }
+            const Image& icon = icons_->icon(iconIdx);
             if (u.acted) {
                 blitClippedGrey(fb, icon, sx, sy, kOriginX, kOriginY,
                                 kOriginX + kViewW - 1,

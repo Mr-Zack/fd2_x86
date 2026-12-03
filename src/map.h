@@ -172,6 +172,21 @@ public:
     // shared idle phase for all units.
     void setSprites(const IconSet* icons, const MapUnit* units,
                     std::size_t unitCount);
+    // Cutscene hero override (START opening walk, 2026-12-03): when
+    // set, the hero unit (units_[0], kMap3Units[0]) is drawn at the
+    // given screen position (icon top-left, 320x200 frame coords)
+    // with the given FDICON index, instead of its tile position and
+    // the shared animator icon. Other units are unaffected; tile
+    // state, cursor, HUD and camera are unchanged. Used by the
+    // opening walk (hero walks up the scene) and the opening
+    // dialogue backdrop (hero frozen where the walk left him).
+    void setHeroOverride(int screenX, int screenY, int iconIndex) {
+        heroOverride_ = true;
+        heroX_ = screenX;
+        heroY_ = screenY;
+        heroIcon_ = iconIndex;
+    }
+    void clearHeroOverride() { heroOverride_ = false; }
     void setSpritePhase(int phase) { animator_.setPhase(phase); }
     bool tickSprites(std::uint32_t dosTicks) {
         return animator_.tick(dosTicks);
@@ -204,6 +219,9 @@ private:
     const IconSet* icons_ = nullptr;
     const MapUnit* units_ = nullptr;
     std::size_t unitCount_ = 0;
+    bool heroOverride_ = false;  // cutscene hero pose override
+    int heroX_ = 0, heroY_ = 0;  // override icon top-left (frame px)
+    int heroIcon_ = 0;           // override FDICON index
     bool cursorVisible_ = true;  // F7: hidden after a march
     bool hudVisible_ = true;     // F7: hidden in the war report
     SpriteAnimator animator_;

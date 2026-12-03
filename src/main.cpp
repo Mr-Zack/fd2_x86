@@ -16,12 +16,17 @@
 //   (0x4698a); SDL input here is the observable equivalent.
 //   F3 scope ends at the menu transition: on confirm the port prints the
 //   chosen action ("menu action: START/LOAD/CONTINUE") and leaves the
-//   title loop. START (new game) flows on into the opening dialogue
-//   (FDTXT entry 33 sub 0, 6 blocks) in the same window, then into the
-//   map-3 live window (see playOpeningDialogue() / runMapMode()).
+//   title loop. START (new game) flows on into the opening walk
+//   (hero walks up 76 px, ~1.02 s, then idles until the dialogue
+//   starts at ~7.8 s -- see playOpeningWalk()), then the opening
+//   dialogue (FDTXT entry 33 sub 0, 6 blocks) in the same window,
+//   then into the map-3 live window (see playOpeningDialogue() /
+//   runMapMode()).
 //   LOAD and CONTINUE are still NOT wired and exit after printing.
-//   The hero's opening walk (about 9 s, before the dialogue) is NOT
-//   reproduced in this round: the dialogue plays over the map-3 scene.
+//   The walk plays over the map-3 scene: the red-carpet hall
+//   background itself is UNLOCATED (F4-ANALYSIS §5), so the hall
+//   cannot be reproduced; displacement, speed and timing follow
+//   the measured Run D2 values (F5-ACCEPTANCE §4.5).
 //
 // Usage:
 //   fd2x86 [--data-dir DIR] [--load-selected] [--menu-state N]
@@ -255,11 +260,247 @@ void composeTitleFrame(Framebuffer& fb, const Image& background,
 // on Return/Space. The hero's opening walk is NOT reproduced here.
 // Returns 0 = played through, 1 = data load error (message printed),
 // 2 = user closed the window mid-dialogue.
+// Cutscene hero pose: screen position (icon top-left in the 320x200
+// frame) + fixed FDICON index. The opening walk hands its end pose
+// to the opening dialogue, so the hero stays where the walk left
+// him (top of the scene, back-facing icon 8) instead of teleporting
+// back to his map tile when the dialogue starts -- the original
+// also freezes the hero on icon 8 at dialogue start
+// (F5-ACCEPTANCE §4.5).
+struct HeroPose {
+    int x = 0, y = 0;  // icon top-left, 320x200 frame coordinates
+    int icon = 8;      // FDICON index
+};
+
+// START opening walk (verified 2026-12-02, F5-ACCEPTANCE §4.5,
+// Run D2 burst): after START the hero walks up the red-carpet hall,
+// y=98 -> 22 (76 px) in t=0 -> 1.02 s, 4 px per DOS tick
+// (72.8 px/s), back-facing icons 6/7/8 cycling; then idles at the
+// top, back-facing [7,6,7,8] at 5 ticks/phase, until the dialogue
+// starts at ~t=7.8 s with the hero frozen on icon 8.
+//
+// The hall background itself is UNLOCATED (F4-ANALYSIS §5: it is in
+// no FDFIELD map), so the walk plays on the map-3 scene, the hero
+// starting at his map-3 tile position and walking up exactly 76 px.
+// Displacement, speed and timing match the measured values; the
+// absolute start Y differs because the scene differs.
+// Between the end of the walk (1.02 s) and the dialogue (7.8 s)
+// the original shows no other confirmed event (shot 92 is a
+// transition tear frame), so the hero idles at the top until the
+// 7.8 s mark: time-aligned, intermediate events UNCONFIRMED.
+// Return/Space/Escape skip the walk (and the idle wait) straight
+// to the dialogue, hero already at the top on icon 8.
+// Returns 0 on completion/skip (poseOut filled), 1 on data load
+// error, 2 if the window was closed.
+int playOpeningWalk(const std::string& dataDir,
+                    const DatArchive& fdother, SDL_Renderer* renderer,
+                    SDL_Texture* texture, Framebuffer& fb,
+                    Palette& palette,
+                    const std::function<void()>& uploadTexture,
+                    HeroPose& poseOut) {
+    // Walk timing, all in DOS ticks (18.2 Hz; SDL ticks / 55).
+    // 19 steps x 4 px = 76 px in 19/18.2 s = 1.044 s (measured
+    // 1.02 s, within burst sampling error); dialogue at 7.8 s
+    // = 142 ticks (7.8 x 18.2 = 141.96).
+    constexpr int kWalkPxPerTick = 4;
+    constexpr int kWalkSteps = 19;       // 19 x 4 px = 76 px
+    constexpr int kDialogueAtTicks = 142;  // ~7.8 s after START
+    // Walk icons cycle 6 -> 7 -> 8 per step (assumption: the record
+    // only says the triplet cycles, not the per-step phase; the
+    // first step shows icon 6).
+    constexpr int kWalkIcons[3] = {6, 7, 8};
+    constexpr int kIdleBase = 7;  // idle [7,6,7,8] via SpriteAnimator
+
+    // Dialogue backdrop setup, shared with playOpeningDialogue:
+    // map palette (FDOTHER entry 0), map 3, cursor (10,15),
+    // camera (96,240), all 7 units. Cursor + HUD are hidden for
+    // the cutscene (the original hall scene has neither).
+    {
+        std::string err;
+        if (!loadPalette(fdother.entryData(0), fdother.length(0), palette,
+                         err)) {
+            std::fprintf(stderr, "fd2x86: map palette load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    DatArchive field, shap;
+    if (!loadArchive(joinPath(dataDir, "FDFIELD.DAT"), field)) return 1;
+    if (!loadArchive(joinPath(dataDir, "FDSHAP.DAT"), shap)) return 1;
+    FieldMap fmap;
+    {
+        std::string err;
+        if (!fmap.load(field, 9, err)) {
+            std::fprintf(stderr, "fd2x86: map load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    Tileset tiles;
+    {
+        std::string err;
+        if (!tiles.load(shap, 6, err)) {
+            std::fprintf(stderr, "fd2x86: tileset load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    MapView view(fmap, tiles, 6);
+    view.setCursor(10, 15);
+    view.setCamera(96, 240);
+    view.setCursorVisible(false);
+    view.setHudVisible(false);
+    IconSet icons;
+    {
+        std::string err;
+        if (!icons.load(joinPath(dataDir, "FDICON.B24"), err)) {
+            std::fprintf(stderr, "fd2x86: FDICON load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    view.setSprites(&icons, kMap3Units, kMap3UnitCount);
+
+    // Hero start: his map-3 tile position, icon top-left in frame
+    // coordinates (same anchor as MapView's sprite draw).
+    const MapUnit& hero = kMap3Units[0];  // (10,15), base 1
+    const int startX = MapView::kOriginX + hero.x * MapView::kTilePx -
+                       view.cameraX();
+    const int startY = MapView::kOriginY +
+                       (hero.y - 1) * MapView::kTilePx - view.cameraY() +
+                       18;
+    const int topY = startY - kWalkSteps * kWalkPxPerTick;  // 76 px up
+    // Test hook: FD2X86_WALK_DUMP_DIR -- writes each walk-phase frame
+    // (initial + 19 steps) as step-NN.ppm, like --dump-steps for map
+    // mode. Used by verification/start-flow/measure_walk.py to
+    // measure the hero's pixel displacement and icon per step
+    // exactly. Empty (default) = no dumps.
+    const char* dumpEnv = std::getenv("FD2X86_WALK_DUMP_DIR");
+    const std::string dumpDir = dumpEnv ? dumpEnv : "";
+    int dumpCount = 0;
+    std::vector<std::uint8_t> dumpRgb;
+    if (!dumpDir.empty()) {
+        std::error_code fec;
+        std::filesystem::create_directories(dumpDir, fec);
+        dumpRgb.resize(static_cast<std::size_t>(Framebuffer::kWidth) *
+                       Framebuffer::kHeight * 3);
+    }
+    auto presentWalk = [&](int hx, int hy, int icon) {
+        view.setHeroOverride(hx, hy, icon);
+        view.render(fb);
+        uploadTexture();
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, texture, nullptr, nullptr);
+        SDL_RenderPresent(renderer);
+        if (!dumpDir.empty() && dumpCount < 20) {
+            // First 20 presents are exactly the walk frames
+            // (initial + 19 steps); the idle wait is not dumped.
+            fb.toRgb(palette, dumpRgb.data());
+            std::string p = joinPath(
+                dumpDir, "step-" + (dumpCount < 10
+                                        ? "0" + std::to_string(dumpCount)
+                                        : std::to_string(dumpCount)) +
+                             ".ppm");
+            writePpm(p, dumpRgb.data(), Framebuffer::kWidth,
+                     Framebuffer::kHeight);
+            ++dumpCount;
+        }
+    };
+
+    const std::uint32_t t0ms = SDL_GetTicks();
+    const std::uint32_t startTick = SDL_GetTicks() / 55;
+    std::printf("fd2x86: opening walk: hero (%d,%d) -> (%d,%d), "
+                "76 px, 4 px/tick, icons 6/7/8\n",
+                startX, startY, startX, topY);
+    presentWalk(startX, startY, kWalkIcons[0]);
+    int stepsDone = 0;
+    std::uint32_t lastTick = startTick;
+    bool skipped = false;
+    bool walkDone = false;
+    while (!walkDone) {
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_QUIT) {
+                std::printf("fd2x86: opening walk aborted (window "
+                            "closed)\n");
+                return 2;
+            }
+            if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
+                if (ev.key.keysym.sym == SDLK_RETURN ||
+                    ev.key.keysym.sym == SDLK_KP_ENTER ||
+                    ev.key.keysym.sym == SDLK_SPACE ||
+                    ev.key.keysym.sym == SDLK_ESCAPE) {
+                    skipped = true;
+                    walkDone = true;
+                }
+            }
+        }
+        if (walkDone) break;
+        std::uint32_t nowTick = SDL_GetTicks() / 55;
+        while (lastTick < nowTick && stepsDone < kWalkSteps) {
+            ++lastTick;
+            ++stepsDone;
+            presentWalk(startX, startY - stepsDone * kWalkPxPerTick,
+                        kWalkIcons[stepsDone % 3]);
+        }
+        if (stepsDone >= kWalkSteps) walkDone = true;
+        SDL_Delay(16);
+    }
+    const std::uint32_t walkMs = SDL_GetTicks() - t0ms;
+    std::printf("fd2x86: opening walk complete: %d steps, 76 px, %u ms"
+                "%s\n",
+                stepsDone, walkMs, skipped ? " (skipped)" : "");
+    poseOut = HeroPose{startX, topY, 8};
+    if (skipped) {
+        std::printf("fd2x86: opening walk skipped, entering dialogue\n");
+        return 0;
+    }
+    // Idle at the top until the dialogue mark (~7.8 s after START).
+    // Hero icon follows the shared animator with base 7, i.e.
+    // [7,6,7,8] at 5 ticks/phase; the other units idle-animate too.
+    bool idleDone = false;
+    while (!idleDone) {
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_QUIT) {
+                std::printf("fd2x86: opening walk aborted (window "
+                            "closed)\n");
+                return 2;
+            }
+            if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
+                if (ev.key.keysym.sym == SDLK_RETURN ||
+                    ev.key.keysym.sym == SDLK_KP_ENTER ||
+                    ev.key.keysym.sym == SDLK_SPACE ||
+                    ev.key.keysym.sym == SDLK_ESCAPE) {
+                    skipped = true;
+                    idleDone = true;
+                }
+            }
+        }
+        if (idleDone) break;
+        std::uint32_t nowTick = SDL_GetTicks() / 55;
+        if (nowTick - startTick >=
+            static_cast<std::uint32_t>(kDialogueAtTicks)) {
+            idleDone = true;
+            break;
+        }
+        view.tickSprites(nowTick);
+        presentWalk(startX, topY, view.spriteIconIndex(kIdleBase));
+        SDL_Delay(16);
+    }
+    const std::uint32_t totalMs = SDL_GetTicks() - t0ms;
+    std::printf("fd2x86: opening walk: hero at top (%d,%d) on icon 8, "
+                "dialogue at %u ms%s\n",
+                startX, topY, totalMs, skipped ? " (skipped)" : "");
+    return 0;
+}
+
 int playOpeningDialogue(const std::string& dataDir,
                         const DatArchive& fdother, SDL_Renderer* renderer,
                         SDL_Texture* texture, Framebuffer& fb,
                         Palette& palette,
-                        const std::function<void()>& uploadTexture) {
+                        const std::function<void()>& uploadTexture,
+                        const HeroPose& heroPose) {
     DatArchive fdtext;
     if (!loadArchive(joinPath(dataDir, "FDTXT.DAT"), fdtext)) return 1;
     FdText text;
@@ -346,6 +587,11 @@ int playOpeningDialogue(const std::string& dataDir,
         }
     }
     view.setSprites(&icons, kMap3Units, kMap3UnitCount);
+    // Hero stays where the walk left him (top of the scene,
+    // back-facing icon 8, frozen) for the whole dialogue -- the
+    // original also freezes the hero on icon 8 at dialogue start
+    // (F5-ACCEPTANCE §4.5). Other units stay at their tiles.
+    view.setHeroOverride(heroPose.x, heroPose.y, heroPose.icon);
 
     for (std::size_t bi = 0; bi < blocks.size(); ++bi) {
         const TextBlock& blk = blocks[bi];
@@ -1410,17 +1656,35 @@ int main(int argc, char** argv) {
 
     if (finalAction == MenuAction::Start) {
         // START (new game): stop the title music (the original stops
-        // it here, play_music(-1), before dispatching) and play the
-        // opening dialogue in this window, then enter map 3.
+        // it here, play_music(-1), before dispatching), play the
+        // opening walk (hero up 76 px, then idle until the ~7.8 s
+        // dialogue mark), then the opening dialogue in this window,
+        // then enter map 3.
         titleAudio.stopMusic();
         std::printf("fd2x86: menu action: START (new game)\n");
+        auto closeTitle = [&]() {
+            SDL_DestroyTexture(texture);
+            SDL_DestroyRenderer(renderer);
+            SDL_DestroyWindow(window);
+            titleAudio.shutdown();
+            SDL_Quit();
+        };
+        HeroPose pose;
+        int walk = playOpeningWalk(dataDir, fdother, renderer, texture,
+                                   fb, palette, uploadTexture, pose);
+        if (walk == 2) {
+            closeTitle();
+            std::printf("fd2x86: ok (walk aborted)\n");
+            return 0;
+        }
+        if (walk != 0) {
+            // walk == 1: data load error, message already printed.
+            closeTitle();
+            return 1;
+        }
         int dlg = playOpeningDialogue(dataDir, fdother, renderer, texture,
-                                      fb, palette, uploadTexture);
-        SDL_DestroyTexture(texture);
-        SDL_DestroyRenderer(renderer);
-        SDL_DestroyWindow(window);
-        titleAudio.shutdown();
-        SDL_Quit();
+                                      fb, palette, uploadTexture, pose);
+        closeTitle();
         if (dlg == 0) {
             MapModeArgs args;
             args.dataDir = dataDir;
