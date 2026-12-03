@@ -1,0 +1,144 @@
+=== Thu Dec  3 06:59:09 UTC 2026 START-flow verification ===
+--- clean rebuild build-final ---
+build exit: 0
+[100%] Linking CXX executable fd2x86
+[100%] Built target fd2x86
+-rwxrwx--- 1 root nogroup 463664 Dec  3 06:59 build-final/fd2x86
+[1] launch title window
+FAIL: title window did not appear
+[1] launch title window
+FAIL: title window did not open (log:)
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
+[1] launch title window
+FAIL: title window did not appear
+[1] launch title window
+FAIL: title window did not appear
+[1] launch title window
+[1] title window OK
+[2] Return on START -> opening dialogue
+FAIL: no dialogue block 1
+[1] launch title window
+[1] title window OK
+[2] Return on START -> opening dialogue
+[2] dialogue block 1 showing
+[3] advance through the dialogue with Return
+[3] entered map 3
+[4] move the cursor in map 3
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=2
+fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
+[5] close the map window
+program exit code: 1
+fd2x86: menu action: START (new game)
+fd2x86: opening dialogue complete (6 blocks), entering map 3
+START-FLOW TEST DONE
+[1] launch title window
+[1] title window OK
+[2] Return on START -> opening dialogue
+[2] dialogue block 1 showing
+[3] advance through the dialogue with Return
+[3] entered map 3
+[4] move the cursor in map 3
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=2
+fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
+[5] wait for the program to exit on its own (--quit-after-ms)
+program exit code: 0
+fd2x86: menu action: START (new game)
+fd2x86: opening dialogue complete (6 blocks), entering map 3
+fd2x86: ok (--map 3)
+START-FLOW TEST DONE
+=== final clean rebuild (DBG removed) ===
+build exit: 0
+-rwxrwx--- 1 root nogroup 463664 Dec  3 07:07 build-final/fd2x86
+=== regressions on final build ===
+--- f6 --check-opening ---
+f6 exit: 0
+   L0: 『…是的。兒臣告退。』
+   FULL: 『…是的。兒臣告退。』
+--- accept_f4 ---
+f4 exit: 0
+  edge2    step 32 cursor=(13, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+== RESULT: PASS (camera/cursor independent check OK, 0 frame failures)
+--- accept_f7 ---
+f7 exit: 1
+    fp = builtins.open(filename, "w+b")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/f10/f7-strict/f7C-ret-hero-strict.png'
+--- rebuild build/ (accept_f7 uses build/fd2x86) ---
+build exit: 0
+-rwxrwx--- 1 root nogroup 463664 Dec  3 07:08 build/fd2x86
+[1] launch title window
+[1] title window OK
+[2] Return on START -> opening dialogue
+[2] dialogue block 1 showing
+[3] advance through the dialogue with Return
+[3] entered map 3
+[4] move the cursor in map 3
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=3
+fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=1
+fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
+[5] wait for the program to exit on its own (--quit-after-ms)
+program exit code: 0
+fd2x86: menu action: START (new game)
+fd2x86: opening dialogue complete (6 blocks), entering map 3
+fd2x86: ok (--map 3)
+START-FLOW TEST DONE
+=== docs updated ===
+66:**注意：** 确认 START 后进入新游戏流程：同一窗口先播开场对话（FDTXT entry 33 sub 0，6 块，Return/Space 翻页），播完进野外地图（map 3，见 §4 下文），不再退出。确认 LOAD 或 CONTINUE 后程序仍打印 `menu action: <LOAD|CONTINUE>` 并退出——这两个流程尚未接线。直接进地图仍可用 `--map 3 --sprites --animate`。
+1
+=== final state ===
+changed files:
+-rw-rw---- 1 root nogroup 50220 Dec  3 07:09 docs/PLAN.md
+-rw-rw---- 1 root nogroup  7424 Dec  3 07:09 docs/RUN.md
+-rw-rw---- 1 root nogroup 61435 Dec  3 07:07 src/main.cpp
+-rwxrwx--- 1 root nogroup  4217 Dec  3 07:09 tools/record-full-demo.sh
+
+verification/start-flow/:
+total 124
+drwxrws--- 1 root nogroup   268 Dec  3 07:05 .
+drwxrws--- 1 root nogroup   194 Dec  3 06:59 ..
+-rw-rw---- 1 root nogroup  3736 Dec  3 07:09 run.log
+-rw-rw---- 1 root nogroup 21946 Dec  3 07:08 shot-01-title.png
+-rw-rw---- 1 root nogroup 16622 Dec  3 07:08 shot-02-dialogue-block1.png
+-rw-rw---- 1 root nogroup 16016 Dec  3 07:08 shot-02b-dialogue-later.png
+-rw-rw---- 1 root nogroup 28169 Dec  3 07:08 shot-03-map3.png
+-rw-rw---- 1 root nogroup 27952 Dec  3 07:08 shot-04-map3-moved.png
+-rwxrwx--- 1 root nogroup  3553 Dec  3 07:05 test-start-flow.sh
+--- log tail ---
+verification/start-flow/:
+total 124
+drwxrws--- 1 root nogroup   268 Dec  3 07:05 .
+drwxrws--- 1 root nogroup   194 Dec  3 06:59 ..
+-rw-rw---- 1 root nogroup  3736 Dec  3 07:09 run.log
+-rw-rw---- 1 root nogroup 21946 Dec  3 07:08 shot-01-title.png
+-rw-rw---- 1 root nogroup 16622 Dec  3 07:08 shot-02-dialogue-block1.png
+-rw-rw---- 1 root nogroup 16016 Dec  3 07:08 shot-02b-dialogue-later.png
+-rw-rw---- 1 root nogroup 28169 Dec  3 07:08 shot-03-map3.png
+-rw-rw---- 1 root nogroup 27952 Dec  3 07:08 shot-04-map3-moved.png
+-rwxrwx--- 1 root nogroup  3553 Dec  3 07:05 test-start-flow.sh
+--- log tail ---
+--- original untouched ---
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  data/FD2.EXE
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  data/FD2.SAV
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  /home/hatch/workspace/fd2/FD2.EXE
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  /home/hatch/workspace/fd2/FD2.SAV
+=== --menu-sequence unchanged ===
+fd2x86: menu action: START
+fd2x86: ok (--menu-sequence)
+exit: 0
+fd2x86: menu action: LOAD
+fd2x86: ok (--menu-sequence)
+exit: 0
+fd2x86: menu action: CONTINUE
+fd2x86: ok (--menu-sequence)
+exit: 0
+=== 2026-12-03 15:10 main-agent recheck ===
+accept_f7 re-run after /tmp/f10/f7-strict recreated: ALL CHECKS PASSED, exit 0

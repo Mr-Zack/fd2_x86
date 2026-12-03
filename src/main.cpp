@@ -16,8 +16,12 @@
 //   (0x4698a); SDL input here is the observable equivalent.
 //   F3 scope ends at the menu transition: on confirm the port prints the
 //   chosen action ("menu action: START/LOAD/CONTINUE") and leaves the
-//   title loop. The target flows (new game map, save list, load save)
-//   belong to F4/F9 and are NOT implemented here.
+//   title loop. START (new game) flows on into the opening dialogue
+//   (FDTXT entry 33 sub 0, 6 blocks) in the same window, then into the
+//   map-3 live window (see playOpeningDialogue() / runMapMode()).
+//   LOAD and CONTINUE are still NOT wired and exit after printing.
+//   The hero's opening walk (about 9 s, before the dialogue) is NOT
+//   reproduced in this round: the dialogue plays over the map-3 scene.
 //
 // Usage:
 //   fd2x86 [--data-dir DIR] [--load-selected] [--menu-state N]
@@ -48,6 +52,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -179,8 +184,9 @@ struct TitleMenu {
     int selected = 0;  // 0=START, 1=LOAD, 2=CONTINUE
     void down() { selected = (selected + 1) % 3; }
     void up() { selected = (selected + 2) % 3; }
-    // Confirm: returns the chosen action (F3 ends the title loop here;
-    // the target flows are F4/F9 and are not implemented).
+    // Confirm: returns the chosen action (the live title loop ends
+    // here; START flows into the opening dialogue + map 3, while
+    // LOAD/CONTINUE still exit after printing).
     MenuAction confirm() const {
         switch (selected) {
             case 0: return MenuAction::Start;
@@ -240,195 +246,213 @@ void composeTitleFrame(Framebuffer& fb, const Image& background,
 
 }  // namespace
 
-int main(int argc, char** argv) {
-    std::string dataDir;
+// --- Opening dialogue (title START -> new game) -----------------
+// Plays FDTXT entry 33 sub 0 (6 blocks, 19 lines) in the live title
+// window, over the map-3 scene (CONTINUE load state, sprites, static
+// phase 0), with the existing DialogPlayer typewriter: one glyph per
+// 45 ms; Return/Space completes the current block instantly, or
+// advances when the block is already complete; 0xFFFD pauses resume
+// on Return/Space. The hero's opening walk is NOT reproduced here.
+// Returns 0 = played through, 1 = data load error (message printed),
+// 2 = user closed the window mid-dialogue.
+int playOpeningDialogue(const std::string& dataDir,
+                        const DatArchive& fdother, SDL_Renderer* renderer,
+                        SDL_Texture* texture, Framebuffer& fb,
+                        Palette& palette,
+                        const std::function<void()>& uploadTexture) {
+    DatArchive fdtext;
+    if (!loadArchive(joinPath(dataDir, "FDTXT.DAT"), fdtext)) return 1;
+    FdText text;
     {
-        // Default: <project-root>/data, resolved from the executable
-        // location (build-final/fd2x86 -> ../data). No dependency on
-        // ~/workspace/fd2 anymore; --data-dir still overrides.
-        std::error_code ec;
-        std::filesystem::path exe =
-            std::filesystem::canonical("/proc/self/exe", ec);
-        if (!ec && exe.has_parent_path()) {
-            dataDir = (exe.parent_path().parent_path() / "data").string();
-        } else {
-            const char* home = std::getenv("HOME");
-            dataDir = home ? std::string(home) + "/workspace/fd2_x86/data"
-                           : "/home/hatch/workspace/fd2_x86/data";
+        std::string err;
+        if (!text.load(fdtext, err)) {
+            std::fprintf(stderr, "fd2x86: FDTXT load failed: %s\n",
+                         err.c_str());
+            return 1;
         }
     }
-    int menuState = 0;
-    bool menuStateGiven = false;
-    bool loadSelected = false;
-    bool noWindow = false;
-    bool paletteCycle = false;
-    std::string dumpPath;
-    std::string dumpStepsDir;
-    std::string menuSequence;
-    std::string titleSource = "fdother";
-    long quitAfterMs = 0;
-    // F4 map mode: --map N (0..32) renders FDFIELD map N with the
-    // cursor/camera/HUD rules of F4-ANALYSIS.md.
+    std::vector<TextBlock> blocks;
+    {
+        std::string err;
+        if (!text.parseSub(33, 0, blocks, err)) {
+            std::fprintf(stderr,
+                         "fd2x86: opening dialogue parse failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    if (blocks.size() != 6) {
+        std::fprintf(stderr,
+                     "fd2x86: opening dialogue: expected 6 blocks in "
+                     "FDTXT entry 33 sub 0, got %zu\n",
+                     blocks.size());
+        return 1;
+    }
+    FontTable font;
+    {
+        std::string err;
+        if (!font.load(fdother.entryData(4), fdother.length(4), err)) {
+            std::fprintf(stderr, "fd2x86: font load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    // Dialogue uses the map palette (FDOTHER entry 0), not the title
+    // palette (entry 8): switch the shared palette in place.
+    {
+        std::string err;
+        if (!loadPalette(fdother.entryData(0), fdother.length(0), palette,
+                         err)) {
+            std::fprintf(stderr, "fd2x86: map palette load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    std::printf("fd2x86: opening dialogue: FDTXT entry 33 sub 0, %zu "
+                "blocks\n",
+                blocks.size());
+    // Backdrop: map 3 at the CONTINUE load state, with sprites.
+    DatArchive field, shap;
+    if (!loadArchive(joinPath(dataDir, "FDFIELD.DAT"), field)) return 1;
+    if (!loadArchive(joinPath(dataDir, "FDSHAP.DAT"), shap)) return 1;
+    FieldMap fmap;
+    {
+        std::string err;
+        if (!fmap.load(field, 9, err)) {
+            std::fprintf(stderr, "fd2x86: map load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    Tileset tiles;
+    {
+        std::string err;
+        if (!tiles.load(shap, 6, err)) {
+            std::fprintf(stderr, "fd2x86: tileset load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    MapView view(fmap, tiles, 6);
+    view.setCursor(10, 15);
+    view.setCamera(96, 240);
+    IconSet icons;
+    {
+        std::string err;
+        if (!icons.load(joinPath(dataDir, "FDICON.B24"), err)) {
+            std::fprintf(stderr, "fd2x86: FDICON load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    view.setSprites(&icons, kMap3Units, kMap3UnitCount);
+
+    for (std::size_t bi = 0; bi < blocks.size(); ++bi) {
+        const TextBlock& blk = blocks[bi];
+        DialogSide side =
+            (blk.header == 0xFFEE) ? DialogSide::Bottom : DialogSide::Top;
+        DialogPlayer player;
+        player.startBlock(blk);
+        if (blk.lines.empty() || player.totalGlyphs() == 0) {
+            std::printf("fd2x86: opening dialogue block %zu/6: empty, "
+                        "skipped\n",
+                        bi + 1);
+            continue;
+        }
+        DialogRenderer drenderer(font, side);
+        drenderer.setPaletteIndices(205, 76, 74, 189, 99, 253);
+        std::printf("fd2x86: opening dialogue block %zu/6 "
+                    "(header=0x%04x speaker=%u, %zu lines, %d glyphs)\n",
+                    bi + 1, blk.header, blk.speaker, blk.lines.size(),
+                    player.totalGlyphs());
+        auto present = [&]() {
+            view.render(fb);
+            drenderer.render(fb, player);
+            uploadTexture();
+            SDL_RenderClear(renderer);
+            SDL_RenderCopy(renderer, texture, nullptr, nullptr);
+            SDL_RenderPresent(renderer);
+        };
+        present();
+        std::uint32_t lastType = SDL_GetTicks();
+        bool blockDone = false;
+        while (!blockDone) {
+            SDL_Event ev;
+            while (SDL_PollEvent(&ev)) {
+                if (ev.type == SDL_QUIT) {
+                    std::printf("fd2x86: opening dialogue aborted "
+                                "(window closed)\n");
+                    return 2;
+                }
+                if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
+                    if (ev.key.keysym.sym == SDLK_RETURN ||
+                        ev.key.keysym.sym == SDLK_KP_ENTER ||
+                        ev.key.keysym.sym == SDLK_SPACE) {
+                        if (player.keyAdvance()) blockDone = true;
+                        present();
+                    }
+                }
+            }
+            if (!blockDone && !player.paused() && !player.complete()) {
+                std::uint32_t now = SDL_GetTicks();
+                if (now - lastType >= 45) {
+                    lastType = now;
+                    if (player.typeStep()) present();
+                }
+            }
+            SDL_Delay(16);
+        }
+    }
+    std::printf("fd2x86: opening dialogue complete (6 blocks), entering "
+                "map 3\n");
+    return 0;
+}
+
+// --- F4 map mode (extracted from main() 2026-12-03) ----------
+// runMapMode() is the --map entry point AND the target of the
+// title START flow (opening dialogue -> map 3 live window).
+// Extracted verbatim from main(); behaviour unchanged.
+struct MapModeArgs {
+    std::string dataDir;
     int mapIndex = -1;
     int cursorX = -1, cursorY = -1;
     int cameraX = -1, cameraY = -1;
-    std::string mapSequence;
-    // F5 sprites: --sprites enables FDICON.B24 sprite rendering
-    // (map 3 unit table only; other maps have no verified unit
-    // table). --sprite-phase P (0-3) forces one idle phase for a
-    // single dump. --animate advances the idle phase: in
-    // --dump-steps mode one phase per dumped step (test
-    // convenience), in a live window by real DOS-timer ticks
-    // (SDL_GetTicks()/55, 5 ticks per phase).
     bool spritesEnabled = false;
     int spritePhase = -1;
     bool animateSprites = false;
-    // F7 battle mode: --battle (map 3 only) drives the battle state
-    // machine instead of the plain map cursor. --battle-sequence is
-    // the scripted key list for it. --battle-scenario x3-turn3
-    // loads the observed X3 turn-3 state (acceptance harness only);
-    // --battle-rng-seed N seeds the combat RNG (default 1).
     bool battleEnabled = false;
     std::string battleSequence;
     std::string battleScenario;
     int battleRngSeed = -1;
-    // --battle-print-units: after a --battle-sequence, print every
-    // unit (saveIdx, tile, cls, HP/MP, acted, enemy) to stdout.
-    // Acceptance-harness only (F7 enemy-AI distribution check).
     bool battlePrintUnits = false;
-    // F8 audio: --music N plays FDMUS entry N (audio test mode);
-    // --music-loop loops it; --sfx N plays FDOTHER entry-31 sample N;
-    // --no-audio disables title/map music.
-    int musicId = -1;
-    bool musicLoop = false;
-    int sfxId = -1;
+    std::string dumpStepsDir;
+    std::string dumpPath;
+    std::string mapSequence;
+    bool noWindow = false;
     bool noAudio = false;
+    long quitAfterMs = 0;
+};
 
-    for (int i = 1; i < argc; ++i) {
-        std::string a = argv[i];
-        if (a == "--help" || a == "-h") {
-            usage(argv[0]);
-            return 0;
-        } else if (a == "--no-window") {
-            noWindow = true;
-        } else if (a == "--load-selected") {
-            loadSelected = true;
-        } else if (a == "--palette-cycle") {
-            paletteCycle = true;
-        } else if (a == "--data-dir" && i + 1 < argc) {
-            dataDir = argv[++i];
-        } else if (a == "--menu-state" && i + 1 < argc) {
-            menuState = std::atoi(argv[++i]);
-            menuStateGiven = true;
-        } else if (a == "--menu-sequence" && i + 1 < argc) {
-            menuSequence = argv[++i];
-        } else if (a == "--dump-steps" && i + 1 < argc) {
-            dumpStepsDir = argv[++i];
-        } else if (a == "--dump-frame" && i + 1 < argc) {
-            dumpPath = argv[++i];
-        } else if (a == "--title-source" && i + 1 < argc) {
-            titleSource = argv[++i];
-        } else if (a == "--quit-after-ms" && i + 1 < argc) {
-            quitAfterMs = std::strtol(argv[++i], nullptr, 10);
-        } else if (a == "--map" && i + 1 < argc) {
-            mapIndex = std::atoi(argv[++i]);
-        } else if (a == "--cursor" && i + 2 < argc) {
-            cursorX = std::atoi(argv[++i]);
-            cursorY = std::atoi(argv[++i]);
-        } else if (a == "--camera" && i + 2 < argc) {
-            cameraX = std::atoi(argv[++i]);
-            cameraY = std::atoi(argv[++i]);
-        } else if (a == "--move-sequence" && i + 1 < argc) {
-            mapSequence = argv[++i];
-        } else if (a == "--sprites") {
-            spritesEnabled = true;
-        } else if (a == "--battle") {
-            battleEnabled = true;
-        } else if (a == "--battle-sequence" && i + 1 < argc) {
-            battleSequence = argv[++i];
-        } else if (a == "--battle-scenario" && i + 1 < argc) {
-            battleScenario = argv[++i];
-        } else if (a == "--music" && i + 1 < argc) {
-            musicId = std::atoi(argv[++i]);
-        } else if (a == "--battle-rng-seed" && i + 1 < argc) {
-            battleRngSeed = std::atoi(argv[++i]);
-        } else if (a == "--battle-print-units") {
-            battlePrintUnits = true;
-        } else if (a == "--music-loop") {
-            musicLoop = true;
-        } else if (a == "--sfx" && i + 1 < argc) {
-            sfxId = std::atoi(argv[++i]);
-        } else if (a == "--no-audio") {
-            noAudio = true;
-        } else if (a == "--sprite-phase" && i + 1 < argc) {
-            spritePhase = std::atoi(argv[++i]);
-        } else if (a == "--animate") {
-            animateSprites = true;
-        } else {
-            std::fprintf(stderr, "fd2x86: unknown argument: %s\n", a.c_str());
-            usage(argv[0]);
-            return 2;
-        }
-    }
-    if (titleSource != "fdother" && titleSource != "title") {
-        std::fprintf(stderr, "fd2x86: --title-source must be fdother|title\n");
-        return 2;
-    }
-    if (loadSelected && !menuStateGiven) menuState = 1;
-    if (menuState < 0 || menuState > 2) {
-        std::fprintf(stderr, "fd2x86: --menu-state must be 0, 1 or 2\n");
-        return 2;
-    }
-
-    if (spritePhase < -1 || spritePhase > 3) {
-        std::fprintf(stderr, "fd2x86: --sprite-phase must be 0..3\n");
-        return 2;
-    }
-
-    // --- F8 audio test mode (--music N / --sfx N) -------------------
-    // Headless: no window, just the SDL audio device. Plays the
-    // requested music/SFX for --quit-after-ms (default: one play of
-    // the song / 2 s for a sample), then exits 0. Used for acceptance
-    // recording (same PulseAudio null-sink capture as the original).
-    if (musicId >= 0 || sfxId >= 0) {
-        AudioEngine audio;
-        std::string aerr;
-        if (!audio.init(dataDir, aerr)) {
-            std::fprintf(stderr, "fd2x86: audio init failed: %s\n",
-                         aerr.c_str());
-            return 1;
-        }
-        if (musicId >= 0) {
-            if (!audio.playMusic(musicId, musicLoop ? 0 : 1, aerr)) {
-                std::fprintf(stderr, "fd2x86: playMusic failed: %s\n",
-                             aerr.c_str());
-                return 1;
-            }
-            long waitMs = quitAfterMs;
-            if (waitMs <= 0) {
-                waitMs = musicLoop ? 10000 : 90000;
-            }
-            std::printf("fd2x86: playing FDMUS entry %d%s for %ld ms\n",
-                        musicId, musicLoop ? " (loop)" : "", waitMs);
-            SDL_Delay(static_cast<std::uint32_t>(waitMs));
-            std::printf("fd2x86: peak simultaneous voices: %d / 96\n",
-                        audio.maxActiveVoices());
-        }
-        if (sfxId >= 0) {
-            if (!audio.playSfx(sfxId, 1)) {
-                std::fprintf(stderr, "fd2x86: playSfx failed\n");
-                return 1;
-            }
-            long waitMs = quitAfterMs > 0 ? quitAfterMs : 2000;
-            std::printf("fd2x86: playing SFX sample %d for %ld ms\n",
-                        sfxId, waitMs);
-            SDL_Delay(static_cast<std::uint32_t>(waitMs));
-        }
-        audio.shutdown();
-        std::printf("fd2x86: ok (--music/--sfx)\n");
-        return 0;
-    }
-
+int runMapMode(const MapModeArgs& a) {
+    // Aliases: the extracted body below is untouched.
+    const std::string& dataDir = a.dataDir;
+    const int mapIndex = a.mapIndex;
+    const int cursorX = a.cursorX, cursorY = a.cursorY;
+    const int cameraX = a.cameraX, cameraY = a.cameraY;
+    const bool spritesEnabled = a.spritesEnabled;
+    const int spritePhase = a.spritePhase;
+    const bool animateSprites = a.animateSprites;
+    const bool battleEnabled = a.battleEnabled;
+    const std::string& battleSequence = a.battleSequence;
+    const std::string& battleScenario = a.battleScenario;
+    const int battleRngSeed = a.battleRngSeed;
+    const bool battlePrintUnits = a.battlePrintUnits;
+    const std::string& dumpStepsDir = a.dumpStepsDir;
+    const std::string& dumpPath = a.dumpPath;
+    const std::string& mapSequence = a.mapSequence;
+    const bool noWindow = a.noWindow;
+    const bool noAudio = a.noAudio;
+    const long quitAfterMs = a.quitAfterMs;
     // --- F4 map mode (bypasses the title screen) --------------------
     // Renders FDFIELD map N (map entry 3N, tileset FDSHAP 2N) with the
     // map palette (FDOTHER entry 0), cursor, camera and HUD rules of
@@ -436,7 +460,6 @@ int main(int argc, char** argv) {
     // --sprites) add the map units + idle animation + HUD thumbnail
     // portraits/numbers; unit selection / move range (F7) are NOT
     // rendered: the frame holds map + cursor + sprites + HUD only.
-    if (mapIndex >= 0) {
         if (mapIndex > 32) {
             std::fprintf(stderr, "fd2x86: --map must be 0..32\n");
             return 2;
@@ -839,6 +862,223 @@ int main(int argc, char** argv) {
         SDL_Quit();
         std::printf("fd2x86: ok (--map %d)\n", mapIndex);
         return 0;
+}
+
+int main(int argc, char** argv) {
+    std::string dataDir;
+    {
+        // Default: <project-root>/data, resolved from the executable
+        // location (build-final/fd2x86 -> ../data). No dependency on
+        // ~/workspace/fd2 anymore; --data-dir still overrides.
+        std::error_code ec;
+        std::filesystem::path exe =
+            std::filesystem::canonical("/proc/self/exe", ec);
+        if (!ec && exe.has_parent_path()) {
+            dataDir = (exe.parent_path().parent_path() / "data").string();
+        } else {
+            const char* home = std::getenv("HOME");
+            dataDir = home ? std::string(home) + "/workspace/fd2_x86/data"
+                           : "/home/hatch/workspace/fd2_x86/data";
+        }
+    }
+    int menuState = 0;
+    bool menuStateGiven = false;
+    bool loadSelected = false;
+    bool noWindow = false;
+    bool paletteCycle = false;
+    std::string dumpPath;
+    std::string dumpStepsDir;
+    std::string menuSequence;
+    std::string titleSource = "fdother";
+    long quitAfterMs = 0;
+    // F4 map mode: --map N (0..32) renders FDFIELD map N with the
+    // cursor/camera/HUD rules of F4-ANALYSIS.md.
+    int mapIndex = -1;
+    int cursorX = -1, cursorY = -1;
+    int cameraX = -1, cameraY = -1;
+    std::string mapSequence;
+    // F5 sprites: --sprites enables FDICON.B24 sprite rendering
+    // (map 3 unit table only; other maps have no verified unit
+    // table). --sprite-phase P (0-3) forces one idle phase for a
+    // single dump. --animate advances the idle phase: in
+    // --dump-steps mode one phase per dumped step (test
+    // convenience), in a live window by real DOS-timer ticks
+    // (SDL_GetTicks()/55, 5 ticks per phase).
+    bool spritesEnabled = false;
+    int spritePhase = -1;
+    bool animateSprites = false;
+    // F7 battle mode: --battle (map 3 only) drives the battle state
+    // machine instead of the plain map cursor. --battle-sequence is
+    // the scripted key list for it. --battle-scenario x3-turn3
+    // loads the observed X3 turn-3 state (acceptance harness only);
+    // --battle-rng-seed N seeds the combat RNG (default 1).
+    bool battleEnabled = false;
+    std::string battleSequence;
+    std::string battleScenario;
+    int battleRngSeed = -1;
+    // --battle-print-units: after a --battle-sequence, print every
+    // unit (saveIdx, tile, cls, HP/MP, acted, enemy) to stdout.
+    // Acceptance-harness only (F7 enemy-AI distribution check).
+    bool battlePrintUnits = false;
+    // F8 audio: --music N plays FDMUS entry N (audio test mode);
+    // --music-loop loops it; --sfx N plays FDOTHER entry-31 sample N;
+    // --no-audio disables title/map music.
+    int musicId = -1;
+    bool musicLoop = false;
+    int sfxId = -1;
+    bool noAudio = false;
+
+    for (int i = 1; i < argc; ++i) {
+        std::string a = argv[i];
+        if (a == "--help" || a == "-h") {
+            usage(argv[0]);
+            return 0;
+        } else if (a == "--no-window") {
+            noWindow = true;
+        } else if (a == "--load-selected") {
+            loadSelected = true;
+        } else if (a == "--palette-cycle") {
+            paletteCycle = true;
+        } else if (a == "--data-dir" && i + 1 < argc) {
+            dataDir = argv[++i];
+        } else if (a == "--menu-state" && i + 1 < argc) {
+            menuState = std::atoi(argv[++i]);
+            menuStateGiven = true;
+        } else if (a == "--menu-sequence" && i + 1 < argc) {
+            menuSequence = argv[++i];
+        } else if (a == "--dump-steps" && i + 1 < argc) {
+            dumpStepsDir = argv[++i];
+        } else if (a == "--dump-frame" && i + 1 < argc) {
+            dumpPath = argv[++i];
+        } else if (a == "--title-source" && i + 1 < argc) {
+            titleSource = argv[++i];
+        } else if (a == "--quit-after-ms" && i + 1 < argc) {
+            quitAfterMs = std::strtol(argv[++i], nullptr, 10);
+        } else if (a == "--map" && i + 1 < argc) {
+            mapIndex = std::atoi(argv[++i]);
+        } else if (a == "--cursor" && i + 2 < argc) {
+            cursorX = std::atoi(argv[++i]);
+            cursorY = std::atoi(argv[++i]);
+        } else if (a == "--camera" && i + 2 < argc) {
+            cameraX = std::atoi(argv[++i]);
+            cameraY = std::atoi(argv[++i]);
+        } else if (a == "--move-sequence" && i + 1 < argc) {
+            mapSequence = argv[++i];
+        } else if (a == "--sprites") {
+            spritesEnabled = true;
+        } else if (a == "--battle") {
+            battleEnabled = true;
+        } else if (a == "--battle-sequence" && i + 1 < argc) {
+            battleSequence = argv[++i];
+        } else if (a == "--battle-scenario" && i + 1 < argc) {
+            battleScenario = argv[++i];
+        } else if (a == "--music" && i + 1 < argc) {
+            musicId = std::atoi(argv[++i]);
+        } else if (a == "--battle-rng-seed" && i + 1 < argc) {
+            battleRngSeed = std::atoi(argv[++i]);
+        } else if (a == "--battle-print-units") {
+            battlePrintUnits = true;
+        } else if (a == "--music-loop") {
+            musicLoop = true;
+        } else if (a == "--sfx" && i + 1 < argc) {
+            sfxId = std::atoi(argv[++i]);
+        } else if (a == "--no-audio") {
+            noAudio = true;
+        } else if (a == "--sprite-phase" && i + 1 < argc) {
+            spritePhase = std::atoi(argv[++i]);
+        } else if (a == "--animate") {
+            animateSprites = true;
+        } else {
+            std::fprintf(stderr, "fd2x86: unknown argument: %s\n", a.c_str());
+            usage(argv[0]);
+            return 2;
+        }
+    }
+    if (titleSource != "fdother" && titleSource != "title") {
+        std::fprintf(stderr, "fd2x86: --title-source must be fdother|title\n");
+        return 2;
+    }
+    if (loadSelected && !menuStateGiven) menuState = 1;
+    if (menuState < 0 || menuState > 2) {
+        std::fprintf(stderr, "fd2x86: --menu-state must be 0, 1 or 2\n");
+        return 2;
+    }
+
+    if (spritePhase < -1 || spritePhase > 3) {
+        std::fprintf(stderr, "fd2x86: --sprite-phase must be 0..3\n");
+        return 2;
+    }
+
+    // --- F8 audio test mode (--music N / --sfx N) -------------------
+    // Headless: no window, just the SDL audio device. Plays the
+    // requested music/SFX for --quit-after-ms (default: one play of
+    // the song / 2 s for a sample), then exits 0. Used for acceptance
+    // recording (same PulseAudio null-sink capture as the original).
+    if (musicId >= 0 || sfxId >= 0) {
+        AudioEngine audio;
+        std::string aerr;
+        if (!audio.init(dataDir, aerr)) {
+            std::fprintf(stderr, "fd2x86: audio init failed: %s\n",
+                         aerr.c_str());
+            return 1;
+        }
+        if (musicId >= 0) {
+            if (!audio.playMusic(musicId, musicLoop ? 0 : 1, aerr)) {
+                std::fprintf(stderr, "fd2x86: playMusic failed: %s\n",
+                             aerr.c_str());
+                return 1;
+            }
+            long waitMs = quitAfterMs;
+            if (waitMs <= 0) {
+                waitMs = musicLoop ? 10000 : 90000;
+            }
+            std::printf("fd2x86: playing FDMUS entry %d%s for %ld ms\n",
+                        musicId, musicLoop ? " (loop)" : "", waitMs);
+            SDL_Delay(static_cast<std::uint32_t>(waitMs));
+            std::printf("fd2x86: peak simultaneous voices: %d / 96\n",
+                        audio.maxActiveVoices());
+        }
+        if (sfxId >= 0) {
+            if (!audio.playSfx(sfxId, 1)) {
+                std::fprintf(stderr, "fd2x86: playSfx failed\n");
+                return 1;
+            }
+            long waitMs = quitAfterMs > 0 ? quitAfterMs : 2000;
+            std::printf("fd2x86: playing SFX sample %d for %ld ms\n",
+                        sfxId, waitMs);
+            SDL_Delay(static_cast<std::uint32_t>(waitMs));
+        }
+        audio.shutdown();
+        std::printf("fd2x86: ok (--music/--sfx)\n");
+        return 0;
+    }
+
+    // --- F4 map mode (bypasses the title screen) --------------------
+    // See runMapMode() above (extracted 2026-12-03 for the title
+    // START flow); the --map CLI entry point is unchanged.
+    if (mapIndex >= 0) {
+        MapModeArgs args;
+        args.dataDir = dataDir;
+        args.mapIndex = mapIndex;
+        args.cursorX = cursorX;
+        args.cursorY = cursorY;
+        args.cameraX = cameraX;
+        args.cameraY = cameraY;
+        args.spritesEnabled = spritesEnabled;
+        args.spritePhase = spritePhase;
+        args.animateSprites = animateSprites;
+        args.battleEnabled = battleEnabled;
+        args.battleSequence = battleSequence;
+        args.battleScenario = battleScenario;
+        args.battleRngSeed = battleRngSeed;
+        args.battlePrintUnits = battlePrintUnits;
+        args.dumpStepsDir = dumpStepsDir;
+        args.dumpPath = dumpPath;
+        args.mapSequence = mapSequence;
+        args.noWindow = noWindow;
+        args.noAudio = noAudio;
+        args.quitAfterMs = quitAfterMs;
+        return runMapMode(args);
     }
 
     std::printf("fd2x86: data dir: %s (read-only)\n", dataDir.c_str());
@@ -1168,10 +1408,39 @@ int main(int argc, char** argv) {
         SDL_Delay(16);
     }
 
+    if (finalAction == MenuAction::Start) {
+        // START (new game): stop the title music (the original stops
+        // it here, play_music(-1), before dispatching) and play the
+        // opening dialogue in this window, then enter map 3.
+        titleAudio.stopMusic();
+        std::printf("fd2x86: menu action: START (new game)\n");
+        int dlg = playOpeningDialogue(dataDir, fdother, renderer, texture,
+                                      fb, palette, uploadTexture);
+        SDL_DestroyTexture(texture);
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        titleAudio.shutdown();
+        SDL_Quit();
+        if (dlg == 0) {
+            MapModeArgs args;
+            args.dataDir = dataDir;
+            args.mapIndex = 3;
+            args.spritesEnabled = true;
+            args.animateSprites = true;
+            args.noAudio = noAudio;
+            args.quitAfterMs = quitAfterMs;
+            return runMapMode(args);
+        }
+        if (dlg == 2) {
+            std::printf("fd2x86: ok (dialogue aborted)\n");
+            return 0;
+        }
+        // dlg == 1: data load error, message already printed.
+        return 1;
+    }
     if (finalAction != MenuAction::None) {
-        // F3 ends the title loop on confirm; the target flow is F4/F9.
-        // F8: the original stops the music here (play_music(-1)) before
-        // dispatching to the map.
+        // LOAD/CONTINUE: still not wired; print and exit as before.
+        // F8: the original stops the music here (play_music(-1)).
         titleAudio.stopMusic();
         std::printf("fd2x86: menu action: %s\n",
                     menuActionName(finalAction));

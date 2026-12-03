@@ -1,0 +1,53 @@
+launched pid 20211
+fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
+fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
+fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
+fd2x86: title source selected: FDOTHER.DAT entry 7 (nested TITLE.DAT)
+fd2x86: decoded title background entry 0: 320x200, 21406 bytes
+fd2x86: decoded menu sprite entry 1: 61x7, 230 bytes
+fd2x86: decoded menu sprite entry 2: 61x7, 317 bytes
+fd2x86: decoded menu sprite entry 3: 62x7, 211 bytes
+fd2x86: decoded menu sprite entry 4: 62x7, 303 bytes
+fd2x86: decoded menu sprite entry 5: 62x8, 396 bytes
+fd2x86: decoded menu sprite entry 6: 62x8, 476 bytes
+fd2x86: title frame composed (START selected)
+fd2x86: SDL 2.30.0 initialised
+fd2x86: window 640x400 open (palette cycle disabled)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
+fd2x86: menu action: START (new game)
+fd2x86: opening dialogue: FDTXT entry 33 sub 0, 6 blocks
+fd2x86: opening dialogue block 1/6 (header=0xffee speaker=0, 2 lines, 14 glyphs)
+fd2x86: opening dialogue block 2/6 (header=0xffed speaker=0, 2 lines, 23 glyphs)
+fd2x86: opening dialogue block 3/6 (header=0xffee speaker=0, 1 lines, 7 glyphs)
+fd2x86: opening dialogue block 4/6 (header=0xffed speaker=0, 4 lines, 39 glyphs)
+fd2x86: opening dialogue block 5/6 (header=0xffed speaker=1, 2 lines, 19 glyphs)
+fd2x86: opening dialogue block 6/6 (header=0xffee speaker=0, 1 lines, 4 glyphs)
+fd2x86: opening dialogue complete (6 blocks), entering map 3
+fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
+fd2x86: map palette FDOTHER entry 0 loaded
+fd2x86: map 3: 20x20 tiles, tileset 6: 192 frames (0 failed decode, left blank)
+fd2x86: FDICON.B24 loaded: 1680 icons (0 failed decode, left blank)
+fd2x86: 24 map-3 units with sprites
+fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
+fd2x86: map window 640x400 open
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
+fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=3
+fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=1
+fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
+fd2x86: ok (--map 3)

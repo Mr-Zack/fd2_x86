@@ -63,7 +63,7 @@ fd2x86 --sfx N [--quit-after-ms N]
 | Left / Right / Escape / 字母键 | 无反应（与原版一致；Escape 不退出） |
 | 关闭窗口 | 退出程序 |
 
-**注意：** 确认后程序打印 `menu action: <START|LOAD|CONTINUE>` 并退出，**不进入**新游戏、存档列表或读档流程——标题后的流程（F4/F9 范围）尚未接线，须用 `--map` 直接进入地图。
+**注意：** 确认 START 后进入新游戏流程：同一窗口先播开场对话（FDTXT entry 33 sub 0，6 块，Return/Space 翻页），播完进野外地图（map 3，见 §4 下文），不再退出。确认 LOAD 或 CONTINUE 后程序仍打印 `menu action: <LOAD|CONTINUE>` 并退出——这两个流程尚未接线。直接进地图仍可用 `--map 3 --sprites --animate`。
 
 ### 地图窗口（`--map N`）
 

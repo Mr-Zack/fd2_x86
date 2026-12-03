@@ -5,12 +5,13 @@
 #  C. map 3 (live window): sprites + idle animation + cursor walk
 #  D. battle: full 55-key X3 replay, seed 8, every step shown (2 fps)
 # Output: ~/workspace/fd2_x86/fd2x86-full-demo.mp4 (1024x768, 10 fps, silent).
-# Honest limits (see RUN.md / FINAL-REPORT): the port's title confirm
-# exits the program (new-game flow not wired), so A ends on confirm and
-# the video cuts to the CONTINUE load state (map 3); dialogue has no
-# in-game player yet, so B is the rendered opening text; battle has no
-# real-time keys (Return/Escape are no-ops live), so D plays the full
-# scripted replay frame by frame, nothing skipped.
+# Honest limits (see RUN.md / FINAL-REPORT): START now flows into the
+# opening dialogue + map 3 in the live window (wired 2026-12-03), so A
+# ends on confirm and the video cuts to the CONTINUE load state (map 3);
+# B still uses pre-rendered opening-text frames (the live dialogue
+# player exists, but this demo renders the 6 blocks as stills);
+# battle has no real-time keys (Return/Escape are no-ops live), so D
+# plays the full scripted replay frame by frame, nothing skipped.
 set -u
 cd ~/workspace/fd2_x86
 export DISPLAY=:99
