@@ -2,7 +2,7 @@
 
 Flame Dragon 2（火焰之纹章外传 / Legend of Golden Castle）的 Linux x86_64 原生 C++17/SDL2 移植，不依赖 DOS 模拟器运行。
 
-- 原版数据目录（只读输入）：`~/workspace/fd2`
+- 原版数据：已复制到本目录 `data/`（48 个文件，29 MB，与 `~/workspace/fd2` 逐字节一致），程序默认从 `data/` 加载，不再依赖 `~/workspace/fd2`。`data/` 不进 Git（原版游戏资源，见 `.gitignore`）。
 - 目标已完成：F0–F10 全部通过，`accept_f7.py` 48 PASS / 0 FAIL
 - 可执行文件：`build-final/fd2x86`（需自行构建，见 `docs/BUILD.md`）
 

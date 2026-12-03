@@ -25,7 +25,9 @@
 //          [--dump-frame PATH]
 //          [--no-window] [--palette-cycle] [--title-source fdother|title]
 //          [--quit-after-ms N] [--help]
-//   --data-dir defaults to $HOME/workspace/fd2 (read-only original).
+//   --data-dir defaults to <project-root>/data (the copy of the
+//     original data, resolved from the executable location), so the
+//     port no longer depends on ~/workspace/fd2.
 //   --menu-state N (0=START, 1=LOAD, 2=CONTINUE) sets the initial
 //     selection; --load-selected is kept as an alias for --menu-state 1.
 //   --menu-sequence applies scripted keys (Down, Up, Return, Enter,
@@ -241,9 +243,19 @@ void composeTitleFrame(Framebuffer& fb, const Image& background,
 int main(int argc, char** argv) {
     std::string dataDir;
     {
-        const char* home = std::getenv("HOME");
-        dataDir = home ? std::string(home) + "/workspace/fd2"
-                       : "/home/hatch/workspace/fd2";
+        // Default: <project-root>/data, resolved from the executable
+        // location (build-final/fd2x86 -> ../data). No dependency on
+        // ~/workspace/fd2 anymore; --data-dir still overrides.
+        std::error_code ec;
+        std::filesystem::path exe =
+            std::filesystem::canonical("/proc/self/exe", ec);
+        if (!ec && exe.has_parent_path()) {
+            dataDir = (exe.parent_path().parent_path() / "data").string();
+        } else {
+            const char* home = std::getenv("HOME");
+            dataDir = home ? std::string(home) + "/workspace/fd2_x86/data"
+                           : "/home/hatch/workspace/fd2_x86/data";
+        }
     }
     int menuState = 0;
     bool menuStateGiven = false;

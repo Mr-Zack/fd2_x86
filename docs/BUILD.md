@@ -1,6 +1,6 @@
 # FD2 原生移植 — 构建说明（BUILD.md）
 
-目标：`goal_321d7efa3cab`「FD2 原生程序移植」。平台：**Linux x86_64，原生 C++17 / SDL2 2.30.0**（不是 Win32；Win32 是另一目标 `fd2_86`，勿混淆）。原版数据目录 `~/workspace/fd2` 只读，构建与运行绝不写入原版。
+目标：`goal_321d7efa3cab`「FD2 原生程序移植」。平台：**Linux x86_64，原生 C++17 / SDL2 2.30.0**（不是 Win32；Win32 是另一目标 `fd2_86`，勿混淆）。原版数据已复制到本目录 `data/`（与 `~/workspace/fd2` 逐字节一致，2026-12-03），构建与运行从 `data/` 加载，不再依赖 `~/workspace/fd2`；`data/` 不进 Git。
 
 ## 1. 依赖
 
@@ -59,4 +59,4 @@ logs/           全部命令日志（每功能一个日志文件，F10 见 2026-
 
 - 直接运行 `/usr/bin/dosbox-x` 会被 seccomp 拦截（`Operation not permitted`）；原版基线对照须用 `/lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x`。移植版构建与运行**不需要** DOSBox-X。
 - VM 实例可能被替换（`/usr`、`/tmp` 会丢失）：若 `cmake`/`g++`/`dosbox-x` 等系统工具丢失，先重装/重启并记入日志；`~/workspace` 下的文件不受影响。
-- 构建不写原版数据目录；`--data-dir` 可指向原版副本做对照（默认 `$HOME/workspace/fd2`，只读使用）。
+- 构建不写数据目录；`--data-dir` 可指向另一数据副本做对照（默认本目录 `data/`，只读使用）。

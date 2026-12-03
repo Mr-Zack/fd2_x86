@@ -15,7 +15,8 @@
 //     and print each block's UTF-8 text; used by the acceptance
 //     script to compare against the screenshot-verified sentences.
 // Usage: f6-text-test [--data-dir DIR] [--map TSV] <command> ...
-//   --data-dir defaults to $HOME/workspace/fd2 (read-only).
+//   --data-dir defaults to <project-root>/data (resolved from the
+//     executable location), so it no longer depends on ~/workspace/fd2.
 //   --map defaults to verification/f6-text/font/glyph-map.tsv under
 //     the current working directory, else $HOME/workspace/fd2_x86/...
 #include <cstdio>
@@ -120,9 +121,18 @@ void usage(const char* prog) {
 int main(int argc, char** argv) {
     std::string dataDir;
     {
-        const char* home = std::getenv("HOME");
-        dataDir = home ? std::string(home) + "/workspace/fd2"
-                       : "/home/hatch/workspace/fd2";
+        // Default: <project-root>/data, resolved from the executable
+        // location (build-final/f6-text-test -> ../data).
+        std::error_code ec;
+        std::filesystem::path exe =
+            std::filesystem::canonical("/proc/self/exe", ec);
+        if (!ec && exe.has_parent_path()) {
+            dataDir = (exe.parent_path().parent_path() / "data").string();
+        } else {
+            const char* home = std::getenv("HOME");
+            dataDir = home ? std::string(home) + "/workspace/fd2_x86/data"
+                           : "/home/hatch/workspace/fd2_x86/data";
+        }
     }
     std::string mapPath;
     {

@@ -8,7 +8,7 @@ HOME = os.path.expanduser('~')
 V = f'{HOME}/workspace/fd2_x86/verification/f7-battle'
 LOGF = f'{HOME}/workspace/fd2_x86/logs/2026-12-03-f7-continue.log'
 CONF = f'{HOME}/workspace/fd2_x86/baseline/dosbox-fd2-f7v.conf'
-ORIG = f'{HOME}/workspace/fd2'
+ORIG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data')
 COPY = '/tmp/fd2-f7v-copy'
 
 def log(msg):

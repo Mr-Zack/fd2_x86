@@ -13,7 +13,7 @@ CAPDIR = f'{V}/debugger-captures'
 os.makedirs(CAPDIR, exist_ok=True)
 LOGF = f'{HOME}/workspace/fd2_x86/logs/2026-12-03-f7-debugger.log'
 CONF = f'{HOME}/workspace/fd2_x86/baseline/dosbox-fd2-f7v.conf'
-ORIG = f'{HOME}/workspace/fd2'
+ORIG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data')
 COPY = '/tmp/fd2-f7v-copy'
 SESS = 'f7dbg'
 

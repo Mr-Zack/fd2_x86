@@ -1,3 +1,6 @@
+# Original game data copy (copyrighted assets, 29 MB) - NEVER push to GitHub
+data/
+
 # Build outputs (regenerable with CMake)
 build/
 build-final/

@@ -1,6 +1,6 @@
 # FD2 原生移植 — 运行说明（RUN.md）
 
-目标平台：Linux x86_64 原生 C++17/SDL2。主程序 `build-final/fd2x86`。原版数据目录默认 `$HOME/workspace/fd2`，**只读**（程序只读数据文件，不写原版；存档/临时文件一律用独立副本或工具输出到 `/tmp`）。
+目标平台：Linux x86_64 原生 C++17/SDL2。主程序 `build-final/fd2x86`。数据目录默认本目录 `data/`（原版数据的副本，与 `~/workspace/fd2` 逐字节一致），**只读**（程序只读数据文件，不写 `data/`；存档/临时文件一律用独立副本或工具输出到 `/tmp`）。
 
 ## 1. 快速开始
 
@@ -14,7 +14,7 @@ DISPLAY=:99 ./build-final/fd2x86 --map 3 --sprites --animate   # 野外地图 + 
 
 ## 2. 数据目录
 
-- `--data-dir DIR`：指定数据目录（默认 `$HOME/workspace/fd2`）。目录须包含 `FDTXT.DAT`、`FDFIELD.DAT`、`FDSHAP.DAT`、`FIGANI.DAT`、`FDMUS.DAT`、`FDOTHER.DAT`、`FDICON.B24`、`TITLE.DAT` 等原版文件。
+- `--data-dir DIR`：指定数据目录（默认本目录 `data/`，由可执行文件位置推导）。目录须包含 `FDTXT.DAT`、`FDFIELD.DAT`、`FDSHAP.DAT`、`FIGANI.DAT`、`FDMUS.DAT`、`FDOTHER.DAT`、`FDICON.B24`、`TITLE.DAT` 等原版文件。
 - `--title-source fdother|title`：标题源（默认 `fdother`，即 FDOTHER.DAT entry 7 嵌套 TITLE.DAT；`title` 改用磁盘 TITLE.DAT，两者字节相同，已交叉校验）。
 - 程序**运行期不读 `FD2.SAV`**：`--map 3` 的初始态（光标 (10,15)、镜头 (96,240)）是硬编码的 CONTINUE 读档状态，与原版存档一致，但不是从存档文件读入的。存档的读/写/校验用 `f9-save-test` 工具（见 §5）。
 
@@ -81,18 +81,18 @@ fd2x86 --sfx N [--quit-after-ms N]
 
 ```sh
 # DAT 档案检查（5 个 DAT 的条目数应为 34 / 99 / 66 / 408 / 20）
-./build-final/dat-inspect ~/workspace/fd2/FDTXT.DAT ~/workspace/fd2/FDFIELD.DAT \
-  ~/workspace/fd2/FDSHAP.DAT ~/workspace/fd2/FIGANI.DAT ~/workspace/fd2/FDMUS.DAT
-python3 tools/verify_dat.py --all ~/workspace/fd2     # 独立 Python 核对
+./build-final/dat-inspect data/FDTXT.DAT data/FDFIELD.DAT \
+  data/FDSHAP.DAT data/FIGANI.DAT data/FDMUS.DAT
+python3 tools/verify_dat.py --all     # 独立 Python 核对（默认 data/）
 
 # 文本：开场 19 句解码 + 渲染自检（退出码 0 为通过）
 ./build-final/f6-text-test --check-opening
 
-# 存档：只读查看原版存档（不写原版文件）
-./build-final/f9-save-test --save-info ~/workspace/fd2/FD2.SAV
+# 存档：只读查看原版存档（不写 data/ 文件）
+./build-final/f9-save-test --save-info data/FD2.SAV
 # 往返写出到副本并比对（应与原版 SHA256 相同）
-./build-final/f9-save-test --save-write ~/workspace/fd2/FD2.SAV /tmp/f9-roundtrip.SAV
-sha256sum /tmp/f9-roundtrip.SAV ~/workspace/fd2/FD2.SAV
+./build-final/f9-save-test --save-write data/FD2.SAV /tmp/f9-roundtrip.SAV
+sha256sum /tmp/f9-roundtrip.SAV data/FD2.SAV
 ```
 
 ## 6. 音频

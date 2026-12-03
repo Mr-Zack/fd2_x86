@@ -284,7 +284,7 @@ def main():
     ap.add_argument("paths", nargs="*", help="DAT file(s) to verify")
     ap.add_argument("--all", action="store_true",
                     help="verify the 5 known DATs")
-    ap.add_argument("--dir", default=os.path.expanduser("~/workspace/fd2"),
+    ap.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"),
                     help="directory holding the DATs (with --all)")
     ap.add_argument("--json", action="store_true",
                     help="also dump machine-readable JSON to stdout end")
