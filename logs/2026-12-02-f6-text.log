@@ -1,0 +1,160 @@
+# F6 对话/文本命令日志 logs/2026-12-02-f6-text.log
+# 任务：FD2 移植 F6（FDTXT 解码 + 文本渲染），goal_321d7efa3cab
+# 日期：2026-12-03（北京时间）。原版 ~/workspace/fd2 只读；
+# FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+# （全程核对一致，未改写）。未发邮件。未开始 F7。
+# 说明：本日志为工作记录重建（shell 历史未跨压缩保留），命令与结果
+# 按实际执行整理；DOSBox 会话日志另见 logs/dosbox-f6-orig-{start,cont,slow}.log。
+# 工作目录：~/workspace/fd2_x86（除非另注）。Xvfb :99，DISPLAY=:99。
+# DOSBox-X 须用 /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x（直接 dosbox-x 报 seccomp）。
+
+## 1. 环境与原版测试副本
+# cp -a ~/workspace/fd2 /tmp/fd2-f6-copy ; diff -r ~/workspace/fd2 /tmp/fd2-f6-copy
+#   -> 一致；FD2.EXE SHA256 核对 8f4fdf4a…cb96b。
+# apt-get install -y tesseract-ocr tesseract-ocr-chi-tra xfonts-wqy fonts-unifont \
+#   xfonts-unifont fonts-arphic-uming fonts-arphic-ukai xfonts-intl-chinese
+#   -> 全部安装成功（OCR 与参考字体用）。
+# Xvfb :99 已运行；JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64；
+# GHIDRA_INSTALL_DIR=/home/hatch/workspace/tools/ghidra_12.2_PUBLIC；REA 7.0.0；
+# Ghidra 项目 analysis/ghidra-project/FD2（710 函数，205 字符串）。
+
+## 2. 已知明文采集（原版测试副本，DOSBox-X）
+# /tmp/f6-drive.sh（仿 F4 verification/f4-map/hudfix-scripts/drive.sh；等标题 MD5
+#   51c2b6490887e2b9ac75abaa72bd2c0f；xdotool + import -window root）
+#   START：15 张行走截图（2 s 间隔）+ 20 张对话截图（Return，1.2 s 间隔）
+#   -> verification/f6-text/dlg-01..20.png、walk-01..15.png
+#   CONTINUE：野外地图 + 6 张 Return 截图
+#   -> verification/f6-text/cont-map.png、cont-ret-01..06.png
+# /tmp/f6-drive-slow.sh（5 s 间隔，30 次 Return，2026-12-03 17:40-17:44 CST）
+#   -> verification/f6-text/slow-00..30.png（原生帧 native/slow/，4x 放大 native/crop4x/slow/）
+# 原生帧提取：1024x768 根截图 im[201:601:2, 192:832:2] -> 320x200。
+# 观测：文字逐字打出、滚动窗最多 3 行；对话框按说话者上下交替（立绘对侧）；
+#   Return 打字中途跳过本句剩余部分（丢弃未打出的尾巴）；慢速采集 19 句开场全部完整。
+#   慢速打字机约 2 字/秒（并发重任务抢占 DOSBox CPU），首轮约 13 字/秒；确切速率未证实。
+
+## 3. 读取代码定位（REA/Ghidra，grep + 字符串扫描）
+# grep FDTXT analysis/ghidra-strings-2026-12-02.txt / analysis/io-scan-2026-12-02.txt
+#   -> FDTXT.DAT 字符串在 FD2.EXE 文件偏移 0x50a43；压栈于 0x101e9（FUN_00010010 内）
+#      与 0x25d07（FUN_00025bf4 内）；另有一处外部引用 0x108b7。
+#   -> 对话渲染函数本身未定位；本轮未反编译 FUN_00010010 / FUN_00025bf4。
+#   -> 解码规则由已知明文 + 字体表 + 逐像素核对确立，非反编译导出。
+
+## 4. 解码攻关（Python，/tmp/f6-parse.py 等）
+# 旧方法重验证：Big5/GBK/UTF-8/Big5-HKSCS/Shift_JIS 严格整项解码 0/34；
+#   字节对交换 Big5/GBK 0/34；单字节 XOR 256 密钥 x Big5/GBK 0/34。
+#   -> 失败原因：数据不是编码字节流，而是字形索引。
+# /tmp/f6-parse.py：FDTXT 子串解析
+#   -> 34 项；每项 u16 子偏移表（首值 = 2x子串数）+ 子串；1016 子串；
+#      对话块 [0xFFEE|0xFFEF|0xFFED|0xFFEC, 说话者, 正文]；正文 u16 字形索引；
+#      0xFFFE=换行、0xFFFD=暂停+换行（后跟 0x00B5）、0xFFFF=子串结束。
+#   -> 证明：entry 33 子串 0（136 u16）即开场；S3 逐字对齐（含双字双索引
+#      好好=0x171,0x171、看看=0x293,0x293、聚聚=0x3A0,0x3A0）；块 C
+#      [0x22E,0x46,0x52,0x45E,0x133,0x246,0x231] = 『多謝父王。』精确一致；
+#      S1 模式全文件仅匹配一次。
+# 字形表定位：FDOTHER.DAT entry 4（文件偏移 47095，长 58368），字形 i 在 entry 偏移 i*32；
+#   32 字节/字形，16x16 1bpp，MSB 优先，每行 2 字节。
+#   -> 三字形逐字节核对：『 0x22E、你 0x25E、來 0x244；步距证实（0x25E-0x244=26 字形=832 字节）。
+#   -> 文本实际使用 1823 个不同索引（0..1823，最大 0x71F）；表容量恰 1824。
+#   -> 保存 verification/f6-text/font/glyphs.npy（1824x16x16）。
+# 字形->汉字映射：开场 19 句对齐 e33 s0 块 0-5 与 e33 s1 块 0-12
+#   -> verification/f6-text/font/glyph-map.tsv（229 字）。
+#   -> 更正（读位图后）：0x0475=疑（原誤麼）、0x027E=問（原誤疑）、0x0152=嗎（原誤問）；
+#      0x158 与 0x475 不是重复字（Hamming 距离 94），0x158=麼、0x475=疑。
+# 字形索引顺序 = 扫描 FDTXT 文件顺序首次出现顺序（1662576 对 0 逆序）；
+#   非 Big5/GBK/Unicode 顺序（47 已知对核对）。
+# /tmp/f6-ocr.py（Noto Serif/Sans CJK 16 px + 倒角距离）：已知 47 字 top-1 0/47，平均 Hamming ~67。
+# /tmp/f6-ocr2.py（WenQuanYi Bitmap Song 12pt PCF，全量 28873 候选）：平均 Hamming 30；
+#   229 字真值集 top-1 42/229（18%）、top-3 66、top-5 74、top-10 84。
+#   -> 不足以自动标注剩余 ~1594 字形；不编造。保存 font/ref-wqy.npy、ref-wqy-cps.npy、
+#      ocr-wqy.npz、ocr-wqy-top10.npz。
+# GNU Unifont PCF 平均 Hamming 36.4；Arphic UMing 47.8、UKai 56.9；
+#   X11 Intl Chinese（taipei16、cns1-16、cns2-16、guob16、sish16-etl）51.7；均差于 WQY。
+#   WQY 16->14 行重采样未改善（平均 32.5）。
+# /tmp/f6-ocr-test.py（Tesseract 5.3.4 + chi_tra）：最佳变体 scale6 + LANCZOS + psm8，
+#   S3 32/39 正确（~82%），系统性混淆（父->鈞、王->二、們->門、個->固、聚->育）；
+#   反色（白底黑字）更差。
+# /tmp/f6-read-shots.py、/tmp/f6-read2.py（精确模板匹配读截图）：每 16x16 单元格与 glyphs.npy
+#   比对，平均 Hamming ~0.0；慢速全 transcript 存 /tmp/f6-slow-read.txt。
+
+## 5. 对话布局模型（实测，320x200 原生帧）
+# 换行：首行 13 字形，后续每行 12 字形；0xFFFE/0xFFFD 均断行；每页 3 行滚动窗，末页锚定最后 3 行。
+# 上框：外框 x 4..315、y 4..87；填充 x 8..311、y 5..85；文字行 y 9、28、47（间距 19）；
+#   首行 x0 15，后续行 x0 31；右缘 223；立绘在右（x ~230..319）。
+# 下框：外框 x 4..315、y 100..187；填充 x 8..311、y 101..185；文字行 y 119、138、157；
+#   首行 x0 95，后续行 x0 111；右缘 303；立绘在左（x 0..99）。
+# ▼ 指示器：9 行下三角（半宽 2,6,6,4,4,2,2,0,0），第 3 行下方居中
+#   （上框 x 112..124、y 72..80；下框 x 193..205、y 182..190）；同块后续有文字时显示。
+# 调色板（FDOTHER entry 0）：主文字 idx 205 (105,138,203)；填充 idx 74 (40,69,138)；
+#   边框亮 idx 189 (154,174,174)；边框暗 idx 99 (56,81,81)；白 idx 253 (255,255,255)。
+# 阴影更正（2026-12-03）：旧记录“阴影 idx 75 (28,52,117)、偏移 (+1,+1)”证伪。
+#   实测：阴影色为 (16,36,101) = idx 76；主文字平移 (+1,-1) 预测 890 像素全部落在阴影内，
+#   平移 (+1,0) 预测 700 像素亦全部落在阴影内；( (+1,-1) ∪ (+1,0) ) - 主文字 == 阴影掩码，
+#   差异 0。字形在 idx 76 下以 (+1,-1) 与 (+1,0) 各 blit 一次，再绘主字形覆盖。
+#   (28,52,117) 在对话文字区基本不出现（紧公差 ±5：slow-01 为 0、slow-09 为 19 像素）；
+#   先前“shadow75 差异”系比较脚本掩码公差 ±25 误将填充色 (40,69,138) 计入。
+# 框顶场景元素：S0 全框比较 472 像素差异在框顶 y=100..107、x=283..315 的场景横幅带；
+#   下框阴影 44-46 像素差异在框顶 y=100..109、x=127..139 的主角精灵上缘；均非文字，
+#   故逐像素验收限定为文字行带。
+# 立绘：DATO.DAT 136 项均以 10 00 00 00 + u16 (224..5941) + 00 00 开头；F2 token 解码器
+#   在立绘尺寸（80x96 等，skip 0/8）下 0/8 成功；无 DAT 含立绘尺寸 (w,h) 头。未解码。
+
+## 6. C++ 实现与构建
+# 新文件 src/text.{h,cpp}（FdText、FontTable、DialogPlayer、DialogRenderer、dialogGeometry）、
+#   tools/f6-text-test.cpp（--decode/--render/--check-opening）、CMakeLists.txt（fd2_text 库 +
+#   f6-text-test；主程序 fd2x86 不链接 fd2_text）。
+# cd build && cmake .. -DSDL2_DIR=/usr/lib/x86_64-linux-gnu/cmake/SDL2 && make f6-text-test
+#   -> 退出码 0（plain cmake .. 找不到 SDL2Config，须 -DSDL2_DIR）。
+# ./build/f6-text-test --check-opening > /tmp/f6-opening.txt
+#   -> 19 句开场解码 0 U+FFFD，逐字一致（含 S10、S12 无 。、S11 三处 …、S9 … 绘为 ".."）。
+
+## 7. 逐像素渲染验收与修正
+# python3 /tmp/f6-accept-render.py（初版，全框比较）
+#   -> 单页块主文字差异 0（S1、S2、S4、S5、S7、S8、S9、S10、块 7、块 10、块 12，11/19）；
+#      多页块主文字差异 >0——根因为测试工具打字循环 bug（typeStep 在 0xFFFD 暂停处返回 false，
+#      循环 break 而非清除暂停继续，导致只渲染到首个暂停处）。
+#   -> 阴影差异大——渲染器仍用旧阴影（idx 75、(+1,+1)）。
+# 修正 1（src/text.cpp DialogRenderer）：阴影改为 idx 76、(+1,-1) 与 (+1,0) 各 blit 一次。
+# 修正 2（src/text.h）：阴影文档改为 idx 76（原 75 错误）。
+# 修正 3（tools/f6-text-test.cpp）：--state 0 循环在暂停时调用 keyAdvance() 继续，
+#   仅当 typeStep 返回 false 且未暂停时 break；调色板参数改传 76。
+# python3 /tmp/f6-accept2.py（终版，文字行带比较，主文字 + 阴影，容差 0）
+#   -> 19/19 OK，主文字差异 0，阴影差异 0（见 verification/f6-text/F6-ACCEPTANCE.md §4.3 表）。
+#   -> 渲染帧存 verification/f6-text/render/（19 个 .ppm）。
+
+## 8. 解析器全量验证与边缘修正
+# g++ -std=c++17 -I src /tmp/f6-parse-all.cpp build/libfd2_text.a build/libfd2_dat.a \
+#   build/libfd2_render.a -o /tmp/f6-parse-all
+# 初跑：subs ok=300 fail=716。原因：entry 0（661 子串）为字形索引参照表而非对话块；
+#   e26/e27/e29/e31 有无头纯字串；e1 s0 有 0xFFFE 后无 0x00B5。
+# 修正 4（src/text.cpp flowBlockLines）：0x00B5 在 0xFFFE/0xFFFD 后可选（仅当存在时跳过）；
+#   非控制后的 0x00B5 视为真实（空白）字形索引而非报错（entry 0 索引表含 0xB5=181）。
+# 修正 5（src/text.cpp parseSub）：不以块头开头的子串按无头纯字串解析（单块，header=0，
+#   字形流至 0xFFFF）；entry 0 全按此解析。
+# 再跑：subs ok=897 fail=119。原因：entry 0 有 89 个空子串 [0xFFFF]，flowBlockLines 报“块无显示行”。
+# 修正 6（src/text.cpp flowBlockLines）：空体合法，返回 0 行块，不报错。
+# 再跑：subs ok=986 fail=30。原因：entry 0 专属控制码 0xFFFA（17 次）/0xFFFB（1 次）/0xFFFC（18 次），
+#   仅 entry 0 出现，对话项 1-33 全无。
+# 修正 7（src/text.cpp flowBlockLines）：0xFFFA/0xFFFB/0xFFFC 跳过（语义未解码，文档注明），
+#   其他未知 0xFFxx 仍报错。
+# 终跑：subs ok=1016 fail=0 blocks=2165 lines=5101 glyphs=48386 out-of-range=0
+#   -> 全部 1016 子串解析 0 失败，0 越界索引。
+# 复核：python3 /tmp/f6-accept2.py -> FAILURES: 0；./build/f6-text-test --check-opening -> 19 句仍逐字一致。
+# 字形 0xB5 核对：墨量 0（空白）；FDTXT 中 2769 次全部紧跟 0xFFFE/0xFFFD，另 41 次在 entry 0
+#   作为普通字形索引出现。
+
+## 9. 回归 F0-F5（2026-12-03）
+# cd build && make fd2x86 -j4 -> 退出码 0。
+# python3 verification/f4-map/accept_f4.py -> RESULT: PASS（4 序列 70 步，0 帧失败）。
+# DISPLAY=:99 ./build/fd2x86 --no-window --dump-frame /tmp/f6-title-check.ppm
+# python3 verification/f2-render/compare.py --ref verification/f2-render/port-title-start-320x200.ppm \
+#   --frame /tmp/f6-title-check.ppm -> pixels: 64000/64000 match (100.0000%), 0 differ（F3/F2）。
+# F1：DAT 代码未动；F5：随 F4 验收（精灵掩码对比 + 光标环检查）通过。
+# 干净构建：rm -rf build-clean && mkdir build-clean && cd build-clean &&
+#   cmake .. -DSDL2_DIR=/usr/lib/x86_64-linux-gnu/cmake/SDL2 && make -j4 -> 退出码 0。
+
+## 10. 文档
+# verification/f6-text/F6-ACCEPTANCE.md（验收报告，含 19 块逐像素对照表与回归结果）
+# verification/f6-text/F6-ANALYSIS.md（解码攻关记录：已知明文、死路、破解、布局、立绘开放项）
+# docs/PLAN.md：F6 节改为 ✅ 通过（2026-12-03，有已知缺口）；F4 节“未覆盖”删除“F6 阻塞”表述；
+#   修订记录新增 2026-12-03 F6 通过条目。
+# 本日志：logs/2026-12-02-f6-text.log。

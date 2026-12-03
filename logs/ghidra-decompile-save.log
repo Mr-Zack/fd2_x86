@@ -1,0 +1,113 @@
+2026-12-02 20:54:14 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 20:54:14 INFO  (LoggingInitialization) Using log file: logs/ghidra-decompile-save.log  
+2026-12-02 20:54:14 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 20:54:14 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 20:54:15 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 20:54:16 INFO  (ClassSearcher) Class search complete (1672 ms)  
+2026-12-02 20:54:17 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 20:54:17 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 20:54:17 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 20:54:17 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 20:54:17 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 20:54:17 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 20:54:18 INFO  (AnalyzeHeadless) Headless startup complete (6086 ms)  
+2026-12-02 20:54:18 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-02 20:54:19 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 20:54:19 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 20:54:19 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 20:54:19 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 20:54:19 ERROR (HeadlessAnalyzer) Abort due to error: Requested project program file(s) not found: FD2  
+2026-12-02 20:55:51 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 20:55:51 INFO  (LoggingInitialization) Using log file: logs/ghidra-decompile-save.log  
+2026-12-02 20:55:51 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 20:55:51 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 20:55:51 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 20:55:53 INFO  (ClassSearcher) Class search complete (1606 ms)  
+2026-12-02 20:55:53 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 20:55:53 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 20:55:53 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 20:55:53 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 20:55:53 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 20:55:53 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 20:57:19 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 20:57:19 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/logs/ghidra-decompile-save.log  
+2026-12-02 20:57:19 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 20:57:19 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 20:57:19 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 20:57:21 INFO  (ClassSearcher) Class search complete (1615 ms)  
+2026-12-02 20:57:21 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 20:57:21 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 20:57:21 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 20:57:21 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 20:57:21 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 20:57:21 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 20:58:15 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 20:58:15 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/logs/ghidra-decompile-save.log  
+2026-12-02 20:58:15 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 20:58:15 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 20:58:15 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 20:58:17 INFO  (ClassSearcher) Class search complete (1624 ms)  
+2026-12-02 20:58:17 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 20:58:17 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 20:58:17 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 20:58:18 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 20:58:18 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 20:58:18 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-02 20:58:18 INFO  (AnalyzeHeadless) Headless startup complete (5586 ms)  
+2026-12-02 20:58:18 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-02 20:58:19 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 20:58:19 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 20:58:19 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 20:58:19 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 20:58:22 DEBUG (SleighLanguage) Took 1129ms (363ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-02 20:58:23 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-02 20:58:24 INFO  (HeadlessAnalyzer) REPORT: Execute script: DecompileSave   
+2026-12-02 20:58:28 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DecompileSave.java  
+2026-12-02 20:58:30 INFO  (GhidraScript) DecompileSave.java> WROTE decompile-save  
+2026-12-02 20:58:30 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  

@@ -1,0 +1,250 @@
+# FD2 基线采集命令日志（F0）— 2026-12-02，时间均为北京时间 CST
+# 格式：每条含工作目录、命令、退出状态、输出位置。未发邮件；原版只读。
+# 说明：后台启动 DOSBox-X 时 exec 报告 subprocess.output_drain_timeout，属启动器 wrapper 管道问题，
+# DOSBox-X 进程本身正常（经 pgrep / xwininfo 确认），见 BASELINE.md 第 8 节。
+
+[18:25:5x] cwd=/home/hatch
+  cmd: ls -R ~/workspace/fd2_x86; ls -l ~/workspace/fd2/; cat ~/workspace/dosbox-fd2.conf;
+       cat ~/workspace/fd2_x86/docs/PLAN.md; ls -l ~/workspace/fd2_x86/baseline/ ~/workspace/fd2_x86/logs/;
+       ps aux | grep -i xvfb; which xwd import xdotool scrot; ls /usr/bin/*dosbox* /usr/bin/xwd*;
+       sha256sum ~/workspace/fd2/FD2.EXE
+  exit=0
+  out: inline。原版 48 文件；FD2.EXE SHA256 8f4fdf4a…cb96b 与任务给定一致；Xvfb :99 1024x768x24 运行中；
+       xwd/import/xdotool/dosbox-x 均可用；baseline/、logs/ 已存在（空）。
+
+[18:25:5x] cwd=/home/hatch
+  cmd: cat ~/workspace/fd2_x86/logs/2026-12-02-startup-check.log; ls -l ~/workspace/fd2/FD2.SAV ~/workspace/fd2/FD2.TMP;
+       sha256sum ~/workspace/fd2/FD2.SAV ~/workspace/fd2/FD2.TMP ~/workspace/fd2/FD2.EXE;
+       stat ~/workspace/fd2/FD2.SAV ~/workspace/fd2/FD2.TMP ~/workspace/fd2/FD2.EXE;
+       xdotool --version; xwd -help; import -version;
+       /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x --version; ls -ld /tmp/fd2-baseline-copy
+  exit=0
+  out: inline。FD2.SAV 22987B 2002-02-01 SHA256 1ed49d72…62af；FD2.TMP 207360B 2026-12-02 10:11:52
+       SHA256 9bce91a0…ea5d；xdotool 3.20160805.1；ImageMagick 6.9.12-98；DOSBox-X 2024.03.01；
+       /tmp/fd2-baseline-copy 尚不存在。
+
+[18:26:02] cwd=/home/hatch
+  cmd: mkdir -p ~/workspace/fd2_x86/baseline ~/workspace/fd2_x86/logs /tmp/fd2-baseline-copy
+       cp -a ~/workspace/fd2/. /tmp/fd2-baseline-copy/
+       ls /tmp/fd2-baseline-copy | wc -l; ls -l /tmp/fd2-baseline-copy/FD2.EXE /tmp/fd2-baseline-copy/FD2.SAV /tmp/fd2-baseline-copy/FD2.TMP
+       sha256sum /tmp/fd2-baseline-copy/FD2.EXE /tmp/fd2-baseline-copy/FD2.SAV
+       diff -r ~/workspace/fd2 /tmp/fd2-baseline-copy
+  exit=0
+  out: /tmp/fd2-baseline-copy/，48 文件，diff -r 完全一致，FD2.EXE/FD2.SAV SHA256 与原版相同。
+
+[18:26:0x] cwd=/home/hatch
+  cmd: (write) ~/workspace/fd2_x86/baseline/dosbox-fd2-test.conf
+       — 基于 ~/workspace/dosbox-fd2.conf，仅 mount c 改为 /tmp/fd2-baseline-copy
+  exit=0
+  out: baseline/dosbox-fd2-test.conf（733 字节）。
+
+[18:26:07] cwd=/home/hatch
+  cmd: diff ~/workspace/dosbox-fd2.conf ~/workspace/fd2_x86/baseline/dosbox-fd2-test.conf;
+       cat ~/workspace/fd2_x86/baseline/dosbox-fd2-test.conf;
+       ps aux | grep -E 'dosbox|Xvfb'; DISPLAY=:99 xdotool search --name ".*" getwindowname %@;
+       DISPLAY=:99 xwininfo -root -tree
+  exit=0（diff exit=1，仅因注释行与 mount 行不同，属预期）
+  out: inline。两配置仅差 5 行注释 + mount 行；Xvfb :99 在运行；根窗口 0 子窗口（无 DOSBox）。
+
+[18:26:11] cwd=/tmp（启动命令的工作目录）
+  cmd: rm -f /tmp/fd2-baseline-run1.log /tmp/dosbox-run1.pid
+       DISPLAY=:99 nohup /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x -conf /home/hatch/workspace/fd2_x86/baseline/dosbox-fd2-test.conf > /tmp/fd2-baseline-run1.log 2>&1 &
+       sleep 2; cat /tmp/dosbox-run1.pid; ps -p <pid>; cat /tmp/fd2-baseline-run1.log; DISPLAY=:99 xwininfo -root -tree
+  exit=0，但 exec 报告 subprocess.output_drain_timeout（wrapper 管道未关闭，DOSBox-X 本身正常）
+  out: /tmp/fd2-baseline-run1.log（DOSBox-X 日志）；DOSBox-X 进程 PID 13124；
+       窗口 0x20000b "DOSBox-X 2024.03.01: FD2 - 100%" 720x417+192+184（后变为 640x417）。
+
+[18:26:21] cwd=/home/hatch
+  cmd: pgrep -af dosbox; pgrep -af ld-linux; cat /tmp/dosbox-run1.pid; ps aux | grep dosbox;
+       DISPLAY=:99 xwininfo -root -tree; tail -5 /tmp/fd2-baseline-run1.log
+  exit=0
+  out: inline。DOSBox-X PID 13124 运行中；窗口 0x20000b 640x417+192+184。
+
+[18:26:25] cwd=/home/hatch
+  cmd: DISPLAY=:99 import -window root /tmp/shot1-root.png; DISPLAY=:99 xwd -root -silent -out /tmp/shot1-root.xwd
+  exit=0 / exit=0
+  out: /tmp/shot1-root.png（2279 字节，1024x768）；/tmp/shot1-root.xwd（3148907 字节）。
+       内容：启动暗场，仅零星微光像素。
+
+[18:26:44] cwd=/home/hatch
+  cmd: sleep 15; DISPLAY=:99 import -window root /tmp/shot2-root.png
+  exit=0
+  out: /tmp/shot2-root.png（17604 字节）。内容：片头画，两名战士。
+
+[18:27:00] cwd=/home/hatch
+  cmd: sleep 10; DISPLAY=:99 import -window root /tmp/shot3-root.png; md5sum /tmp/shot2-root.png /tmp/shot3-root.png
+  exit=0
+  out: /tmp/shot3-root.png（22499 字节）。内容：标题画面 FLAME DRAGON 2，START 选中。
+
+[18:27:07-18:27:10] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool search --name "DOSBox-X" windowactivate --sync
+       DISPLAY=:99 xdotool key Down
+       sleep 2; DISPLAY=:99 import -window root /tmp/shot4-root.png; md5sum /tmp/shot3-root.png /tmp/shot4-root.png
+  exit=1（windowactivate：无 WM，不支持 _NET_ACTIVE_WINDOW）/ exit=0（key Down）/ exit=0（import）
+  out: /tmp/shot4-root.png（22522 字节）。内容：标题菜单光标移到 LOAD，证明键盘输入有效。
+
+[18:27:1x] cwd=/home/hatch
+  cmd: cp /tmp/shot1-root.png ~/workspace/fd2_x86/baseline/2026-12-02_182625_startup-dark-intro.png
+       cp /tmp/shot2-root.png ~/workspace/fd2_x86/baseline/2026-12-02_182644_intro-artwork.png
+       cp /tmp/shot3-root.png ~/workspace/fd2_x86/baseline/2026-12-02_182700_title-screen-start-selected.png
+       cp /tmp/shot4-root.png ~/workspace/fd2_x86/baseline/2026-12-02_182710_title-screen-load-selected-after-Down.png
+       ls -l ~/workspace/fd2_x86/baseline/; md5sum ~/workspace/fd2_x86/baseline/*.png
+       ls -l --time-style=full-iso /tmp/fd2-baseline-copy/FD2.TMP /tmp/fd2-baseline-copy/FD2.SAV /tmp/fd2-baseline-copy/FD2.EXE
+       sha256sum /tmp/fd2-baseline-copy/FD2.SAV /tmp/fd2-baseline-copy/FD2.TMP
+  exit=0
+  out: baseline/ 内 4 张 PNG + dosbox-fd2-test.conf；运行中测试副本 FD2.TMP/FD2.SAV 未变。
+
+[18:27:27] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool key ctrl+F9; sleep 3; pgrep -af 'dosbox-x'; DISPLAY=:99 xwininfo -root -tree;
+       tail -5 /tmp/fd2-baseline-run1.log
+       ls -l --time-style=full-iso /tmp/fd2-baseline-copy/ | grep -E 'FD2.(TMP|SAV|EXE)'
+       sha256sum /tmp/fd2-baseline-copy/FD2.SAV /tmp/fd2-baseline-copy/FD2.TMP
+       diff -r ~/workspace/fd2 /tmp/fd2-baseline-copy
+  exit=0
+  out: inline。Ctrl+F9 弹出退出确认对话框（进程未退出）；测试副本仍与原版完全一致。
+
+[18:27:36] cwd=/home/hatch
+  cmd: DISPLAY=:99 import -window root /tmp/check-after-ctrlF9.png; pgrep -af 'dosbox-x'
+  exit=0
+  out: /tmp/check-after-ctrlF9.png（37825 字节）。内容：Tk 对话框 "You are currently running a program or game.
+       Are you sure to quit anyway now?"，Yes/No 按钮；DOSBox-X 仍在运行。
+
+[18:27:43] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool mousemove 408 432 click 1; sleep 3; pgrep -af '/usr/bin/dosbox-x';
+       DISPLAY=:99 xwininfo -root -tree; tail -4 /tmp/fd2-baseline-run1.log
+  exit=0（点击本身成功，但坐标未命中 Yes 按钮，DOSBox-X 未退出）
+  out: inline。对话框仍在；教训：Yes 按钮中心约 (458,427)，不是 (408,432)。
+
+[18:27:50] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool key alt+y; sleep 3; pgrep -af '/usr/bin/dosbox-x'; DISPLAY=:99 xwininfo -root -tree
+  exit=0（按键成功，但对话框未关闭）
+  out: inline。Alt+Y 对该 Tk 对话框无效；DOSBox-X 仍在运行。
+
+[18:27:5x] cwd=/home/hatch
+  cmd: DISPLAY=:99 import -window root /tmp/check2.png; DISPLAY=:99 xwininfo -root -tree
+  exit=0
+  out: /tmp/check2.png（与上一张相同，37825 字节）。xwininfo 给出对话框结构：
+       "Quit DOSBox-X warning" 0x600004 346x134+339+317；Yes 按钮子窗口 0x60000f 83x31+417+412，
+       No 按钮 0x600010 83x31+524+412 → Yes 中心 (458,427)。
+
+[18:27:57] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool mousemove 458 427 click 1; sleep 3; pgrep -af '/usr/bin/dosbox-x';
+       DISPLAY=:99 xwininfo -root -tree; tail -3 /tmp/fd2-baseline-run1.log
+  exit=0
+  out: inline。DOSBox-X 退出：无进程、根窗口 0 子窗口、日志末行 "LOG: Release"。
+
+[18:28:05] cwd=/home/hatch
+  cmd: ps -p 13124; ps -p 13122; pgrep -af 'ld-linux-x86-64.so.2 /usr/bin/dosbox-x';
+       tail -8 /tmp/fd2-baseline-run1.log; wc -l /tmp/fd2-baseline-run1.log
+       diff -r ~/workspace/fd2 /tmp/fd2-baseline-copy
+       ls -l --time-style=full-iso /tmp/fd2-baseline-copy/FD2.TMP /tmp/fd2-baseline-copy/FD2.SAV
+  exit=0
+  out: inline。PID 13124 已无；run1 日志 107 行；退出后测试副本仍与原版完全一致。
+
+[18:28:19] cwd=/tmp（启动命令的工作目录）
+  cmd: rm -f /tmp/fd2-baseline-run2.log
+       setsid env DISPLAY=:99 nohup /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x -conf /home/hatch/workspace/fd2_x86/baseline/dosbox-fd2-test.conf </dev/null >/tmp/fd2-baseline-run2.log 2>&1 &
+       disown; sleep 1; pgrep -af '/usr/bin/dosbox-x'
+  exit=0，但 exec 再次报告 subprocess.output_drain_timeout（同上，DOSBox-X 本身正常）
+  out: /tmp/fd2-baseline-run2.log；DOSBox-X 进程 PID 13614。
+
+[18:28:38 / 18:28:58 / 18:29:13] cwd=/home/hatch
+  cmd: sleep 12; DISPLAY=:99 import -window root /tmp/run2-shotA.png
+       sleep 20; DISPLAY=:99 import -window root /tmp/run2-shotB.png
+       sleep 15; DISPLAY=:99 import -window root /tmp/run2-shotC.png
+       ls -l /tmp/run2-shot*.png; md5sum /tmp/run2-shot*.png ~/workspace/fd2_x86/baseline/2026-12-02_182700_title-screen-start-selected.png
+  exit=0
+  out: /tmp/run2-shotA.png（8662B，红纹片头帧）、/tmp/run2-shotB.png（8106B，红纹帧微变）、
+       /tmp/run2-shotC.png（10638B，片头画单人战士取景）。均非标题画面。
+
+[18:29:41] cwd=/home/hatch
+  cmd: sleep 20; DISPLAY=:99 import -window root /tmp/run2-shotD.png; md5sum /tmp/run2-shotD.png <run1 标题图>
+  exit=0
+  out: /tmp/run2-shotD.png（10121B）。内容：红纹面具脸片头帧；仍非标题。
+
+[18:30:24] cwd=/home/hatch
+  cmd: sleep 30; DISPLAY=:99 import -window root /tmp/run2-shotE.png; md5sum /tmp/run2-shotE.png <run1 标题图>;
+       tail -4 /tmp/fd2-baseline-run2.log; ps -o pid,pcpu,etime,cmd -p 13614
+  exit=0
+  out: /tmp/run2-shotE.png（6668B）。内容：红纹特写片头帧；启动+125s 仍未到标题。
+       DOSBox-X 占 CPU 31.1%，已运行 02:05。
+
+[18:30:32-18:30:35] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool key Return; sleep 3; DISPLAY=:99 import -window root /tmp/run2-shotF.png;
+       md5sum /tmp/run2-shotF.png <run1 标题图>
+  exit=0
+  out: /tmp/run2-shotF.png（6547B）。内容：红眼黑衣人片头帧；Return 只推进一个场景，未直达标题。
+
+[18:30:41] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool key Escape; sleep 3; DISPLAY=:99 import -window root /tmp/run2-shotG.png;
+       md5sum /tmp/run2-shotG.png <run1 标题图>
+  exit=0
+  out: /tmp/run2-shotG.png（6392B）。内容：金色圆徽/锁孔片头场景。
+
+[18:30:55] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool key Escape; sleep 3; DISPLAY=:99 import -window root /tmp/run2-shotH.png;
+       md5sum /tmp/run2-shotH.png <run1 标题图>
+  exit=0
+  out: /tmp/run2-shotH.png（6057B）。内容：回到红眼黑衣人场景（片头循环）。
+
+[18:31:07-18:31:47] cwd=/home/hatch
+  cmd: uptime; ps -o pid,pcpu,etime,cmd -p 13614; sleep 40; DISPLAY=:99 import -window root /tmp/run2-shotI.png;
+       md5sum /tmp/run2-shotI.png ~/workspace/fd2_x86/baseline/2026-12-02_182700_title-screen-start-selected.png
+  exit=0
+  out: /tmp/run2-shotI.png（22499B）。load average 2.62；DOSBox-X 占 CPU 30.3%。
+       **MD5 与 Run 1 标题截图完全相同（51c2b6490887e2b9ac75abaa72bd2c0f）——标题画面可复现。**
+
+[18:31:52] cwd=/home/hatch
+  cmd: cp /tmp/run2-shotA.png ~/workspace/fd2_x86/baseline/2026-12-02_182838_run2-intro-red-frame.png
+       cp /tmp/run2-shotC.png ~/workspace/fd2_x86/baseline/2026-12-02_182913_run2-intro-artwork-one-warrior.png
+       cp /tmp/run2-shotG.png ~/workspace/fd2_x86/baseline/2026-12-02_183041_run2-intro-medallion.png
+       cp /tmp/run2-shotI.png ~/workspace/fd2_x86/baseline/2026-12-02_183147_run2-title-screen-start-selected.png
+       ls -l ~/workspace/fd2_x86/baseline/; md5sum ~/workspace/fd2_x86/baseline/*.png
+       DISPLAY=:99 xdotool key ctrl+F9; sleep 2; DISPLAY=:99 xdotool mousemove 458 427 click 1; sleep 3;
+       pgrep -af '/usr/bin/dosbox-x'; DISPLAY=:99 xwininfo -root -tree
+  exit=0（各步均 0；但点击发生在 Ctrl+F9 后仅 2 秒，对话框尚未出现，点到了标题画面，DOSBox-X 未退出）
+  out: baseline/ 现有 8 张 PNG + 配置；DOSBox-X PID 13614 仍在，窗口仍在。
+
+[18:32:0x] cwd=/home/hatch
+  cmd: DISPLAY=:99 import -window root /tmp/check-quit2.png; DISPLAY=:99 xwininfo -root -tree | grep -E 'Quit|child'
+  exit=0
+  out: /tmp/check-quit2.png（22499B）。内容：标题画面，无对话框；仅 1 个子窗口（DOSBox-X）。
+       确认上一步点击过早，未命中对话框。
+
+[18:32:05] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool windowfocus 0x20000b; DISPLAY=:99 xdotool key ctrl+F9; sleep 4;
+       DISPLAY=:99 xwininfo -root -tree | grep -E 'Quit|DOSBox'; DISPLAY=:99 import -window root /tmp/check-quit2b.png
+  exit=0 / exit=0
+  out: /tmp/check-quit2b.png（37856B）。对话框 "Quit DOSBox-X warning" 已出现（0x600004）。
+       教训：退出前须先 windowfocus 聚焦（焦点在之前点击后丢失）。
+
+[18:32:11] cwd=/home/hatch
+  cmd: DISPLAY=:99 xdotool mousemove 458 427 click 1; sleep 3; ps -p 13614; pgrep -af '/usr/bin/dosbox-x';
+       DISPLAY=:99 xwininfo -root -tree; tail -3 /tmp/fd2-baseline-run2.log; wc -l /tmp/fd2-baseline-run2.log
+  exit=0
+  out: inline。DOSBox-X 退出：PID 13614 已无、根窗口 0 子窗口、日志末行 "LOG: Release"、日志 107 行。
+
+[18:32:18] cwd=/home/hatch
+  cmd: diff -r ~/workspace/fd2 /tmp/fd2-baseline-copy
+       ls -l --time-style=full-iso /tmp/fd2-baseline-copy/FD2.EXE /tmp/fd2-baseline-copy/FD2.SAV /tmp/fd2-baseline-copy/FD2.TMP
+       sha256sum /tmp/fd2-baseline-copy/FD2.EXE /tmp/fd2-baseline-copy/FD2.SAV /tmp/fd2-baseline-copy/FD2.TMP
+       sha256sum ~/workspace/fd2/FD2.EXE ~/workspace/fd2/FD2.SAV ~/workspace/fd2/FD2.TMP
+       ls -l --time-style=full-iso ~/workspace/fd2/FD2.EXE ~/workspace/fd2/FD2.SAV ~/workspace/fd2/FD2.TMP
+       ls ~/workspace/fd2 | wc -l; ls /tmp/fd2-baseline-copy | wc -l
+       diff /tmp/fd2-baseline-run1.log /tmp/fd2-baseline-run2.log
+       grep -c ERROR /tmp/fd2-baseline-run1.log; grep -E 'ALSA|MT32|MIDI' /tmp/fd2-baseline-run1.log
+  exit=0
+  out: inline。**测试副本与原版仍完全一致（两次运行零写入）；原版 FD2.EXE SHA256 不变、
+       FD2.SAV/FD2.TMP SHA256 与时间戳不变，均为 48 文件；两 run 日志仅仿真周期计数不同；
+       日志 ERROR 5 行（键盘布局文件 x2、INT15 BFDE x2、INT15 BF01 x1，良性）；ALSA 无声卡报错。**
+
+[18:32:1x] cwd=/home/hatch
+  cmd: cp /tmp/fd2-baseline-run1.log ~/workspace/fd2_x86/logs/dosbox-baseline-run1.log
+       cp /tmp/fd2-baseline-run2.log ~/workspace/fd2_x86/logs/dosbox-baseline-run2.log
+       ls -l ~/workspace/fd2_x86/logs/ ~/workspace/fd2_x86/baseline/
+  exit=0
+  out: logs/ 内新增 dosbox-baseline-run1.log、dosbox-baseline-run2.log（各 107 行、6489 字节）。
+       （注：logs/ 内另有 2026-12-02-dat-skeleton.log，非本次基线产生，未动。）
+
+# 退出码说明：两次 DOSBox-X 均以后台方式启动（nohup/setsid），未通过 wait 捕获进程退出码；
+# 退出方式为 Ctrl+F9 → 对话框点 Yes，退出后窗口/进程消失、日志末行均为 "LOG: Release"，记为干净退出（退出码未捕获）。

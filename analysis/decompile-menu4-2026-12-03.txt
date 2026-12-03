@@ -1,0 +1,382 @@
+########## target 0x0002f7b6 function=FUN_0002f7b6 body=[[0002f7b6, 0002facc]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0002f7b6(int param_1,int param_2,undefined4 *param_3)
+
+{
+  undefined1 *puVar1;
+  char cVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined1 *puVar5;
+  undefined1 auStack_4c [5];
+  byte local_47;
+  uint local_44;
+  uint local_40;
+  int local_3c;
+  uint local_38;
+  int local_34;
+  uint local_30;
+  uint local_2c;
+  uint local_28;
+  uint local_24;
+  uint local_20;
+  int local_1c;
+  byte local_18;
+  byte local_14;
+  
+  FUN_0003702f();
+  local_1c = 0;
+  *param_3 = 1;
+  param_3[1] = 0;
+  param_3[2] = 0;
+  param_3[3] = 0;
+  param_3[4] = 0;
+  param_3[5] = 0;
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  puVar5 = (undefined1 *)(_DAT_00003a45 + param_2 * 0x50);
+  local_28 = (uint)*(ushort *)(puVar1 + 0x48);
+  local_20 = (uint)*(ushort *)(puVar5 + 0x4a);
+  local_24 = (uint)*(ushort *)(puVar5 + 0x40);
+  local_44 = (uint)*(ushort *)(puVar5 + 0x42);
+  local_38 = (uint)*(ushort *)(puVar1 + 0x4c);
+  local_40 = (uint)*(ushort *)(puVar5 + 0x4e);
+  local_3c = (byte)puVar1[0x20] - 1;
+  local_14 = puVar1[0x21];
+  local_18 = puVar5[0x21];
+  uVar3 = FUN_0001b83d(param_1,0);
+  uVar3 = FUN_0001b722(param_1,uVar3);
+  iVar4 = FUN_0004e8bc(uVar3);
+  cVar2 = *(char *)(iVar4 + 9);
+  local_30 = (uint)*(byte *)(iVar4 + 10);
+  iVar4 = FUN_0001f183(param_1);
+  if (iVar4 == 0) {
+    FUN_00012e38(*puVar1,puVar1[1],auStack_4c);
+    local_28 = local_28 + (int)(*(int *)((uint)local_47 * 4 + 0x1a12) * local_28) / 100;
+  }
+  iVar4 = FUN_0001f183(param_2);
+  if (iVar4 == 0) {
+    FUN_00012e38(*puVar5,puVar5[1],auStack_4c);
+    local_20 = local_20 + (int)(*(int *)((uint)local_47 * 4 + 0x1a2a) * local_20) / 100;
+  }
+  local_2c = (uint)*(byte *)(local_3c + 0x24a8);
+  if (cVar2 == '\x04') {
+    local_2c = local_2c + local_30;
+  }
+  else if (cVar2 == '\x02') {
+    iVar4 = FUN_0004ebe3();
+    if (iVar4 % 100 < (int)local_30) {
+      iVar4 = FUN_0004ebe3();
+      puVar5[0x25] = (char)(iVar4 % 4) + '\x02';
+      param_3[2] = 1;
+    }
+  }
+  else if (cVar2 == '\x03') {
+    param_3[4] = 1;
+  }
+  iVar4 = FUN_0004ebe3();
+  if (iVar4 % 100 < (int)(local_38 - local_40)) {
+    *param_3 = 0;
+    iVar4 = FUN_0004ebe3();
+    if (iVar4 % 100 < (int)local_2c) {
+      local_20 = (int)local_20 / 2;
+      param_3[1] = 1;
+    }
+    local_1c = (int)((local_28 - local_20) * 9) / 10;
+    if (local_1c < 0) {
+      local_1c = 0;
+    }
+    local_34 = local_1c / 9;
+    if (local_34 != 0) {
+      iVar4 = FUN_0004ebe3();
+      local_1c = local_1c + iVar4 % local_34;
+    }
+    local_24 = local_24 - local_1c;
+    if ((int)local_24 < 0) {
+      local_24 = 0;
+    }
+  }
+  if ((puVar1[6] == '\x02') && (0x43 < (byte)puVar5[7])) {
+    iVar4 = FUN_0004e84f((byte)puVar5[7] - 0x44);
+    if (((8 < (byte)puVar1[0x20]) && ((byte)puVar1[0x20] < 0x19)) || (puVar1[8] == '\x1c')) {
+      local_14 = local_14 + 0x1e;
+    }
+    _DAT_00003ec8 = ((uint)local_18 * (uint)*(byte *)(iVar4 + 9)) / (uint)local_14;
+    if (local_24 != 0) {
+      _DAT_00003ec8 = (int)(_DAT_00003ec8 * local_1c) / (int)local_44;
+    }
+  }
+  param_3[5] = local_1c;
+  return;
+}
+
+
+
+########## target 0x0002f631 function=FUN_0002f631 body=[[0002f631, 0002f7b5]] ##########
+
+void FUN_0002f631(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                 int param_5,undefined4 param_6)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  FUN_0003702f(0x2c);
+  for (iVar2 = 1; iVar1 = param_5 + 0x140, iVar2 < 10; iVar2 = iVar2 + 1) {
+    FUN_0004e98d(*(undefined4 *)(&DAT_0000413f + (iVar2 % 3) * 4),0,0x32,iVar1,0x280,0xffffffff);
+    FUN_00011eb0(0xa0000,0x140,iVar2 * 0x20 + param_5,0x280,0x140,200);
+  }
+  FUN_00037910(param_5,0,0x1f400);
+  FUN_00037910(param_4,0,64000);
+  FUN_0004e98d(param_6,0,0x32,param_4,0x140,0xffffffff);
+  FUN_0004e98d(param_3,0xa4,0x9d,param_4,0x140,0xffffffff);
+  FUN_0002facd(param_4,param_1);
+  FUN_00011eb0(iVar1,0x280,param_4,0x140,0x140,200);
+  FUN_0002eb9f(param_2,0,iVar1,0x280,0xffffffff);
+  iVar2 = 1;
+  while (iVar2 < 0xb) {
+    FUN_0004e98d(*(undefined4 *)(&DAT_0000413f + ((iVar2 + 1) % 3) * 4),0,0x32,param_5,0x280,
+                 0xffffffff);
+    FUN_00011eb0(0xa0000,0x140,iVar2 * 0x20 + param_5,0x280,0x140,200);
+    iVar2 = iVar2 + 1;
+  }
+  return;
+}
+
+
+
+########## target 0x0002f4d4 function=FUN_0002f4d4 body=[[0002f4d4, 0002f630]] ##########
+
+void FUN_0002f4d4(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,
+                 undefined4 param_5)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x28);
+  for (iVar1 = 9; -1 < iVar1; iVar1 = iVar1 + -1) {
+    FUN_0004e98d(*(undefined4 *)(&DAT_0000413f + (iVar1 % 3) * 4),0,0x32,param_4,0x280,0xffffffff);
+    FUN_00011eb0(0xa0000,0x140,iVar1 * 0x20 + param_4,0x280,0x140,200);
+  }
+  FUN_00037910(param_4,0,0x1f400);
+  FUN_00037910(param_3,0,64000);
+  FUN_0004e98d(param_5,0,0x32,param_3,0x140,0xffffffff);
+  FUN_0002facd(param_3,param_1);
+  FUN_00011eb0(param_4,0x280,param_3,0x140,0x140,200);
+  FUN_0002eb9f(param_2,0,param_4,0x280,0xffffffff);
+  for (iVar1 = 9; -1 < iVar1; iVar1 = iVar1 + -1) {
+    FUN_0004e98d(*(undefined4 *)(&DAT_0000413f + ((iVar1 + 2) % 3) * 4),0,0x32,param_4 + 0x140,0x280
+                 ,0xffffffff);
+    FUN_00011eb0(0xa0000,0x140,iVar1 * 0x20 + param_4,0x280,0x140,200);
+  }
+  return;
+}
+
+
+
+########## target 0x0004ebe3 function=FUN_0004ebe3 body=[[0004ebe3, 0004ebfe]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0004ebe3(void)
+
+{
+  ushort uVar1;
+  
+  uVar1 = (_DAT_000027b8 + -0x6fec) * 2 | (ushort)((short)(_DAT_000027b8 + -0x6fec) < 0);
+  uVar1 = uVar1 << 1 | (ushort)((short)uVar1 < 0);
+  _DAT_000027b8 = uVar1 << 1 | (ushort)((short)uVar1 < 0);
+  return;
+}
+
+
+
+########## target 0x000179d5 function=FUN_000179d5 body=[[000179d5, 00017aa8]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_000179d5(int param_1,int param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int local_28 [5];
+  int local_14;
+  
+  FUN_0003702f();
+  local_28[4] = FUN_00012c0d();
+  iVar1 = _DAT_00003abd;
+  local_14 = _DAT_00003a49 + 0x8088;
+  iVar4 = _DAT_00003ab9 * 0x18;
+  local_28[0] = -0x23a0;
+  local_28[1] = 0x378;
+  local_28[2] = 0x3a8;
+  local_28[3] = 0x2ac0;
+  for (iVar3 = 0; iVar3 < 4; iVar3 = iVar3 + 1) {
+    iVar2 = *(int *)(param_2 + iVar3 * 4) * 2 + *(int *)(param_1 + iVar3 * 4) * 3;
+    if (iVar3 == _DAT_00003c57) {
+      iVar2 = iVar2 + _DAT_00003c13;
+    }
+    FUN_0004ed34(local_28[iVar3] + iVar4 + iVar1 * 0x2ac0 + local_14,
+                 *(int *)(_DAT_00003a89 + iVar2 * 4) + _DAT_00003a89,0x1c8);
+  }
+  if (local_28[4] != -1) {
+    FUN_000127e0(local_28[4]);
+  }
+  return;
+}
+
+
+
+########## target 0x0004e751 function=FUN_0004e751 body=[[0004e751, 0004e794]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __fastcall FUN_0004e751(undefined4 param_1,undefined4 param_2)
+
+{
+  byte bVar1;
+  int iVar2;
+  undefined1 *puVar3;
+  
+  if (((((char)param_2 == DAT_00000071) && ((char)((uint)param_2 >> 8) == DAT_00000072)) &&
+      (DAT_00000077 <= DAT_00000078)) && (DAT_00000078 = DAT_00000077, DAT_00000077 != 0)) {
+    iVar2 = 0x79;
+    bVar1 = DAT_00000077;
+    puVar3 = _DAT_00000073;
+    do {
+      *puVar3 = *(undefined1 *)(iVar2 + 3);
+      iVar2 = iVar2 + 8;
+      bVar1 = bVar1 - 1;
+      puVar3 = puVar3 + 1;
+    } while (bVar1 != 0);
+  }
+  return;
+}
+
+
+
+########## target 0x0004e5cc function=FUN_0004e5cc body=[[0004e5cc, 0004e67f]] ##########
+
+void __fastcall FUN_0004e5cc(undefined1 param_1,undefined2 param_2)
+
+{
+  uint unaff_EBX;
+  uint unaff_EBP;
+  undefined2 *unaff_EDI;
+  bool bVar1;
+  
+  *unaff_EDI = param_2;
+  unaff_EDI[1] = CONCAT11(3,param_1);
+  *(uint *)(unaff_EDI + 2) = unaff_EBX;
+  DAT_00000077 = DAT_00000077 + '\x01';
+  if ((byte)((char)param_2 + 1U) < DAT_00000068) {
+    bVar1 = 0xfffffffb < unaff_EBX;
+    FUN_0004e680();
+    if (!bVar1) {
+      FUN_0004e5cc();
+    }
+  }
+  *(undefined1 *)((int)unaff_EDI + 3) = 1;
+  if ((char)*unaff_EDI != '\0') {
+    bVar1 = *(uint *)(unaff_EDI + 2) < 4;
+    FUN_0004e680();
+    if (!bVar1) {
+      FUN_0004e5cc();
+    }
+  }
+  *(undefined1 *)((int)unaff_EDI + 3) = 0;
+  if ((byte)((char)((ushort)*unaff_EDI >> 8) + 1U) < DAT_00000069) {
+    bVar1 = CARRY4(*(uint *)(unaff_EDI + 2),unaff_EBP);
+    FUN_0004e680();
+    if (!bVar1) {
+      FUN_0004e5cc();
+    }
+  }
+  *(undefined1 *)((int)unaff_EDI + 3) = 2;
+  if ((char)((ushort)*unaff_EDI >> 8) != '\0') {
+    bVar1 = *(uint *)(unaff_EDI + 2) < unaff_EBP;
+    FUN_0004e680();
+    if (!bVar1) {
+      FUN_0004e5cc();
+    }
+  }
+  DAT_00000077 = DAT_00000077 + -1;
+  return;
+}
+
+
+
+########## target 0x00012d7b function=FUN_00012d7b body=[[00012d7b, 00012dab]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00012d7b(int param_1)
+
+{
+  undefined1 *puVar1;
+  
+  FUN_0003702f(0xc);
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  FUN_00012cea(*puVar1,puVar1[1]);
+  return;
+}
+
+
+
+########## target 0x0001b932 function=FUN_0001b932 body=[[0001b932, 0001b9dd]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+bool FUN_0001b932(undefined4 param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  FUN_0003702f(0x20);
+  FUN_00017e0b(param_1);
+  _DAT_00003c57 = 0;
+  do {
+    iVar1 = FUN_0001b9de(param_1,param_2);
+  } while (iVar1 == 0);
+  for (iVar2 = 0; iVar2 < 0xc; iVar2 = iVar2 + 1) {
+    FUN_00018409(iVar2,_DAT_00003c5b,_DAT_00003c63,_DAT_00003c5f);
+  }
+  FUN_0003771c(0xa0000,_DAT_00003c5f,64000);
+  FUN_0003776e(_DAT_00003c5b);
+  FUN_0003776e(_DAT_00003c5f);
+  FUN_0003776e(_DAT_00003c63);
+  return iVar1 != -1;
+}
+
+
+
+########## target 0x0002facd function=FUN_0002facd body=[[0002facd, 0002fb2b]] ##########
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0002facd(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x10);
+  if (*(char *)(_DAT_00003a45 + 6 + param_2 * 0x50) == '\0') {
+    iVar1 = 0xc080;
+  }
+  else {
+    iVar1 = 0x5ab;
+  }
+  if ((_DAT_00003c03 == 0x18) && (param_2 == 0x11)) {
+    iVar1 = 0xc080;
+  }
+  FUN_00018c6d(iVar1 + param_1,0x140,param_2);
+  return;
+}
+
+
+

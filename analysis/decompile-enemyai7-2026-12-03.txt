@@ -1,0 +1,165 @@
+########## target 0x1c75e ##########
+function=FUN_0001c75e body=[[0001c75e, 0001c81e]]
+--- listing (first 400 instr) ---
+0001c75e  PUSH 0x8c
+0001c763  CALL 0x0003702f
+0001c768  PUSH EBX
+0001c769  PUSH ESI
+0001c76a  PUSH EDI
+0001c76b  SUB ESP,0x74
+0001c76e  MOV ECX,0x1c
+0001c773  MOV EDI,ESP
+0001c775  MOV ESI,0x1f96
+0001c77a  MOVSD.REP ES:EDI,ESI
+0001c77c  MOV EAX,dword ptr [ESP + 0x84]
+0001c783  MOV EBX,EAX
+0001c785  SHL EBX,0x2
+0001c788  ADD EBX,EAX
+0001c78a  SHL EBX,0x4
+0001c78d  MOV EAX,[0x00003a45]
+0001c792  MOVZX ESI,byte ptr [EBX + EAX*0x1 + 0x20]
+0001c797  PUSH dword ptr [ESP + 0x88]
+0001c79e  CALL 0x0004e866
+0001c7a3  MOV EBX,EAX
+0001c7a5  ADD ESP,0x4
+0001c7a8  MOVSX EDX,word ptr [EAX]
+0001c7ab  IMUL EDX,dword ptr [ESP + ESI*0x4 + -0x4]
+0001c7b0  MOV ESI,0xa
+0001c7b5  MOV EAX,EDX
+0001c7b7  SAR EDX,0x1f
+0001c7ba  IDIV ESI
+0001c7bc  MOV ESI,EAX
+0001c7be  MOVZX EAX,byte ptr [EBX + 0x2]
+0001c7c2  MOV dword ptr [ESP + 0x70],EAX
+0001c7c6  CMP dword ptr [ESP + 0x88],0x9
+0001c7ce  JLE 0x0001c7ed
+0001c7d0  CMP dword ptr [ESP + 0x88],0xd
+0001c7d8  JGE 0x0001c7ed
+0001c7da  PUSH dword ptr [ESP + 0x84]
+0001c7e1  CALL 0x0001f183
+0001c7e6  ADD ESP,0x4
+0001c7e9  TEST EAX,EAX
+0001c7eb  JNZ 0x0001c816
+0001c7ed  CALL 0x0004ebe3
+0001c7f2  MOV EDX,EAX
+0001c7f4  MOV EBX,0x64
+0001c7f9  SAR EDX,0x1f
+0001c7fc  IDIV EBX
+0001c7fe  CMP EDX,dword ptr [ESP + 0x70]
+0001c802  JGE 0x0001c816
+0001c804  PUSH ESI
+0001c805  PUSH dword ptr [ESP + 0x88]
+0001c80c  CALL 0x0001c81f
+0001c811  ADD ESP,0x8
+0001c814  JMP 0x0001c818
+0001c816  XOR EAX,EAX
+0001c818  ADD ESP,0x74
+0001c81b  POP EDI
+0001c81c  POP ESI
+0001c81d  POP EBX
+0001c81e  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_0001c75e(int param_1,int param_2)
+
+{
+  byte bVar1;
+  short sVar2;
+  short *psVar3;
+  int iVar4;
+  undefined4 uVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  int *piVar8;
+  int aiStack_84 [29];
+  uint local_10;
+  
+  FUN_0003702f();
+  puVar7 = (undefined4 *)&DAT_00001f96;
+  piVar8 = aiStack_84 + 1;
+  for (iVar6 = 0x1c; iVar6 != 0; iVar6 = iVar6 + -1) {
+    *piVar8 = *puVar7;
+    puVar7 = puVar7 + 1;
+    piVar8 = piVar8 + 1;
+  }
+  bVar1 = *(byte *)(param_1 * 0x50 + 0x20 + _DAT_00003a45);
+  aiStack_84[0] = param_2;
+  psVar3 = (short *)FUN_0004e866();
+  sVar2 = *psVar3;
+  iVar6 = aiStack_84[bVar1];
+  local_10 = (uint)*(byte *)(psVar3 + 1);
+  if ((9 < param_2) && (param_2 < 0xd)) {
+    aiStack_84[0] = param_1;
+    iVar4 = FUN_0001f183();
+    if (iVar4 != 0) {
+      return 0;
+    }
+  }
+  aiStack_84[0] = 0x1c7f2;
+  iVar4 = FUN_0004ebe3();
+  if (iVar4 % 100 < (int)local_10) {
+    aiStack_84[0] = (sVar2 * iVar6) / 10;
+    uVar5 = FUN_0001c81f(param_1);
+    return uVar5;
+  }
+  return 0;
+}
+
+
+
+########## target 0x2facd ##########
+function=FUN_0002facd body=[[0002facd, 0002fb2b]]
+--- listing (first 400 instr) ---
+0002facd  PUSH 0x10
+0002fad2  CALL 0x0003702f
+0002fad7  MOV EDX,dword ptr [ESP + 0x8]
+0002fadb  MOV EAX,EDX
+0002fadd  SHL EAX,0x2
+0002fae0  ADD EAX,EDX
+0002fae2  SHL EAX,0x4
+0002fae5  MOV EDX,dword ptr [0x00003a45]
+0002faeb  MOVZX EAX,byte ptr [EDX + EAX*0x1 + 0x6]
+0002faf0  TEST EAX,EAX
+0002faf2  JNZ 0x0002fafb
+0002faf4  MOV EAX,0xc080
+0002faf9  JMP 0x0002fb00
+0002fafb  MOV EAX,0x5ab
+0002fb00  CMP dword ptr [0x00003c03],0x18
+0002fb07  JNZ 0x0002fb15
+0002fb09  CMP dword ptr [ESP + 0x8],0x11
+0002fb0e  JNZ 0x0002fb15
+0002fb10  MOV EAX,0xc080
+0002fb15  PUSH dword ptr [ESP + 0x8]
+0002fb19  PUSH 0x140
+0002fb1e  ADD EAX,dword ptr [ESP + 0xc]
+0002fb22  PUSH EAX
+0002fb23  CALL 0x00018c6d
+0002fb28  ADD ESP,0xc
+0002fb2b  RET
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0002facd(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x10);
+  if (*(char *)(_DAT_00003a45 + 6 + param_2 * 0x50) == '\0') {
+    iVar1 = 0xc080;
+  }
+  else {
+    iVar1 = 0x5ab;
+  }
+  if ((_DAT_00003c03 == 0x18) && (param_2 == 0x11)) {
+    iVar1 = 0xc080;
+  }
+  FUN_00018c6d(iVar1 + param_1,0x140,param_2);
+  return;
+}
+
+
+

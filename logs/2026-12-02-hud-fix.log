@@ -1,0 +1,64 @@
+# HUD 修复工作日志 2026-12-02/03（goal_321d7efa3cab，FD2 原生移植）
+# 只修 HUD 左右规则；不动精灵/地图/菜单逻辑；不发邮件；不进 F6/F7。
+# 原版 ~/workspace/fd2 只读；运行只用测试副本 /tmp/fd2-hudfix-copy。
+# FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+
+## 准备
+- rm -rf /tmp/fd2-hudfix-copy && cp -a ~/workspace/fd2 /tmp/fd2-hudfix-copy && diff -r ~/workspace/fd2 /tmp/fd2-hudfix-copy -> COPY-CLEAN；两边 FD2.EXE SHA256 均为 8f4fdf4a…566cb96b。
+- 核对既有探针（/tmp/f5-hp*-fb.npy 与 verification/f5-sprite/runHP*.png，调色板 FDOTHER entry 0，左/右 HUD 矩形内 index 73 计数）：
+  P1=(4,16) R (0/839)；P4=(9,16) R (0/839)；Q2=(5,16) R (0/839)；Q1=(13,16) R (0/840)；S5=(8,16) R (0/839)；S9=(12,16) R (0/840)；start=(10,15) L (839/0)。
+  -> F5-ANALYSIS.md 所称“行 6 列 5-7 呈 U 形”与 S5=R 矛盾；实测为：vrow 6 时 L 仅见于队员格 (10,16)/(10,17)/(11,17)/(9,17)（vcol 5,6,7），其共同点是光标正上方一格有单位（主角/队员），而 S5=(8,16) vcol 5 上方无单位却为 R。
+  地形已排除：(10,16) 与 (8,16) 同为草地（FDSHAP 奇数项 7 b1=0），一左一右。
+  先验候选：H1 = R 当且仅当 vrow==6 且 vcol<=9 且光标正上方格无单位；其余一律 L。
+- 探针规划 /tmp/hudfix/plan.py：相机规则复用已证实的 F4 模型（光标视口行 [1,6] 列 [1,11]，24px 步进，钳制 ox [0,168] oy [0,288]）。
+  Phase A：蛇形覆盖全部 400 格（(10,15)->Up x15,Left x10 到 (0,0)，再逐行蛇形），424 键，425 张截图。
+  Phase B：12 个判别探针（BFS 在 (光标,镜头) 状态空间找最短路径；缺省从上方进入，即末键 Down）：
+    D0 (10,16) vcol6 ox96 从上方（复现 F5）；D6 同格从下方（落点 (10,16,96,264) vrow5，因 (10,17,96,240) 不可达：行 17 必使 oy 滚到 264）；
+    D5 同格从右侧（经 (15,16) 左行 5 格，末态与 D0 相同，测迟滞）；D1 (6,16) vcol6 ox0 上方无单位；D4 (11,16) vcol6 ox120 上方无单位；
+    D2 (10,16) vcol9 ox24 上方有主角；D9 (10,17) vcol9 ox24 上方有队员 C；D3 (10,16) vcol3 ox168 上方有主角；
+    D7a (5,17) vcol1 ox96 vrow6（注：行 17 光标在 oy=264 时为 vrow 6，非 vrow 7；vrow 7 仅见于底边钳制行 19）；D7b (13,17) vcol9 ox96 vrow6；
+    D8 (0,16) vcol0 ox0；D9b (19,16) vcol12 ox168。
+  另发现并纠正：F5 队员格 (9,17)/(10,17)/(11,17) 在原版比较时镜头为 oy=264（vrow 6），非 vrow 7——行 17 tile_top=172 是初始态 (10,15) oy=240 时的视口行 7，F5-ANALYSIS §2.1 描述的是初始态，非光标在行 17 时。
+- 驱动 /tmp/hudfix/drive.sh（DOSBox-X 经 /lib64/ld-linux-x86-64.so.2 启动；标题 MD5 51c2b649…；CONTINUE Down,Down,Return；每键后 sleep 0.6；截图 import -window root）；配置 /tmp/hudfix/dosbox-fd2-hudfix.conf（挂载测试副本）。
+- 分析 /tmp/hudfix/analyze.py：native=im[201:601:2,192:832:2] -> 调色板索引；HUD 侧边 = 左/右矩形内 index 73 计数（>400 判定）；光标 = 亮色 (195,211,211) 包围盒；镜头 = 与 allmaps/map03.png 模板匹配（先试规划值，<8000 接受，否则全搜索）；逐一评分候选规则 F4/H1/H3/H2/U，并检查 (vrow,vcol) 与地图格分组是否混杂。
+
+## Phase A（蛇形全图探针）
+- 2026-12-02 16:53 UTC 启动：nohup bash /tmp/hudfix/drive.sh /tmp/hudfix/seqA.txt /tmp/hudfix/shotsA A
+- 标题 poll 3 命中（51c2b649…）；CONTINUE attempt 1 map-check md5=f670577420d005f1153ebcda51807cc6（与 F5 probe2 相同稳定帧），ON MAP。
+
+- 完成 16:59 UTC：425 张截图（401 个不同文件：400 格 + 起点；24 张同标签复拍被蛇形版覆盖）。
+- 分析（/tmp/hudfix/analyze.py）：光标/镜头与规划值 0 不符；HUD 侧边无一模糊。规则评分（414 行）：F4 59 不符、H1（F4 且上方无单位）54 不符、光标格空 52 不符、地图列≠10 48 不符、U 形 86 不符。(vrow,vcol) 分组 7 组混杂（vrow 6 的 vcol 3–9），(6,16) 同一 (光标,镜头) 状态两种结果——故无状态规则不可能，必为迟滞。
+- 模型发现：蛇形行 15/16/17/19 的翻转点（右行 vcol 9→10 翻 L，左行 vcol 3→2 翻 R）恰为光标格与 HUD 框的几何相交边界（左框 x5–73、右框 x246–314、y161–194；格 24×24 于 (4+vcol*24, 4+vrow*24)）。模型：初始左；每步若光标格与当前 HUD 框相交则翻转，否则保持。验证（/tmp/hudfix/model.py）：Phase A 425 步、Phase B 13 步 0 不符；F5 探针 P1/P4/Q1/Q2/S5/S9（按原脚本重建路径）全对；F4 70 步链式模拟与 F4 规则 0 分歧（故 F4 回归可保），且分段 fresh-L 模拟与链式相同。
+
+## Phase B（判别探针）
+- 首次启动因驱动内 `diff -r` 全目录核对误报中断（COPY DIFFERS）：Phase A 运行中副本内 FD2.TMP 被游戏改写（预期行为，F4 已记录）；原版 FD2.EXE SHA256 未变。处理：重建副本（diff -r 干净），驱动改为只核对副本 FD2.EXE SHA256。
+- 2026-12-02 17:00 UTC 启动：标题 poll 3 命中；CONTINUE attempt 1 map-check md5=f670577420d005f1153ebcda51807cc6，ON MAP；13 张截图，17:03 完成。
+- 结果（/tmp/hudfix/analyze.py + model.py）：13/13 与模型一致。关键：D1 (6,16) vcol6 上方无单位为 L（H1 预言 R，证伪 H1）；D4 (11,16) vcol6 亦为 L；D2/D3 (10,16) vcol9/vcol3 上方有主角为 L；D7a/D7b 行 17 vcol1/vcol9 为 R；D8 (0,16) vcol0 为 R；D9b (19,16) vcol12 为 L；D0/D5 (10,16) 从上方/右侧到达均为 L（无迟滞方向差异）；D6 从下方到达 (10,16,96,264) vrow5 为 L。
+- 另纠正：F5-ANALYSIS 称“行 6 列 5–7 呈 U 形”有误——复核 runHP2-S5-hud.png 原始截图，S5=(8,16) vcol5 实为右（right73=839）；F5-ANALYSIS §3 的“(10,17) 等在 vrow 7”亦有误——行 17 光标在 oy=264 时为 vrow 6（tile_top=172 是初始态 oy=240 时的视口行 7）。
+
+## Phase C（迟滞保持探针）
+- 2026-12-02 17:06 UTC 启动（重建副本，diff -r 干净）：标题 poll 3 命中；CONTINUE attempt 1 map-check md5=fbc36b17460b661f8cb206ae558eaf4e（与 F4 Run B 稳定帧相同），ON MAP；10 张截图，17:07 完成。
+- 结果 10/10 与模型一致：C1 (5,15) vrow5 带 R 上行为 R、C3 (9,14) vrow4 带 R 上行为 R（侧边跨行保持，非复位）；C4 (13,16) vcol9 带 L 到达为 L（直接证伪 F4 规则）；C5 (9,16) vcol5 带 L 到达为 L（与 P4/Phase A 的 R 对照）；C6 (9,17) 带 L 到达为 L。
+- 首次写 Phase C 序列时算错一处（(10,16) 在 ox=96 时为 vcol6 而非 vcol10），模拟发现预言为 R 后修正路径（经 (14,16) vcol10 翻 L 再左行），以模拟预言为准。
+
+## 判定函数定位尝试（未定位）
+- `rea --help`：REA 7.0.0 可用，Ghidra 12.2 在 ~/workspace/tools/ghidra_12.2_PUBLIC；`analysis/objdump-obj1-2026-12-02.txt`（79703 行）检索 HUD 常数立即数（69/34/249/161/73）无唯一候选；既有 Ghidra 工程（710 函数）无 HUD 标注。结论：函数地址未定位；行为级规则已 100% 证实，恢复条件写入 HUD-FIX.md §6。
+
+## 实现
+- 只改 `src/map.h`（`hudOnRight()` 返回状态成员 `hudRight_` 初值 false；新增 `updateHudSide()` 声明；头注释改写）与 `src/map.cpp`（`applyKey()` 末调用 `updateHudSide()`；新增该函数：光标格屏幕矩形与当前 HUD 框矩形相交则翻转）。渲染代码未动；`--cursor`/`--camera` 跳变不更新侧边（注释说明）。
+- 增量构建退出码 0。
+
+## 验收（全部通过）
+- F4：`python3 verification/f4-map/accept_f4.py` 退出码 0，70 步通过（相机/光标独立测量 OK，0 帧失败）。edge2 step 9–16 hud=R、step 17 (10,16) hud=L，与原版一致。
+- F5 队员格全帧：移植版帧用修复后二进制重生成（phase0–3 与 seq1016/seq1017/seq1117/seq0917p0/p1/p3），`/tmp/f5-compare-full2.py`：6/6 帧 0 差异像素（(10,16)A、(10,17)A、(11,17)B、(9,17)A/B/C；原 4676/4581/4601/4613/4621/4626）。
+- F5 初始态四相位：`/tmp/f5-compare-port-runC.py` 全量输出：phase0(A) best shot 3 0 diffs、phase1(B) best shot 0 0 diffs、phase2(A) best shot 3 0 diffs、phase3(C) best shot 6 0 diffs。
+- F5 缩略图：`/tmp/f5-compare-thumbs.py`：6/6 张 0/576 差异。
+- F3：三态帧（START/LOAD/CONTINUE）各 64000/64000；`--menu-sequence Down,Down,Down,Up,Up,Up` 7 步重放各 64000/64000。
+- F2：标题合成帧 vs title-composited-320x200.png：64000/64000。
+- F1：`./build/dat-inspect` FDTXT/FDFIELD/FDSHAP/FIGANI/FDMUS/FDOTHER 均可加载，头正确。
+- 干净构建：`rm -rf build-clean && cmake .. && make` 退出码 0。
+- 窗口实测：`DISPLAY=:99 ./build/fd2x86 --map 3 --sprites --animate --quit-after-ms 5000` 退出码 0，窗口 640×400 打开，初始 hud=L。
+- 移植版探针复核：修复后二进制重跑 Phase A/B/C 键序列（`hudfix-scripts/check_port.py`）：448/448 步与实测一致（其中 424 步对应不同实测截图，另 24 步为同标签复拍步骤）。
+- 证据归档：`verification/f4-map/HUD-FIX.md`、`hudfix-probe-table.csv`（414 行）、`hudfix-probe/`（424 张 native PNG）、`hudfix-scripts/`（plan/model/analyze/check_port/drive.sh、seqA/B/C.txt、dosbox-fd2-hudfix.conf）。
+- PLAN.md：F4 节 HUD 规则描述修正（旧规则标为已证伪、已修正）、F5 节已知缺口更新、修订记录追加 HUD 修复行（仅在全部验收通过后）。
+- 原版最终核对：FD2.EXE SHA256 8f4fdf4a…566cb96b 未变；未发邮件；未开始 F6/F7。

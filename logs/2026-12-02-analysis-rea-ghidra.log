@@ -1,0 +1,249 @@
+# FD2 分析命令日志 — 2026-12-02（REA + Ghidra）
+# 工作目录未注明时为 /home/hatch。原版 ~/workspace/fd2 全程只读，未写入。
+# 时间均为北京时间 2026-12-02 10:25–10:45 左右（按执行顺序）。
+
+## 01 环境与计划初查
+- 工作目录：/home/hatch
+- 命令：ls -la ~/workspace/fd2/ ~/workspace/fd2_x86/；cat ~/workspace/fd2_x86/docs/PLAN.md | head -200；which rea；rea --version；node --version；java -version；echo JAVA_HOME/GHIDRA_INSTALL_DIR；ls ~/workspace/tools/ghidra_12.2_PUBLIC/
+- 退出：0
+- 结果：REA 7.0.0，Node v24.22.1，JDK 25.0.5.1；shell 默认 JAVA_HOME/GHIDRA_INSTALL_DIR 为空（后续命令显式导出）；FD2.EXE 509158 字节；PLAN.md 已读（v1，2026-12-02 18:25）
+
+## 02 rea doctor + rea --help
+- 工作目录：/home/hatch
+- 命令：export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 GHIDRA_INSTALL_DIR=/home/hatch/workspace/tools/ghidra_12.2_PUBLIC；mkdir -p ~/workspace/fd2_x86/analysis/ghidra-project ~/workspace/fd2_x86/logs；sha256sum ~/workspace/fd2/FD2.EXE；rea doctor --provider ghidra --json | tee analysis/rea-doctor-2026-12-02.json；rea --help | tee analysis/rea-help-2026-12-02.txt
+- 退出：0 / 0
+- 输出：~/workspace/fd2_x86/analysis/rea-doctor-2026-12-02.json（healthy=true）；~/workspace/fd2_x86/analysis/rea-help-2026-12-02.txt；SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+
+## 03 MZ 头初探（失败：误用 e_lfanew）
+- 工作目录：/home/hatch
+- 命令：grep rea-help（analyze/inspect 相关行）；python3 内联解析 MZ/LE（对 0x3c 用 struct unpack e_lfanew）
+- 退出：1（python struct.error：0x3c 处值 0x09b40000 超出文件；后证实 0x3c 处是重定位表项，不是 e_lfanew）
+- 输出：无（教训记入报告 §2.1）
+
+## 04 MZ/LE 头 hexdump 与扫描
+- 工作目录：/home/hatch
+- 命令：python3 内联：hexdump 前 0x80 字节；查 0x27acc/0x6b668/0x786b0 三处 LE 出现
+- 退出：0
+- 结果：LE 头在 0x27acc；另两处为代码/数据内巧合
+
+## 05 LE 头完整解析 v1（失败：语法错误）
+- 工作目录：/home/hatch
+- 命令：python3 内联大脚本（字典括号错误）；同期 rea analyze --help；rea inspect --help
+- 退出：1（SyntaxError）/ 0 / 0
+- 输出：无；rea 帮助已确认 analyze/inspect 用法与 --target-format 选项
+
+## 06 LE 头解析 v1（写脚本文件后重跑）
+- 工作目录：/home/hatch
+- 命令：写 /tmp/le_parse.py；python3 /tmp/le_parse.py > ~/workspace/fd2_x86/analysis/le-header-2026-12-02.txt
+- 退出：0
+- 输出：~/workspace/fd2_x86/analysis/le-header-2026-12-02.txt（LE 字段、3 对象、页表、常驻名 f2）
+
+## 07 LE 头解析 v2（页表/入口候选/数据页起点）
+- 工作目录：/home/hatch
+- 命令：写 /tmp/le_parse2.py；python3 /tmp/le_parse2.py > ~/workspace/fd2_x86/analysis/le-header2-2026-12-02.txt
+- 退出：0
+- 输出：~/workspace/fd2_x86/analysis/le-header2-2026-12-02.txt（页表 DWORD 均为 (i+1)<<16；0x36014 + 70*0x1000 + 1234 = 文件大小精确成立；入口候选三处）
+
+## 08 banner 串与引用搜索（部分失败：bash 括号）
+- 工作目录：/home/hatch
+- 命令：python3 内联：定位 WATCOM 串（文件 0x62cca）并搜索 0x3ccb4/0x2ccb4/0x1ccb4 引用；随后 echo 含括号致 bash 语法错误，objdump 未执行
+- 退出：0（python）/ 2（bash 语法错误，未执行部分已在 10 重跑）
+- 结果：banner 在 0x62cca；EIP 0x2ccb4 仅 LE 头内一处引用
+
+## 09 objdump 入口（失败：VMA 换算错误）
+- 工作目录：/home/hatch
+- 命令：objdump -b binary -m i386 --adjust-vma=0x62cc8 -D --start-address=0x62cc8 --stop-address=0x62e80 ~/workspace/fd2/FD2.EXE
+- 退出：0（但输出为文件头误反汇编，作废）
+- 输出：无有效输出
+
+## 10 objdump 入口（修正：直接用文件偏移）
+- 工作目录：/home/hatch
+- 命令：objdump -b binary -m i386 -D --start-address=0x62cc8 --stop-address=0x62e80；--start-address=0x36014 --stop-address=0x360e0
+- 退出：0
+- 结果：入口 EB 78 跳过 banner；0x36024 起为函数首（push 0x3c；call …）
+
+## 11 rea inspect（首次失败：--evidence_output 非法）
+- 工作目录：~/workspace/fd2_x86
+- 命令：rea inspect ~/workspace/fd2/FD2.EXE --provider ghidra --format json --evidence_output ~/workspace/fd2_x86/analysis/rea-inspect-2026-12-02.json
+- 退出：1（{"code":"PARSE_ERROR","message":"Unknown flag: --evidence_output"}）
+- 输出：~/workspace/fd2_x86/analysis/rea-inspect-2026-12-02.log（85 字节报错）
+
+## 12 rea inspect（重跑成功）
+- 工作目录：~/workspace/fd2_x86
+- 命令：rea inspect ~/workspace/fd2/FD2.EXE --provider ghidra --format json > ~/workspace/fd2_x86/analysis/rea-inspect-2026-12-02.json 2> ~/workspace/fd2_x86/analysis/rea-inspect-2026-12-02.err
+- 退出：0（约 75 秒）
+- 输出：~/workspace/fd2_x86/analysis/rea-inspect-2026-12-02.json（MzLoader 16 位 stub：6 段、306 程序、63 字符串）
+
+## 13 rea inspect 结果读取
+- 工作目录：/home/hatch
+- 命令：python3 内联读取 rea-inspect JSON（段/计数/分析画像）
+- 退出：0
+- 结果：确认 loader=MzLoader、language=x86:LE:16:Real Mode
+
+## 14 Ghidra 加载器核查
+- 工作目录：/home/hatch
+- 命令：find Ghidra 安装内 *le*loader*/*linear*；grep LeLoader；列 Loader 类；support/analyzeHeadless -help
+- 退出：0
+- 结果：无 LeLoader；analyzeHeadless 支持 -loader / -loader-<arg>
+
+## 15 BinaryLoader 所在 jar 与 README
+- 工作目录：/home/hatch
+- 命令：遍历 Ghidra Features jar 找 BinaryLoader.class；grep analyzeHeadlessREADME.html 的 loader 参数
+- 退出：0
+- 结果：BinaryLoader 在 Ghidra/Features/Base/lib/Base.jar；支持 -loader-baseAddr/-loader-fileOffset/-loader-length/-loader-blockName
+
+## 16 README loader 参数确认
+- 工作目录：/home/hatch
+- 命令：grep -A12 loader-baseAddr；grep BinaryLoader 上下文（analyzeHeadlessREADME.html）
+- 退出：0
+- 结果：确认示例 analyzeHeadless … -loader BinaryLoader -loader-baseAddr 0x1000 -loader-blockName MyBlock -processor x86:LE:32:default
+
+## 17 写 Ghidra 脚本
+- 工作目录：/home/hatch
+- 命令：写 ~/workspace/fd2_x86/analysis/ghidra-scripts/EntrySetup.java；写 ~/workspace/fd2_x86/analysis/ghidra-scripts/DumpFD2.java
+- 退出：0
+- 输出：两脚本（入口种子 + 导出函数/字符串/入口反编译/目标函数/交叉引用）
+
+## 18 Ghidra headless 第 1 次运行（长度参数被按十六进制解析）
+- 工作目录：~/workspace/fd2_x86/analysis/ghidra-project
+- 命令："$GHIDRA_INSTALL_DIR/support/analyzeHeadless" ~/workspace/fd2_x86/analysis/ghidra-project FD2 -import ~/workspace/fd2/FD2.EXE -loader BinaryLoader -loader-baseAddr 0x10000 -loader-fileOffset 0x36014 -loader-length 287954 -loader-blockName LE_PAGES -processor x86:LE:32:default -preScript EntrySetup -postScript DumpFD2 -scriptPath ~/workspace/fd2_x86/analysis/ghidra-scripts -log ~/workspace/fd2_x86/analysis/ghidra-headless-2026-12-02.log -analysisTimeoutPerFile 1800
+- 退出：0（约 70 秒）
+- 结果：块 2652500 字节（287954 被当作十六进制 0x287954），尾部补零；函数 710、字符串 206（含补零区伪影 1 个）；输出已移至 analysis/run1-padded-length-bug/ 存档
+
+## 19 第 1 次运行结果检查
+- 工作目录：/home/hatch
+- 命令：ls analysis/ 与 ghidra-project/；cat ghidra-blocks；wc/head 函数与字符串文件
+- 退出：0
+- 结果：函数 710、字符串 206；入口反编译确认 _cstart_；三目标函数确认
+
+## 20 函数分布统计（首次失败：列号错误）
+- 工作目录：/home/hatch
+- 命令：python3 内联统计函数大小/分布（首次 split()[5] 取错列）
+- 退出：2（ValueError；重跑见 21）
+- 输出：无
+
+## 21 函数分布统计（修正重跑）
+- 工作目录：/home/hatch
+- 命令：python3 内联统计（split()[4] 为大小）
+- 退出：0
+- 结果：710 函数、总 163956 字节、最小 2、最大 3876；遍布 obj1 全部 16 区
+
+## 22 Ghidra headless 第 2 次运行（修正长度为 0x464D2）
+- 工作目录：~/workspace/fd2_x86/analysis/ghidra-project
+- 命令：mv 第 1 次输出至 analysis/run1-padded-length-bug/；rm -rf ghidra-project/FD2.gpr FD2.rep；analyzeHeadless（同 18，-loader-length 0x464D2）
+- 退出：0（约 60 秒）
+- 输出：块 [0x10000,0x564d1) 287954 字节精确；函数 710、字符串 205；~/workspace/fd2_x86/analysis/ghidra-headless-2026-12-02.log、ghidra-headless-stdout-2026-12-02.txt、ghidra-functions/strings/blocks/entry/targets/xrefs-2026-12-02.txt；项目 ~/workspace/fd2_x86/analysis/ghidra-project/FD2
+
+## 23 两次运行比对与字符串核查
+- 工作目录：/home/hatch
+- 命令：diff 两次函数列表；diff 字符串列表；grep SAV/DAT/AIL/MDI/DIG/B24/password/Stack Overflow/RATIONAL；head 入口文件；grep 三目标
+- 退出：0
+- 结果：函数列表完全一致；字符串差 1 个（补零区伪影 SAMPLE）；SAV 未进 Ghidra 已定义字符串；三目标函数均在列
+
+## 24 入口调用点与 SAV 原始搜索；写 ScanIO.java
+- 工作目录：/home/hatch
+- 命令：grep 入口文件 CALL/INT；python3 内联全文件搜索 FD2.SAV/.SAV/FD2/SAMPLE.AD/SAMPLE.BNK/DIG.INI/MDI.INI；写 ~/workspace/fd2_x86/analysis/ghidra-scripts/ScanIO.java
+- 退出：0
+- 结果：FD2.SAV 9 处（文件 0x7502f 起）、DIG.INI/MDI.INI 各 2 处；ScanIO 脚本已写
+
+## 25 _cstart_ 尾部与 obj2 数据区；ScanIO 第 1 次运行（失败）
+- 工作目录：/home/hatch；~/workspace/fd2_x86/analysis/ghidra-project
+- 命令：python3 内联 dump obj2 页首（0x75014..0x75320）；objdump _cstart_ 尾部（文件 0x62ed4..0x62f40）；analyzeHeadless … -process /FD2.EXE -noanalysis -postScript ScanIO -scriptPath … -log analysis/ghidra-scanio-2026-12-02.log
+- 退出：0 / 0 / 1（IllegalArgumentException: invalid filename specified，HeadlessOptions.setRunScriptsNoImport）
+- 输出：obj2 串表已确认（rb/wb、FD2.SAV/TMP、ANI.DAT、密码串、时间格式串）；ScanIO 未产出
+
+## 26 ScanIO 报错确认；0x3713c / 0x25bf4 反汇编（其一 echo 括号致 bash 错误）
+- 工作目录：/home/hatch
+- 命令：head/tail scanio 日志；grep 函数表 0x25bf4/0x3713c/0x4670c/0x49acd；objdump 0x5d150（FUN_0003713c）与 0x4bc08（FUN_00025bf4 起点）——其中一条 echo 含括号致 bash 语法错误退出 2，未执行部分见 27
+- 退出：2（该条 echo）；其余 0
+- 结果：FUN_0003713c 为退出跳板（经 [0x27d8]/[0x27dc]/[0x27e0] 调用后 call 回 _cstart_）；FUN_00025bf4 为 main 候选
+
+## 27 -process 用法核查；0x3713c / 0x25bf4 反汇编（重跑成功）
+- 工作目录：/home/hatch
+- 命令：grep README 的 -process/-preScript/-postScript 说明；objdump 0x5d150 与 0x4bc08（echo 已去括号）
+- 退出：0
+- 结果：README 要求脚本名含扩展名（MyScript.java）；两函数反汇编已确认
+
+## 28 修正记录解析 v1（失败：页表偏移差 1）
+- 工作目录：/home/hatch
+- 命令：写 /tmp/fixup_parse.py；python3 /tmp/fixup_parse.py > ~/workspace/fd2_x86/analysis/fixup-parse-2026-12-02.txt
+- 退出：1（页表起于 0x27cfc 读出移位值；后证实应为 0x27cfb）
+- 输出：部分结果（7 字节记录走通 4550 条后遇 flags 0x10 记录）
+
+## 29 修正记录解析 v2（修正页表起点 + 变长记录）
+- 工作目录：/home/hatch
+- 命令：写 /tmp/fixup_parse2.py；python3 /tmp/fixup_parse2.py > ~/workspace/fd2_x86/analysis/fixup-parse-2026-12-02.txt
+- 退出：0
+- 输出：~/workspace/fd2_x86/analysis/fixup-parse-2026-12-02.txt（8010 条；[0x27d8]/[0x2818] 修正记录证实为 obj2 目标）
+
+## 30 ScanIO 第 2 次运行（失败：同错）；抽出 obj1 原始映像
+- 工作目录：~/workspace/fd2_x86/analysis/ghidra-project；/home/hatch
+- 命令：analyzeHeadless … -process /FD2.EXE -noanalysis -postScript ScanIO.java …（同 25，带 .java 后缀）；dd if=~/workspace/fd2/FD2.EXE of=/tmp/fd2_obj1.bin bs=1 skip=0x36014 count=258048；sha256sum；python3 校验入口字节
+- 退出：1（ScanIO 同错）/ 0（dd）
+- 输出：/tmp/fd2_obj1.bin（258048 字节，SHA256 041b51505815fb4a1731973599664049c4de2175d331dc231f4b5e6431d470af；0x2ccb4 处 EB 78）
+
+## 31 ScanIO 报错复核
+- 工作目录：/home/hatch
+- 命令：grep scanio stdout/log 的 exception/error/invalid
+- 退出：0
+- 结果：同错（setRunScriptsNoImport:179）；决定改用 objdump+函数边界归因做 I/O 扫描
+
+## 32 obj1 全量线性反汇编
+- 工作目录：/home/hatch
+- 命令：objdump -b binary -m i386 --adjust-vma=0x10000 -D /tmp/fd2_obj1.bin > ~/workspace/fd2_x86/analysis/objdump-obj1-2026-12-02.txt 2> ~/workspace/fd2_x86/analysis/objdump-obj1-2026-12-02.err
+- 退出：0
+- 输出：~/workspace/fd2_x86/analysis/objdump-obj1-2026-12-02.txt（79703 行）
+
+## 33 I/O 扫描 v1（INT/IN/OUT/REP/字符串引用）
+- 工作目录：/home/hatch
+- 命令：写 /tmp/io_scan.py；python3 /tmp/io_scan.py
+- 退出：0
+- 输出：~/workspace/fd2_x86/analysis/io-scan-2026-12-02.txt（函数体内 INT 58 处、IN/OUT 11 处；字符串引用初版含小立即数误报，后由 v3 修正）
+
+## 34 I/O 扫描结果查看（末尾 grep 无命中致退出 1）
+- 工作目录：/home/hatch
+- 命令：grep INT/IN/OUT 段；grep objdump 立即数格式（4f04e/50a43/4f01b 等）
+- 退出：1（最后一条 grep 无命中；前段均已输出）
+- 结果：INT 0x21 为主、INT 31h（DPMI）、INT 2Fh；IN/OUT 含 PIT 0x43/0x40、IN 0xb（后证疑似误报）、DX 端口若干；立即数为 $0x… 格式
+
+## 35 I/O 扫描 v2（INT 21h AH 启发值 + 修正前偏移解析字符串引用）
+- 工作目录：/home/hatch
+- 命令：写 /tmp/io_scan2.py；python3 /tmp/io_scan2.py；sed 查看 v2 段
+- 退出：0
+- 结果：INT 21h 45 处、AH 已确认 43 处；字符串引用 2066 条（含小立即数误报，v3 再过滤）；追加写入 io-scan-2026-12-02.txt
+
+## 36 I/O 函数精读（调色板/回扫/outp/PIT/IN 0xb）
+- 工作目录：/home/hatch
+- 命令：grep 函数表（0x3d093/0x3d3e5/0x3cf9b/0x3ebb4/0x3f1ed/0x4e31c/0x37ae5/0x4dda3/0x49c26/0x25bf4/0x3713c/0x3d79e/0x470b1/0x4d656）；python3 内联打印 5 个 I/O 函数的反汇编
+- 退出：0
+- 结果：FUN_0004e31c 调色板（0x3C8/0x3C9）、FUN_0003f1ed 垂直回扫（BDA 0x40:0x63 + bit 3）、FUN_00037ae5 通用 outp、FUN_0003ebb4 PIT、FUN_0004dda3 的 IN 0xb 疑似失同步误报
+
+## 37 文件名引用 v3（push/mov32 限定）；REA raw-binary 第 1 次尝试（失败）
+- 工作目录：/home/hatch；~/workspace/fd2_x86
+- 命令：python3 内联：文件名引用 v3（129 条），追加写入 io-scan-2026-12-02.txt；rea analyze /tmp/fd2_obj1.bin --target-format raw-binary --architecture x86 --base-address 0x10000 --entry-point 0x3ccb4 --provider ghidra --format json --detail summary --evidence_output ~/workspace/fd2_x86/analysis/rea-obj1-2026-12-02.json
+- 退出：0 / 1（--detail/--evidence_output 不适用于原生目标）
+- 输出：io-scan v3 段；~/workspace/fd2_x86/analysis/rea-obj1-2026-12-02.log（853 字节报错）
+
+## 38 FD2.SAV/TMP 引用搜索；REA raw-binary 第 2 次尝试（失败）
+- 工作目录：/home/hatch；~/workspace/fd2_x86
+- 命令：python3 内联：搜索 obj2 偏移 FD2.SAV（9 副本）/FD2.TMP 的 push/mov/lea 引用；rea analyze /tmp/fd2_obj1.bin --target-format raw-binary --architecture x86 --base-address 0x10000 --entry-point 0x3ccb4 --provider ghidra --format json
+- 退出：0 / 1（base_address applies only with architecture_variant）
+- 输出：FD2.SAV 引用函数清单（FUN_00019df7 ×3 等）；~/workspace/fd2_x86/analysis/rea-obj1-2026-12-02.json（550 字节报错）
+
+## 39 修正记录验证文件名引用；REA raw-binary 第 3 次尝试（成功）
+- 工作目录：/home/hatch；~/workspace/fd2_x86
+- 命令：python3 内联：校验 5 处引用的修正记录（push FD2.SAV/FDOTHER/FDTXT；mov $0x3c8 无修正）；rea analyze /tmp/fd2_obj1.bin --target-format raw-binary --architecture x86 --entry-point 0x10000 --provider ghidra --format json > ~/workspace/fd2_x86/analysis/rea-obj1-2026-12-02.json
+- 退出：0 / 0（约 63 秒）
+- 输出：文件名引用修正记录证实（obj 2）；~/workspace/fd2_x86/analysis/rea-obj1-2026-12-02.json（476 程序、2 字符串；段 ram [0x10000,0x4f000)）
+
+## 40 调用者与 banner 核查
+- 工作目录：/home/hatch
+- 命令：grep objdump 中 call 0x10010 / call 0x25bf4；grep 字符串文件 WATCOM；grep 函数表关键地址
+- 退出：0
+- 结果：FUN_00010010 被 0x1a251、0x26130 调用；FUN_00025bf4 仅被 0x460dc 调用；WATCOM 串未进 Ghidra 已定义字符串
+
+## 41 写本报告与本日志
+- 工作目录：/home/hatch
+- 命令：写 ~/workspace/fd2_x86/analysis/REA-GHIDRA-2026-12-02.md；写 ~/workspace/fd2_x86/logs/2026-12-02-analysis-rea-ghidra.log
+- 退出：0
+- 输出：本文件；~/workspace/fd2_x86/analysis/REA-GHIDRA-2026-12-02.md

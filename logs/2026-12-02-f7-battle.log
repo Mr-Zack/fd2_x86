@@ -1,0 +1,43 @@
+# F7 战斗命令日志 logs/2026-12-02-f7-battle.log
+# 任务：FD2 移植 F7（战斗），goal_321d7efa3cab；移植目录 ~/workspace/fd2_x86；目标 Linux x86_64 C++17/SDL2。
+# 日期：2026-12-03。原版 ~/workspace/fd2 只读；FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b。
+# 绝不发邮件；不开始 F8/F9；原版只写测试副本。
+# 工作目录：~/workspace/fd2_x86（除非另注）。Xvfb :99，DISPLAY=:99。
+# DOSBox-X 须用 /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x（直接运行报 seccomp）。
+#
+## 1. 环境与原版测试副本
+# rm -rf /tmp/fd2-f7-copy; cp -a ~/workspace/fd2 /tmp/fd2-f7-copy && diff -r ~/workspace/fd2 /tmp/fd2-f7-copy
+#   -> COPY-OK（一致）。
+# sed 's|/tmp/fd2-baseline-copy|/tmp/fd2-f7-copy|' baseline/dosbox-fd2-test.conf > baseline/dosbox-fd2-f7.conf
+#   -> 配置 mount c /tmp/fd2-f7-copy；其余同 F0（svga_s3、memsize 16、1024x768、SB16）。
+# ps aux | grep Xvfb -> NO-XVFB（VM 重置后 Xvfb 未运行，需重启）。
+
+# --- 2026-12-03（Run C/D/E 与状态窗补全、验收） ---
+# 环境：VM 重置后 Xvfb 未运行，已重启 `Xvfb:99 -screen 0 1024x768x24`（DISPLAY=:99）；
+#   DOSBox-X 用 /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x；rea 7.0.0 重装（npm install --global rea-agents@latest）。
+#   FD2.EXE SHA256 核对一致 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b。
+#   原版只用测试副本 /tmp/fd2-f7-copy；绝不发邮件。
+# 状态窗补全（敌方 C，f7C-ret-enemy-strict.png）：
+#   量 HP/MP 条斜面：外框 x180-284 y0-y0+6，顶 75、底 207、左 207、右 75；
+#   内顶 边+轨（HP 199/195、MP 165/155），中行 边+填充/轨+轨（HP 197、MP 157），内底 边+轨；填充 101px。
+#   名字：两字形 0x035@(165,13) 与 0x036@(181,13)，模板匹配 0 差异（汉字字形，非问号）；
+#   主角 索爾=0x024/0x025。LV：L(276,13) V(282,13) 点(288,13) 十位(292,13) 个位(298,13)。
+#   标签 HP：H(164,30) P(172,30)；MP：M(164,39) P(172,39)。数值：蓝小字体 x286/292/298，y30/y39。
+#   状态窗小字阴影为 75（战报为 76）：新增 blitSmallShadow(...,75)；状态窗 "1" 与战报 "1" 形状不同，单提 kBattleGlyph_b1s；
+#   补字形 H/L/V、蓝 2/4/5（battle_font.inc）；数字左移 1px（286/292/298）。
+#   BattleUnit 加 nameGlyphs[2] 与 maxHp/maxMp（敌方 C 51/24 已证实满格）。
+#   kEnemyCRange 修正：去掉 (10,16) 队员 C、(9,17) 敌方 L、(11,17) 敌方 R（原版草色 0 重映射像素）；
+#   其余占位格（主角 (10,15)、队员 (9,16)/(11,16)、光标格 (10,17)）草色确已重映射，保留。
+#   高亮 blob 改为全格 24x24（四角不变）；光标环只在 Map 态画；行軍后光标不跟随主角（仍在 (10,15)）；
+#   acted 复位 bug 修（PlayerPhase 复位全部友军 acted=false）；END 后相机 (96,240)、光标 (10,16)。
+# 对比（逐像素，静态帧容差 0；精灵相位须对齐）：
+#   敌方 C 状态窗：状态窗本身 0 差；整帧 1329 差（2.08%）：y<12 北区单位 447、y12-47 地图区 216、
+#     地图/高亮 597（~6% 重映射残差+北区单位）、HUD 带 69（光标格 (10,17) 底部残差）。
+#     对比：DISPLAY=:99 ./build/fd2x86 --map 3 --sprites --battle --battle-sequence Down,Down,Return --dump-steps /tmp/battle_status_p0 --no-window
+#   行軍：菜单 A（step-01, 相位 0）0 差；行軍确认（step-03, 相位 1）60 差（YES y173/y174 瞬态）；
+#     行軍后地图（step-04, 相位 1）0 差。END 确认（step-03）0 差；回合 2 地图（step-06）0 差。
+#     战报 TURN·002（step-08, 相位 0）178 差（0.28%，三敌精灵顶行；相位 1 为 605、相位 3 为 619）。
+#   行軍后主角状态窗：原版 f7B-m7-ret 无状态窗（73 计数 0，仅高亮），移植版 step-06 打开状态窗，不符——触发状态未确立，记待澄清。
+# 回归：干净构建退出码 0（rm -rf build && cmake && make -j4）；F6 ./build/f6-text-test --check-opening 退出码 0；
+#   F4 accept_f4.py 70 步 PASS。F3/F2/F1 未动。
+# 验收报告：verification/f7-battle/F7-ACCEPTANCE.md。F7 未通过（攻击触发与伤害公式仍阻塞，见 PLAN.md F7 节）。

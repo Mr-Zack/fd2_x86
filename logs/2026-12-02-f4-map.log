@@ -1,0 +1,95 @@
+=== F4 start Wed Dec  2 14:33:39 UTC 2026 ===
+COPY-IDENTICAL
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  /home/hatch/workspace/fd2/FD2.EXE
+
+[autoexec]
+mount c /tmp/fd2-f4-copy
+c:
+FD2.EXE
+/tmp/fd2-f4-copy/FD2.SAV
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  /tmp/fd2-f4-copy/FD2.SAV
+9bce91a08c0e35519f9dccf907dbd80fd5c0812ed98e9bf4873719745153ea5d  /tmp/fd2-f4-copy/FD2.TMP
+poll 1: md5=80183f99cbe2d1b645505d916fdc5ef2
+poll 2: md5=aa7ea7e360bead98e828da44c6a310ea
+poll 3: md5=331647d7e291d26a9b384230464d77bf
+poll 4: md5=51c2b6490887e2b9ac75abaa72bd2c0f
+TITLE-AT-iter-4 (md5 match)
+Enter START sent 14:34:21.612
+77fc7791f148e8744af2cdde878daf3298cc74cb8d79723e096b1968f6e33c1b  /tmp/fd2-f4-copy/FD2.TMP
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  /tmp/fd2-f4-copy/FD2.SAV
+9bce91a08c0e35519f9dccf907dbd80fd5c0812ed98e9bf4873719745153ea5d  /home/hatch/workspace/fd2/FD2.TMP
+1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af  /home/hatch/workspace/fd2/FD2.SAV
+poll 1: md5=6add55eb9e1a243b84c7591dbbb2520f
+poll 2: md5=0d906f8f31e2a90b9b613902e6e1b235
+poll 3: md5=e5353441dbadfc8dd9a09d7b43060c5a
+poll 4: md5=45c03c73d3917ea597207981d33c0e2f
+poll 5: md5=51c2b6490887e2b9ac75abaa72bd2c0f
+TITLE-AT-iter-5 (md5 match)
+CONTINUE Return sent 14:40:44
+poll 1: md5=6a376085425c5d9881cea40901f09676
+poll 2: md5=0ffd7b4461d569d2bb2fb07e27b2c582
+poll 3: md5=502d37efd867d6726354c17d8bfe3757
+poll 4: md5=80291345797fe42f7c7bc01fd62efe26
+poll 5: md5=51c2b6490887e2b9ac75abaa72bd2c0f
+TITLE-AT-iter-5 (md5 match)
+=== F1 dat-inspect ===
+== /home/hatch/workspace/fd2/FDTXT.DAT (120502 bytes, 34 entries)    [  0] off=     146 len=    7636 head=2A 05 74 05 7A 05 80 05  
+== /home/hatch/workspace/fd2/FDFIELD.DAT (243169 bytes, 99 entries)    [  0] off=     406 len=    2308 head=18 00 18 00 31 00 00 00  
+== /home/hatch/workspace/fd2/FDSHAP.DAT (3557794 bytes, 66 entries)    [  0] off=     274 len=  147740 head=18 00 18 00 20 01 86 04  
+== /home/hatch/workspace/fd2/FIGANI.DAT (15310188 bytes, 408 entries)    [  0] off=    1642 len=   21020 head=04 00 04 00 00 00 00 00  
+== /home/hatch/workspace/fd2/FDMUS.DAT (80367 bytes, 20 entries)    [  0] off=      90 len=       3 head=20 0D 0A  
+=== F2 ===
+menu-state 0 exit: 0
+load-selected exit: 0
+ref   verification/f2-render/title-screenshot-native-320x200.png: (200, 320, 3)
+frame /tmp/reg-f2-start.ppm: (200, 320, 3)
+pixels: 64000/64000 match (100.0000%), 0 differ
+ref   verification/f2-render/title-screenshot-load-native-320x200.png: (200, 320, 3)
+frame /tmp/reg-f2-load.ppm: (200, 320, 3)
+pixels: 64000/64000 match (100.0000%), 0 differ
+palette-cycle exit: 0
+=== F3 menu states ===
+state 0 exit: 0
+state 1 exit: 0
+state 2 exit: 0
+pixels: 64000/64000 match (100.0000%), 0 differ
+pixels: 64000/64000 match (100.0000%), 0 differ
+pixels: 64000/64000 match (100.0000%), 0 differ
+=== F3 menu sequence ===
+fd2x86: menu step 0: selected=START action=none
+fd2x86: dumped step 0 to /tmp/reg-f3-steps/step-00.ppm
+fd2x86: menu step 1: key=Down selected=LOAD action=none
+fd2x86: dumped step 1 to /tmp/reg-f3-steps/step-01.ppm
+fd2x86: menu step 2: key=Down selected=CONTINUE action=none
+fd2x86: dumped step 2 to /tmp/reg-f3-steps/step-02.ppm
+fd2x86: menu step 3: key=Down selected=START action=none
+fd2x86: dumped step 3 to /tmp/reg-f3-steps/step-03.ppm
+fd2x86: menu step 4: key=Up selected=CONTINUE action=none
+fd2x86: dumped step 4 to /tmp/reg-f3-steps/step-04.ppm
+fd2x86: menu step 5: key=Up selected=LOAD action=none
+fd2x86: dumped step 5 to /tmp/reg-f3-steps/step-05.ppm
+fd2x86: menu step 6: key=Up selected=START action=none
+fd2x86: dumped step 6 to /tmp/reg-f3-steps/step-06.ppm
+fd2x86: ok (--menu-sequence, --no-window)
+native /tmp/reg-f3-step1-native.png: (200, 320, 3)
+native /tmp/reg-f3-step2-native.png: (200, 320, 3)
+step 0: pixels: 64000/64000 match (100.0000%), 0 differ
+step 1: pixels: 64000/64000 match (100.0000%), 0 differ
+step 2: pixels: 64000/64000 match (100.0000%), 0 differ
+step 3: pixels: 64000/64000 match (100.0000%), 0 differ
+step 4: pixels: 64000/64000 match (100.0000%), 0 differ
+step 5: pixels: 64000/64000 match (100.0000%), 0 differ
+step 6: pixels: 64000/64000 match (100.0000%), 0 differ
+
+=== 2026-12-02 晚 F4 实现收尾 + 验收（本轮） ===
+工作目录 ~/workspace/fd2_x86；原版只读，FD2.EXE SHA256 验收后仍 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b；未发邮件；未开始 F5。
+
+1. 补 main.cpp 地图模式（--map/--cursor/--move-sequence/--dump-steps/--dump-frame/--no-window + 窗口 SDL 循环；map 3 默认光标 (10,15) 镜头 (96,240)），构建通过。
+2. 冒烟：--map 3 --dump-frame 与原版 t8 比较，初版 831 差异像素 -> 发现 HUD 框实为 69x34 斜面边框环（582 像素，extract_frame.py -> src/hud_frame.inc，右 HUD 核对 582/582 一致）。
+3. 光标不是实心描边框：原版为四角括号（extract_cursor.py -> src/cursor_frame.inc；初版漏下铆钉 12 像素已补，204 环像素，step1/step5 核对 204/204 一致）。
+4. 缩略图 1 像素斜面边框（上/右深色 idx75，下/左浅色 idx207）已补；队员格缩略图为 24x24 头像（非图块，属 F5，来源未定位），主角格为裸图块（576/576 单独核对）。
+5. 验收 accept_f4.py：4 序列 70 步（seq1-B/C、edge、edge2），镜头/光标由原版帧独立测量核对，像素容差 0，精灵掩码为地图坐标并集（70 帧，3032 像素，膨胀 2px）+ 光标环被盖像素 + 队员格缩略图头像。结果 PASS，退出码 0（完整输出 verification/f4-map/accept_f4-output.txt）。
+6. 回归：F1 dat-inspect 34/99/66/408/20；F2 START/LOAD 各 64000/64000，palette-cycle 退出码 0；F3 三态 + 7 步各 64000/64000。
+7. 干净构建：rm -rf build && cmake -S . -B build && cmake --build build，退出码 0。
+8. 窗口实测 DISPLAY=:99：--map 3 窗口 "FD2 (native port) - map" 640x400+192+184（本 Xvfb 无标题栏偏移，客户区即 (192,184)）；真实 Down 按键生效（光标 (10,16)，HUD 切右）；窗口截图 2x 降采样后与 headless 同步帧 64000/64000 一致；进程退出码 0。
+9. 文档：F4-ANALYSIS.md 修正（光标角括号、HUD 边框环、缩略图边框/头像、地图坐标掩码口径，新增未证实项 10）；新建 F4-ACCEPTANCE.md；PLAN.md F4 标通过并追加修订记录。

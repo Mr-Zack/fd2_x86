@@ -1,0 +1,24 @@
+2026-12-02 10:37:12 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 10:37:12 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-scanio-2026-12-02.log  
+2026-12-02 10:37:12 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 10:37:12 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 10:37:12 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 10:37:14 INFO  (ClassSearcher) Class search complete (2258 ms)  
+2026-12-02 10:37:15 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 10:37:16 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 10:37:16 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 10:37:16 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 10:37:16 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 10:37:16 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the Java default trust store.  
+2026-12-02 10:39:25 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 10:39:25 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-scanio-2026-12-02.log  
+2026-12-02 10:39:25 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 10:39:25 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 10:39:25 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 10:39:27 INFO  (ClassSearcher) Class search complete (2161 ms)  
+2026-12-02 10:39:28 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 10:39:29 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 10:39:29 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 10:39:29 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 10:39:29 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 10:39:29 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the Java default trust store.  

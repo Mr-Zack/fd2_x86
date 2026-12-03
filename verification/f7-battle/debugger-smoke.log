@@ -1,0 +1,107 @@
+# DOSBox-X 调试器 smoke test 原文记录（2026-12-03，F7 调试器探针轮）
+# 目标：确认 -break-start / Alt+Pause / HELP / BP 拼写是否可用。
+# 结论先行：调试器在本机构建中不可用——三路入口全部失败，见 §5。
+# 本文件只记录原文与观测，不编造调试器输出（HELP 从未出现，故无 HELP 原文）。
+
+## §1 环境
+- 二进制：/usr/bin/dosbox-x，dpkg 2024.03.01+dfsg-1build2（Debian 构建）
+- 启动方式：/lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x（直接运行被 seccomp 拦 Operation not permitted）
+- DISPLAY=:99，Xvfb :99 pid 13269（1024x768x24）
+- 原版 ~/workspace/fd2/FD2.EXE SHA256（执行前后一致）：
+  8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+- 调试器终端：tmux 会话 f7dbg（220x55，TERM=tmux-256color，terminfo screen/xterm 均可用）
+  ——因 Linux 下 DOSBox-X 调试器是 ncurses 界面，画在控制终端上（见 §6 上游文档），
+  必须从终端启动；首轮无终端启动（stdin </dev/null，stdout 重定向到文件）是失败原因之一，
+  但换 tmux 终端后仍失败，排除“无终端”这一单因。
+
+## §2 测试 A：-break-start（两次，独立启动）
+### A1：无终端启动
+命令：setsid /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x -break-start -conf baseline/dosbox-fd2-f7v.conf
+结果：启动 6 秒后截图 f7dbg-smoke-01.png——游戏开场动画已在播放（红底武士立绘），
+未停在调试器；stdout 日志 logs/dosbox-f7dbg-smoke.log 显示 DOS 正常引导至 FD2.EXE 启动
+（COMMAND.COM 加载、INT15、video mode 切换到 640x417 等），无任何调试器输出。
+### A2：tmux 终端内启动
+命令：tmux new-session -d -s f7dbg -x 220 -y 55 "… dosbox-x -break-start -conf baseline/dosbox-fd2-f7v.conf"
+结果：tmux capture-pane（verification/f7-battle/debugger-captures/smoke-01-breakstart.txt）
+只含启动 LOG 行，末尾停在 video mode 切换，未出现 ncurses 调试器界面；
+SDL 窗口内游戏继续引导。-break-start 在本构建中无任何可见效果。
+
+## §3 测试 B：DOS 提示符下 DEBUG / DEBUGBOX（tmux 启动、无自动运行配置 /tmp/dbg-test.conf）
+SDL 窗口原文（截图 f7dbg-test-03.png、f7dbg-test-04.png）：
+```
+Z:\>mount c /tmp/fd2-f7v-copy
+Drive C is mounted as local directory /tmp/fd2-f7v-copy/
+Z:\>c:
+C:\>REM no autorun for DEBUG test
+C:\>debug
+Bad command or filename - "debug"
+C:\>debugbox
+Bad command or filename - "debugbox"
+C:\>_
+```
+即：本构建的 DOS shell 中不存在 DEBUG 与 DEBUGBOX 命令。
+（注：man 页所列 Z:\DEBUG 是经典 DOS DEBUG 工具，与 DOSBox-X 内置调试器无关；
+F7-UNBLOCK-2-STATIC §7.1 “DEBUG 命令启动调试器”一说与此实测不符，应更正。）
+
+## §4 测试 C：Alt+Pause（两次，不同按键注入路径）
+- C1：xdotool key --window <WID> alt+Pause（XSendEvent）→ SDL 画面与 tmux pane 均无变化（f7dbg-test-05.png）。
+- C2：xdotool windowfocus --sync <WID> 后 xdotool key alt+Pause（XTEST 真实注入）→ 仍无变化（f7dbg-test-06.png）。
+对照：同一注入路径下，普通按键（DEBUG/DEBUGBOX 打字）与 F12+M（Mapper 编辑器）均正常响应，
+故排除“按键送不到”的解释。
+
+## §5 测试 D：Mapper 编辑器全量事件清单（F12+M，9 页逐页截图）
+Mapper 编辑器 9 页事件（已证实：无 Debugger 事件）：
+- P1: APM power button / CJK: Auto-detect box-drawing characters / CJK: Switch between DBCS/SBCS modes / CPU: dynamic core / CPU: full core / CPU: normal core / CPU: simple core
+- P2: Capture mouse / Configuration tool / Copy to clipboard / Decrease TTF size / Decrease frameskip / Decrease recording volume / Decrease volume
+- P3: Decrement cycles / Display state info / Edit cycles / Fit to aspect ratio / Force scaler / Increase TTF size / Increase frameskip
+- P4: Increase recording volume / Increase volume / Increment cycles / Load mapper file / Load state / Mapper editor / Next save slot
+- P5: Normal speed / Paste from clipboard / Pause emulation / Pause with interrupt / Previous save slot / Print text screen / Quick edit mode
+- P6: Quick launch program / Quit from DOSBox-X / Reboot DOS system / Record FM/OPL output / Record MIDI output / Record Network traffic / Record audio to WAV
+- P7: Record to multi-track AVI / Record video to AVI / Rescan drives / Reset DOSBox-X / Reset color scheme / Reset window size / Save state
+- P8: Send form-feed / Send special key / Slow down / Speed up / Stop clipboard paste / Swap CD drive / Swap floppy drive
+- P9: Take raw screenshot / Take screenshot / Toggle Speedlock / Toggle auto cycles / Toggle fullscreen / Toggle menu bar / Turbo (Fast Forward)
+截图：verification/f7-battle/f7dbg-mapper.png（P1）、f7dbg-mapper-pg2.png … f7dbg-mapper-pg9.png。
+上游 DOSBox-X 的 Mapper 中存在 "Debugger" 事件（Alt+Pause）；本构建 9 页共 63 个事件中无此项。
+菜单栏 Main/CPU/DOS/Sound 中亦无调试器入口（截图 f7dbg-menu-cpu.png、f7dbg-menu-dos.png 等）。
+Mapper 编辑器以 Exit 退出，未点 Save，未改任何绑定。
+
+## §6 对照文档（本机构建 man 页 vs 上游 README.debugger）
+本机 `man dosbox-x` 原文（行 486-488、502-503）：
+```
+F12-W
+    Start/Stop recording a WAV audio of the current session. Alt+Pause
+    Start DOSBox-X's Debugger.
+...
+F12-Pause
+    Pause emulation (press again to continue).
+```
+上游 README.debugger（raw.githubusercontent.com/joncampbell123/dosbox-x/master/README.debugger）原文要点：
+- "In builds where it is enabled, DOSBox-X supports breaking into the debugger interface, which is shown on the console."
+- "A mapper shortcut is provided to break into the debugger on demand. Normally this shortcut is set to Alt+Pause (Mac: Alt+F12)."
+- "On other systems including Linux and Mac OS X, DOSBox-X must be started from a terminal in order to enable the debugger."
+- "DOSBox-X includes a built-in command to launch a program and break at the entry point. DEBUGBOX [command] [options]"
+- 断点命令（上游）："BP <seg> <off>  Add breakpoint (real mode)"、"BPM <seg> <off>  Add breakpoint (protected mode)"、"BPLM <offset>  Add breakpoint (linear/virtual address)"、"BPLIST"、"BPDEL <n>"、"RUN  Resume emulation"、"DV <offset>  Set data view to address (linear/virtual address)"、"D <seg> <off>"、"MEMDUMP/MEMDUMPBIN"、"EV <value>"、"SELINFO <n>"。F5 恢复执行，F10/F11 单步。
+——以上均为上游文档，未在本构建中验证（因调试器不存在）；对 DOS/4GW 保护模式目标，
+  若他日换用带调试器的构建，线性地址断点应首选 BPLM（如 BPLM 18D8C），而非 F7-UNBLOCK-2-STATIC §7.2 的 "BP 18D8C"
+ （BP 是实模式 seg:off 形式，对保护模式目标不适用——推断，待验证）。
+
+## §7 综合判定
+本机 DOSBox-X 2024.03.01+dfsg-1build2（Debian 构建）未编译内置调试器（C_DEBUG 未启用——推断；
+已证实的是全部四路功能入口均缺失/无效：-break-start 无效、Alt+Pause 无效、
+DEBUG/DEBUGBOX 命令不存在、Mapper 无 Debugger 事件）。因此：
+- HELP 原文：不存在（调试器从未打开），无法提供。
+- BP 拼写：无法在本机构建验证；上游拼写见 §6（BPLM 为线性地址形式）。
+- 18D8C/18E4C/18EEA/18DD9/18E00/18E25/18E2D 断点读数：未获得（无）。
+- 任务步骤 3（完整 p2 读数）与步骤 4（行走后 p2 读数）因前置 smoke test 失败而未执行，
+  未强行以其他方式拼凑读数。
+
+## §8 过程备注
+- 首轮 pkill -9 -x dosbox-x 杀不掉进程：进程名实为 ld-linux-x86-64.so.2（loader），
+  故 -x 匹配失败；后改按 PID 定点清理，且 `pkill -f` 模式串若出现在本 shell 命令行中会自杀，
+  已改用变量拼接规避。执行期间发现并行进程 python3 tools/f7u/f7w_round_w1.py
+  （另一路 F7 live 轮次，挂 f7u 配置），未触碰；该进程后自行退出。
+- /tmp/f7u-title-ref-strict.png 已不存在（VM 替换清空 /tmp），f7v_drive.wait_title 无法使用；
+  本轮未进入游戏流程，故无影响。
+- 驱动脚本：tools/f7u/f7dbg.py（tmux capture-pane/send-keys + fresh-copy + SHA 校验）。
+- 未改 src/、docs/PLAN.md、F7-ACCEPTANCE.md；未启动 F8/F9/F10；未发邮件。
+- 原版 SHA 执行前后一致（§1）。

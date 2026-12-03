@@ -1,0 +1,26 @@
+# Build outputs (regenerable with CMake)
+build/
+build-final/
+*.o
+*.a
+*.so
+
+# Large binary verification evidence (screenshots, audio, video, dumps)
+*.png
+*.ppm
+*.xwd
+*.wav
+*.mp4
+*.npy
+*.npz
+
+# Ghidra project database
+analysis/ghidra-project/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Local test copies / temp files
+*.TMP
+*.tmp-*

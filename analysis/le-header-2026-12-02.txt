@@ -1,0 +1,89 @@
+file size 509158 0x7c4e6
+MZ sig b'MZ' e_cblp 164 e_cp 122 e_crlc(relocs) 78 e_cparhdr 32 -> header bytes 512 e_minalloc 1 e_maxalloc 0xffff e_ss 0x121 e_sp 0x340 e_csum 0xefc3 e_ip 0x2372 e_cs 0x1bd e_lfarlc 0x1e e_ovno 0
+NOTE: bytes at 0x3c are relocation-table entries (seg:off pairs), NOT e_lfanew; this MZ predates PE, no LE pointer in MZ header.
+
+LE header at file offset 0x27acc sig b'LE'
+  byte_order: 0
+  word_order: 0
+  format_level: 0
+  cpu: 2
+  os: 1
+  mod_ver: 0
+  mod_type: 0x200
+  num_pages: 71
+  init_obj_cs: 1
+  eip: 0x2ccb4
+  init_obj_ss: 2
+  esp: 0x56b0
+  page_size: 0x1000
+  bytes_last_page: 1234
+  fixup_size: 0xe1ba
+  fixup_cksum: 0x0
+  loader_size: 0xe325
+  loader_cksum: 0x0
+  obj_tbl_off: 0xc4
+  num_objects: 3
+  page_map_off: 0x10c
+  iter_pages_off: 0x0
+  res_tbl_off: 0x228
+  num_res: 0
+  res_name_off: 0x228
+  entry_tbl_off: 0x22e
+  mod_dir_off: 0x0
+  fixup_page_off: 0x0
+  fixup_rec_off: 0x22f
+  imp_mod_off: 0x34f
+  imp_mod_size: 0xe3e8
+  imp_proc_off: 0x0
+  imp_proc_size: 0xe3e8
+  perpage_cksum_off: 0x0
+  data_pages_off: 0x10e00
+  num_preload: 0
+  nonres_name_off: 0x0
+  nonres_name_size: 0x0
+  nonres_name_cksum: 0x0
+  num_auto_ds_obj: 2
+  debug_info_off: 0x0
+  debug_info_size: 0x0
+  num_instance_preload: 0
+  num_instance_demand: 0
+  heap_size: 0x0
+
+object table at file 0x27b90 num objects 3
+  obj 1: virt_size=0x3ef29 (257833) reloc_base=0x10000 flags=0x2045 page_map_idx=1 num_page_entries=63 reserved=0x0
+  obj 2: virt_size=0x56b0 (22192) reloc_base=0x50000 flags=0x2043 page_map_idx=64 num_page_entries=4 reserved=0x0
+  obj 3: virt_size=0x34d2 (13522) reloc_base=0x60000 flags=0x2043 page_map_idx=68 num_page_entries=4 reserved=0x0
+
+page map at file 0x27bd8 num_pages 71
+  page-map entries are 3 bytes (u16 page-data-offset-high + u8 flags); page file offset = data_pages_off + ??? ; showing first 12 raw entries:
+  page 0: raw=000001 high=0x0 flags=0x1
+  page 1: raw=000000 high=0x0 flags=0x0
+  page 2: raw=020000 high=0x2 flags=0x0
+  page 3: raw=000300 high=0x300 flags=0x0
+  page 4: raw=000004 high=0x0 flags=0x4
+  page 5: raw=000000 high=0x0 flags=0x0
+  page 6: raw=050000 high=0x5 flags=0x0
+  page 7: raw=000600 high=0x600 flags=0x0
+  page 8: raw=000007 high=0x0 flags=0x7
+  page 9: raw=000000 high=0x0 flags=0x0
+  page 10: raw=080000 high=0x8 flags=0x0
+  page 11: raw=000900 high=0x900 flags=0x0
+  data_pages_off = 0x10e00  old-clue code-pages-start 0x36014; data_pages_off - 0x36014 = -0x25214
+
+resident name table at file 0x27cf4 raw first 64 bytes: b"\x02f2\x00\x00\x00\x00\x00\x00\x00\x00\xd3\x05\x00\x00,\n\x00\x00\x92\x10\x00\x00\x04\x14\x00\x00\xff\x16\x00\x00+\x1a\x00\x00-\x1d\x00\x00\xbe!\x00\x00b#\x00\x00\x0c'\x00\x00[*\x00\x00O-\x00\x00\x0b0\x00\x00\xb8"
+resident names:
+  len=2 name=b'f2' ordinal=0
+  end
+non-resident name table file off 0x0 size 0x0
+non-resident raw first 96 bytes: b'MZ\xa4\x00z\x00N\x00 \x00\x01\x00\xff\xff!\x01@\x03\xc3\xefr#\xbd\x01\x1e\x00\x00\x00\x01\x00 \x00\x00\x00(\x00\x00\x00\x8c\t\x00\x00\x94\t\x00\x00\xa0\t\x00\x00\xa6\t\x00\x00\xaa\t\x00\x00\xae\t\x00\x00\xb4\t\x00\x00\xb6\t\x00\x00\xf1\t\x00\x00\x00\x00\xbd\x01H\x03\xbd\x01e\x03\xbd\x01\x11\x04\xbd\x01L\x04\xbd\x01\x94\x04'
+
+entry table at file 0x27cfa first 32 bytes: 00 00 00 00 00 d3 05 00 00 2c 0a 00 00 92 10 00 00 04 14 00 00 ff 16 00 00 2b 1a 00 00 2d 1d 00
+fixup page tbl at LE+ 0x0 fixup rec tbl at LE+ 0x22f
+import mod name tbl at LE+ 0x34f size 0xe3e8 import proc name tbl at LE+ 0x0 size 0xe3e8
+
+other LE\x00\x00 occurrences (false-positive check):
+0x6b668 4c 45 00 00 6c 49 00 00 c6 4d 00 00 66 52 00 00 4c 57 00 00 80 5c 00 00 00 62 00 00 53 83 3d 2c
+0x786b0 4c 45 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+stub region: MZ header bytes 0x200 .. LE start: first 32 bytes at 0x200: bb 01 00 00 fc 03 4e 0f 48 00 00 00 20 00 00 00 40 00 01 00 00 00 26 0d 18 00 80 0d 18 00 b2 0d
+bytes just before LE header (0x27ac0..0x27acc): 00 20 ed 0f 00 00 00 00 00 00 00 00

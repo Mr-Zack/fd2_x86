@@ -1,0 +1,119 @@
+2026-12-02 10:35:38 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-02 10:35:38 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-headless-2026-12-02.log  
+2026-12-02 10:35:38 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-02 10:35:38 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-02 10:35:38 INFO  (ClassSearcher) Searching for classes...  
+2026-12-02 10:35:40 INFO  (ClassSearcher) Class search complete (2157 ms)  
+2026-12-02 10:35:41 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-02 10:35:41 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-02 10:35:41 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-02 10:35:41 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-02 10:35:41 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-02 10:35:42 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the Java default trust store.  
+2026-12-02 10:35:47 DEBUG (SleighLanguage) Took 1431ms (692ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-02 10:35:49 INFO  (AnalyzeHeadless) Headless startup complete (17483 ms)  
+2026-12-02 10:35:49 INFO  (ClassSearcher) Class searcher loaded 96 extension points (47 false positives)  
+2026-12-02 10:35:50 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-02 10:35:50 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-02 10:35:50 INFO  (HeadlessAnalyzer) Creating project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 10:35:50 INFO  (DefaultProject) Creating project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 10:35:50 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-02 10:35:50 INFO  (HeadlessAnalyzer)      project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-02 10:35:50 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/hatch/workspace/fd2/FD2.EXE  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "0x10000")  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Successfully applied "-loader-fileOffset" to "File Offset" (old: "0x0", new: "0x36014")  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Successfully applied "-loader-length" to "Length" (old: "0x7c4e6", new: "0x464D2")  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Successfully applied "-loader-blockName" to "Block Name" (old: "", new: "LE_PAGES")  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Using Loader: Raw Binary  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Using Language/Compiler: x86:LE:32:default:windows  
+2026-12-02 10:35:50 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni]  
+2026-12-02 10:35:51 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-02 10:35:53 INFO  (HeadlessAnalyzer) REPORT: Execute script: EntrySetup   
+2026-12-02 10:35:53 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/EntrySetup.java  
+2026-12-02 10:35:53 INFO  (GhidraScript) EntrySetup.java> EntrySetup: disassembling entry at 0003ccb4  
+2026-12-02 10:35:59 INFO  (GhidraScript) EntrySetup.java> EntrySetup: created function thunk_FUN_0003cd2e at 0003ccb4 body=[[0003ccb4, 0003ccb5]]  
+2026-12-02 10:35:59 INFO  (GhidraScript) EntrySetup.java> EntrySetup: done  
+2026-12-02 10:35:59 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///home/hatch/workspace/fd2/FD2.EXE  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0: Unable to read bytes at ram:01000002  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0: Unable to read bytes at ram:f4248403  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0, pcode error at 8068c801: Could not follow disassembly flow into non-existing memory at 8068c801  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0, pcode error at 08e0c100: Could not follow disassembly flow into non-existing memory at 08e0c100  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0: Unable to read bytes at ram:01000002  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0: Unable to read bytes at ram:f4248403  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0, pcode error at 8068c801: Could not follow disassembly flow into non-existing memory at 8068c801  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0, pcode error at 08e0c100: Could not follow disassembly flow into non-existing memory at 08e0c100  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0: Unable to read bytes at ram:01000002  
+2026-12-02 10:36:02 WARN  (DecompileCallback) Decompiling 000406b0: Unable to read bytes at ram:f4248403  
+2026-12-02 10:36:17 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/root-ghidra/packed-db-cache  
+2026-12-02 10:36:17 DEBUG (PackedDatabaseCache) Using cached packed database: /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-02 10:36:18 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-02 10:36:27 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-02 10:36:27 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              1.119 secs
+    Apply Data Archives                        0.750 secs
+    Call Convention ID                         0.009 secs
+    Call-Fixup Installer                       0.121 secs
+    Create Address Tables                      0.238 secs
+    Create Address Tables - One Time           0.305 secs
+    Create Function                            1.293 secs
+    Data Reference                             0.140 secs
+    Decompiler Switch Analysis                 1.123 secs
+    Disassemble                                0.374 secs
+    Disassemble Entry Points                   0.024 secs
+    Disassemble Entry Points - One Time        0.002 secs
+    Embedded Media                             0.025 secs
+    External Entry References                  0.000 secs
+    Function ID                                6.241 secs
+    Function Start Pre Search                  0.088 secs
+    Function Start Search                      0.072 secs
+    Function Start Search After Code           0.032 secs
+    Function Start Search After Data           0.002 secs
+    Function Start Search delayed - One Time   0.001 secs
+    Non-Returning Functions - Discovered       1.946 secs
+    Reference                                  0.530 secs
+    Scalar Operand References                  1.077 secs
+    Shared Return Calls                        0.383 secs
+    Source Language Support                    0.004 secs
+    Stack                                      4.755 secs
+    Subroutine References                      0.463 secs
+    Variadic Function Signature Override       0.273 secs
+    X86 Function Callee Purge                  0.376 secs
+    x86 Constant Reference Analyzer            6.302 secs
+-----------------------------------------------------
+     Total Time   28 secs
+-----------------------------------------------------
+  
+2026-12-02 10:36:27 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///home/hatch/workspace/fd2/FD2.EXE  
+2026-12-02 10:36:27 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFD2   
+2026-12-02 10:36:27 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DumpFD2.java  
+2026-12-02 10:36:27 INFO  (GhidraScript) DumpFD2.java> DumpFD2: function count=710  
+2026-12-02 10:36:27 INFO  (GhidraScript) DumpFD2.java> DumpFD2: defined string count=205  
+2026-12-02 10:36:29 INFO  (GhidraScript) DumpFD2.java> DumpFD2: done  
+2026-12-02 10:36:29 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///home/hatch/workspace/fd2/FD2.EXE  
+2026-12-02 10:36:29 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///home/hatch/workspace/fd2/FD2.EXE  
+2026-12-02 10:36:29 INFO  (LocalFileSystem) /FD2.EXE: file created (root)  
+2026-12-02 10:36:29 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /FD2.EXE (FD2:/FD2.EXE)  
+2026-12-02 10:36:29 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  

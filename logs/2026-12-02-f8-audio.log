@@ -1,0 +1,145 @@
+v24.22.1
+10.9.4
+---
+Extensions
+GPL
+GettingStarted.html
+java-1.21.0-openjdk-amd64
+java-1.25.0-openjdk-amd64
+java-21-openjdk-amd64
+java-25-openjdk-amd64
+openjdk-21
+openjdk-25
+--- fd2x86 binary ---
+-rwxrwx--- 1 root nogroup 293168 Dec  2 21:32 /home/hatch/workspace/fd2_x86/build/fd2x86
+usage: /home/hatch/workspace/fd2_x86/build/fd2x86 [--data-dir DIR] [--load-selected] [--menu-state N] [--menu-sequence KEYS] [--dump-steps DIR] [--dump-frame PATH] [--no-window] [--palette-cycle] [--title-source fdother|title] [--quit-after-ms N]
+       /home/hatch/workspace/fd2_x86/build/fd2x86 --map N [--cursor X Y] [--camera OX OY] [--move-sequence KEYS] [--dump-steps DIR] [--dump-frame PATH] [--no-window] [--quit-after-ms N] [--sprites] [--sprite-phase P] [--animate]
+       /home/hatch/workspace/fd2_x86/build/fd2x86 --map 3 --sprites --battle [--battle-sequence KEYS] [--dump-steps DIR] [--dump-frame PATH] [--no-window]
+         F7 battle mode: the map-3 battle state machine (menu A/B, confirms, war report, march, phase banners).
+         --battle-sequence applies scripted keys through the battle state machine (Up/Down/Left/Right/Return/Enter/Space/Escape), one dumped step per key.
+2026-12-03 05:41: tool check: rea MISSING (VM replacement wiped /usr) -> reinstalled npm rea-agents 7.0.0, rea doctor healthy=true (ghidra 12.2 ok). dosbox-x 2024.03.01 present. Xvfb :99 running. libsdl2-dev 2.30.0 present. pulseaudio 16.1 present, not running -> started, null sink fd2sink (module 19), monitor fd2sink.monitor s16le 2ch 44100Hz, default sink=fd2sink.
+Test copy: /tmp/fd2-f8-copy, diff -r identical to ~/workspace/fd2; FD2.EXE sha256 8f4fdf4a... matches.
+2026-12-03 05:55: FDMUS parsed (corrected parser, WildMIDI f_xmidi.c reference):
+ - DAT: 20 entries, 15 FORM XDIR>CAT XMID>FORM XMID(TIMB+EVNT), 5 placeholders (0,2,5,7,9).
+ - EVNT format CONFIRMED: delta = single byte <0x80 (0-127 ticks), byte >=0x80 starts event; no running status; note-on 0x9n = status+note+vel+VLQ note-length (ticks); NO note-off events; PPQ=60 ticks/quarter (WildMIDI xmi_divisions=60); tempo meta FF51 present per song; CC116/117 loop markers ABSENT in all 15 songs; TIMB = u16LE count + (patch,bank) pairs, bank 0x7f = percussion.
+ - Durations with FF51 tempo: e1 31.88s/170bpm/1337 notes, e3 35.15s/190, e4 58.98s/125, e6 34.52s/200, e8 149.82s/100, e10 47.99s/120, e11 228.17s/60, e12 9.00s/160, e13 63.99s/120, e14 46.07s/100, e15 39.81s/132, e16 2.67s/120, e17 9.02s/98 (CC07 fade 0..127, 341 events), e18 73.54s/112, e19 18.69s/111. All parse clean to FF2F (trailing 0x00 pad byte in 10 entries).
+ - Open: which entry = title music / battle / event SFX; whether AIL honors FF51 tempo (baseline recording will decide); whether title music loops (game restart vs in-song loop).
+2026-12-02 21:44:55 run1 start
+2026-12-02 21:45:27 shot 1 taken, dosbox alive: yes
+2026-12-02 21:45:57 shot 2 taken, dosbox alive: yes
+2026-12-02 21:46:27 shot 3 taken, dosbox alive: yes
+2026-12-02 21:46:57 shot 4 taken, dosbox alive: yes
+2026-12-02 21:47:28 shot 5 taken, dosbox alive: yes
+2026-12-02 21:47:58 shot 6 taken, dosbox alive: yes
+2026-12-02 21:48:28 shot 7 taken, dosbox alive: yes
+2026-12-02 21:54:29 dosbox exited rc=0
+-rw-rw---- 1 root nogroup 101442024 Dec  2 21:54 /home/hatch/workspace/fd2_x86/verification/f8-audio/orig-run1.wav
+2026-12-02 21:54:32 run1 done
+2026-12-03 06:00 (UTC 21:54-22:00): RUN1 BASELINE AUDIO CAPTURE SUCCEEDED. PulseAudio null sink fd2sink + parecord monitor works: orig-run1.wav 575.1s, audio 4.106s..240.112s (span 236.01s), silence after 240s while title screen still displayed (shots 2-7 MD5 51c2b649... = F0 title). Title reached by ~30s (shot2). Peaks clip at 1.0 at 58/136/140/142/205/208/211/212s (DOSBox mixer hot). Onset autocorr top BPM 120-121, also 100, ~200. Envelope autocorr period ~69s (corr 0.31). NOTE: audio end 240.1s is ~2s BEFORE the timeout-240 SIGTERM (242s); DOSBox ignored SIGTERM (needed kill -9). Music does NOT loop audibly after 240s.
+Ghidra FindAudio: -process FD2.EXE (no leading slash) works; strings found at BinaryLoader addrs (FDMUS.DAT @ 0x50a79 etc.) but getReferencesTo = NONE for all needles -> references are via LE fixups (raw file has no absolute address immediates). Next: parse LE fixup table.
+2026-12-03 06:10: CALL-SITE ANALYSIS (LE fixup table, 7959 recs, all srctype 7):
+ - Game music fn FUN_00025977(play_music(id, loop_count)): DAT_00001a11=current id; id==-1 -> AIL_set_sequence_volume(handle,0,4000) fade-out; else load FDMUS entry id via FUN_000111ba("FDMUS.DAT",buf,id), AIL_init_sequence(handle,data,0), AIL_start_sequence (FUN_0003aeee), volume: if flag 0x1e61==0 -> (0,0); elif id==0x10/0x11 -> (0x7f,0) instant; else (0,0) then (0x7f,2000) fade-in; then AIL_set_sequence_loop_count(handle,loop_count) (FUN_0003b1a6). 31 call sites.
+ - Main FUN_00025bf4: audio init (MDI via FUN_0003aa72, DIG via FUN_0003908b, 2 sample handles), main loop calls play_music(0x12, 0) then title menu FUN_00025ebb; on menu action 2: play_music(-1,1) then map music play_music(table[map],0). So TITLE MUSIC = FDMUS entry 0x12 = 18 (73.54s @112bpm, 2256 notes).
+ - FUN_00025a96/00025b45 = DIG sample players (2 sample handles, _DAT_00003ee4/_DAT_00003ee8).
+ - Still to verify: 0x3b124 = volume vs tempo (string-ref check pending); loop_count=0 semantics (AIL: 0=once or forever? baseline will decide); which entries are battle/event SFX (call sites with ids 0x0a,0x0b,0x0d,0x0e,0x0f,0x10,0x11,0x12,0x04...).
+2026-12-02 22:04:05 UTC run2 start (360s, no input)
+2026-12-02 22:04:37 UTC run2 shot 1, dosbox alive: yes
+2026-12-02 22:05:07 UTC run2 shot 2, dosbox alive: yes
+2026-12-02 22:05:38 UTC run2 shot 3, dosbox alive: yes
+2026-12-02 22:06:08 UTC run2 shot 4, dosbox alive: yes
+2026-12-02 22:06:38 UTC run2 shot 5, dosbox alive: yes
+2026-12-02 22:07:09 UTC run2 shot 6, dosbox alive: yes
+2026-12-02 22:07:39 UTC run2 shot 7, dosbox alive: yes
+2026-12-02 22:08:09 UTC run2 shot 8, dosbox alive: yes
+2026-12-02 22:08:39 UTC run2 shot 9, dosbox alive: yes
+2026-12-02 22:09:09 UTC run2 shot 10, dosbox alive: yes
+2026-12-02 22:09:40 UTC run2 shot 11, dosbox alive: yes
+2026-12-02 22:10:12 UTC run2 dosbox exited rc=0
+-rw-rw---- 1 root nogroup 64801324 Dec  2 22:10 /home/hatch/workspace/fd2_x86/verification/f8-audio/orig-run2.wav
+2026-12-02 22:10:15 UTC run2 done
+2026-12-02 22:15:55 UTC run3 start (200s, patched FF51=267857, no input)
+2026-12-02 22:10:23 UTC run2 done: orig-run2.wav 64801324 bytes, 367.35s. Audio present 4s-360s (whole run, ends at timeout kill).
+2026-12-02 22:10:23 UTC run2 analysis: envelope autocorr peak 69.0s (corr 0.20, 4-300s); title-only 69.0s=0.164 vs 73.54s=0.072. Chroma self-sim title-only: lag 69s=0.9452 (peak; 68s=0.877, 70s=0.869, 73s=0.796, control mean 0.813). Waveform NCC at loop lags ~0.03 (OPL free-running phase, expected; envelope/chroma are the reliable measures).
+2026-12-02 22:10:23 UTC run2 conclusion: run1 240s stop was timeout/SIGTERM artifact (run2 audio continues to 360s=kill point). loop_count=0=loop forever consistent with baseline. Title music loops, period ~69.0s in DOSBox time; nominal 68.64s at default tempo 500000us, 73.54s at FF51 tempo 535714us.
+2026-12-02 22:10:23 UTC run2: intro 10-30s vs +69s chroma 0.9042 (vs +60s control 0.8678) -> intro plays same song (e18) from ~4.1s; main play_music(0x12,0) is same-id no-op. Onset BPM: run1 120-121, run2 title-only 113.2/111.1 (method unstable); onset-train correlation tied (0.48 vs 0.50, 0.32 vs 0.43). Tempo question NOT settled by audio forensics alone.
+2026-12-02 22:15:55 UTC run3 started: patched test-copy FDMUS.DAT entry 18 FF51 535714->267857 (224 BPM, single FF51 at EVNT+84). If AIL honors FF51, loop period ~36.8s nominal; if ignored, stays ~69s. 200s run, orig-run3-patched-tempo.wav. Original untouched (diff -r shows only test-copy FDMUS.DAT differs).
+2026-12-02 22:17:00 UTC implementation plan (pending run3 tempo result): src/audio.h/.cpp, lib fd2_audio. XMIDI parser (FORM/XDIR/EVNT walk, delta sum, note-on+VLQ len, CC/program/bend, FF51, FF2F); scheduler 60 ticks/quarter, tempo per run3 (default 500000us if FF51 ignored); synth = 2-op FM per voice (sine mod->carrier, ADSR), ch10 noise drum, program->(ratio,index,env) table; SFX = FDOTHER entry31 nested DAT 8-bit unsigned PCM via SDL queue (rate 11025 assumed, TBD). CLI --music N [--music-loop] --sfx N for testing; hook title e18 into title loop; menu/battle SFX hooks per call-site mapping. Acceptance: port wav via same PulseAudio capture; compare trigger/timing/duration/loop period/chroma; waveform exact-match NOT claimed (original itself does not repeat sample-accurately across loops: waveform NCC ~0.03, OPL free-running phase).
+2026-12-02 22:19:22 UTC run3 dosbox exited rc=0
+-rw-rw---- 1 root nogroup 36218560 Dec  2 22:19 /home/hatch/workspace/fd2_x86/verification/f8-audio/orig-run3-patched-tempo.wav
+2026-12-02 22:19:25 UTC run3 done
+2026-12-02 22:19:25 UTC run3 done: orig-run3-patched-tempo.wav 36218560 bytes, 205.3s. Audio present 5-199s.
+2026-12-02 22:19:25 UTC run3 RESULT (DECISIVE): FF51 patched 535714->267857us (224 BPM). Envelope autocorr peak 30-75s = 69.01s (corr 0.231), UNCHANGED from run2. At 36.8s (predicted if FF51 honored): -0.184. At 69.0s: 0.231. CONCLUSION: AIL 3.02 as configured by this game IGNORES the FF51 tempo meta; title music plays at default tempo 500000us/quarter (120 BPM), loop period 68.64s nominal / ~69.0s DOSBox time. Onset-BPM 113.2 was a method artifact. Test copy FDMUS.DAT restored from original (diff -r clean).
+2026-12-02 22:24:33 UTC port-run1 start: music 18 loop 150s
+fd2x86: playing FDMUS entry 18 (loop) for 150000 ms
+fd2x86: ok (--music/--sfx)
+-rw-rw---- 1 root nogroup 26363924 Dec  2 22:27 /home/hatch/workspace/fd2_x86/verification/f8-audio/port-run1-music18-loop.wav
+2026-12-02 22:27:06 UTC port-run1 done
+2026-12-02 22:27:06 UTC port-run1 done: port-run1-music18-loop.wav 26363924 bytes, 149.5s. RMS 0.201, max 0.706 (tanh limiter, no hard clip).
+2026-12-02 22:27:06 UTC port-run1 analysis PROBLEM: envelope autocorr flat (~0.025 at 68.64s vs orig 0.20); 10s RMS flat 0.16-0.22 (orig 0.045-0.19 with clear quiet/loud sections); chroma self-sim ~0.98 at all lags (orig 0.78-0.95). Cause: drum hits (ch9 note 38 every 8 ticks = 15/s) used fixed 0.18s decay -> overlapping continuous noise masking dynamics + dead drum voices (env 0, sustain 0) never freed, starving melodic voices. FIX: drum decay from XMIDI note length (clamped per kind), drum level 0.9->0.55, deactivate voices decayed to silence. Cross-chroma port vs orig aligned 0.78 (vs 0.65-0.68 misaligned) - encouraging but weak.
+2026-12-02 22:28:16 UTC port-run1 start: music 18 loop 150s
+2026-12-02 22:28:46 UTC regressions (after F8 changes, before port re-record analysis): F9 --save-info checksum stored=0x00232538 computed=0x00232538 OK rc=0; F6 --check-opening rc=0; F4 accept_f4.py PASS (70 steps) rc=0; F1 verify_dat.py --all rc=0; F2/F3 --no-window rc=0, --menu-sequence Down,Down,Return rc=0; clean build exit 0. Window test still pending (needs audio sink free).
+fd2x86: playing FDMUS entry 18 (loop) for 150000 ms
+fd2x86: ok (--music/--sfx)
+-rw-rw---- 1 root nogroup 26353880 Dec  2 22:30 /home/hatch/workspace/fd2_x86/verification/f8-audio/port-run1-music18-loop.wav
+2026-12-02 22:30:49 UTC port-run1 done
+2026-12-02 22:33:00 UTC voice-pool diagnostic: peak simultaneous voices 48/48 (SATURATED) in 70s of e18. True peak sounding notes is only 25 (sweep-line), but release tails (~150-400ms) + dense section (~55 notes/s) accumulate to ~48 active. FIX: voice pool 48->96 (no stealing; original OPL2 caps at 9 channels but the port renders the full XMIDI polyphony - documented difference). Re-recording port-run1.
+2026-12-02 22:35:25 UTC port-run1 start: music 18 loop 150s
+fd2x86: playing FDMUS entry 18 (loop) for 150000 ms
+fd2x86: peak simultaneous voices: 96 / 96
+fd2x86: ok (--music/--sfx)
+-rw-rw---- 1 root nogroup 26364992 Dec  2 22:37 /home/hatch/workspace/fd2_x86/verification/f8-audio/port-run1-music18-loop.wav
+2026-12-02 22:37:58 UTC port-run1 done
+2026-12-02 22:37:58 UTC port-run1c done (96 voices): port-run1-music18-loop.wav 26364992 bytes, 149.5s. RMS 0.143, max 0.594. RMS/5s loop1 [0.083,0.14,0.154,0.151,0.159,0.156...0.14]: opening/middle ratio 1.9x (orig 2.3x) - dynamics improved vs run1b. Envelope autocorr peak 68.64s corr 0.110 (loop period exact; corr lower than run1b 0.354 - fine envelope less periodic). Cross-chroma IMPROVED: port(10..50) vs orig(10..50) 0.839 (misaligned 0.756); port(80..120) vs orig(80..120) 0.736 (misaligned 0.712). Chroma self-sim still flat ~0.98 (orig 0.78-0.95) - port pitch content more static (sustained pads dominate; OPL patch levels differ). Known differences recorded for acceptance doc.
+2026-12-02 22:38:31 UTC sfx-test start (title nav clicks)
+2026-12-02 22:39:39 UTC sfx-test: title shot taken, pressing Down
+2026-12-02 22:39:42 UTC sfx-test: keys sent (Down,Down,Up)
+2026-12-02 22:40:18 UTC sfx-test dosbox exited rc=0
+-rw-rw---- 1 root nogroup 18584120 Dec  2 22:40 /home/hatch/workspace/fd2_x86/verification/f8-audio/orig-sfx-test.wav
+2026-12-02 22:40:21 UTC sfx-test done
+2026-12-02 22:41:19 UTC port-window test start
+2026-12-02 22:41:26 UTC port-window: shot 1, pressing Down
+2026-12-02 22:41:28 UTC port-window: shot 2 after Down,Down
+2026-12-02 22:41:50 UTC port-window port exited rc=0
+fd2x86: data dir: /home/hatch/workspace/fd2 (read-only)
+fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
+fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
+fd2x86: title source selected: FDOTHER.DAT entry 7 (nested TITLE.DAT)
+fd2x86: decoded title background entry 0: 320x200, 21406 bytes
+fd2x86: decoded menu sprite entry 1: 61x7, 230 bytes
+fd2x86: decoded menu sprite entry 2: 61x7, 317 bytes
+fd2x86: decoded menu sprite entry 3: 62x7, 211 bytes
+fd2x86: decoded menu sprite entry 4: 62x7, 303 bytes
+fd2x86: decoded menu sprite entry 5: 62x8, 396 bytes
+fd2x86: decoded menu sprite entry 6: 62x8, 476 bytes
+fd2x86: title frame composed (START selected)
+fd2x86: SDL 2.30.0 initialised
+fd2x86: window 640x400 open (palette cycle disabled)
+fd2x86: ok
+-rw-rw---- 1 root nogroup 5302164 Dec  2 22:41 /home/hatch/workspace/fd2_x86/verification/f8-audio/port-window.wav
+2026-12-02 22:41:52 UTC port-window test done
+2026-12-02 22:43:25 UTC port-window2 test start (with debug)
+2026-12-02 22:43:32 UTC port-window2: pressing Down
+2026-12-02 22:43:33 UTC port-window2: pressing Up
+2026-12-02 22:43:47 UTC port-window2 port exited rc=0
+fd2x86: data dir: /home/hatch/workspace/fd2 (read-only)
+fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
+fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
+fd2x86: title source selected: FDOTHER.DAT entry 7 (nested TITLE.DAT)
+fd2x86: decoded title background entry 0: 320x200, 21406 bytes
+fd2x86: decoded menu sprite entry 1: 61x7, 230 bytes
+fd2x86: decoded menu sprite entry 2: 61x7, 317 bytes
+fd2x86: decoded menu sprite entry 3: 62x7, 211 bytes
+fd2x86: decoded menu sprite entry 4: 62x7, 303 bytes
+fd2x86: decoded menu sprite entry 5: 62x8, 396 bytes
+fd2x86: decoded menu sprite entry 6: 62x8, 476 bytes
+fd2x86: title frame composed (START selected)
+fd2x86: [debug] nav click: selected 0 -> 1, playSfx(7)=1
+fd2x86: [debug] nav click: selected 1 -> 0, playSfx(7)=1
+fd2x86: SDL 2.30.0 initialised
+fd2x86: window 640x400 open (palette cycle disabled)
+fd2x86: ok
+2026-12-02 22:43:49 UTC port-window2 done
+2026-12-02 22:44:00 UTC debug prints removed, rebuilt clean. Final validation: music 18 5s ok (peak voices 22/96); sfx 7 ok; map 3 window + music hook ok (no crash); F9 checksum OK; F6 rc=0; F4 PASS; F1 rc=0; F2/F3 smoke rc=0.
+2026-12-02 22:44:00 UTC SFX click verification: original title nav = FDOTHER entry31 sample 7 (NCC 0.739 @11025Hz at Down presses; 22050Hz only 0.102 -> 11025Hz CONFIRMED). Port: playSfx(7) fires on nav (debug-confirmed), slot activates, --sfx 7 isolated click max 0.14; in-window clicks detected by NCC 0.494/0.296 spaced 1.06s (key spacing 1s, parecord startup offset ~2s). Confirm (Return/Space) sound NOT tested - not wired, recorded as unconfirmed.
+2026-12-02 22:45:00 UTC F8 COMPLETE (core scope): F8-ANALYSIS.md + F8-ACCEPTANCE.md written; PLAN.md F8 marked passed (core scope) with revision record; parser scripts archived to verification/f8-audio/ (f8_xmidi3.py, f8_xmidi_summary.json, f8_e18_notes.json, f8_fixups.json). Original untouched (diff -r clean). No email sent. F10 not started.
+2026-12-02 22:46:00 UTC cleanup: killed orphan ./build/fd2x86 --map 3 (PID 11123, started 21:33 UTC, leftover from pre-F8 session, not F8 work). No stray dosbox/parecord/fd2x86 processes remain. Final clean build rc=0.

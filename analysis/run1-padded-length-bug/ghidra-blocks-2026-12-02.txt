@@ -1,0 +1,5 @@
+program=FD2.EXE
+language=x86:LE:32:default compiler=windows
+imageBase=00000000
+block name=LE_PAGES start=00010000 end=00297953 size=2652500 r=true w=true x=true initialized=true
+functionCount=710

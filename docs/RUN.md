@@ -1,0 +1,113 @@
+# FD2 原生移植 — 运行说明（RUN.md）
+
+目标平台：Linux x86_64 原生 C++17/SDL2。主程序 `build-final/fd2x86`。原版数据目录默认 `$HOME/workspace/fd2`，**只读**（程序只读数据文件，不写原版；存档/临时文件一律用独立副本或工具输出到 `/tmp`）。
+
+## 1. 快速开始
+
+```sh
+cd ~/workspace/fd2_x86
+DISPLAY=:99 ./build-final/fd2x86            # 标题窗口（640x400），音乐 FDMUS 18 起
+DISPLAY=:99 ./build-final/fd2x86 --map 3 --sprites --animate   # 野外地图 + 精灵待机动画
+```
+
+窗口为 640x400（320x200 帧 2x 整数缩放）+ vsync。Xvfb 用 `:99`（`DISPLAY=:99`）；无显示器时可用 `--no-window` 做无窗口冒烟测试。退出：关闭窗口，或 `--quit-after-ms N`（N 毫秒后自动退出）。
+
+## 2. 数据目录
+
+- `--data-dir DIR`：指定数据目录（默认 `$HOME/workspace/fd2`）。目录须包含 `FDTXT.DAT`、`FDFIELD.DAT`、`FDSHAP.DAT`、`FIGANI.DAT`、`FDMUS.DAT`、`FDOTHER.DAT`、`FDICON.B24`、`TITLE.DAT` 等原版文件。
+- `--title-source fdother|title`：标题源（默认 `fdother`，即 FDOTHER.DAT entry 7 嵌套 TITLE.DAT；`title` 改用磁盘 TITLE.DAT，两者字节相同，已交叉校验）。
+- 程序**运行期不读 `FD2.SAV`**：`--map 3` 的初始态（光标 (10,15)、镜头 (96,240)）是硬编码的 CONTINUE 读档状态，与原版存档一致，但不是从存档文件读入的。存档的读/写/校验用 `f9-save-test` 工具（见 §5）。
+
+## 3. 命令行选项
+
+```
+fd2x86 [--data-dir DIR] [--menu-state N] [--menu-sequence KEYS]
+       [--dump-steps DIR] [--dump-frame PATH] [--no-window]
+       [--palette-cycle] [--title-source fdother|title]
+       [--quit-after-ms N] [--no-audio]
+fd2x86 --map N [--cursor X Y] [--camera OX OY] [--move-sequence KEYS]
+       [--dump-steps DIR] [--dump-frame PATH] [--no-window]
+       [--quit-after-ms N] [--sprites] [--sprite-phase P] [--animate]
+fd2x86 --map 3 --sprites --battle [--battle-sequence KEYS]
+       [--dump-steps DIR] [--dump-frame PATH] [--no-window]
+fd2x86 --music N [--music-loop] [--quit-after-ms N]
+fd2x86 --sfx N [--quit-after-ms N]
+```
+
+| 选项 | 说明 |
+|---|---|
+| `--menu-state N` | 标题初始选中：0=START、1=LOAD、2=CONTINUE（`--load-selected` 为 1 的别名） |
+| `--menu-sequence KEYS` | 脚本化标题按键（逗号分隔），与实时输入同一处理函数；配合 `--dump-steps DIR` 每步写 `step-NN.ppm`；确认键打印 `menu action: <START\|LOAD\|CONTINUE>` 后退出 0 |
+| `--dump-frame PATH` | 写当前 320x200 RGB 帧为二进制 PPM（P6） |
+| `--no-window` | 无窗口冒烟测试（仍可 `--dump-frame`/`--menu-sequence`） |
+| `--palette-cycle` | 开启调色板循环器（FUN_0004e31c，0xE0–0xEF；默认关；触发场景/tick 单位未经运行时证实，见 FINAL-REPORT） |
+| `--map N` | 渲染 FDFIELD 地图 N（0–32）；`--map 3` 为野外地图（已验证的单位表） |
+| `--cursor X Y` / `--camera OX OY` | 设定光标格 / 镜头像素偏移（地图模式） |
+| `--move-sequence KEYS` | 脚本化方向键移动（每步写 PPM，配合 `--dump-steps`） |
+| `--sprites` | 加载 FDICON.B24 并画 map 3 的 7 名单位精灵 |
+| `--sprite-phase P` | 强制待机相位 0–3（0=A、1=B、2=A、3=C）；`--animate` 则每步/每 5 DOS 滴答推进一相位 |
+| `--battle` | map 3 战斗 UI 状态机（仅 `--battle-sequence` 脚本驱动，见 §4） |
+| `--music N` / `--music-loop` | 播放 FDMUS entry N（一次，或 `--music-loop` 无限循环；标题音乐为 18，地图音乐按 0x1e63 表） |
+| `--sfx N` | 播放 FDOTHER entry 31 的样本 N 一次（标题导航音为样本 7） |
+| `--no-audio` | 关闭全部音频（标题/地图音乐均不播） |
+| `--quit-after-ms N` | N 毫秒后自动退出（自动化测试用） |
+
+## 4. 操作键位（实时窗口）
+
+### 标题窗口
+
+| 键 | 作用 |
+|---|---|
+| Down / Up | 菜单选择下移 / 上移（3 项循环回绕：START→LOAD→CONTINUE→START） |
+| Return / 小键盘 Enter / Space | 确认当前选择 |
+| Left / Right / Escape / 字母键 | 无反应（与原版一致；Escape 不退出） |
+| 关闭窗口 | 退出程序 |
+
+**注意：** 确认后程序打印 `menu action: <START|LOAD|CONTINUE>` 并退出，**不进入**新游戏、存档列表或读档流程——标题后的流程（F4/F9 范围）尚未接线，须用 `--map` 直接进入地图。
+
+### 地图窗口（`--map N`）
+
+| 键 | 作用 |
+|---|---|
+| Up / Down / Left / Right | 光标移动 1 格（无地形阻挡；镜头按 F4 规则滚动） |
+| Return / Escape | 无操作（实时窗口内；战斗交互见下） |
+| 关闭窗口 | 退出程序 |
+
+### 战斗 UI（`--map 3 --sprites --battle`）
+
+战斗 UI（菜单 A/B、确认框、行軍、END 回合切换、战报屏、状态窗）**目前只支持脚本序列**：`--battle-sequence Up,Down,Left,Right,Return,Enter,Space,Escape --dump-steps DIR --no-window`，每步写一帧。实时窗口内 Return/Escape 无操作，方向键只移动光标。**攻击尚未实现**（见 FINAL-REPORT §F7）：菜单 A 的剑图标是战报屏，不是攻击；队员专属菜单 p2 的攻击在第 1 回合被禁用，敌方 1–3 回合不攻击，故无任何战斗可玩。
+
+## 5. 工具
+
+```sh
+# DAT 档案检查（5 个 DAT 的条目数应为 34 / 99 / 66 / 408 / 20）
+./build-final/dat-inspect ~/workspace/fd2/FDTXT.DAT ~/workspace/fd2/FDFIELD.DAT \
+  ~/workspace/fd2/FDSHAP.DAT ~/workspace/fd2/FIGANI.DAT ~/workspace/fd2/FDMUS.DAT
+python3 tools/verify_dat.py --all ~/workspace/fd2     # 独立 Python 核对
+
+# 文本：开场 19 句解码 + 渲染自检（退出码 0 为通过）
+./build-final/f6-text-test --check-opening
+
+# 存档：只读查看原版存档（不写原版文件）
+./build-final/f9-save-test --save-info ~/workspace/fd2/FD2.SAV
+# 往返写出到副本并比对（应与原版 SHA256 相同）
+./build-final/f9-save-test --save-write ~/workspace/fd2/FD2.SAV /tmp/f9-roundtrip.SAV
+sha256sum /tmp/f9-roundtrip.SAV ~/workspace/fd2/FD2.SAV
+```
+
+## 6. 音频
+
+- 标题音乐：FDMUS 18，无限循环，周期 68.64 s，2 s 淡入；移植版用自研 2-op FM 合成（等效，非原版 OPL 音色）。
+- 地图音乐：按 0x1e63 表随地图切换（主 19）。
+- 导航音：标题菜单 Down/Up 改变选择时播 FDOTHER entry 31 样本 7（11025 Hz，14.5 ms）。
+- 录制对照（F8 口径）：PulseAudio null sink `fd2sink` + `parecord --device=fd2sink.monitor`，`SDL_AUDIODRIVER=pulse PULSE_SINK=fd2sink`。
+- 未接线：战斗/事件音乐与音效（除导航音外）、确认音。见 FINAL-REPORT §F8。
+
+## 7. 已知限制（运行期可见）
+
+- 无片头动画：移植版直接进标题，标题音乐绝对起始时刻比原版晚约 4 s。
+- 调色板循环器默认关闭；开启后 tick 单位为假设（SDL ticks/55），未经运行时证实。
+- 地图只验证了 map 3 的单位表；其他地图 `--sprites` 不画单位（"no verified unit table"）。
+- 开场对话/剧情脚本未接线（F6 只验证了解码与渲染器）；立绘 DATO.DAT 未解码。
+- 存档只通过工具读写；游戏内保存/读档流程未接线。
+- 战斗不可玩（F7 未通过）。详见 `verification/FINAL-REPORT.md`。

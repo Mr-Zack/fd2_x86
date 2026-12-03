@@ -1,0 +1,87 @@
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-24.04.1-Ubuntu, mixed mode)
+INFO  Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1670 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 121 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+ERROR Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (5455 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2 (HeadlessAnalyzer)  
+INFO  Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2 (HeadlessProject)  
+INFO  REPORT: Processing project file: /FD2.EXE (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: /FD2.EXE (HeadlessAnalyzer)  
+INFO  Packed database cache: /var/tmp/root-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  No functions detected that make variadic function calls with format strings containing format specifiers (FormatStringAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.901 secs
+    Apply Data Archives                        0.698 secs
+    Call Convention ID                         0.012 secs
+    Call-Fixup Installer                       0.074 secs
+    Create Address Tables                      0.209 secs
+    Create Function                            0.013 secs
+    Data Reference                             0.407 secs
+    Decompiler Switch Analysis                 0.290 secs
+    Disassemble Entry Points                   0.512 secs
+    Embedded Media                             0.101 secs
+    External Entry References                  0.001 secs
+    Function ID                                2.384 secs
+    Function Start Pre Search                  0.075 secs
+    Function Start Search                      0.167 secs
+    Function Start Search After Code           0.016 secs
+    Function Start Search After Data           0.011 secs
+    Non-Returning Functions - Discovered       1.125 secs
+    Reference                                  0.693 secs
+    Scalar Operand References                  0.982 secs
+    Shared Return Calls                        0.424 secs
+    Source Language Support                    0.007 secs
+    Stack                                      1.546 secs
+    Subroutine References                      0.579 secs
+    Variadic Function Signature Override       0.143 secs
+    X86 Function Callee Purge                  0.030 secs
+    x86 Constant Reference Analyzer            4.808 secs
+-----------------------------------------------------
+     Total Time   16 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: /FD2.EXE (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpData  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DumpData.java (HeadlessAnalyzer)  
+INFO  DumpData.java> block LE_PAGES 00010000 - 000564d1 size=287954 (GhidraScript)  
+INFO  DumpData.java> obj3 read error: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00060000 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: /FD2.EXE (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: /FD2.EXE (HeadlessAnalyzer)  
+INFO  REPORT: Save succeeded for processed file: /FD2.EXE (HeadlessAnalyzer)  

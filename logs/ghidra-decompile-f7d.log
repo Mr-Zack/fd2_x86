@@ -1,0 +1,93 @@
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-24.04.1-Ubuntu, mixed mode)
+INFO  Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1605 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 121 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+ERROR Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/root-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (6476 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2 (HeadlessAnalyzer)  
+INFO  Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2 (HeadlessProject)  
+INFO  REPORT: Processing project file: /FD2.EXE (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DecompileF7d.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DecompileF7d.java (HeadlessAnalyzer)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x18890 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x18b84 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x18d8c (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x115b6 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e8a5 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e8bc (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e4be (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e390 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e42c (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e4f6 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e5cc (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e751 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x13488 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x12cea (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x117e7 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1b722 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1b83d (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x14818 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x12e38 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1b8a6 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1c269 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x145cd (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x146d1 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x12c0d (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x12dac (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x34894 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x173e7 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1741c (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x177fc (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x190ac (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x13512 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x13a44 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4df4c (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x3706e (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x10620 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x18c6d (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e381 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x4e31c (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1297d (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x1f183 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x149f8 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x168b6 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done 0x11aa8 (GhidraScript)  
+INFO  DecompileF7d.java> DecompileF7d: done (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /FD2.EXE (HeadlessAnalyzer)  

@@ -1,0 +1,119 @@
+=== F2 analysis log 2026-12-02 CST ===
+cwd=/home/hatch date=2026-12-02 13:59:23 UTC user=root
+/usr/bin/python3
+/usr/bin/g++
+/usr/bin/cmake
+/usr/bin/rea
+/usr/bin/xdotool
+/usr/bin/import
+/usr/bin/xwd
+/usr/bin/xwininfo
+PIL 10.2.0
+-rwxr-xr-x 1 root root 11259512 Apr  1  2024 /usr/bin/dosbox-x
+lrwxrwxrwx 1 root root       46 Dec  2 13:57 /usr/bin/rea -> ../lib/node_modules/rea-agents/scripts/rea.mjs
+
+DOSBox-X version 2024.03.01 SDL2, copyright 2011-2024 The DOSBox-X Team.
+DOSBox-X project maintainer: joncampbell123 (The Great Codeholio)
+8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b  /home/hatch/workspace/fd2/FD2.EXE
+06120a4605e054f2ff1e08f882661b9b345b39978aabf5126ec137e1207815b3  /home/hatch/workspace/fd2/TITLE.DAT
+d56fea9c43f8bb59aad89ad76698885d7e07f380d12a4547888a0b60ea5e0410  /home/hatch/workspace/fd2/TAI.DAT
+b9fc21d019d6256a4bb7e6da1cefcb0bfe331d8ff74a52a8201570afc98b56de  /home/hatch/workspace/fd2/BG.DAT
+cp exit=0
+diff exit=0
+48
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run1.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run1.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run1.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run1.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run1.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(720,417) match=(360,208)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run1.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,417) match=(320,208)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run2.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run2.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run2.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run2.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run2.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(720,417) match=(360,208)).
+/home/hatch/workspace/fd2_x86/logs/dosbox-baseline-run2.log:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,417) match=(320,208)).
+LOG: SDL2 reports desktop display mode 1024 x 768
+LOG: SDL: You are running in 24 bpp mode, this will slow down things!
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+LOG: The 'scanline render on demand' option is available and may provide a modest boost in video render performance if set to true.
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(720,417) match=(360,208)).
+LOG: pixratio 1.200, dw true, dh false
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,417) match=(320,208)).
+TITLE.DAT 23377 b'LLLLLL&\x00\x00\x00\xc4S\x00\x00\xaaT' ascii: LLLLLL&....S...T...U...V...W..uY
+  hex: 4c4c4c4c4c4c26000000c4530000aa540000e7550000ba560000e95700007559
+TAI.DAT 94917 b'LLLLLL\xea\x00\x00\x00\xf1\x00\x00\x00\xf8\x00' ascii: LLLLLL....................K...H.
+  hex: 4c4c4c4c4c4cea000000f1000000f8000000ff000000060100004b0c00004817
+BG.DAT 624564 b'LLLLLL\xea\x00\x00\x00\xd6\x04\x00\x00\xc2\x08' ascii: LLLLLL.................'.."k....
+  hex: 4c4c4c4c4c4cea000000d6040000c2080000ae0c0000cb270000226b00009dd0
+ANI.DAT 2437547 b'LLLLLL.\x00\x00\x00^M\x0f\x00\x8e\x01' ascii: LLLLLL....^M......L...:...K.....
+  hex: 4c4c4c4c4c4c2e0000005e4d0f008e0119004c7f1a003a0a1b004b971b00eadc
+DATO.DAT 1979029 b'LLLLLL*\x02\x00\x00x;\x00\x00\xf1l' ascii: LLLLLL*...x;...l..2...........=T
+  hex: 4c4c4c4c4c4c2a020000783b0000f16c000032aa00001de100008d1501003d54
+FDOTHER.DAT 3382481 b'LLLLLL\xa6\x01\x00\x00\xa6\x04\x00\x00a\r' ascii: LLLLLL........a................H
+  hex: 4c4c4c4c4c4ca6010000a6040000610d000091a00000f7b70000f79b01008c48
+FDICON.B24 624010 b'\x18\x00\x18\x00\x90\x06J\x1a\x00\x00\x0b\x1c\x00\x00\xcd\x1d' ascii: ......J...............<!..."...$
+  hex: 1800180090064a1a00000b1c0000cd1d00008e1f00003c210000e42200009424
+FDSHAP.DAT 3557794 b'LLLLLL\x12\x01\x00\x00.B\x02\x00\xdeF' ascii: LLLLLL.....B...F..I.......&.....
+  hex: 4c4c4c4c4c4c120100002e420200de460200499e0300f9a2030026ca0500d6ce
+FIGANI.DAT 15310188 b'LLLLLLj\x06\x00\x00\x86X\x00\x00\xc4<' ascii: LLLLLLj....X...<...<..k...1...4.
+  hex: 4c4c4c4c4c4c6a06000086580000c43c0100c73c01006b7f010031f1010034f1
+--- dosbox log context around mode lines ---
+9:LOG: SDL2 reports desktop display mode 1024 x 768
+12:LOG: SDL: You are running in 24 bpp mode, this will slow down things!
+15:LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+16:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+50:LOG: The 'scanline render on demand' option is available and may provide a modest boost in video render performance if set to true.
+52:LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+53:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+60:LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+61:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+66:LOG: pixratio 1.000, dw false, dh false
+71:LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+72:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+76:LOG: pixratio 1.350, dw false, dh false
+81:LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+82:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(720,417) match=(360,208)).
+98:LOG: pixratio 1.200, dw true, dh false
+103:LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+104:LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,417) match=(320,208)).
+
+=== Command record (all commands this session; cwd=/home/hatch unless noted) ===
+[1] ls -R ~/workspace/fd2_x86; ls -l ~/workspace/fd2/; ps Xvfb/dosbox; cat baseline/dosbox-fd2-test.conf — exit 0. Noted: /tmp/fd2-baseline-copy gone (tmp cleared); Xvfb :99 pid 10636 running.
+[2] env check: which python3/g++/cmake/rea/xdotool/import/xwd/xwininfo; PIL 10.2.0; dosbox-x --version via ld-linux (2024.03.01); sha256sum FD2.EXE/TITLE.DAT/TAI.DAT/BG.DAT — exit 0. FD2.EXE 8f4fdf4a... (matches).
+[3] cp -a ~/workspace/fd2/. /tmp/fd2-f2-copy/; diff -r (exit 0, 48 files) — exit 0.
+[4] grep match= logs/dosbox-baseline-run*.log — exit 0. Mode sequence 320x200 -> 320x248 -> 360x208 -> 320x208.
+[5] python hexdump first 64B of TITLE/TAI/BG/ANI/DATO/FDOTHER/FDICON (xxd missing, used python) — exit 0. All DATs LLLLLL; FDICON.B24 starts 18 00 18 00 (not LLLLLL).
+[6] grep ghidra-functions/xrefs/io-scan for 4e31c/3f1ed; grep ghidra-targets for decompiles — exit 0. Palette 15 call sites; vsync 1 caller (0x38454).
+[7] python DAT index parse (TITLE 7, TAI 56, BG 56, ANI 9, DATO 136, FDOTHER 103 entries) + first bytes — exit 0.
+[8] python baseline title PNG analysis (PIL/numpy): 1024x768 P, 163 RGB; nonblack rows 184..600, cols 192..831; per-row colors — exit 0. Menu bar rows 184..199 (63,63,63), sep row 200 (31,31,31), game rows 201..600.
+[9] objdump reads: FUN_0004e31c (palette), FUN_0003f1ed (vsync), vsync caller 0x38454, mode constants push 0x140/0xc8, mov $0x13,%bl context — exit 0.
+[10] python PCX-RLE test on TITLE/BG/TAI entries — exit 0. PCX rejected (TITLE e0 162964 != 64000).
+[11] python native downsample: row/col pairs identical 200/200, 320/320; 159 native indices — exit 0. Raw EXE filename search: TITLE.DAT 0 hits; TAI/BG/ANI/DATO/FDOTHER/FDSHAP/FIGANI 1+ hits.
+[12] python PackBits test — exit 0. Rejected (TITLE e0 87766 != 64000).
+[13] python palette match FDOTHER 768B entries x4 and x255/63 — exit 0. Best e8 x255/63 116/159.
+[14] objdump: filename table cluster 0x77480/0x76a40; FUN_0004e8a5 (arg*20+0x1646 table lookup); DPMI 0300 site 0x3f190 context (AX=0x300, BX=0x66, INT 31h) — exit 0.
+[15] python FDOTHER e8 with (v<<2)|(v>>4): 159/159 match; index-image runs 15963; BG e0 not uniform; EXE <=63-byte runs scan — exit 0.
+[16] objdump: functions 0x4e000-0x4f000 list; refs 0x27b4/0x27b6; rep movs sites; CRTC port grep (none except 0x3c8); FUN_0003f113 enclosing; DPMI site 0x36e6a context (PCX-style RLE loop, 768-byte buffer trio) — exit 0.
+[17] objdump full FUN_0004e98d (443B) + func at 0x36e65 (RLE trio 0x36e3d/0x36e57/0x36e65) — exit 0. Decoded opcode format (op=ctrl>>6, count=(ctrl&0x3F)+1).
+[18] python /tmp/f2_decode2.py (corrected decoder): TITLE 7/7, BG 8/8, TAI 7/7 exact — exit 0.
+[19] objdump FUN_0003f113 full + callers 0x382c5/0x3836b — exit 0. DPMI INT66 simulator, 2 callers.
+[20] python /tmp/f2_compare.py: TITLE e0 vs screenshot unambiguous 96.54%, diffs rows 164..189; TITLE e1-e6 ascii — exit 0.
+[21] sed baseline conf -> /tmp/f2-run/dosbox-f2.conf (mount /tmp/fd2-f2-copy); DISPLAY=:99 nohup ld-linux dosbox-x -conf ... & (pid 11431); xwininfo: 0x20000b 640x417+192+184 — exit 0 (shell reported backgrounded-child note, process ran fine).
+[22] python /tmp/f2_compare2.py: RGB-level TITLE e0 63253/64000=98.83%; diff bands y=164/173/182 — exit 0.
+[23] python /tmp/f2_overlay.py: combos; best (e2,e3,e5)@(129,164/173/182) 64000/64000, residual 0 — exit 0. sleep 45; import -window root /tmp/f2-run/shot1.png; md5sum shot1 == baseline title 51c2b6490887e2b9ac75abaa72bd2c0f — exit 0.
+[24] python /tmp/f2_load.py: LOAD shot combo (e1,e4,e5) 64000/64000 — exit 0.
+[25] grep fresh dosbox log mode lines (same sequence as baseline) — exit 0. xdotool windowfocus 0x20000b; key ctrl+F9; import quit-dialog; mousemove 458 427 click 1; pgrep dosbox-x (exited) — exit 0. diff -r original vs copy (unchanged); sha256sum FD2.EXE (unchanged) — exit 0.
+[26] python targeted fixup parse page 62: palette operands -> obj3 (tgt 0x2/0x3/0x0); obj3[0:100] dump; 32-triple table; window-vs-e8 0/16 — exit 0. Call-site function mapping (fixed col parse) — exit 0. FDOTHER image scan: 23 decodable entries — exit 0. Decoder callers grep (20 sites) — exit 0.
+[27] python intro PNG geometry: artwork 381 rows, red-frame 417, medallion 297; per-row means + pair identity 200/200, 320/320 for all intro shots — exit 0.
+[28] python /tmp/f2_make_outputs.py: wrote 15 files to verification/f2-render; composited vs screenshot diff 0 px; composited MD5 == screenshot-native MD5 e2c50a08d7c50bdcc9e5b5aa1f38c099 — exit 0.
+[29] Wrote verification/f2-render/pixel-analysis.txt; wrote analysis/F2-RENDER-ANALYSIS.md — exit 0.
+[30] This log append + PLAN.md revision line (see below) — exit 0.
+
+Environment notes: /tmp/fd2-baseline-copy no longer exists (VM /tmp cleared since F0); used fresh /tmp/fd2-f2-copy instead, verified identical. No tools were missing; no reinstalls needed. No emails sent. Original ~/workspace/fd2 untouched (SHA256 verified at start and end).

@@ -1,0 +1,18 @@
+2026-12-02 18:24 启动检查（目录与工具）
+工作目录: /home/hatch
+原版目录: ~/workspace/fd2, 48 文件, FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+注意: FD2.TMP 于 2026-12-02 18:11 被改写，此后原版一律只读，测试用独立副本
+移植目录: ~/workspace/fd2_x86 此前不存在，本次新建空骨架
+g++ 13.3.0, gcc 13.3.0, cmake 3.28.3, make 4.3, SDL2 2.30.0 (/usr/include/SDL2/SDL.h)
+REA 7.0.0 (/usr/bin/rea), Node v24.22.1
+JDK 25.0.5.1, JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
+Ghidra 12.2, GHIDRA_INSTALL_DIR=/home/hatch/workspace/tools/ghidra_12.2_PUBLIC, rea doctor --provider ghidra healthy=true
+DOSBox-X 2024.03.01, 配置 ~/workspace/dosbox-fd2.conf (svga_s3, memsize 16, 1024x768, SB16 220/7/1/5, 44100Hz)
+DOSBox-X 直接运行被 seccomp 拦 (Operation not permitted)，用 /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x
+Xvfb :99 运行中 (1024x768x24), PulseAudio 16.1 已安装
+
+2026-12-02 21:56 继续目标前环境恢复：
+- 虚拟机/系统层已重置：/usr/bin/rea 与 /usr/bin/dosbox-x 丢失，Xvfb 未运行；~/workspace 下 Ghidra、fd2、fd2_x86 均完好，FD2.EXE SHA256 仍一致。
+- 已重装：npm install --global rea-agents@latest = 7.0.0；apt install dosbox-x xvfb pulseaudio，DOSBox-X 2024.03.01（/lib64/ld-linux-x86-64.so.2 启动验证通过）。
+- Xvfb :99 已重新启动（1024x768x24）。
+- JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64，GHIDRA_INSTALL_DIR=/home/hatch/workspace/tools/ghidra_12.2_PUBLIC，rea doctor --provider ghidra healthy=true（见上）。

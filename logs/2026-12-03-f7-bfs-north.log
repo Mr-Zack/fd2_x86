@@ -1,0 +1,302 @@
+# F7 BFS 第 19 行实测 + 北区渲染接入 —— 执行日志（2026-12-03）
+# 日志文件：logs/2026-12-03-f7-bfs-north.log（本轮专用；与调试器轮的
+# logs/2026-12-03-f7-debugger.log 分开）。原版只读 ~/workspace/fd2，
+# 一律用 fresh-copy 流程（/tmp 副本 + diff -r + EXE SHA 校验）。不发邮件。
+# 不碰伤害公式，不改 F7-ACCEPTANCE.md 验收结论。F7 仍未通过。
+
+## 0. 行前核对（2026-12-03 09:0x CST）
+# - Xvfb :99 pid 13269 运行中；/usr/bin/dosbox-x 在（2024.03.01）；
+#   xdotool / import / convert 均在。
+# - 原版 FD2.EXE SHA256 待 fresh-copy 时校验（期望 8f4fdf4a...）。
+# - /tmp/f7u-title-ref-strict.png 已丢失（VM 重置清 /tmp），用
+#   verification/f7-battle/f7u-u9-title-strict.png 复制重建。
+
+## 1. 第 19 行地形帧 —— 实测核对（FDFIELD entry 9，map 3，20x20）
+# 用 tools/verify_dat.py 的 DAT 结构（magic LLLLLL + u32 偏移表 + 末哨兵
+# = 文件长）独立解析：entry 9 off=10897 len=1604 = 4+20*20*4，公式成立。
+# 第 19 行（y=19）低 16 位帧号：
+#   x:  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+#   帧:  2  1  2 10 20  7 28 31 29 39 44 38 28 31 29 30 31 29  8 141
+# 第 18 行复核与 F7-IMPLEMENT-PLAN §5.1 一致：(7,18)=27 (8,18)=25
+# (12,18)=24 (13,18)=27（栅栏 24-31），(9,18)=37 (10,18)=38 (11,18)=55（草）。
+#
+# *** 与任务书的出入（已证实，见下） ***
+# 任务书给出的五格：(10,19)[39]、(9,19)[29]、(11,19)[44]、(8,19)[31]、(12,19)[38]。
+# 实测 entry 9：(9,19)=39、(8,19)=29、(10,19)=44、(7,19)=31、(11,19)=38。
+# 即任务书的帧号全部落在 x-1 的格上，系统性 x+1 偏差（第 18 行任务书数据
+# 与实测一致，故不是整体坐标系问题，仅第 19 行五格标错）。实测以 entry 9
+# 数据为准，测试以下六格（帧号为实测值）：
+#   (9,19)=39 草，(8,19)=29 栅栏，(10,19)=44 草，(7,19)=31 栅栏，
+#   (11,19)=38 草，(12,19)=28 栅栏（加测）。
+# 地形分类按 IMPLEMENT-PLAN §5.1：0-15 土路，24-31 木栅栏，128-134 树，
+# 其余草地变体；39/44/38 均为草地帧（F4 草地 A/D 表含 38，未含 39/44，
+# 但 IMPLEMENT-PLAN §5.1 已把 39/44 归为草地——此处仅作地形类别，
+# 不依赖 A/D 表）。
+
+## 2. H4 / H5 预言（实测前写下，以 u1 (10,17) 状态窗为准，MV=4，预算 4）
+# 集 A（已证实，17 格，行 13-18）为公共前提；被占格可通行、不显示（H3）。
+# H5：土路 0-15 与栅栏 24-31 不可通行，草/树代价 1，四向 BFS。
+# H4：逐帧代价表，四向 BFS，预算 4；约束见 IMPLEMENT-PLAN §5.3
+#   （c126=c113=c134=c131=1；c115=c127=c42=1；c0>=3；c16+c12>4；
+#    c25>=3；c27>=2；c55+c24>4；c124∈{1,2}、c125<=3、c121<=2、c120 未定；
+#    c37/c38/c39/c44/c29/c31/c28 均未定）。
+# u1 (10,17) 窗口的预言（路径按四向，成本为 H4 未知量）：
+#   (10,19)[44 草]：H5=高亮（经被占 (10,18)[38]：1+1=2<=4）。
+#     H4=未定，取决于 c38+c44（<=4 则高亮；另有经 (11,18)[55] 的
+#     c55+c44+c38 路与经 (9,18)[37] 的 c37+c39+c44 路）。
+#   (9,19)[39 草]：H5=高亮（经 (9,18)[37]：1+1=2；或经 (10,19)：3）。
+#     H4=未定，取决于 c37+c39（<=4 则高亮）或 c38+c44+c39。
+#   (11,19)[38 草]：H5=高亮（经被占 (11,18)[55]：1+1=2；或经 (10,19)：3）。
+#     H4=未定，取决于 c55+c38（<=4 则高亮）或 c38+c44+c38。
+#   (8,19)[29 栅栏]：H5=不高亮（栅栏不可通行）。
+#     H4=未定：经 (8,18)[25] 需 c25+c29<=4（c25>=3，故需 c29=1 且 c25=3）；
+#     或经 (9,19) 需 c37+c39+c29<=4。
+#   (7,19)[31 栅栏]：H5=不高亮。H4=未定：经 (7,18)[27] 需 c27+c31<=4
+#     （c27>=2）；或经 (8,19) 需更长路径。
+#   (12,19)[28 栅栏]：H5=不高亮。H4=未定：经 (12,18)[24] 需 c24+c28<=4；
+#     或经 (11,19) 需 c55+c38+c28<=4。
+# 裁决逻辑：若任一栅栏格 (8,19)/(7,19)/(12,19) 高亮，则 H5 被证伪
+# （栅栏不可通行的断言错）；若三格全不高亮且三草格全高亮，则 H5 成立、
+# H4 须满足 c29、c31、c28 均大（与 c25>=3、c27>=2 同类，栅栏代价高），
+# H4 未被排除但失去简洁性——报告写“支持 H5，H4 仍可拟合但需栅栏高代价”。
+# 若草格不高亮（如 (10,19) 不亮），则 H5 被证伪（草代价 1 错），H4 占优。
+# u6 (10,18) 窗口为对照：(10,19) 相邻，H4/H5 均预言高亮（除非 c44>4，
+# 极不可能）；栅栏格 (8,19)/(12,19) 在 u6 窗中同样区分 H4/H5
+# （H5 不亮；H4 亮当且仅当 c37+c29<=4 / c55+c38+c28<=4 等）。
+# 相机路径：Down x3 到 (10,18) 使相机滚到 (96,288)（行 12-19 可见），
+# 再 Up x1 回 (10,17)——光标视口行 5∈[1,6]，相机应保持 (96,288)，
+# 此时 u1 状态窗中第 19 行可见。截图后以地形匹配核对实际相机。
+[01:07:47] ROUND W1 START: row-19 H4/H5 discriminator (u1 status @ cam 96,288 expected)
+[01:07:48] FRESH COPY OK sha256=8f4fdf4a...
+[01:07:48] LAUNCH dosbox pid=14130 round=w1
+[01:07:48] dosbox window id=2097163
+[01:07:49] GEOM menu_bottom=199 game=(192,200)-(911,580) size=720x381
+[01:07:50] TITLE POLL 0 t=1s strict-diff_vs_ref=63826 geom=(192, 200, 911, 580)
+[01:07:55] GEOM menu_bottom=199 game=(514,200)-(911,442) size=398x243
+[01:07:55] TITLE POLL 1 t=6s strict-diff_vs_ref=63964 geom=(514, 200, 911, 442)
+[01:08:00] GEOM menu_bottom=199 game=(226,200)-(911,534) size=686x335
+[01:08:00] TITLE POLL 2 t=12s strict-diff_vs_ref=63995 geom=(226, 200, 911, 534)
+[01:08:06] GEOM menu_bottom=199 game=(304,200)-(911,600) size=608x401
+[01:08:06] TITLE POLL 3 t=17s strict-diff_vs_ref=63999 geom=(304, 200, 911, 600)
+[01:08:11] GEOM menu_bottom=199 game=(318,200)-(911,544) size=594x345
+[01:08:11] TITLE POLL 4 t=22s strict-diff_vs_ref=63989 geom=(318, 200, 911, 544)
+[01:08:16] GEOM menu_bottom=199 game=(194,200)-(911,576) size=718x377
+[01:08:16] TITLE POLL 5 t=27s strict-diff_vs_ref=63948 geom=(194, 200, 911, 576)
+[01:08:21] GEOM menu_bottom=199 game=(194,200)-(911,600) size=718x401
+[01:08:22] TITLE POLL 6 t=33s strict-diff_vs_ref=63998 geom=(194, 200, 911, 600)
+[01:08:27] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:27] TITLE POLL 7 t=38s strict-diff_vs_ref=63989 geom=(192, 200, 911, 564)
+[01:08:32] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:32] TITLE POLL 8 t=43s strict-diff_vs_ref=63989 geom=(192, 200, 911, 564)
+[01:08:37] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:37] TITLE POLL 9 t=48s strict-diff_vs_ref=63989 geom=(192, 200, 911, 564)
+[01:08:43] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:43] TITLE POLL 10 t=54s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:08:48] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:48] TITLE POLL 11 t=59s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:08:53] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:53] TITLE POLL 12 t=64s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:08:58] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:08:58] TITLE POLL 13 t=69s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:09:04] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:04] TITLE POLL 14 t=75s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:09:09] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:09] TITLE POLL 15 t=80s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:09:14] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:14] TITLE POLL 16 t=85s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:09:19] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:19] TITLE POLL 17 t=90s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:09:25] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:25] TITLE POLL 18 t=96s strict-diff_vs_ref=63911 geom=(192, 200, 911, 564)
+[01:09:30] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:30] TITLE POLL 19 t=101s strict-diff_vs_ref=63947 geom=(192, 200, 911, 564)
+[01:09:35] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:35] TITLE POLL 20 t=106s strict-diff_vs_ref=63947 geom=(192, 200, 911, 564)
+[01:09:40] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:40] TITLE POLL 21 t=111s strict-diff_vs_ref=63912 geom=(192, 200, 911, 564)
+[01:09:46] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:46] TITLE POLL 22 t=117s strict-diff_vs_ref=63916 geom=(192, 200, 911, 564)
+[01:09:51] GEOM menu_bottom=199 game=(192,200)-(911,564) size=720x365
+[01:09:51] TITLE POLL 23 t=122s strict-diff_vs_ref=63967 geom=(192, 200, 911, 564)
+
+## 3. W1 首轮中断记录（2026-12-03 01:07-01:10 CST）—— 失败原因已定位
+# - 首轮用 f7u_drive（DISPLAY=:99）启动，fresh-copy 与 EXE SHA 校验通过，
+#   DOSBox pid 14130，窗口 id 2097163。
+# - 标题轮询 101 秒仍 diff 63911、几何 (192,200)-(911,564) 720x365 不变：
+#   截图证实根窗口上层是并行调试器轮的 DOSBox-X（tmux f7dbg，pid 14092，
+#   conf /tmp/dbg-test.conf，挂载 /tmp/fd2-f7v-copy），其配置菜单正开着，
+#   盖住了本轮窗口；root 截图拍到的是对方窗口，故标题永不匹配。
+# - 处理：只 kill 本轮 python（14116）与本轮 dosbox（14130），未动调试器
+#   进程（14092 存活，已复核）。另开 Xvfb :98 隔离重跑；新驱动
+#   tools/f7u/f7w_drive98.py 不再 pkill 全部 dosbox-x（只杀自有 pid），
+#   挂载独立副本 /tmp/fd2-f7w-copy（conf baseline/dosbox-fd2-f7w.conf），
+#   标题参考仍用 /tmp/f7u-title-ref-strict.png（f7u-u9-title-strict 复制）。
+# - 注意：f7u_drive.fresh_copy/kill_dosbox 含 pkill -9 -x dosbox-x，
+#   在多轮并行时会误杀他人进程——本轮不再使用该驱动。
+# - 废弃的首轮 poll 截图 f7w-w1-poll*.png 已由驱动删除（未命中时删除）；
+#   首轮未产生任何 f7w-w1-* 有效截图。
+[01:10:12] ROUND W1 START: row-19 H4/H5 discriminator (u1 status @ cam 96,288 expected)
+[01:10:12] FRESH COPY OK sha256=8f4fdf4a... (display :98, copy /tmp/fd2-f7w-copy)
+[01:10:12] LAUNCH dosbox pid=14984 round=w1 display :98
+[01:10:13] dosbox window id=2097163 (display :98)
+[01:10:14] TITLE POLL 0 geom fail: menu bar not found
+[01:10:19] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:10:19] TITLE POLL 1 t=5s strict-diff_vs_ref=63876 geom=(192, 200, 831, 564)
+[01:10:24] GEOM menu_bottom=199 game=(228,200)-(773,600) size=546x401
+[01:10:24] TITLE POLL 2 t=11s strict-diff_vs_ref=63988 geom=(228, 200, 773, 600)
+[01:10:30] GEOM menu_bottom=199 game=(192,200)-(831,596) size=640x397
+[01:10:30] TITLE POLL 3 t=16s strict-diff_vs_ref=63976 geom=(192, 200, 831, 596)
+[01:10:35] GEOM menu_bottom=199 game=(192,200)-(831,564) size=640x365
+[01:10:35] TITLE POLL 4 t=21s strict-diff_vs_ref=63999 geom=(192, 200, 831, 564)
+[01:10:40] TITLE POLL 5 geom fail: zero-size array to reduction operation minimum which has no identity
+[01:10:45] TITLE POLL 6 geom fail: zero-size array to reduction operation minimum which has no identity
+[01:10:51] GEOM menu_bottom=199 game=(192,200)-(831,600) size=640x401
+[01:10:51] TITLE POLL 7 t=37s strict-diff_vs_ref=0 geom=(192, 200, 831, 600)
+[01:10:51] TITLE REACHED
+[01:10:51] KEY Down
+[01:10:51] KEY Down
+[01:10:52] KEY Return
+[01:10:59] SHOT f7w-w1-map strict-md5=03c22e22003d
+[01:10:59] KEY Down
+[01:11:01] SHOT f7w-w1-d1 strict-md5=c9948a9f4b4c
+[01:11:01] KEY Down
+[01:11:02] SHOT f7w-w1-d2 strict-md5=53132f4e3d16
+[01:11:02] KEY Down
+[01:11:03] SHOT f7w-w1-d3 strict-md5=f082276d15cc
+[01:11:03] KEY Up
+[01:11:04] SHOT f7w-w1-u1 strict-md5=fd4644e5dda8
+[01:11:04] KEY Return
+[01:11:06] SHOT f7w-w1-u1-status strict-md5=45e56c50d8f2
+[01:11:08] SHOT f7w-w1-u1-status2 strict-md5=f7efd2a8f39a
+[01:11:08] KEY Return
+[01:11:09] SHOT f7w-w1-back-map strict-md5=313d0df1752f
+[01:11:09] KEY Down
+[01:11:11] SHOT f7w-w1-d4 strict-md5=8648afe43b4d
+[01:11:11] KEY Return
+[01:11:12] SHOT f7w-w1-u6-status strict-md5=1c7416b05723
+[01:11:14] SHOT f7w-w1-u6-status2 strict-md5=1c7416b05723
+[01:11:15] KEY Return
+[01:11:16] SHOT f7w-w1-back-map2 strict-md5=636890ce6607
+[01:11:16] DIFF f7w-w1-map -> f7w-w1-d1 = 826 px
+[01:11:16] DIFF f7w-w1-d1 -> f7w-w1-d2 = 35888 px
+[01:11:16] DIFF f7w-w1-d2 -> f7w-w1-d3 = 36750 px
+[01:11:16] DIFF f7w-w1-d3 -> f7w-w1-u1 = 625 px
+[01:11:16] DIFF f7w-w1-u1 -> f7w-w1-u1-status = 14516 px
+[01:11:16] DIFF f7w-w1-u1-status -> f7w-w1-u1-status2 = 10475 px
+[01:11:16] DIFF f7w-w1-u1-status2 -> f7w-w1-back-map = 18659 px
+[01:11:16] DIFF f7w-w1-back-map -> f7w-w1-d4 = 174 px
+[01:11:16] DIFF f7w-w1-d4 -> f7w-w1-u6-status = 2324 px
+[01:11:16] DIFF f7w-w1-u6-status -> f7w-w1-u6-status2 = 0 px
+[01:11:16] DIFF f7w-w1-u6-status2 -> f7w-w1-back-map2 = 56547 px
+[01:11:17] DOSBOX KILLED (own pid only; other agents untouched)
+[01:11:17] ROUND W1 DONE
+
+## 4. W1 第二轮（:98 隔离）结果（2026-12-03 01:10-01:11 CST）
+# - fresh-copy OK（/tmp/fd2-f7w-copy），EXE SHA 校验通过；DOSBox pid 14984，
+#   窗口 id 2097163（:98）。标题轮询约 40 秒到达（与既往轮次一致）。
+# - 相机（地形 0 差核对，移植版纯地图渲染为参照）：
+#   w1-map（CONTINUE 地图）相机 (96,240) 0 差；w1-u1（光标 (10,17)）相机
+#   (96,288) 0 差——Down x3 滚到 288 后 Up x1 回 (10,17)，相机保持 288，
+#   与 F4 镜头规则（光标视口行∈[1,6] 才滚动）一致；u1 状态窗帧相机
+#   (96,288)，其余候选相机差均 >29000。
+# - 状态机意外（新发现，见 §5）：Return 关闭状态窗后不是回地图，而是
+#   出现四框菜单；其后 Down+Return 回地图（无 END 确认）；再 Return
+#   （光标仍在 (10,17)，u1 已待机）出现 u1 详细人物表。
+#   因此本轮未拿到 u6 的状态窗（对照缺失），但 u1 窗口已足够裁决（6/6 格）。
+# - W1 全程未发邮件；原版 FD2.EXE 未动（只读挂载 + 副本运行）。
+
+## 5. 第 19 行实测裁决（W1 第二轮，2026-12-03 01:10-01:11 CST）—— 已证实
+# 方法：u1 状态窗帧 f7w-w1-u1-status-strict.png（+2 秒复帧
+# f7w-w1-u1-status2-strict.png）vs 移植版纯地图渲染（相机 96,288，
+# 无精灵），逐格统计变化像素数（576 像素/格；高亮格整格变色，
+# 未高亮格 0 变化；精灵格标 SPR、HUD/状态窗重叠格另议）。
+# 相机先核对：w1-map 在 (96,240) 地形 0 差；w1-u1 在 (96,288) 地形 0 差。
+# 逐格结果（u1 窗 / 复帧；SPR=精灵覆盖，判定时扣除）：
+#   (9,19)[39 草]：476 / 576 —— 高亮
+#   (10,19)[44 草]：542 / 576 —— 高亮
+#   (11,19)[38 草]：411 / 576 —— 高亮
+#   (7,19)[31 栅栏]：0 / 0 —— 不高亮
+#   (8,19)[29 栅栏]：0 / 0 —— 不高亮
+#   (12,19)[28 栅栏]：0 / 0 —— 不高亮
+#   对照（集 A 行 13-18 在相机 288 下复现一致，行 13 的 (11..16,13)
+#   约 552 变化是状态窗本体+投影重叠，非高亮——子行分析：
+#   窗下带 y48..51 在 (11,13)/(12,13) 各 72 变化且两帧间 0 变化，
+#   系静态投影；(10,13) 窗下带 91/96 且两帧间 60 变化，系高亮闪烁）：
+#   行 14 {9,10,11}、行 15 {8,9,10,11,12}、行 16 {7,8,9,11}（+SPR 格）、
+#   行 17 {6,7,8,10}（+SPR 格）、行 18 全 0（+SPR 格），与集 A 一致。
+# 裁决：6/6 格符合 H5 预言（草高亮、栅栏不高亮），H5 支持；
+# H4 未被排除（可取栅栏高代价 c29/c31/c28 与草成本和<=4 拟合），
+# 但 H4 在实测前对这 6 格无确定预言，H5 是唯一作出确定预言的模型。
+# 另：(4,19)=264、(5,19)=74 变化是 HUD 左框重叠（y161..194），与高亮无关。
+# u6 对照窗未拿到（见 §6），但裁决不依赖它（任务书为“u1 或 u6”）。
+
+## 6. 状态机意外发现（W1 实测，超出本轮任务范围，记入待修项）
+# 原移植版假设“任意键关闭状态窗回地图”，实测不符：
+# - u1 状态窗 --Return--> 出现四框菜单（与移植版 MenuA 像素 0 差，
+#   除精灵相位；光标仍在 (10,17)，相机 96,288）。
+# - 该菜单 --Down+Return--> 回地图，无 END 确认（与 MenuA 模型不符；
+#   行为上符合 p2 菜单“下=待机、Return 确认待机”，但像素与 MenuA
+#   相同，身份未最终区分，需结合 FUN_000177fc 反汇编确认）。
+# - 地图 --Return-->（光标 (10,17)，u1 已待机）出现 u1 详细人物表
+#   （红发女肖像，LV:04 HP 051/051 MP 024/024 EX:29，物品 長槍/樂草/
+#   凝神帽……），不是小状态窗。
+# 结论：移植版 Battle::applyKey 的 Status 关闭路径与 Map-Return 对
+# “已行动友军”的处理均需重审（F7 待修项）。本轮未修状态机（任务
+# 范围外），只修了 Map-Return 的开窗/开菜单分发（见 §7），且 F7
+# UI 回归 7 项全部回到记录值，证明本次分发修正与既有验收一致。
+
+## 7. 北区渲染接入（src/ 改动，2026-12-03 01:07-01:1x CST）
+# - src/sprite.cpp kMap3Units：7 格 F 坐标 -> 20 格 S 坐标（7 友军 +
+#   13 已确认北区敌军；4 名未证实 cls96 与 cls-102 不画）。
+# - src/map.cpp：精灵锚点改为 (4+x*24-ox, 4+(y-1)*24-oy+18)；
+#   HUD 缩略图规则由“光标上一行单位”改为“光标所在格单位”
+#   （S 坐标下的真实规则；旧说法是 F 坐标的假象）。
+# - src/map.h、src/main.cpp：光标注释修正（(10,15) 为主角北边空格，
+#   主角在 (10,16)；相机初值 (96,240) 不动——它是 CONTINUE 地图相机，
+#   与状态窗相机 (96,264) 不同）。
+# - src/battle.cpp kInitialUnits：20 条 S 坐标，数值按存档修正
+#   （主角 HP 79 非 29；u2 LV5 HP86；u1 LV4 HP51 MP24；u4 LV3 HP57；
+#   u3/u5/u6 HP 69/44/61；北区 13 敌军 HP/MP/LV 按职业表）；
+#   kMarchPos 全 +1 行（F->S），kHeroMarchRange 全 +1 行（旧表为 F 编号，
+#   见 F7-ANALYSIS §7.2）；kEnemyCRange 不动（已是 S 行 13-17）；
+#   doMarch 只动员前 7 名南区友军（北区敌军留原位，未证实行军是否移动）；
+#   openStatus：u1 条件由 isEnemy 改为 !isEnemy，主角行军后条件 y14->y15；
+#   advancePhase 回合切换光标 (10,16) 注释修正（主角格，非队员 C 格）。
+# - src/battle.cpp/battle.h Map-Return 分发修正（F7-ANALYSIS §7 为据）：
+#   空格 Return -> MenuA（原“无操作”错）；非主角友军（即使未行动）
+#   Return -> 状态窗（原“未行动友军 -> MenuA”错，只有未行动主角进 MenuA）。
+#   此修正是 S 坐标转换暴露的必需修复：旧 F 坐标下光标初始格与主角格
+#   重合，掩盖了这两条错误规则。
+# - 未动：伤害公式、F7-ACCEPTANCE.md、F1/F2/F3/F4/F5/F6/F8/F9 实现。
+
+## 8. 回归（最终二进制 build-final，2026-12-03 01:1x CST）
+# - 干净构建：cmake --build build-final 退出码 0（两次：接入后 + 分发修正后）。
+# - F4 accept_f4.py：70 步 PASS（最终二进制重跑亦 PASS）。
+# - F5 f10-regression.py：四相位 0 差异、六张缩略图 576/576 各 0 差异，ALL PASS
+#   （最终二进制重跑亦 ALL PASS）。
+# - F3：三态（START/LOAD/CONTINUE）与已存证实帧各 0 差异。
+# - F1 verify_dat.py --all：34/99/66/408/20，退出码 0。
+# - F6 --check-opening：退出码 0。
+# - F7 UI 回归 f10-regression.py：分发修正后 7 项全部回到 F7 记录值
+#   0/60/0/0/0/178/1329，ALL WITHIN F7-RECORDED TOLERANCES。
+#   （修正前 6 项恶化：2053/26454/34885/25722/205/17036——系分发规则旧错
+#   被 S 转换暴露，修正后恢复；turn2-map 在修正前亦为 0，系回合数不显示
+#   于地图帧的巧合，非有效覆盖。）
+# - F7 §7 第 1 项重测（CONTINUE -> 地图）：新原版帧 f7w-w1-map-strict.png
+#   vs 移植版 battle step-00：相位 1 时 0 差异（相位 0/2 差 1622、相位 3
+#   差 332，残差全在南区精灵区 x124..194 y142..195，即相位不同所致）。
+#   北区单位在相机 (96,240) 下处于视口外（视口行 10..17，北区行 1..5），
+#   本帧不能直接验证北区渲染；另用 f7D-endphase-00（相机 96,0，F5 原生
+#   裁剪提取）对照：移植版纯地图相机 (96,0) 相位 3（C）时仅差 1546 像素，
+#   集中于 (7,2)/(8,2)/(8,3)/(9,3)/(13,3)/(9,4)/(13,4)——敌方回合移动
+#   中的单位（4 名未证实士兵已移动，个别已确认单位正在插值移动），
+#   其余 13 已确认单位格与全部地形 0 差异。北区接入渲染已证实。
+# - 状态窗帧（enemy-status）残差 1329 分解：状态窗本体 0 差；窗投影
+#   （窗外 3 像素带，x148..308，y9..11 与 y48..50，移植版未画）约 900+；
+#   高亮闪烁约 150；精灵相位约 100（u1 格）+ HUD 69。其余为零星个位数。
+#   “1329 差中有 663 差来自北区”的说法未能复现：相机 (96,264) 下北区
+#   在视口外，接入前后该帧差值均为 1329，北区贡献为 0。存疑，待核查。
+# - 原版完整性：FD2.EXE SHA256 8f4fdf4a...（首尾一致）；fresh-copy
+#   diff -r 通过；全程只在 /tmp 副本上运行；未发邮件。
+# - Xvfb :98 为本轮新开（隔离用），仍在运行；本轮 dosbox 已退出；
+#   调试器轮 dosbox（pid 14092）本轮未动，后续检查时已不在（自行退出）。

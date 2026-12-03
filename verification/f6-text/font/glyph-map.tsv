@@ -1,0 +1,237 @@
+# F6 glyph map (ground truth): glyph index (hex) -> Traditional Chinese char.
+# Source: alignment of e33 s0 blocks 0-5 and e33 s1 blocks 0,2,3,5,6
+# against dialog text read from baseline screenshots (verification/f6-text).
+# Each entry was verified by position + sentence context; '?' entries are
+# pending the slow-run screenshots (S7/S10 tails, blocks 7+).
+# Format: <hex index> <char> <evidence>
+022e 『 S0-S12 opening quote
+0231 』 S0-S12 closing quote
+0246 。 S0/S2/S3/S6/S11/S12 period
+0172 ， S0/S1/S3/S6 comma
+0156 ！ S1/S4 exclamation
+00b4 ？ S9/S10 question mark
+0249 … S9/S11 ellipsis
+05e3 、 S12 enumeration comma
+0715 — S12 em dash (x2)
+023c 兒 S0/S4/S11
+0478 臣 S0/S4/S11
+0024 索 S0/S6/S8/S12 hero name
+0025 爾 S0/S6/S8/S12 hero name
+0172 ， (dup)
+0712 晉 S0
+0315 見 S0
+045e 父 S0/S2/S3/S7/S11
+0133 王 S0/S2/S3/S7/S8/S11/S12
+0438 陛 S0
+0230 下 S0
+025e 你 S1/S3/S6/S8/S12
+0244 來 S1/S3/S8/S11/S12
+0284 啦 S1
+017d 起 S1/S4/S11
+01cf 這 S1/S3/S4/S6/S12
+0266 裡 S1/S3
+018f 沒 S1/S3/S6
+0190 有 S1/S3/S6/S12
+02ac 別 S1
+0062 人 S1/S3/S4/S6/S11/S12
+015a 不 S1-tail/S11 (不用多禮 / 不敢)
+02b2 用 S1-tail (不用多禮)
+044a 禮 S1-tail (不用多禮)
+0046 多 S1-tail/S2 (多禮 / 多謝)
+0052 謝 S2
+0183 到 S3/S12
+02d6 讓 S3
+0171 好 S3/S6
+0293 看 S3
+01e7 一 S3/S4/S6/S12
+03dd 陣 S3
+0123 子 S3/S6/S11
+02ea 國 S3/S6/S12
+0502 務 S3
+032d 繁 S3
+02a8 忙 S3
+0239 我 S3/S6/S11/S12
+023a 們 S3/S6
+02dd 兩 S3/S6
+01d0 個 S3/S6/S12
+02b6 也 S3/S6/S12
+02e3 很 S3/S6
+024c 久 S3/S6
+03a0 聚 S3
+0155 了 S3/S6/S8
+0157 是 S4/S5/S7/S10/S11/S12
+01d1 啊 S4/S9
+0089 家 S4/S6/S11/S12
+0281 難 S4
+0182 得 S4/S6
+02b9 樣 S4
+018b 在 S4
+0240 時 S6/S12
+0322 間 S6
+0234 過 S6
+024e 真 S6
+0260 快 S6
+0153 已 S6
+01c2 經 S6
+008d 長 S6
+0158 麼 S6/S10 (這麼 / 什麼) [0475 is 疑, not a second 麼]
+02f2 高 S6
+007d 大 S6/S12
+0288 和 S6/S12
+047f 將 S6
+00fc 領 S6
+02cd 對 S6/S10
+016f 的 S6/S8/S11/S12
+006c 武 S6
+04fb 藝 S6
+01b0 能 S6/S8/S12
+00d5 力 S6/S12
+0622 讚 S6
+049d 譽 S6
+01b6 加 S6
+0294 想 S6/S7
+02a0 該 S6/S11
+0167 決 S6/S10
+0168 定 S6/S10
+02f0 位 S6/S7/S8/S9/S11/S12
+04c1 繼 S6/S11/S12
+049f 承 S6/S11/S12
+0241 候 S6
+022b 必 S7 (想必)
+01b1 由 S7/S8/S11
+00e1 皇 S7/S11
+02bf 弟 S7/S11
+03f6 迪 S7/S11/S12-block8
+00a6 恩 S7/S11
+0245 接 S7/S8/S9/S12
+03d8 任 S7/S8/S9
+03b7 錯 S8
+0713 朕 S8/S10
+0033 希 S8
+0313 望 S8
+004a 羅 S8/S11/S12
+002a 特 S8/S11/S12
+00e2 帝 S8/S11/S12
+002b 亞 S8/S11/S12
+0300 敢 S11 (不敢)
+036f 但 S11
+0367 並 S11 (並未)
+0211 未 S11 (並未)
+00d1 血 S11 (血脈)
+058f 脈 S11 (血脈)
+0343 照 S11 (照理)
+010f 理 S11 (照理)
+0217 說 S11 (來說)
+0191 以 S11 (以為)
+0276 為 S11 (以為)
+0363 應 S11 (應該)
+02d5 屬 S12 (屬於)
+0470 於 S12 (屬於)
+0335 強 S12 (強者)
+0086 者 S12 (強者)
+03d3 代 S12 (時代)
+0362 只 S12 (只有)
+02f4 才 S12 (才能)
+04ae 掌 S12 (掌握)
+0698 握 S12 (掌握)
+0169 軍 S12 (軍隊)
+008c 隊 S12 (軍隊)
+022a 統 S12 (統治)
+01a0 治 S12 (統治)
+03fa 維 S12 (維持)
+047b 持 S12 (維持)
+00a8 世 S12 (世界)
+04d3 界 S12 (世界)
+01fc 平 S12 (和平)
+00a3 民 S12 (人民)
+067a 福 S12 (福祉)
+0714 祉 S12 (福祉)
+019a 需 S12 (需要)
+014e 要 S12 (需要)
+0318 相 S12 (相信)
+0319 信 S12 (相信)
+03cf 替 S12 (接替)
+0270 而 S12 (而且)
+0368 且 S12 (而且)
+054a 勝 S7 (不勝欣喜)
+053d 欣 S7 (不勝欣喜)
+02d9 喜 S7 (不勝欣喜)
+019b 什 S10 (有什麼疑問嗎)
+0475 疑 S10 (有什麼疑問嗎) [corrected 2026-12-03: was 麼; glyph is 疑, 027e=問, 0152=嗎]
+027e 問 S10 (有什麼疑問嗎) [corrected 2026-12-03: was 疑]
+0152 嗎 S10 (有什麼疑問嗎) [corrected 2026-12-03: was 問]
+0041 可 S11-block7 (可是)
+00af 他 block7/block8 (皇弟他 / 迪恩他)
+02b9 樣 block8 (不一樣)
+0467 聰 block8 (聰明)
+0433 明 block8 (聰明/賢明)
+02da 孩 block8/block9 (孩子)
+021f 成 block8/block9 (成為/當成)
+03e9 賢 block8 (賢明)
+0716 君 block8 (君主)
+0372 主 block8 (君主)
+031e 太 block8 (太文弱)
+067b 文 block8 (太文弱)
+0717 弱 block8 (太文弱)
+0132 無 block8/block11 (無法)
+0051 法 block8/block11 (無法)
+0639 穿 block8 (穿著)
+02b3 著 block8 (穿著)
+0128 重 block8/block9 (重甲/慎重)
+006b 甲 block8 (重甲)
+0503 率 block8 (統率)
+0069 戰 block8 (戰場)
+0163 場 block8 (戰場)
+0187 上 block8 (戰場上)
+0709 奔 block8 (奔馳)
+0718 馳 block8 (奔馳)
+01d2 還 block8 (還記得/還是)
+014f 記 block8 (還記得)
+02d2 當 block8/block11 (當我/當然)
+0275 所 block8 (所發生)
+016b 發 block8 (所發生)
+0102 生 block8/block9 (發生/親生)
+0219 事 block8/block9 (事情/這件事)
+0331 情 block8 (事情)
+00aa 族 block8 (王族)
+0261 些 block9 (這些年來)
+02bc 年 block9 (這些年來)
+017a 把 block9 (把你當成)
+038b 自 block9 (自己)
+038c 己 block9 (自己)
+0390 親 block9 (親生)
+0719 撫 block9 (撫養)
+042e 養 block9 (撫養)
+0110 件 block9 (這件事)
+05a5 慎 block9 (慎重)
+0440 考 block9/block11 (考慮)
+0441 慮 block9/block11 (考慮)
+0084 之 block9/block11 (之後)
+02de 後 block9/block11 (之後)
+0196 夠 block9/block11 (能夠)
+03d6 答 block9/block11 (答應/答覆)
+0159 就 block11 (我就知道)
+0212 知 block11 (就知道)
+012c 道 block11 (就知道)
+01cb 會 block11 (你會)
+0283 受 block11 (接受)
+0166 吧 block11 (這樣吧/休息吧)
+00a7 三 block11 (三天)
+010a 天 block11 (三天)
+0139 再 block11 (你再給我)
+01d5 給 block11 (你再給我)
+016d 結 block11 (結果)
+01b8 果 block11 (結果)
+028f 然 block11 (當然)
+0232 聽 block11 (聽到)
+0412 肯 block11 (肯定的)
+05ae 覆 block11 (答覆)
+00c7 先 block11 (你先回去)
+0136 回 block11 (你先回去)
+017c 去 block11 (你先回去)
+0164 休 block11 (休息)
+0165 息 block11 (休息)
+0340 告 block12 (告退)
+013b 退 block12 (告退)
+0026 哈 e33s2b0 (哈！)
+036d 找 e33s2b0 (找你找了)

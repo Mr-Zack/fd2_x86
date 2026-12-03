@@ -1,0 +1,102 @@
+# F2 实现日志 2026-12-02-f2-implementation.log
+# 目标 goal_321d7efa3cab；移植目录 ~/workspace/fd2_x86；原版 ~/workspace/fd2 只读
+# 时间戳为北京时间（CST）；部分命令由子代理执行，工作目录均为 ~/workspace/fd2_x86 除非注明
+# 原版 FD2.EXE SHA256 全程：8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b（未变）
+# 未发任何邮件；未动原版；未开始 F3。
+
+## 0. 环境核查（cwd ~/workspace/fd2_x86）
+- `sha256sum ~/workspace/fd2/FD2.EXE` → 8f4fdf4a…cb96b，退出码 0
+- Xvfb :99 运行中（xdpyinfo :99 正常）；g++ / cmake / python3 + PIL 可用
+- 调色板循环器表提取核查（python3 内联）：
+  `FD2.EXE[0x79017:0x79017+96]` → 首色 (14,21,38)、谷值 (11,18,35)、末非填充色 (14,21,38)、
+  第 32 项 (0,0,0) 填充；0x79014 字 = 0、0x79016 计数器字节 = 0，与分析一致。退出码 0
+  输出：src/cycler_table.inc（96 字节 C 数组，机器生成，禁手改）
+
+## 1. 实现（新文件 / 修改）
+- 新建 src/image.h、src/image.cpp：token 流解码器（f2_decode.py 忠实移植，逐项校验
+  消耗字节 == 条目长度、每行宽度精确）、调色板加载（(v<<2)|(v>>4)）、320x200 帧缓冲、
+  精灵 written 掩码 blit、PaletteCycler（FUN_0004e31c，表见 cycler_table.inc）
+- 新建 src/cycler_table.inc：循环器 32 色表（见 §0）
+- 重写 src/main.cpp：--data-dir（默认 $HOME/workspace/fd2）、--load-selected、
+  --dump-frame（PPM P6）、--no-window、--palette-cycle（默认关）、
+  --title-source fdother|title、--quit-after-ms；窗口 640x400 + PRESENTVSYNC
+- 修改 src/dat.h、src/dat.cpp：DatArchive 增加 loadMemory()（嵌套档案解析用），
+  原 load() 的校验逻辑抽为 parse()；行为不变
+- 修改 CMakeLists.txt：新增 fd2_render 库（src/image.cpp），fd2x86 链接 fd2_dat + fd2_render
+- 新建 verification/f2-render/compare.py：PNG/PPM 输入，RGB 逐像素比较，容差 0，
+  输出差异图（零差异为全黑），差异时列首 10 个差异点
+
+## 2. 返工记录（1 次，未跳过）
+- 首轮干净构建成功，但 --dump-frame 退出码 1：
+  `decode title background entry 7 failed: image dimensions unreasonably large`，
+  且交叉校验报 `FDOTHER entry 7 vs TITLE.DAT entry 0: DIFFERENT`。
+- 定位（python3 核查）：FDOTHER entry 7 本身就是一整个 TITLE.DAT 文件
+  （"LLLLLL" 头，SHA256 06120a46…，与 TITLE.DAT 文件逐字节相同，偏移 183059），
+  是嵌套档案，不是图像条目；分析报告“entry 7 与 TITLE.DAT 文件相同”正确，
+  但实现初版误将其当作图像条目直接解码，交叉校验也误比了 entry 7 与 TITLE.DAT entry 0。
+- 修复：DatArchive 增加 loadMemory()；main 改为解析 FDOTHER e7 为嵌套档案，
+  逐项（7 项）与 TITLE.DAT 档案做字节比对；背景索引改为嵌套档案 entry 0，
+  精灵为 entry 1–6。改完重跑整项验收（见 §3–§5），全部通过。
+- 守护作用：解码器的“尺寸不合理”卫士拦截了误读，未产生错误帧。
+
+## 3. 干净构建（cwd ~/workspace/fd2_x86）
+- `rm -rf build-clean && mkdir build-clean && cd build-clean && cmake .. && make`
+  → 退出码 0（cmake 配置完成；make 100% Built target fd2x86 / dat-inspect）
+- 另重建默认目录：`rm -rf build && mkdir build && cd build && cmake .. && make`
+  → CMAKE_EXIT=0，MAKE_EXIT=0（日志 /tmp/f2-cmake-build.log、/tmp/f2-make-build.log）
+- 构建产物：build-clean/fd2x86、build-clean/dat-inspect、build-clean/libfd2_dat.a、
+  build-clean/libfd2_render.a；build/ 同样产物
+
+## 4. 标题帧生成与像素比较（cwd ~/workspace/fd2_x86）
+- `./build-clean/fd2x86 --no-window --dump-frame verification/f2-render/port-title-start-320x200.ppm`
+  → 退出码 0；日志：调色板 FDOTHER e8（768 字节）；交叉校验“nested, 7 entries vs TITLE.DAT
+  (7 entries): byte-identical, all entries”；标题源 FDOTHER e7（嵌套）；背景 e0 320x200
+  （21406 字节）；精灵 e2 61x7、e3 62x7、e5 62x8；START 选中态合成
+- `./build-clean/fd2x86 --no-window --load-selected --dump-frame verification/f2-render/port-title-load-320x200.ppm`
+  → 退出码 0；精灵 e1 61x7、e4 62x7、e5 62x8；LOAD 选中态合成
+- LOAD 参考帧制备（python3 内联）：基线截图
+  baseline/2026-12-02_182710_title-screen-load-selected-after-Down.png（1024x768）
+  按分析口径裁游戏区（行 201–600、列 192–831）→ 2x2 取 1 像素 → 320x200；
+  行对/列对全部相同（精确 2x 缩放验证通过）
+  → verification/f2-render/title-screenshot-load-native-320x200.png
+- `python3 verification/f2-render/compare.py --ref verification/f2-render/title-screenshot-native-320x200.png --frame verification/f2-render/port-title-start-320x200.ppm --diff-out verification/f2-render/port-title-start-vs-screenshot-diff.png`
+  → 退出码 0；**64000/64000 像素一致（100%），0 差异**；差异图全黑
+- `python3 verification/f2-render/compare.py --ref verification/f2-render/title-screenshot-load-native-320x200.png --frame verification/f2-render/port-title-load-320x200.ppm --diff-out verification/f2-render/port-title-load-vs-screenshot-diff.png`
+  → 退出码 0；**64000/64000 像素一致（100%），0 差异**；差异图全黑
+- 交叉校验：`./build-clean/fd2x86 --no-window --title-source title --dump-frame /tmp/f2-title-source-check.ppm`
+  → 退出码 0；与 START 参考帧比较 64000/64000 一致（退出码 0）。/tmp 文件为临时校验，不保留。
+
+## 5. 回归 F0/F1（cwd ~/workspace/fd2_x86）
+- `./build-clean/dat-inspect ~/workspace/fd2/FDTXT.DAT ~/workspace/fd2/FDFIELD.DAT ~/workspace/fd2/FDSHAP.DAT ~/workspace/fd2/FIGANI.DAT ~/workspace/fd2/FDMUS.DAT > verification/f1-dat/dat-inspect-output-f2.txt`
+  → 退出码 0；计数 FDTXT 34 / FDFIELD 99 / FDSHAP 66 / FIGANI 408 / FDMUS 20，
+  与 verification/f1-dat/dat-inspect-output.txt 的 `==` 行 diff 一致（DAT_COUNTS_MATCH）
+- `./build-clean/fd2x86 --no-window` → 退出码 0；`./build/fd2x86 --no-window` → 退出码 0
+- `./build-clean/fd2x86 --no-window --palette-cycle` → 退出码 0（循环器开关烟囱测试）
+
+## 6. 窗口实测（DISPLAY=:99，cwd ~/workspace/fd2_x86）
+- 首次尝试：后台启动后 `import -window root` 因相对路径在错误 cwd 解析失败
+  （SHOT_EXIT=1，未生成截图）；窗口本身正常（xwininfo 见 640x400+192+184，程序正常退出）。
+- 重跑：`(DISPLAY=:99 ./build-clean/fd2x86 --quit-after-ms 12000 > /tmp/f2-window-run2.log 2>&1 &)`，
+  sleep 4 后 `DISPLAY=:99 xwininfo -root -tree | grep -i fd2`
+  → `0x200008 "FD2 (native port) - title": ("fd2x86" "fd2x86") 640x400+192+184`；
+  `DISPLAY=:99 import -window root /home/hatch/workspace/fd2_x86/verification/f2-render/port-window-screenshot-1024x768.png`
+  → SHOT_OK；程序 12 s 后正常退出（日志尾 "fd2x86: ok"）
+- 窗口内容核对：截图裁窗口区（行 184–583、列 192–831）→ 2x2 取 1 像素
+  → verification/f2-render/port-window-native-320x200.png；
+  行对/列对全部相同；与原版 START 原生帧比较 64000/64000 一致（退出码 0）。
+  目视：截图显示完整标题（FLAME DRAGON 2 火焰字、LEGEND OF GOLDEN CASTLE 横幅、
+  START/LOAD/CONTINUE 菜单，START 暖色选中态），窗口 640x400。
+
+## 7. 证据位置
+- 验收报告：verification/f2-render/F2-ACCEPTANCE.md
+- 比较脚本：verification/f2-render/compare.py
+- 移植帧：verification/f2-render/port-title-start-320x200.ppm、
+  verification/f2-render/port-title-load-320x200.ppm
+- 差异图（全黑）：verification/f2-render/port-title-start-vs-screenshot-diff.png、
+  verification/f2-render/port-title-load-vs-screenshot-diff.png
+- LOAD 参考帧：verification/f2-render/title-screenshot-load-native-320x200.png
+- 窗口截图：verification/f2-render/port-window-screenshot-1024x768.png、
+  窗口原生帧：verification/f2-render/port-window-native-320x200.png
+- 回归输出：verification/f1-dat/dat-inspect-output-f2.txt
+- 实现：src/image.h、src/image.cpp、src/cycler_table.inc、src/main.cpp、
+  src/dat.h、src/dat.cpp、CMakeLists.txt

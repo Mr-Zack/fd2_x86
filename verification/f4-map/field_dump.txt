@@ -1,0 +1,100 @@
+entries 99
+group  0 map entry  0: w=24 h=24 len=2308 distinct_cells=138 top=[(52, 86), (49, 53), (53, 26), (44, 16), (46, 16)]
+group  0 other entry  1 (mod3=1): len=937 first16=00041e030001040100050200060301ff
+group  0 other entry  2 (mod3=2): len=206 first16=22000100030060000200010060000400
+group  1 map entry  3: w=27 h=21 len=2272 distinct_cells=111 top=[(73, 36), (152, 33), (62, 32), (82, 20), (81, 16)]
+group  1 other entry  4 (mod3=1): len=1171 first16=010528030601ffff00ffff00ffff00ff
+group  1 other entry  5 (mod3=2): len=272 first16=2d0010000c0086000f000c0085000900
+group  2 map entry  6: w=18 h=26 len=1876 distinct_cells=58 top=[(173, 178), (198, 41), (177, 31), (201, 29), (204, 29)]
+group  2 other entry  7 (mod3=1): len=1171 first16=020628030902ffff00ffff00ffff00ff
+group  2 other entry  8 (mod3=2): len=278 first16=2e00080005000200090004004c000800
+group  3 map entry  9: w=20 h=20 len=1604 distinct_cells=77 top=[(20, 32), (128, 19), (14, 16), (129, 15), (0, 15)]
+group  3 other entry 10 (mod3=1): len=1171 first16=030728040b01ffff00ffff00ffff00ff
+group  3 other entry 11 (mod3=2): len=284 first16=2f000c00020060000900010060000a00
+group  4 map entry 12: w=39 h=23 len=3592 distinct_cells=142 top=[(100, 91), (103, 47), (101, 31), (189, 26), (145, 22)]
+group  4 other entry 13 (mod3=1): len=1431 first16=040732030e00040f01071000081100ff
+group  4 other entry 14 (mod3=2): len=344 first16=39002100080060002200070060002400
+group  5 map entry 15: w=20 h=26 len=2084 distinct_cells=101 top=[(100, 95), (275, 61), (241, 17), (103, 17), (199, 15)]
+group  5 other entry 16 (mod3=1): len=1171 first16=0508280514020a15020f1602ffff00ff
+group  5 other entry 17 (mod3=2): len=290 first16=3000090008004d00080009004c000a00
+group  6 map entry 18: w=30 h=33 len=3964 distinct_cells=108 top=[(145, 98), (146, 70), (131, 65), (127, 64), (128, 39)]
+group  6 other entry 19 (mod3=1): len=1171 first16=0609280a1900ffff00ffff00ffff00ff
+group  6 other entry 20 (mod3=2): len=296 first16=31000d0000004c000d0000004c000d00
+group  7 map entry 21: w=29 h=45 len=5224 distinct_cells=162 top=[(364, 94), (214, 60), (216, 50), (101, 45), (379, 35)]
+group  7 other entry 22 (mod3=1): len=1691 first16=070a3c021b00031b00041b00051b0006
+group  7 other entry 23 (mod3=2): len=422 first16=46000e000c0053000e0018004e001100
+group  8 map entry 24: w=25 h=36 len=3604 distinct_cells=74 top=[(72, 209), (92, 49), (93, 48), (74, 42), (78, 30)]
+group  8 other entry 25 (mod3=1): len=1691 first16=080b3cff1f00ff1f00ffff00ffff00ff
+group  8 other entry 26 (mod3=2): len=428 first16=47000c000f0076000b000f0053000d00
+group  9 map entry 27: w=31 h=45 len=5584 distinct_cells=78 top=[(29, 434), (116, 88), (51, 76), (72, 36), (80, 32)]
+group  9 other entry 28 (mod3=1): len=1691 first16=090b3c052001142100ffff00ffff00ff
+group  9 other entry 29 (mod3=2): len=428 first16=47000f0004007a000800090050001600
+group 10 map entry 30: w=35 h=45 len=6304 distinct_cells=108 top=[(161, 133), (128, 84), (131, 83), (127, 74), (129, 70)]
+group 10 other entry 31 (mod3=1): len=1171 first16=0a0d28ffff00ffff00ffff00ffff00ff
+group 10 other entry 32 (mod3=2): len=320 first16=3500110005000e000000260066000600
+group 11 map entry 33: w=28 h=50 len=5604 distinct_cells=135 top=[(135, 93), (131, 88), (168, 68), (143, 58), (139, 55)]
+group 11 other entry 34 (mod3=1): len=1691 first16=0b0e3c012300052401ffff00ffff00ff
+group 11 other entry 35 (mod3=2): len=446 first16=4a000a00030011000a00030067000900
+group 12 map entry 36: w=40 h=25 len=4004 distinct_cells=127 top=[(95, 114), (94, 110), (99, 85), (101, 46), (91, 36)]
+group 12 other entry 37 (mod3=1): len=1951 first16=0c0f46040501090700ffff00ffff00ff
+group 12 other entry 38 (mod3=2): len=512 first16=550011000a0048001100110048001400
+group 13 map entry 39: w=40 h=40 len=6404 distinct_cells=116 top=[(177, 158), (86, 63), (101, 51), (87, 51), (100, 48)]
+group 13 other entry 40 (mod3=1): len=1951 first16=0d1046ffff00ffff00ffff00ffff00ff
+group 13 other entry 41 (mod3=2): len=518 first16=560019000c0067001000140067001000
+group 14 map entry 42: w=50 h=50 len=10004 distinct_cells=153 top=[(173, 890), (177, 188), (81, 62), (174, 57), (72, 38)]
+group 14 other entry 43 (mod3=1): len=2211 first16=0e1050040d01091200072600ffff00ff
+group 14 other entry 44 (mod3=2): len=578 first16=60001f00090077001e00080051002000
+group 15 map entry 45: w=40 h=40 len=6404 distinct_cells=115 top=[(104, 155), (101, 95), (105, 75), (147, 67), (102, 65)]
+group 15 other entry 46 (mod3=1): len=1691 first16=0f103cffff00ffff00ffff00ffff00ff
+group 15 other entry 47 (mod3=2): len=458 first16=4c0020002300670014000c0067000f00
+group 16 map entry 48: w=46 h=45 len=8284 distinct_cells=79 top=[(105, 1021), (102, 297), (103, 36), (128, 32), (143, 31)]
+group 16 other entry 49 (mod3=1): len=1691 first16=10103c042801ffff00ffff00ffff00ff
+group 16 other entry 50 (mod3=2): len=458 first16=4c00170012007b001600130055001800
+group 17 map entry 51: w=50 h=25 len=5004 distinct_cells=141 top=[(247, 623), (177, 67), (318, 44), (317, 40), (319, 32)]
+group 17 other entry 52 (mod3=1): len=1951 first16=111046032b00082a00ffff00ffff00ff
+group 17 other entry 53 (mod3=2): len=518 first16=56001600070015001600080007002300
+group 18 map entry 54: w=25 h=40 len=4004 distinct_cells=68 top=[(75, 118), (79, 117), (62, 72), (72, 46), (73, 45)]
+group 18 other entry 55 (mod3=1): len=1951 first16=121046042c02062e010a2d02ffff00ff
+group 18 other entry 56 (mod3=2): len=518 first16=56001400070051001300060053001500
+group 19 map entry 57: w=40 h=40 len=6404 distinct_cells=120 top=[(20, 356), (21, 251), (22, 87), (30, 72), (28, 65)]
+group 19 other entry 58 (mod3=1): len=1951 first16=131046ffff00ffff00ffff00ffff00ff
+group 19 other entry 59 (mod3=2): len=518 first16=56001a001c0079000400090079000700
+group 20 map entry 60: w=41 h=40 len=6564 distinct_cells=127 top=[(218, 246), (222, 179), (32, 150), (33, 130), (34, 93)]
+group 20 other entry 61 (mod3=1): len=2211 first16=141050022f00033000042f00062f0008
+group 20 other entry 62 (mod3=2): len=578 first16=600013000c00180015000c0017001200
+group 21 map entry 63: w=45 h=50 len=9004 distinct_cells=123 top=[(78, 882), (75, 415), (76, 179), (74, 134), (232, 19)]
+group 21 other entry 64 (mod3=1): len=1951 first16=151046033100053202073100ffff00ff
+group 21 other entry 65 (mod3=2): len=518 first16=5600160010007c00140010005e001800
+group 22 map entry 66: w=41 h=40 len=6564 distinct_cells=121 top=[(78, 360), (34, 186), (76, 169), (17, 140), (74, 127)]
+group 22 other entry 67 (mod3=1): len=1951 first16=1610460d34000f3400123400163400ff
+group 22 other entry 68 (mod3=2): len=518 first16=560013001e00160015001e0013001400
+group 23 map entry 69: w=41 h=37 len=6072 distinct_cells=64 top=[(42, 1209), (44, 50), (36, 40), (40, 40), (27, 26)]
+group 23 other entry 70 (mod3=1): len=1951 first16=1710460236000436000736000a3600ff
+group 23 other entry 71 (mod3=2): len=518 first16=5600070009006d00080008006d000700
+group 24 map entry 72: w=25 h=53 len=5304 distinct_cells=98 top=[(66, 236), (51, 128), (67, 96), (47, 24), (0, 24)]
+group 24 other entry 73 (mod3=1): len=1951 first16=181046063801ffff00ffff00ffff00ff
+group 24 other entry 74 (mod3=2): len=518 first16=56000b001b001a000a00000068000600
+group 25 map entry 75: w=31 h=47 len=5832 distinct_cells=90 top=[(75, 419), (73, 314), (5, 54), (8, 47), (9, 47)]
+group 25 other entry 76 (mod3=1): len=1951 first16=1910460239000439000639000839000a
+group 25 other entry 77 (mod3=2): len=518 first16=56000f000a0074000e00090073001000
+group 26 map entry 78: w=31 h=57 len=7072 distinct_cells=171 top=[(111, 288), (110, 202), (74, 104), (151, 57), (72, 54)]
+group 26 other entry 79 (mod3=1): len=2211 first16=1a1050ff3f00ff4100ffff00ffff00ff
+group 26 other entry 80 (mod3=2): len=578 first16=60000200230071001c00220071001200
+group 27 map entry 81: w=48 h=26 len=4996 distinct_cells=133 top=[(120, 207), (124, 120), (122, 110), (121, 97), (123, 49)]
+group 27 other entry 82 (mod3=1): len=1691 first16=1b143cff4200ff4400ff4600ffff00ff
+group 27 other entry 83 (mod3=2): len=482 first16=50000300140074000300130074000200
+group 28 map entry 84: w=31 h=64 len=7940 distinct_cells=230 top=[(147, 287), (145, 190), (230, 118), (231, 117), (24, 36)]
+group 28 other entry 85 (mod3=1): len=2107 first16=1c144cff4a00ff4c02ff4f00ffff00ff
+group 28 other entry 86 (mod3=2): len=578 first16=60000d000c0068000f000c007f001100
+group 29 map entry 87: w=45 h=40 len=7204 distinct_cells=169 top=[(222, 927), (223, 53), (145, 46), (3, 27), (65624, 22)]
+group 29 other entry 88 (mod3=1): len=1951 first16=1d1446ff5200ffff00ffff00ffff00ff
+group 29 other entry 89 (mod3=2): len=542 first16=5a00160004007e00120024007d001200
+group 30 map entry 90: w=35 h=45 len=6304 distinct_cells=106 top=[(161, 133), (128, 84), (131, 83), (127, 74), (129, 70)]
+group 30 other entry 91 (mod3=1): len=157 first16=1e1f01ffff00ffff00ffff00ffff00ff
+group 30 other entry 92 (mod3=2): len=194 first16=20000d0012001e001100120000000100
+group 31 map entry 93: w=20 h=50 len=4004 distinct_cells=102 top=[(130, 85), (134, 75), (128, 65), (73, 56), (131, 54)]
+group 31 other entry 94 (mod3=1): len=937 first16=1f001e030001040100050200060301ff
+group 31 other entry 95 (mod3=2): len=182 first16=1e0013002e00000013002f0004000500
+group 32 map entry 96: w=18 h=51 len=3676 distinct_cells=164 top=[(24, 102), (47, 90), (9, 70), (16, 40), (10, 34)]
+group 32 other entry 97 (mod3=1): len=1171 first16=20001effff00ffff00ffff00ffff00ff
+group 32 other entry 98 (mod3=2): len=182 first16=1e000700050030000a00050042000800

@@ -1,0 +1,97 @@
+F2 pixel analysis (2026-12-02, all numbers re-measured this session)
+=====================================================================
+Source screenshot: baseline/2026-12-02_182700_title-screen-start-selected.png
+(1024x768, mode P, 163 distinct RGB; MD5 51c2b6490887e2b9ac75abaa72bd2c0f)
+Fresh re-run 2026-12-02 ~22:05: new screenshot MD5 identical
+(51c2b6490887e2b9ac75abaa72bd2c0f) - third reproduction of the title frame.
+
+1. WINDOW / GAME-AREA GEOMETRY (baseline title PNG)
+   DOSBox-X window (xwininfo, fresh run): 640x417+192+184, id 0x20000b,
+   title "DOSBox-X 2024.03.01: FD2 - 100%".
+   Non-black rows 184..600 (417), cols 192..831 (640).
+   Rows 184..199: menu bar, solid (63,63,63) with (191,191,191) text.
+   Row 200: separator, solid (31,31,31).
+   Rows 201..600: game area, exactly 400 rows x 640 cols.
+   All 200 row-pairs identical and all 320 col-pairs identical
+   => exact integer 2x scale of a 320x200 native frame.
+   Same 2x pairing holds for all intro screenshots (200/200 row pairs,
+   320/320 col pairs), so the framebuffer is 320x200 throughout;
+   intro content is letterboxed inside it (e.g. artwork occupies native
+   rows 0..181, medallion ~140 lines, red-frame full 200 lines).
+   => Native visible resolution = 320x200. NOT 320x208.
+   DOSBox-X log "match=(320,208)" is a CRTC-total reading, not visible
+   lines: 208*2=416 game rows would be needed, but only 400 exist
+   (rows 601..616 are black desktop). Menu chrome is 16+1=17 px,
+   so 400+17=417 = window height. BASELINE.md's 640x400+17px was right.
+
+2. DOSBOX-X MODE SEQUENCE (fresh run log /tmp/f2-run/dosbox-f2.log,
+   identical sequence in baseline run1/run2 logs)
+   320x200 (x3, startup) -> 320x248 -> 360x208 -> 320x208 (title).
+   pixratio 1.000 -> 1.350 -> 1.200 (dw=true at title).
+   Visible content is 320x200 in every phase (see §1); the 248/208
+   figures are CRTC vertical totals of tweaked modes, unresolved in
+   detail (open item, not blocking: SDL2 needs only the 320x200 frame).
+
+3. PALETTE
+   FDOTHER.DAT entry 8 (768 bytes = 256 x RGB, 6-bit DAC values):
+   screenshot native frame distinct RGB = 159, ALL 159 present in
+   entry 8 with DAC expansion RGB8 = (v<<2)|(v>>4) (DOSBox-X mapping).
+   x4 scaling matches only 11/159; x255/63 matches 116/159;
+   (v<<2)|(v>>4) matches 159/159. Entry 8 distinct RGB triples: 193/256
+   (63 duplicates, hence index-level comparison is ambiguous; all
+   comparisons in this report are RGB-level).
+   Other 768-byte FDOTHER entries (palettes): 0, 57, 76, 99, 101, 102.
+   Intro two-warrior artwork matches entry 99 91/91; title matches
+   entry 8 159/159 in both START- and LOAD-selected shots.
+   Animated palette: FUN_0004e31c writes 16 DAC entries starting 0xE0,
+   source = sliding 16-triple window over a 32-triple table at
+   FD2.EXE obj3 offset 3 (file 0x79017), counter obj3+2, gate = tick
+   word obj3+0x46c minus stored word obj3+0 (advance only if diff>=2).
+   Table triples (DAC): (14,21,38)..(11,18,35) wave, period 16.
+   At title-capture time DAC 224..239 still equal entry-8 values
+   (0/16 windows of the obj3 table match), so the cycler was not
+   visibly active on the static title frame. Its trigger/timing is
+   an open item (runtime observation needed).
+
+4. TITLE IMAGE SOURCE + FORMAT
+   Decoder = FUN_0004e98d path A (arg5==-1). Entry header u16 LE w,h,
+   then tokens; ctrl byte: op=ctrl>>6, count=(ctrl&0x3F)+1:
+     00 run (count x next byte), 01 skip-1-copy-1 xcount,
+     10 literal count bytes, 11 skip count dest bytes.
+   Rejected formats: PCX RLE (TITLE e0 -> 162964 px, want 64000),
+   PackBits (87766 px), naive (count,value) pairs (1.38M px).
+   Verified exact decode (consumed == entry length, rows exact):
+   TITLE.DAT 7/7, BG.DAT 8/8 tested, TAI.DAT 7/7 tested,
+   FDOTHER.DAT 23 entries decodable as images (incl. 320x200 screens).
+   Title composition (all at native 320x200, RGB-level):
+     background TITLE.DAT entry 0 (320x200, 21406 bytes) alone:
+       63253/64000 = 98.83% of screenshot; diffs only rows 164..189.
+     + menu sprites at x=129: e2 61x7 @ (129,164), e3 62x7 @ (129,173),
+       e5 62x8 @ (129,182) => 64000/64000 = 100% (0 diff pixels).
+     LOAD-selected shot: e1/e4/e5 @ same positions => 64000/64000.
+   Menu states: odd entries e1/e3/e5 = unselected (blue text),
+   even e2/e4/e6 = selected (warm text); item order START/LOAD/CONTINUE
+   (y=164/173/182, 9 px pitch). Cursor markers are inside the sprites.
+   TITLE.DAT does NOT appear as a string in FD2.EXE (0 hits);
+   FDOTHER.DAT entry 7 is byte-identical to TITLE.DAT (SHA256
+   06120a4605e054f2ff1e08f882661b9b345b39978aabf5126ec137e1207815b3),
+   so the game most likely loads the title from FDOTHER entry 7.
+   BG.DAT entries are 320x100 strips (e0: 8 indices; e3: 22 indices);
+   TAI.DAT entries are small sprites (e4: 154x42, 23 indices).
+
+5. FRAMEBUFFER / BLIT
+   0xA0000 pushed as blit destination at ~40 sites; push $0x140 (320)
+   and push $0xc8 (200) as width/height args at dozens of sites.
+   FUN_0004e98d has 20 direct call sites (the shared image blitter);
+   FUN_0004e8d3 is a second blitter variant (header reader + pitch).
+   Vsync: FUN_0003f1ed (BDA 0x40:0x63 -> status port +6, poll bit 3),
+   sole direct caller FUN_000383f1 @ 0x38454.
+   Mode set: NO direct INT 10h/INT 16h/INT 33h in game code; real-mode
+   services go via DPMI INT 31h AX=0300 -> real-mode INT 66h
+   (FUN_0003f113, called from FUN_000382e9) and via the int-stub table
+   at 0x46948 (int N; ret for N=0..255, dispatch at 0x46915).
+   CORRECTION to REA-GHIDRA-2026-12-02 §7.3: "no INT 10h/16h/33h"
+   is true only for direct `int` instructions; the trampoline table
+   contains them all and DPMI is the path. No direct CRTC port writes
+   (0x3D4/0x3D5/0x3C0) found; only DAC ports 0x3C8/0x3C9 (palette)
+   and status-port reads (vsync) use VGA ports directly.

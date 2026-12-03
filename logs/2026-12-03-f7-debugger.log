@@ -1,0 +1,125 @@
+=== F7 DEBUGGER ROUND 2026-12-03 (CST 09:03 start) ===
+Goal: goal_426f2268e4a9 FD2 原生程序移植, F7 only. F0-F6,F8,F9 passed, F7 NOT passed.
+Env at start: rea 7.0.0, dosbox-x 2024.03.01, Xvfb :99 pid 13269, FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+Prior round (07:25-08:01): static distance main cause, live 6 rounds 382 frames no combat, contradiction unresolved.
+This round priority 1: DOSBox-X debugger read 0x18d8c sequence (BP 18D8C/18E2D/18E4C).
+
+=== F7 STATIC-2 ROUND 2026-12-03 (CST ~09:05 start, static-only executor) ===
+Task: (1) 18890/18b84 Case C entry, (2) terrain cost table DS mapping, (3) 18d8c third flags[0] branch.
+Env check: rea 7.0.0 at /usr/bin/rea present (no reinstall needed); Ghidra dir ~/workspace/tools/ghidra_12.2_PUBLIC present; FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b verified at start of this round (matches task). GHIDRA_INSTALL_DIR/JAVA_HOME unset in this shell; will export per prior record before headless run.
+Prior reports read: F7-UNBLOCK-2-STATIC.md, F7-UNBLOCK-2-LIVE.md (full). Prior decompiles: decompile-menu/menu2/menu3/menu4, decompile-f7b, decompile-f7c. Known gaps: existing decompiles only dump first 40-60 instructions per function; full listings needed for 18890/115b6/18d8c/4e8a5/4e4be/4e4f6.
+[01:05:25] SMOKE TEST START: fresh copy + launch dosbox-x -break-start
+[01:05:25] f7v_drive.py lives in tools/f7u/ (no tools/f7v/ dir); /tmp title ref gone (VM wipe), will drive by timing+visual
+[01:06:55] FRESH COPY OK sha256=8f4fdf4a...
+[01:06:55] TMUX LAUNCH sess=f7dbg break_start=True
+[01:08:52] ALT+PAUSE attempt on own window 2097163 (tmux pty attached)
+[01:09:15] ALT+PAUSE via windowfocus+XTEST
+
+[01:07] SMOKE TEST 执行（tmux f7dbg 220x55，TERM=tmux-256color）：
+- -break-start 两次均无效：无终端启动 6s 后开场动画已播放；tmux 终端内启动 capture-pane 只含启动 LOG，无 ncurses 调试器界面。
+- DOS 提示符 DEBUG / DEBUGBOX 均 Bad command or filename（原文见 verification/f7-battle/debugger-smoke.log §3）。
+- Alt+Pause 两次无效：XSendEvent 与 windowfocus+XTEST 均无变化；对照 F12+M 与打字均正常响应，排除按键送不到。
+- Mapper 编辑器 9 页 63 个事件逐页核对，无 Debugger 事件（截图 f7dbg-mapper.png / pg2..pg9）；菜单栏 Main/CPU/DOS/Sound 亦无调试器入口；Mapper 以 Exit 退出，未保存、未改绑定。
+- 结论：本机 DOSBox-X 2024.03.01+dfsg-1build2（Debian 构建）未编译内置调试器（C_DEBUG 未启用为推断；四路入口缺失/无效为已证实）。HELP 原文不存在；BP 拼写无法验证（上游为 BPLM 线性地址形式，见 smoke log §6）；18D8C 等 7 个断点读数未获得；步骤 3/4 未执行。
+- 过程备注：pkill -9 -x dosbox-x 杀不掉 loader 进程（进程名实为 ld-linux-x86-64.so.2），后改按 PID 定点清理；执行期间见并行进程 python3 tools/f7u/f7w_round_w1.py（另一路 F7 live 轮次），未触碰，其后自行退出；/tmp/f7u-title-ref-strict.png 已不存在。
+- 原版 FD2.EXE SHA 执行前后一致：8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b。
+- 未改 src/、docs/PLAN.md、F7-ACCEPTANCE.md；未启动 F8/F9/F10；未发邮件。
+- 证据：verification/f7-battle/debugger-smoke.log（全文）、debugger-captures/smoke-01-breakstart.txt、logs/dosbox-f7dbg-smoke.log、截图 f7dbg-smoke-01/02、f7dbg-test-01..06、f7dbg-menu-cpu/dos、f7dbg-mapper*.png；驱动 tools/f7u/f7dbg.py。
+
+================================================================
+[2026-12-03 ~09:45 CST] F7 静态分析 round 2（续）—— 地形表定位 + BFS 验证
+================================================================
+工作目录 ~/workspace/fd2_x86。以下命令 exit 0（除非注明）。
+
+--- A. DAT 文件名指针识别（关键突破）---
+python3：FD2.EXE 文件内搜索 DAT 文件名字符串：
+  FDTXT.DAT @ file 0x76a57 -> obj2 偏移 0x1a43
+  FDOTHER.DAT @ file 0x76a61 -> obj2 偏移 0x1a4d
+  FDFIELD.DAT @ file 0x76a6d -> obj2 偏移 0x1a59
+  FDSHAP.DAT @ file 0x76a79 -> obj2 偏移 0x1a65
+结论：FUN_000111ba 的第 1 参数不是 DAT id，而是 obj2 内 DAT 文件名字符串指针
+（fixup 重定位到运行时 0x51aXX）。10010 内 5 次调用即：
+  111ba("FDOTHER.DAT", [0x3a65], 0) / 111ba("FDTXT.DAT", [0x3a79], chapter+1)
+  111ba("FDFIELD.DAT", [0x3a59], 3*chapter+2) / 111ba("FDFIELD.DAT", [0x3a51], 3*chapter)
+  111ba("FDSHAP.DAT", [0x3a5d], EBX) / 111ba("FDSHAP.DAT", [0x3a69], EBX+1)，
+  其中 EBX = [0x3a55][0]*2。解密存档 byte0 = 3（见下），故 EBX=6：
+  [0x3a5d] = FDSHAP entry 6，[0x3a69] = FDSHAP entry 7 = 地形信息表。
+解密存档验证：rol16 算法 dx=(dx+0x9014)&0xFFFF; dx=rol16(dx,3); data[i]^=(dx&0xFF)，
+  解密后 save[0:6] = 03 07 28 04 0b 01，与 FDFIELD entry 10 头一致，byte0=3 已证实。
+
+--- B. Ghidra DecompileF7g（exit 0，~21s）---
+analysis/ghidra-scripts/DecompileF7g.java -> analysis/decompile-f7g-2026-12-03.txt（6894 bytes）
+目标：146a7 / 111ba / 4df4c / 4e71f / 4e703。
+  * 146a7（11 条指令）：邻格 record+2 |= 0x80。已证实。
+  * 111ba 反汇编：111ba(filename, old_ptr, entry_idx)；old_ptr 非 0 则先 free；
+    37324 打开 DAT，37940 定位到偏移表 entry*4+6 处读 8 字节（off[i], off[i+1]），
+    长度 = off[i+1]-off[i] 存入 _DAT_00003bff，malloc 后读入，3759c 关闭，返回指针。
+    与 10010 调用形态完全一致。已证实。
+  * 4df4c（27 条指令，RAW 已读清；先前反汇编的 CONCAT/rotate 是误渲染）：
+      ECX = buf[0]*buf[2]（格数）；每格：[+3]=0xFF（预算=未访问），[+2]&=0x1F
+      （清 0x40/0x80 占位旗标，保留 FDFIELD 原始低 5 位），[+1]&=0x03
+      （清 4e680 写入的方向位，保留地形帧高 2 位）。已证实。
+      由此 record 布局最终确定：[+0]地形低字节，[+1]地形高2位|DFS方向位，
+      [+2]旗标（低5位原始，bit6=0x40 敌格不可入，bit7=0x80 可进不可穿），[+3]剩余预算。
+  * 4e680（46 条指令）：与 4e4be 同代价查表；接受条件 CL>AL（有符号，0xFF=-1 为未访问）；
+    CL==AL 时仅当 DAT_17a==1 才接受（18890 传参 8=0，故不接受）；接受后 CALL 4e751
+    （目标命中检查）。已证实。4e71f = 方向码返回（细节未深究，不影响结论）。
+
+--- C. 地形表读数（FDSHAP.DAT entry 7）---
+python3 解析：FDSHAP 66 entries；entry 6 off 0x5ced6 len 91907（头 18 00 18 00，图块数据）；
+entry 7 off 0x735d9 len 1200 = 300 条 × 4 字节记录；entry 5/7 均为 1200 字节。
+地图（FDFIELD entry 9）出现的帧最大 148 < 300，表覆盖全部。byte1（移动类别）：
+  帧 0-15（土路）：rec [0,1,0,0] class=1
+  帧 16-21：rec [0,0,49,0] class=0
+  帧 24-31（栅栏）：rec [0,1,0,0] class=1
+  帧 32-44 等草：class=0（byte2=49）
+  帧 104-127：class=0（byte2=50）
+  帧 128-139（树）：rec [0,2,5,0] class=2
+  帧 143：class=0；帧 144/148：byte0=32，class=0
+标准移动记录（idx 1/2/4-10/12-14/16-18/20-27，如 u1 idx5）：
+  class0->1, class1->20（不可通行）, class2->1, class3->2, class4->2, class5->20, class6-19->1。
+故：土路与栅栏 cost 20 = 不可通行（MV<=19）；草 cost 1；树 cost 1。
+H4/H5 裁决：H5 胜。H4 的“逐帧代价表”不存在——代价是两级查表（帧 -> class -> 移动记录）。
+
+--- D. BFS 端到端验证（analysis/f7d-bfs-validate.py，exit 0）---
+模型：4e390/4e42c/4e4be 语义（剩余预算，有符号比较 0xFF=-1 未访问；0x40 格不可入；
+0x80 格可进、剩余清 0；接受当且仅当新剩余 > 已存剩余）；旗标来自 145cd(1)
+（敌格 0x40 + 四邻 0x80）；146d1(1) 事后把友军格预算置 0xFF（显示排除）。
+u1 (10,17) MV=4 moveIdx5 模拟结果：
+  行 13:[10] 行 14:[9,10,11] 行 15:[8,9,10,11,12] 行 16:[7,8,9,11]
+  行 17:[6,7,8,10] —— 与 IMPLEMENT-PLAN §5.1 实测集 A 17 格逐格一致（0 缺失 0 多余）。
+  额外模拟出 行 19:[9,10,11]—— 实测集 A 未含第 19 行，因其在可视窗口之外
+  （存档 camera (4,10)，截图仅显示至 y=18；行 19 是屏外高亮，非模型不符）。
+  结论：地形表 + 移动记录 + 代价模型 + 旗标语义整条链已证实。
+第 19 行精确预言（真实表，u1 与 u6 相同）：
+  (8,19) 帧29 栅栏 class1 cost20 -> 不高亮；(12,19) 帧28 栅栏 class1 cost20 -> 不高亮；
+  (9,19) 帧39 草 class0 cost1 -> 高亮；(10,19) 帧44 草 class0 cost1 -> 高亮；
+  (11,19) 帧38 草 class0 cost1 -> 高亮。
+  附：IMPLEMENT-PLAN §5.4 的第 19 行数值存在 +1 列位移（(9,19)=29 等），
+  以本次 FDFIELD entry 9 直接解析为准：x7=31,x8=29,x9=39,x10=44,x11=38,x12=28。
+
+--- E. 14818 计数复核（analysis/f7d-count-check.py，exit 0）---
+关键修正：18d8c 内无 145cd 调用；18890 末次 4df4c（0x18a0c）已清 0x40/0x80，
+故 14818 计数洪泛时 buffer 是干净的（无敌格阻挡）—— 先前一版模拟误加了敌格旗标，
+得 0 是错的。干净模型结果：
+  u1 (10,17) rng1 minR1 -> 0；L (9,17) rng2 minR1 -> 0；u5 (11,18) rng4 minR2 -> 0
+  （与 live 第 1 回合攻击全禁用一致）；
+  L 走到 (9,7) rng2 -> 1（命中敌 (9,5) 距 2）；走到 (9,6) rng2 -> 1（距 1）；
+  u1 走到 (10,6) rng2 -> 2（敌 (10,4),(9,5)）。
+可证伪预言：只要单位实际走到敌军射程内，14818 返回 >=1，flags[0] 分支 2 不成立，
+攻击应启用。若 live 仍禁用，则单位/光标实际位置与假设不符，或 Case C 从未进入
+—— 调试器断点 BP 18E2D / 18E4C 可直接裁决。
+18d8c 调用序列复核（decompile-f7d）：1b83d（武器）0x18dd1；1b722 0x18def；
+4e8bc（武器表）0x18df8；14818 0x18e25；4df4c 0x18e44；1b8a6 0x18e70；1c269 0x18e8d；
+第二次 14818（带 list）0x18f6a；115b6(0,...) 目标选择 0x18f76；2e2b0 战斗 0x18fc6。
+flags[0] 写点仅两处：0x18de5（分支 1）与 0x18e38（分支 2）。
+
+--- F. 本轮未解 / 待调试器 ---
+  * fixup 记录总数 7864 vs 上轮 8010 的差异未解（个别 exotic flags/srctype 误解析），
+    但四条关键 fixup 记录与原始字节逐字节一致，不影响结论。
+  * V1a 矛盾未解：代码上 p1 方向键逐格移动、无范围限制；live 首按 0px 且 Return 直进
+    p2 mode 0 无行走，代码无法解释，只能是按键未送达（xdotool/DOSBox-X 箭头键未变成
+    0x4b 扫描码）或当时根本不在 p1 状态。调试器：BP 11c59 或按 Left 后读 [0x3ab1]。
+  * FDSHAP entry 7 的 byte0（0/32/64）与 byte2（0/49/50/5）未在本轮定性
+    （疑似 F4 攻防地形修正，不影响 F7 移动结论）。
+  * 18b84 显示函数未深究：行 19 高亮是否因视口裁剪而不可见属推断。

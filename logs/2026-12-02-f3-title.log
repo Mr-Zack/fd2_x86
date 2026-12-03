@@ -1,0 +1,85 @@
+F3 标题/主菜单 — 工作日志
+目标 goal_321d7efa3cab，移植目录 ~/workspace/fd2_x86，Linux x86_64 C++17/SDL2
+原版 ~/workspace/fd2 只读，FD2.EXE SHA256 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b
+测试副本 /tmp/fd2-f3-copy（cp -a 后 diff -r 一致）；配置 verification/f3-title/dosbox-fd2-f3.conf
+环境：Xvfb :99 (1024x768)，DISPLAY=:99；DOSBox-X 用 /lib64/ld-linux-x86-64.so.2 /usr/bin/dosbox-x
+标题截图已知 MD5（START 选中）: 51c2b6490887e2b9ac75abaa72bd2c0f
+绝不发邮件；不进入 F4。
+================================================================================
+2026-12-02 22:2x CST — 准备
+- mkdir verification/f3-title；cp -a ~/workspace/fd2/. /tmp/fd2-f3-copy/；diff -r 一致（COPY-IDENTICAL）
+- sed 配置 mount 点改为 /tmp/fd2-f3-copy → verification/f3-title/dosbox-fd2-f3.conf
+- sha256sum FD2.EXE = 8f4fdf4a…（与任务给定一致，未变）
+- xdotool 3.20160805.1，import/xwd 可用；Xvfb :99 PID 10636 在运行
+
+Run A — 导航/回绕 + 误触发现（DOSBox PID 12917→重启动后新PID，配置 dosbox-fd2-f3.conf）
+- 22:17 CST 启动（第一次启动未设 DISPLAY=:99，窗口未出现、进程空转 75% CPU；kill -9 停掉后 DISPLAY=:99 重启，窗口 0x20000b 640x417+192+184 正常）
+- wait_title.sh：poll 4（约启动+35s，无键）标题出现，MD5 51c2b649… 与基线一致，存 runA-title.png
+- 导航（runA-nav-stepN）：Down→LOAD(487d9a16…=基线LOAD图)；Down→5657543b…（新帧，疑 CONTINUE）；Down→51c2b649… START；Up→5657543b… CONTINUE；Up→487d9a16… LOAD；Up→51c2b649… START
+  结论：三项循环菜单，Down: START→LOAD→CONTINUE→START（回绕）；Up: START→CONTINUE→LOAD→START（回绕）
+- 其他键（runA-other，START 选中态下）：space → 截图为新游戏地图（红地毯大厅，蓝发主角在毯底）—— space = 确认键，等同 Enter；随后 a / Left / Right 各截图主角沿红毯上移、镜头跟随——属 F4 地图/移动或开场脚本，不在 F3 深入；本组 a/Left/Right 在标题上的反应被污染，需新一轮重测
+- 退出：Ctrl+F9 → 点 Yes (458,427)，进程消失，日志末行 LOG: Release，干净退出
+- 副本检查：diff -r 原版 vs 副本内容一致；但 FD2.TMP 在副本内被重写（mtime 14:18:33 UTC，内容 SHA256 9bce91a0… 与原版相同）；FD2.SAV 未动（SHA256 1ed49d72…）。即：开始新游戏会重写 FD2.TMP（同内容），原版未动
+- DOSBox 日志 match=(320,208) 再现（CRTC 读数，与 F2 结论一致）
+
+Run B — 其他键 + Escape（DOSBox PID 13697，配置 dosbox-fd2-f3.conf；注意：pgrep -a dosbox 匹配不到，
+进程名是 ld-linux-x86-64.so.2，须用 pgrep -af dosbox-x；早先一次“NO-DOSBOX”是此误判，进程实际一直在跑）
+- wait_title.sh：poll 5（约启动+45s，无键）标题出现，MD5 51c2b649…，存 runB-title.png
+- 标题上 a / Left / Right（runB-other-step1~3）：截图 MD5 全部仍为 51c2b649…——三键在标题上无任何反应
+- 标题上 Escape（runB-esc-step1 + 3s 后复查）：截图 MD5 仍为 51c2b649…，进程仍在、窗口 0x20000b 仍在、日志无 Release——Escape 在标题上无反应，不退出游戏
+- 副本内容未变；FD2.TMP mtime 仍为 Run A 的 14:18:33（本轮未写）
+
+Run B 续 — Enter(START) 结果（同一进程 PID 13697）
+- Return 于 START 选中态：+2s 截图已是新游戏地图（红地毯大厅，蓝发主角在毯底，与 Run A space 后 +1.5s 的画面一致：f50f6ffd… vs ab952b9d… MD5 不同但画面同场景同站位——差异来自进入后时刻/动画帧不同，见下）
+- +12s 无键截图：主角已自动走到毯顶王座前，下方弹出带立绘的对话窗（中文台词）——即 START 后是开场脚本演出（自动行走 + 对话），Run A 中 a/Left/Right 后的“上移”实为脚本自动行走，非按键移动（F4/F6 范畴，此处只记录）
+- 结论：Enter/Space 于 START = 开始新游戏，直接进入第一张地图 + 开场脚本；无额外确认/过场屏
+- 退出 Run B：Ctrl+F9 → 点 Yes (458,427)（下一步执行）
+
+Run C — Enter(LOAD) 结果（DOSBox PID 新，配置 dosbox-fd2-f3.conf）
+- wait_title.sh：poll 5（约启动+45s，无键）标题出现，MD5 51c2b649…
+- Down → LOAD（487d9a16…）；Return → 存档列表屏（MD5 e1e8e167…，+1.5s 与 +8s 相同，静态画面），截图 runC-load-step2-Return.png：
+  4 个槽位：1) 第三章 …途中，2) 第四章 塞拉村前，3) << 無儲存記錄 >>，4) << 無儲存記錄 >>
+  即 2002 年 FD2.SAV 含 2 个有效存档；LOAD 的后续（选槽读档）属 F9，此处只记录画面、不进入
+- 退出 Run C：Ctrl+F9 → 点 Yes (458,427)（下一步执行）
+
+Run D — Enter(CONTINUE) 结果（DOSBox PID 新，配置 dosbox-fd2-f3.conf）
+- wait_title.sh：poll 5（约启动+45s，无键）标题出现，MD5 51c2b649…
+- Down → LOAD（487d9a16…）；Down → CONTINUE（5657543b…）；Return → 直接读档进入野外地图（+1.5s MD5 6d045f6a…，+8s fbc36b17…，两帧仅主角上方一小标记闪烁差异，疑似待机动画）
+  画面：草地 + 树林野外地图，4 人小队（蓝发主角 + 3 同伴），左下小框 "A +05 / D +00" + 缩略图。属 F4 地图范畴，此处只记录
+  未证实：CONTINUE 读的是 2 个存档槽中的哪一个（LOAD 列表 1) 第三章 / 2) 第四章），属 F9 划界
+- 退出 Run D：Ctrl+F9 → 点 Yes (458,427)（下一步执行）
+
+Run D 后副本检查：FD2.TMP 被重写且内容变化（SHA256 441ab4c1…，原 9bce91a0…；mtime 14:23:30 UTC）——读档（CONTINUE）会写 FD2.TMP，内容随加载状态而变；FD2.SAV 未动（1ed49d72…，2002-02-01）。原版 ~/workspace/fd2 未动。
+基线阶段完成：导航循环/回绕、a/Left/Right 无反应、Space=确认、Escape 无反应、Enter START→新游戏地图+开场脚本、Enter LOAD→4槽存档列表（2有效）、Enter CONTINUE→直接读档进野外地图。下一步：Ghidra/REA 定位菜单状态机与键盘输入路径。
+
+分析阶段（Ghidra 平坦地址 + objdump 线性反汇编 analysis/objdump-obj1-2026-12-02.txt，79703 行）
+- 键盘端口 0x60/0x64：排除。IN/OUT 全量清单仅 11 处（函数内）：PIT 0x43/0x40、DX 变量端口（0x3DA 回扫、0x3C8/0x3C9 调色板、通用 outp）、0x4de05 in $0xb（已知的失同步疑似误报）；无任何 IN/OUT 0x60/0x64
+- 直接 INT 16h：全二进制仅 1 处——跳板表项 0x4698a（int $0x16; ret），函数体内无直接 int 16h/10h/33h（复核 REA §7.3）
+- kbhit = FUN_00010620（0x10620-0x10651）：return *(u16*)0x41A != *(u16*)0x41C（BDA 键盘头/尾指针，平坦寻址 DS 基址 0）；17 处调用
+- kbflush = FUN_0004e381（0x4e381-0x4e38f）：*(u16*)0x41C = *(u16*)0x41A（清空键盘缓冲）；约 70 处调用
+- 读键 = INT 16h AH=0x10，经 C 库 int86：FUN_000370f0（0x370f0-0x37118，24 处调用）→ FUN_0003da76 → FUN_00046870（0x46870，跳板调用器；objdump 在 0x4686f 处失同步 1 字节，实际入口 0x46870：push ebp/es/bx/ds/dx）→ FUN_000468a7（lea 3*intno+0x36948，CS 基址 0x10000 → 跳板表项；装载 REGS）→ 跳板 0x4698a int 0x16; ret → DOS/4G 反射到实模式 BIOS
+- 等待键原语 FUN_00011aa8（0x11aa8-0x11b47）：循环 kbhit 轮询 + 调色板循环器 FUN_0004e31c + BDA 0x46C 计时 + FUN_00011cac 动画帧；有键后 int86(0x16, AH=0x10) 读键，返回扫描码（0x3a8e = outregs.AH），归一化：0xE0→0x1C、0x52→0x1C、0x53→0x01（触发语义未完全证实，见分析报告）
+- 同款等待键循环另有 FUN_00017898（地图等待键，0x17898-0x179d4，kbhit + cycler + BDA 计时 + 地图绘制）、FUN_00016c57、FUN_00012dac、FUN_00019953、FUN_0001b1e7（地图方向分派：方向状态全局 [0x3c57]，0=上/1=左/2=右/3=下，8 向扩展 ±4；Enter/Space→1，Esc→-1）
+- FUN_0001e5c0（0x1e5c0-0x1e610）：限时等待键（参数 tick 数，主循环用 10 tick 步进，FUN_00019df7 在 0x1a92f/0x1aa02 调用）
+- DPMI INT 31h AX=0300 包装器 FUN_000382e9→FUN_0003f113（BL=0x66，INT 66h）：约 30 处调用全部在运行库区 0x3f950-0x443d0，游戏代码不直接调用——与键盘无关（纠正任务假设：键盘不走 DPMI AX=0300）
+- 按键码表（扫描码，数十处 cmp 证实）：Up 0x48、Down 0x50、Left 0x4B、Right 0x4D、Enter 0x1C、Space 0x39、Esc→返回 1（FUN_00011aa8 归一化后 0x53→0x01，再由调用方映射；Esc 本身扫描码 0x01）
+- 标题菜单函数本身：未精确定位。已排除候选：FUN_00010652（片头场景图绘制，按 [0x3c03] 选场景）、FUN_00017898/FUN_0001b1e7/FUN_000115b6（地图方向/移动）、FUN_000117e7（地图实体循环）、FUN_0001e5c0（限时等待）。主分派 FUN_00019df7（0x19df7-0x1a30b，调 init + 存档 push×3）为最可能的上层容器，待后续用 DOSBox-X 调试器 BPINT 16 或在标题显示时追踪 wait-key 调用者确认。行为层面已由基线完全确定，不阻塞 F3 实现
+- 精灵映射（像素合成证实）：START 未选中 e1/选中 e2，LOAD e3/e4，CONTINUE e5/e6；位置 (129,164/173/182)；CONTINUE 合成帧与原版 64000/64000 一致
+
+实现阶段（src/main.cpp，F3）
+- 新增 TitleMenu 状态机：selected 0/1/2（START/LOAD/CONTINUE），Down=(s+1)%3，Up=(s+2)%3，Return/Space 确认，Escape/字母/Left/Right 无操作；精灵表 kMenuSpriteIdx（0-based 索引进 sprites[]，奇=未选/偶=选中）
+- 重构帧合成 composeTitleFrame()：背景 e0 + 6 精灵全解码（e1-e6），按选中态二选一；--menu-state N（0/1/2）设初始选中，--load-selected 保留为 --menu-state 1 的别名
+- 新增 --menu-sequence <keys>（逗号分隔，Down/Up/Return/Enter/Space/Escape/Left/Right/字母均经同一 applyMenuKey 处理）+ --dump-steps DIR（step-00.ppm 初始帧，每键一步），确认键打印动作后退出 0（F3 止于菜单转移，目标流程属 F4/F9）
+- SDL 循环：SDLK_DOWN/UP/RETURN/KP_ENTER/SPACE 经同一处理；忽略 key repeat；Escape 不再退出（原版行为）；仅 SDL_QUIT 与 --quit-after-ms 退出；窗口 640x400 不变
+- 首轮返工 1 处：kMenuSpriteIdx 初版用 1-based 条目号（1..6）直接索引 0-based sprites[] 数组（精灵整体错位一格），START 帧 692 像素差异（首差异 (131,164)）；定位后改为 0-based 表 {0,1}/{2,3}/{4,5}，改完重跑整项验收
+
+构建与回归
+- 干净构建 build-clean（rm -rf && cmake && make）：退出码 0；默认 build 目录重建同样退出码 0
+- F2 回归：--menu-state 0/1 dump-frame 与原版 START/LOAD 各 64000/64000；--load-selected 别名同样 64000/64000；--no-window --palette-cycle 退出码 0
+- F1 回归：dat-inspect 5 个 DAT：FDTXT 34 / FDFIELD 99 / FDSHAP 66 / FIGANI 408 / FDMUS 20，退出码 0；计数行与 verification/f1-dat/dat-inspect-output.txt diff 一致
+
+验收（详见 verification/f3-title/F3-ACCEPTANCE.md）
+- 确定性重放 --menu-sequence Down,Down,Down,Up,Up,Up（--no-window + --dump-steps）：trace 与原版 Run A 逐键一致（START→LOAD→CONTINUE→START→CONTINUE→LOAD→START），7 步帧与原版对应原生帧各 64000/64000、容差 0
+- 确认动作：Return→START、Down+Return→LOAD、Down+Down+Return→CONTINUE、Space→START、Down×3+Return→START（回绕后确认）；无操作 Escape,a,Left,Right：选中不变、无动作、退出码 0
+- 窗口实测（DISPLAY=:99，窗口 0x200008 640x400+192+184）：xdotool 发 Down/Down/Up，窗口内容降采样后与原版 LOAD/CONTINUE/LOAD 各 64000/64000；Escape 后截图 MD5 不变、进程仍在；Return 于 LOAD 退出，日志 "menu action: LOAD" + "fd2x86: ok"
+- 原版验证：FD2.EXE SHA256 8f4fdf4a…、FD2.TMP 9bce91a0…、FD2.SAV 1ed49d72… 均未变，48 文件；无 DOSBox/移植版残留进程；未发邮件；未开始 F4

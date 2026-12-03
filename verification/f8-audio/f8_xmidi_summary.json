@@ -1,0 +1,471 @@
+[
+ {
+  "entry": 1,
+  "ticks": 5420,
+  "tempo_us": 352941,
+  "bpm": 170.0,
+  "dur_tempo": 31.88,
+  "dur_default": 45.17,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   9
+  ],
+  "programs": {
+   "1": 66,
+   "2": 50,
+   "3": 97,
+   "4": 57
+  },
+  "nnotes": 1337,
+  "evlen": 6084,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 6083
+ },
+ {
+  "entry": 3,
+  "ticks": 6678,
+  "tempo_us": 315789,
+  "bpm": 190.0,
+  "dur_tempo": 35.15,
+  "dur_default": 55.65,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9
+  ],
+  "programs": {
+   "1": 66,
+   "2": 11,
+   "3": 95,
+   "4": 95,
+   "5": 92
+  },
+  "nnotes": 1422,
+  "evlen": 6714,
+  "errs": [],
+  "consumed": 6714
+ },
+ {
+  "entry": 4,
+  "ticks": 7372,
+  "tempo_us": 480000,
+  "bpm": 125.0,
+  "dur_tempo": 58.98,
+  "dur_default": 61.43,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9
+  ],
+  "programs": {
+   "1": 64,
+   "2": 22,
+   "3": 0,
+   "4": 95,
+   "5": 88,
+   "6": 74,
+   "7": 74
+  },
+  "nnotes": 1393,
+  "evlen": 6182,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 6181
+ },
+ {
+  "entry": 6,
+  "ticks": 6903,
+  "tempo_us": 300000,
+  "bpm": 200.0,
+  "dur_tempo": 34.52,
+  "dur_default": 57.52,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9
+  ],
+  "programs": {
+   "1": 66,
+   "2": 88,
+   "3": 52,
+   "4": 95,
+   "5": 24
+  },
+  "nnotes": 2234,
+  "evlen": 9572,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 9571
+ },
+ {
+  "entry": 8,
+  "ticks": 14982,
+  "tempo_us": 600000,
+  "bpm": 100.0,
+  "dur_tempo": 149.82,
+  "dur_default": 124.85,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9
+  ],
+  "programs": {
+   "1": 64,
+   "2": 50,
+   "3": 95,
+   "4": 95,
+   "5": 52,
+   "6": 92
+  },
+  "nnotes": 2846,
+  "evlen": 12702,
+  "errs": [],
+  "consumed": 12702
+ },
+ {
+  "entry": 10,
+  "ticks": 5759,
+  "tempo_us": 500000,
+  "bpm": 120.0,
+  "dur_tempo": 47.99,
+  "dur_default": 47.99,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9
+  ],
+  "programs": {
+   "1": 11,
+   "2": 64,
+   "3": 11,
+   "4": 60,
+   "5": 60,
+   "6": 72,
+   "7": 72
+  },
+  "nnotes": 979,
+  "evlen": 5224,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 5223
+ },
+ {
+  "entry": 11,
+  "ticks": 13690,
+  "tempo_us": 1000000,
+  "bpm": 60.0,
+  "dur_tempo": 228.17,
+  "dur_default": 114.08,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3
+  ],
+  "programs": {
+   "1": 0,
+   "2": 92,
+   "3": 92
+  },
+  "nnotes": 513,
+  "evlen": 3084,
+  "errs": [],
+  "consumed": 3084
+ },
+ {
+  "entry": 12,
+  "ticks": 1440,
+  "tempo_us": 375000,
+  "bpm": 160.0,
+  "dur_tempo": 9.0,
+  "dur_default": 12.0,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9
+  ],
+  "programs": {
+   "3": 57,
+   "4": 92,
+   "5": 90,
+   "1": 64,
+   "2": 88
+  },
+  "nnotes": 572,
+  "evlen": 2464,
+  "errs": [],
+  "consumed": 2464
+ },
+ {
+  "entry": 13,
+  "ticks": 7679,
+  "tempo_us": 500000,
+  "bpm": 120.0,
+  "dur_tempo": 63.99,
+  "dur_default": 63.99,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9
+  ],
+  "programs": {
+   "1": 64,
+   "2": 104,
+   "3": 22,
+   "4": 74,
+   "5": 108,
+   "6": 72
+  },
+  "nnotes": 1591,
+  "evlen": 6884,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 6883
+ },
+ {
+  "entry": 14,
+  "ticks": 4607,
+  "tempo_us": 600000,
+  "bpm": 100.0,
+  "dur_tempo": 46.07,
+  "dur_default": 38.39,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9
+  ],
+  "programs": {
+   "1": 72,
+   "2": 90,
+   "3": 0,
+   "4": 57,
+   "5": 64,
+   "6": 72,
+   "7": 90
+  },
+  "nnotes": 588,
+  "evlen": 2840,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 2839
+ },
+ {
+  "entry": 15,
+  "ticks": 5255,
+  "tempo_us": 454545,
+  "bpm": 132.0,
+  "dur_tempo": 39.81,
+  "dur_default": 43.79,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9
+  ],
+  "programs": {
+   "1": 72,
+   "2": 90,
+   "3": 11,
+   "4": 57,
+   "5": 64,
+   "6": 72,
+   "7": 90
+  },
+  "nnotes": 877,
+  "evlen": 4046,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 4045
+ },
+ {
+  "entry": 16,
+  "ticks": 320,
+  "tempo_us": 500000,
+  "bpm": 120.0,
+  "dur_tempo": 2.67,
+  "dur_default": 2.67,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9
+  ],
+  "programs": {
+   "1": 88,
+   "2": 0,
+   "3": 64,
+   "4": 72,
+   "5": 72
+  },
+  "nnotes": 91,
+  "evlen": 486,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 485
+ },
+ {
+  "entry": 17,
+  "ticks": 884,
+  "tempo_us": 612245,
+  "bpm": 98.0,
+  "dur_tempo": 9.02,
+  "dur_default": 7.37,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3
+  ],
+  "programs": {
+   "1": 88,
+   "2": 92,
+   "3": 22
+  },
+  "nnotes": 56,
+  "evlen": 1460,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 1459
+ },
+ {
+  "entry": 18,
+  "ticks": 8237,
+  "tempo_us": 535714,
+  "bpm": 112.0,
+  "dur_tempo": 73.54,
+  "dur_default": 68.64,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "programs": {
+   "1": 92,
+   "2": 50,
+   "3": 52,
+   "7": 92,
+   "10": 47,
+   "4": 88,
+   "5": 95,
+   "6": 88,
+   "8": 117
+  },
+  "nnotes": 2256,
+  "evlen": 9802,
+  "errs": [
+   "trailing 1B after end-of-track"
+  ],
+  "consumed": 9801
+ },
+ {
+  "entry": 19,
+  "ticks": 2075,
+  "tempo_us": 540541,
+  "bpm": 111.0,
+  "dur_tempo": 18.69,
+  "dur_default": 17.29,
+  "loops": [],
+  "branches": [],
+  "chans": [
+   1,
+   2,
+   3,
+   4,
+   9
+  ],
+  "programs": {
+   "3": 90,
+   "4": 92,
+   "1": 22,
+   "2": 88
+  },
+  "nnotes": 329,
+  "evlen": 1514,
+  "errs": [],
+  "consumed": 1514
+ }
+]

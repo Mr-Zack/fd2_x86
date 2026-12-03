@@ -1,0 +1,54 @@
+# F5 sprite log — 2026-12-02
+# goal_321d7efa3cab; port ~/workspace/fd2_x86; original ~/workspace/fd2 read-only; test copy /tmp/fd2-f5-copy
+
+## 2026-12-02 16:20-16:50 (session 2: digit glyphs, implementation, acceptance, D2)
+# memL thumbnail re-run (clean 3 shots, cursor (9,17)):
+bash verification/f5-sprite/run_memL_thumb.sh   # -> runML-memL-{a,b,c}-hud.png, ML-DONE; map on attempt 1
+python3 /tmp/f5-verify-memL.py                  # HUD side detection threshold fixed 1000->500; best phase 27 diffs (systematic, not torn)
+python3 /tmp/f5-ml-diff27.py                   # 27 diffs located: all in digit-3 area, rows 16-22 cols 14-20
+python3 /tmp/f5-build-six.py                   # digit 3 is a 6 (not 9): diagonal top + loop bottom; identical extraction across phases A/B/C; shadow rule holds
+python3 /tmp/f5-verify-all-thumbs.py            # member 029 / enemy 051 / enemyR 052 = 0 diffs; memL 086 = 1 diff (cell (19,14))
+python3 /tmp/f5-ml-1diff.py                    # last diff: (19,14) cell RGB (40,69,138) = PAL 74/233; glyph "8" (row3,col5) dropped by build_from (not light-blue)
+# Fixes: hud_glyphs.inc: kGlyph_8 (row3,col5)=74; added kGlyph_6; sprite.cpp memL number 89->86; sprite.h comment updated
+# Implementation (new/modified):
+#   src/sprite.{h,cpp} (new): IconSet (FDICON.B24, 1681 offsets, sentinel), SpriteAnimator [A,B,A,C] 5 ticks/phase, kMap3Units
+#   src/map.{h,cpp}: setSprites/unitAt/spritePhase; render sprites after ring, before HUD, blitClipped to viewport; thumbnail portrait+number
+#   src/image.{h,cpp}: Framebuffer::blitClipped
+#   src/hud_glyphs.inc: digits 2,6,8,9 (1,5 already present; 0 present)
+#   src/main.cpp: --sprites/--sprite-phase/--animate; CMakeLists.txt: fd2_sprite lib
+# Bug found: IconSet assumed count offsets; FDICON has count+1 (first 6730=6+4*1681, last=filesize) -> fixed
+cd build && cmake .. && make -j4                  # exit 0; FDICON.B24 loaded: 1680 icons (0 failed)
+./fd2x86 --map 3 --sprites --sprite-phase P --dump-frame /tmp/f5-port/phaseP.ppm --no-window   # P=0..3
+python3 /tmp/f5-compare-port-runC.py             # initial state (10,15), 4 phases vs Run C: ALL 0 diffs (no mask)
+# Thumbnail verification (port vs original, 576 px each):
+python3 /tmp/f5-compare-thumbs.py               # 6 thumbnails (029/051/052/086 x3 phases): ALL 0 diffs
+# Full-frame at unit tiles: first attempt used --cursor (camera stays 96,240; wrong) -> whole-viewport diffs
+# Regenerated with --move-sequence (camera 96,264 at row 17):
+python3 /tmp/f5-compare-full2.py                # 6 states: ~4600 diffs, ALL inside HUD frame; 0 outside (map+sprites pixel-exact)
+# Original HUD side at unit tiles: all L (left73 839-866, right73 0); port F4 rule says R -> known F4-rule gap
+# Regressions:
+python3 verification/f4-map/accept_f4.py        # exit 0, 70 steps PASS
+./fd2x86 --menu-sequence Down,Down,Down,Up,Up,Up --dump-steps /tmp/f5-f3steps --no-window
+python3 verification/f2-render/compare.py --ref verification/f3-title/port-f3-{start,load,continue}.ppm --frame /tmp/f5-f3-{start,load,cont}.ppm  # 64000/64000 each
+# (7-step replay vs verification/f3-title/steps-nav/step-0{0..6}.ppm: 64000/64000 each)
+python3 verification/f2-render/compare.py --ref verification/f2-render/title-composited-320x200.png --frame /tmp/f5-f3-start.ppm  # 64000/64000
+./build/dat-inspect ~/workspace/fd2/{FDTXT,FDFIELD,FDSHAP,FIGANI,FDMUS,FDOTHER}.DAT  # all load
+rm -rf build-clean && mkdir build-clean && cd build-clean && cmake .. && make -j4   # clean build exit 0
+DISPLAY=:99 timeout 8 ./build/fd2x86 --map 3 --sprites --animate --quit-after-ms 5000  # window 640x400 open, exit 0
+# D2 START opening:
+bash verification/f5-sprite/run_d2.sh           # -> runD2-burst-000..199.xwd (200 frames, ~0.09s, 18s), D2-DONE; hero walks up red-carpet hall, then dialogue (F6)
+python3 /tmp/f5-analyze-d2.py                    # killed: too slow (pure-Python icon matching)
+python3 /tmp/f5-analyze-d2b.py                   # failed: broadcast bug in sliding match
+nohup python3 /tmp/f5-analyze-d2c.py > /tmp/f5-d2c.out 2>&1 &   # vectorized sliding_window_view icon match (6/7/8) + position + dialogue flag
+# Docs: F5-ANALYSIS.md updated (thumbnail rule confirmed, numbers 029/051/052/086, digit 6, HUD rule refuted, implementation+acceptance summary)
+#       F5-ACCEPTANCE.md written (4.1-4.4 results, §5 HUD gap, §6 regressions, §7 uncovered)
+
+## 2026-12-02 16:45-17:00 (D2 analysis + docs + PLAN)
+# D2 analysis (vectorized, correct top-left sampling; earlier attempts failed: pure-Python too slow, s[:,:,2] not majority):
+python3 /tmp/f5-analyze-d2d.py   # -> /tmp/f5-d2-results.npy; hero back-view icons 6/7/8, perfect scores 453/449
+# Walk: y 98->22 (76 px) in 1.016 s, 4 px/step, ~19 steps/s = 4 px/DOS tick (72.8 px/s); icons 6/7/8 cycle
+# Destination idle (y=22): [7,6,7,8]-like cycle, 7 most frequent; dialogue starts ~t=7.8s (shot 93), hero freezes on icon 8; shot 92 torn (score 130)
+# Docs: F5-ANALYSIS.md §2.4 (walk), §3 (thumbnail confirmed), §7/§8 (implementation + uncovered); F5-ACCEPTANCE.md §4.5 (D2) + §7
+# PLAN.md: F5 section -> 通过 (2026-12-02 晚) + revision record appended
+# Final checks: original FD2.EXE SHA256 unchanged; no email sent; F6/F7 untouched
+sha256sum ~/workspace/fd2/FD2.EXE

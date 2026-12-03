@@ -1,0 +1,91 @@
+# 日志 2026-12-02 DAT 验证与 C++ 骨架（F1）
+# 功能：F1 资源索引加载 — 独立 Python 验证 + C++17/SDL2 骨架 + 交叉核对
+# 约束遵守：原版 ~/workspace/fd2 只读（仅读，未写）；绝不发邮件；未做 Ghidra 分析；未做基线截图。
+# 每条：工作目录、命令、参数、退出状态、输出位置。
+
+## 1. 环境与目录确认
+- 工作目录：/home/hatch
+- 命令：ls -la ~/workspace/fd2_x86/ ~/workspace/fd2/ 及子目录；read ~/workspace/fd2_x86/docs/PLAN.md
+- 退出状态：0
+- 结果：fd2_x86 目录结构已存在（analysis/baseline/build/docs/logs/src/tools/verification 均空）；原版 fd2 共 48 文件；PLAN.md v1（2026-12-02 18:25）已读。
+
+## 2. 编写独立 Python 验证脚本
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：write tools/verify_dat.py（新建；后经 3 次 edit 修正：哨兵处理、FDFIELD u16/u32 双口径、FDTXT u16 子表探针、FDMUS 内部标记搜索）
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/tools/verify_dat.py
+- 说明：条目数由首偏移独立推导（first_off = 6+4*N_table）；不复用任何旧数。
+
+## 3. 首次运行（发现哨兵问题，脚本随即修正）
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：python3 tools/verify_dat.py --all --dir ~/workspace/fd2 | tee /tmp/verify_dat_out.txt | head -100
+- 退出状态：脚本返回非 0（哨兵被误判为 0 长末项，monotone 检查失败）；head 截断输出
+- 发现：偏移表末值恰等于文件大小（FDTXT 末值 120502 == 文件大小），判定为结束哨兵；据此修正脚本：真实条目数 = 表值数 − 1。
+
+## 4. 修正后完整运行（定稿）
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：python3 tools/verify_dat.py --all --dir ~/workspace/fd2 > analysis/verify_dat_output.txt 2>&1
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/analysis/verify_dat_output.txt（751 行）
+- 结果：FDTXT 34、FDFIELD 99、FDSHAP 66、FIGANI 408、FDMUS 20；偏移严格递增；末条目均终于文件尾。
+  - FDFIELD：u16 (w,h) 公式 33/33 组（下标 mod 3 全为 0）；u32 口径 0/99。
+  - FDMUS：MThd 全文件搜索 0/20；15 项 FORM/XDIR 各含 1 个 EVNT；5 项 3 字节 "20 0D 0A"。
+  - FDTXT：Big5/GBK/UTF-8/Big5-HKSCS/Shift_JIS、交换对 Big5/GBK、单字节 XOR 256 密钥穷举，严格解码全部 0/34；子偏移表 34/34（首值 = 2×项数），子串总数 1016。
+
+## 5. FDMUS 内部结构补充核查（一次性探针，结论已并入脚本）
+- 工作目录：/home/hatch
+- 命令：python3 heredoc 解析 FDMUS.DAT 的 IFF 块（FORM/XDIR/CAT/XMID/EVNT）并统计每项 EVNT 出现次数
+- 退出状态：0
+- 结果：15 项音乐项各含恰 1 个 EVNT；FORM size 字段为 14（仅覆盖 XDIR+INFO 段），CAT 为后续兄弟块。结论已写入 verify_dat.py 的 check_fdmus（FORM/XDIR/EVNT/MThd 搜索）与 DAT-VERIFICATION.md。
+
+## 6. 编写 DAT 验证报告
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：write analysis/DAT-VERIFICATION.md
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/analysis/DAT-VERIFICATION.md
+- 内容：逐项证实/证伪、数字、方法、FDTXT 仍未破解（F6 阻塞候选，记最后尝试与恢复条件）、5 个 DAT 的 SHA256。
+
+## 7. 编写 C++17/SDL2 骨架（全新编写，未恢复已删旧版）
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：write src/dat.h、src/dat.cpp、src/main.cpp、tools/dat-inspect.cpp、CMakeLists.txt
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/src/dat.h、src/dat.cpp、src/main.cpp；~/workspace/fd2_x86/tools/dat-inspect.cpp；~/workspace/fd2_x86/CMakeLists.txt
+- 说明：DatArchive 只读偏移表、按索引取原始字节，不转换语义；处理末尾哨兵；CMake C++17 + SDL2。
+
+## 8. 干净构建
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：rm -rf build && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/build/（fd2x86、dat-inspect、libfd2_dat.a）
+- 工具链：g++ 13.3.0、cmake 3.28.3、SDL2 2.30.0；无警告之外的错误，三个目标全部建成。
+
+## 9. dat-inspect 运行（5 个 DAT）
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：./build/dat-inspect ~/workspace/fd2/FDTXT.DAT ~/workspace/fd2/FDFIELD.DAT ~/workspace/fd2/FDSHAP.DAT ~/workspace/fd2/FIGANI.DAT ~/workspace/fd2/FDMUS.DAT > verification/f1-dat/dat-inspect-output.txt 2>&1
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/verification/f1-dat/dat-inspect-output.txt
+- 结果：FDTXT 34、FDFIELD 99、FDSHAP 66、FIGANI 408、FDMUS 20。
+
+## 10. Python 与 C++ 逐项交叉核对
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：python3 heredoc，正则提取两份输出的全部 [idx] off/len 三元组并逐文件比对
+- 退出状态：0
+- 结果：Python 627 项、C++ 627 项，逐项（偏移、长度）全部一致：FDTXT 34、FDFIELD 99、FDSHAP 66、FIGANI 408、FDMUS 20，ALL MATCH。
+
+## 11. 骨架可执行文件运行
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：SDL_VIDEODRIVER=dummy ./build/fd2x86 --no-window
+- 退出状态：0
+- 输出：fd2x86 skeleton: SDL 2.30.0 initialised / fd2x86 skeleton: ok
+- 命令：DISPLAY=:99 ./build/fd2x86（Xvfb :99 真实窗口路径）
+- 退出状态：0
+- 输出：同上（窗口创建/销毁正常）。
+
+## 12. PLAN.md 修订
+- 工作目录：/home/hatch/workspace/fd2_x86
+- 命令：edit docs/PLAN.md（修订记录 + F1/F6 状态行）
+- 退出状态：0
+- 输出位置：~/workspace/fd2_x86/docs/PLAN.md
+
+## 本日志文件
+- 输出位置：~/workspace/fd2_x86/logs/2026-12-02-dat-skeleton.log

@@ -1,0 +1,104 @@
+########## target 0x1c81f ##########
+function=FUN_0001c81f body=[[0001c81f, 0001c8ec]]
+--- listing (first 400 instr) ---
+0001c81f  PUSH 0x20
+0001c824  CALL 0x0003702f
+0001c829  PUSH EBX
+0001c82a  PUSH ESI
+0001c82b  PUSH EDI
+0001c82c  PUSH EBP
+0001c82d  SUB ESP,0x8
+0001c830  MOV EAX,dword ptr [ESP + 0x1c]
+0001c834  MOV ESI,EAX
+0001c836  SHL ESI,0x2
+0001c839  ADD ESI,EAX
+0001c83b  SHL ESI,0x4
+0001c83e  MOV EAX,[0x00003a45]
+0001c843  ADD ESI,EAX
+0001c845  MOVZX EDI,word ptr [ESI + 0x40]
+0001c849  MOVZX EAX,word ptr [ESI + 0x42]
+0001c84d  MOV dword ptr [ESP],EAX
+0001c850  MOV EAX,dword ptr [ESP + 0x20]
+0001c854  MOV EDX,EAX
+0001c856  SHL EDX,0x3
+0001c859  ADD EDX,EAX
+0001c85b  MOV EBP,0xa
+0001c860  MOV EAX,EDX
+0001c862  SAR EDX,0x1f
+0001c865  IDIV EBP
+0001c867  MOV EBP,EAX
+0001c869  CALL 0x0004ebe3
+0001c86e  MOV EDX,EAX
+0001c870  MOV dword ptr [ESP + 0x4],0x64
+0001c878  SAR EDX,0x1f
+0001c87b  IDIV dword ptr [ESP + 0x4]
+0001c87f  IMUL EDX,dword ptr [ESP + 0x20]
+0001c884  MOV dword ptr [ESP + 0x4],0x3e8
+0001c88c  MOV EAX,EDX
+0001c88e  SAR EDX,0x1f
+0001c891  IDIV dword ptr [ESP + 0x4]
+0001c895  ADD EBP,EAX
+0001c897  SUB EDI,EBP
+0001c899  TEST EDI,EDI
+0001c89b  JGE 0x0001c89f
+0001c89d  XOR EDI,EDI
+0001c89f  MOV word ptr [ESI + 0x40],DI
+0001c8a3  MOVZX EAX,byte ptr [ESI + 0x7]
+0001c8a7  CMP EAX,0x44
+0001c8aa  JL 0x00014230
+0001c8b0  SUB EAX,0x44
+0001c8b3  PUSH EAX
+0001c8b4  CALL 0x0004e84f
+0001c8b9  ADD ESP,0x4
+0001c8bc  MOVZX EDX,byte ptr [EAX + 0x9]
+0001c8c0  MOVZX EAX,byte ptr [ESI + 0x21]
+0001c8c4  IMUL EDX,EAX
+0001c8c7  MOV dword ptr [ESP + 0x20],EDX
+0001c8cb  TEST EDI,EDI
+0001c8cd  JZ 0x0001c8de
+0001c8cf  IMUL EDX,EBP
+0001c8d2  MOV EAX,EDX
+0001c8d4  SAR EDX,0x1f
+0001c8d7  IDIV dword ptr [ESP]
+0001c8da  MOV dword ptr [ESP + 0x20],EAX
+0001c8de  MOV EAX,dword ptr [ESP + 0x20]
+0001c8e2  ADD dword ptr [0x00003ec8],EAX
+0001c8e8  JMP 0x00014230
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_0001c81f(int param_1,int param_2)
+
+{
+  ushort uVar1;
+  ushort uVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  FUN_0003702f(0x20);
+  iVar5 = param_1 * 0x50 + _DAT_00003a45;
+  uVar1 = *(ushort *)(iVar5 + 0x40);
+  uVar2 = *(ushort *)(iVar5 + 0x42);
+  iVar3 = FUN_0004ebe3();
+  iVar3 = (param_2 * 9) / 10 + ((iVar3 % 100) * param_2) / 1000;
+  iVar6 = (uint)uVar1 - iVar3;
+  if (iVar6 < 0) {
+    iVar6 = 0;
+  }
+  *(short *)(iVar5 + 0x40) = (short)iVar6;
+  if (0x43 < *(byte *)(iVar5 + 7)) {
+    iVar4 = FUN_0004e84f(*(byte *)(iVar5 + 7) - 0x44);
+    param_2 = (uint)*(byte *)(iVar4 + 9) * (uint)*(byte *)(iVar5 + 0x21);
+    if (iVar6 != 0) {
+      param_2 = (param_2 * iVar3) / (int)(uint)uVar2;
+    }
+    _DAT_00003ec8 = _DAT_00003ec8 + param_2;
+  }
+  return iVar3;
+}
+
+
+

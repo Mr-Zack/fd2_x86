@@ -1,0 +1,149 @@
+== seq1-B: port trace 11 steps (0..10)
+== seq1-C: port trace 11 steps (0..10)
+== edge: port trace 15 steps (0..14)
+== edge2: port trace 33 steps (0..32)
+== independent camera/cursor measurement (original frames)
+  seq1-B   step  0: measured cam=(96, 240) (diff 0) cursor~(10, 15) | port cam=(96, 240) cursor=(10, 15) OK
+  seq1-B   step  1: measured cam=(96, 240) (diff 102) cursor~(10, 14) | port cam=(96, 240) cursor=(10, 14) OK
+  seq1-B   step  2: measured cam=(96, 240) (diff 204) cursor~(10, 13) | port cam=(96, 240) cursor=(10, 13) OK
+  seq1-B   step  3: measured cam=(96, 240) (diff 204) cursor~(9, 13) | port cam=(96, 240) cursor=(9, 13) OK
+  seq1-B   step  4: measured cam=(96, 240) (diff 204) cursor~(8, 13) | port cam=(96, 240) cursor=(8, 13) OK
+  seq1-B   step  5: measured cam=(96, 240) (diff 194) cursor~(8, 14) | port cam=(96, 240) cursor=(8, 14) OK
+  seq1-B   step  6: measured cam=(96, 240) (diff 102) cursor~(9, 14) | port cam=(96, 240) cursor=(9, 14) OK
+  seq1-B   step  7: measured cam=(96, 240) (diff 102) cursor~(10, 14) | port cam=(96, 240) cursor=(10, 14) OK
+  seq1-B   step  8: measured cam=(96, 240) (diff 0) cursor~(10, 15) | port cam=(96, 240) cursor=(10, 15) OK
+  seq1-B   step  9: measured cam=(96, 240) (diff 102) cursor~(10, 14) | port cam=(96, 240) cursor=(10, 14) OK
+  seq1-B   step 10: measured cam=(96, 240) (diff 102) cursor~(9, 14) | port cam=(96, 240) cursor=(9, 14) OK
+  seq1-C   step  0: measured cam=(96, 240) (diff 0) cursor~(10, 15) | port cam=(96, 240) cursor=(10, 15) OK
+  seq1-C   step  1: measured cam=(96, 240) (diff 102) cursor~(10, 14) | port cam=(96, 240) cursor=(10, 14) OK
+  seq1-C   step  2: measured cam=(96, 240) (diff 204) cursor~(10, 13) | port cam=(96, 240) cursor=(10, 13) OK
+  seq1-C   step  3: measured cam=(96, 240) (diff 204) cursor~(9, 13) | port cam=(96, 240) cursor=(9, 13) OK
+  seq1-C   step  4: measured cam=(96, 240) (diff 204) cursor~(8, 13) | port cam=(96, 240) cursor=(8, 13) OK
+  seq1-C   step  5: measured cam=(96, 240) (diff 194) cursor~(8, 14) | port cam=(96, 240) cursor=(8, 14) OK
+  seq1-C   step  6: measured cam=(96, 240) (diff 102) cursor~(9, 14) | port cam=(96, 240) cursor=(9, 14) OK
+  seq1-C   step  7: measured cam=(96, 240) (diff 102) cursor~(10, 14) | port cam=(96, 240) cursor=(10, 14) OK
+  seq1-C   step  8: measured cam=(96, 240) (diff 0) cursor~(10, 15) | port cam=(96, 240) cursor=(10, 15) OK
+  seq1-C   step  9: measured cam=(96, 240) (diff 102) cursor~(10, 14) | port cam=(96, 240) cursor=(10, 14) OK
+  seq1-C   step 10: measured cam=(96, 240) (diff 102) cursor~(9, 14) | port cam=(96, 240) cursor=(9, 14) OK
+  edge     step  0: measured cam=(96, 240) (diff 102) cursor~(9, 14) | port cam=(96, 240) cursor=(9, 14) OK
+  edge     step  1: measured cam=(96, 240) (diff 204) cursor~(9, 13) | port cam=(96, 240) cursor=(9, 13) OK
+  edge     step  2: measured cam=(96, 240) (diff 204) cursor~(9, 12) | port cam=(96, 240) cursor=(9, 12) OK
+  edge     step  3: measured cam=(96, 240) (diff 204) cursor~(9, 11) | port cam=(96, 240) cursor=(9, 11) OK
+  edge     step  4: measured cam=(96, 216) (diff 204) cursor~(9, 10) | port cam=(96, 216) cursor=(9, 10) OK
+  edge     step  5: measured cam=(96, 192) (diff 204) cursor~(9, 9) | port cam=(96, 192) cursor=(9, 9) OK
+  edge     step  6: measured cam=(96, 168) (diff 204) cursor~(9, 8) | port cam=(96, 168) cursor=(9, 8) OK
+  edge     step  7: measured cam=(96, 168) (diff 204) cursor~(8, 8) | port cam=(96, 168) cursor=(8, 8) OK
+  edge     step  8: measured cam=(96, 168) (diff 204) cursor~(7, 8) | port cam=(96, 168) cursor=(7, 8) OK
+  edge     step  9: measured cam=(96, 168) (diff 204) cursor~(6, 8) | port cam=(96, 168) cursor=(6, 8) OK
+  edge     step 10: measured cam=(96, 168) (diff 204) cursor~(5, 8) | port cam=(96, 168) cursor=(5, 8) OK
+  edge     step 11: measured cam=(72, 168) (diff 204) cursor~(4, 8) | port cam=(72, 168) cursor=(4, 8) OK
+  edge     step 12: measured cam=(48, 168) (diff 194) cursor~(3, 8) | port cam=(48, 168) cursor=(3, 8) OK
+  edge     step 13: measured cam=(24, 168) (diff 204) cursor~(2, 8) | port cam=(24, 168) cursor=(2, 8) OK
+  edge     step 14: measured cam=(0, 168) (diff 204) cursor~(1, 8) | port cam=(0, 168) cursor=(1, 8) OK
+  edge2    step  0: measured cam=(0, 168) (diff 204) cursor~(1, 8) | port cam=(0, 168) cursor=(1, 8) OK
+  edge2    step  1: measured cam=(0, 168) (diff 204) cursor~(1, 9) | port cam=(0, 168) cursor=(1, 9) OK
+  edge2    step  2: measured cam=(0, 168) (diff 204) cursor~(1, 10) | port cam=(0, 168) cursor=(1, 10) OK
+  edge2    step  3: measured cam=(0, 168) (diff 204) cursor~(1, 11) | port cam=(0, 168) cursor=(1, 11) OK
+  edge2    step  4: measured cam=(0, 168) (diff 204) cursor~(1, 12) | port cam=(0, 168) cursor=(1, 12) OK
+  edge2    step  5: measured cam=(0, 168) (diff 96) cursor~(1, 13) | port cam=(0, 168) cursor=(1, 13) OK
+  edge2    step  6: measured cam=(0, 192) (diff 96) cursor~(1, 14) | port cam=(0, 192) cursor=(1, 14) OK
+  edge2    step  7: measured cam=(0, 216) (diff 96) cursor~(1, 15) | port cam=(0, 216) cursor=(1, 15) OK
+  edge2    step  8: measured cam=(0, 240) (diff 96) cursor~(1, 16) | port cam=(0, 240) cursor=(1, 16) OK
+  edge2    step  9: measured cam=(0, 240) (diff 118) cursor~(2, 16) | port cam=(0, 240) cursor=(2, 16) OK
+  edge2    step 10: measured cam=(0, 240) (diff 204) cursor~(3, 16) | port cam=(0, 240) cursor=(3, 16) OK
+  edge2    step 11: measured cam=(0, 240) (diff 204) cursor~(4, 16) | port cam=(0, 240) cursor=(4, 16) OK
+  edge2    step 12: measured cam=(0, 240) (diff 204) cursor~(5, 16) | port cam=(0, 240) cursor=(5, 16) OK
+  edge2    step 13: measured cam=(0, 240) (diff 204) cursor~(6, 16) | port cam=(0, 240) cursor=(6, 16) OK
+  edge2    step 14: measured cam=(0, 240) (diff 204) cursor~(7, 16) | port cam=(0, 240) cursor=(7, 16) OK
+  edge2    step 15: measured cam=(0, 240) (diff 184) cursor~(8, 16) | port cam=(0, 240) cursor=(8, 16) OK
+  edge2    step 16: measured cam=(0, 240) (diff 0) cursor~(9, 16) | port cam=(0, 240) cursor=(9, 16) OK
+  edge2    step 17: measured cam=(0, 240) (diff 0) cursor~(10, 16) | port cam=(0, 240) cursor=(10, 16) OK
+  edge2    step 18: measured cam=(0, 240) (diff 0) cursor~(11, 16) | port cam=(0, 240) cursor=(11, 16) OK
+  edge2    step 19: measured cam=(24, 240) (diff 48) cursor~(12, 16) | port cam=(24, 240) cursor=(12, 16) OK
+  edge2    step 20: measured cam=(48, 240) (diff 96) cursor~(13, 16) | port cam=(48, 240) cursor=(13, 16) OK
+  edge2    step 21: measured cam=(72, 240) (diff 96) cursor~(14, 16) | port cam=(72, 240) cursor=(14, 16) OK
+  edge2    step 22: measured cam=(96, 240) (diff 96) cursor~(15, 16) | port cam=(96, 240) cursor=(15, 16) OK
+  edge2    step 23: measured cam=(96, 240) (diff 204) cursor~(15, 15) | port cam=(96, 240) cursor=(15, 15) OK
+  edge2    step 24: measured cam=(96, 240) (diff 204) cursor~(15, 14) | port cam=(96, 240) cursor=(15, 14) OK
+  edge2    step 25: measured cam=(96, 240) (diff 204) cursor~(15, 13) | port cam=(96, 240) cursor=(15, 13) OK
+  edge2    step 26: measured cam=(96, 240) (diff 204) cursor~(15, 12) | port cam=(96, 240) cursor=(15, 12) OK
+  edge2    step 27: measured cam=(96, 240) (diff 204) cursor~(15, 11) | port cam=(96, 240) cursor=(15, 11) OK
+  edge2    step 28: measured cam=(96, 216) (diff 204) cursor~(15, 10) | port cam=(96, 216) cursor=(15, 10) OK
+  edge2    step 29: measured cam=(96, 192) (diff 204) cursor~(15, 9) | port cam=(96, 192) cursor=(15, 9) OK
+  edge2    step 30: measured cam=(96, 168) (diff 204) cursor~(15, 8) | port cam=(96, 168) cursor=(15, 8) OK
+  edge2    step 31: measured cam=(96, 168) (diff 204) cursor~(14, 8) | port cam=(96, 168) cursor=(14, 8) OK
+  edge2    step 32: measured cam=(96, 168) (diff 204) cursor~(13, 8) | port cam=(96, 168) cursor=(13, 8) OK
+== building sprite mask (map coords) from 70 frames
+  sprite mask pixels (map coords): 3032
+== frame comparison (tolerance 0, sprites masked)
+  seq1-B   step  0 cursor=(10, 15) cam=(96, 240) hud=L A=+5 D=+0: 60532/60532 match, 0 differ, ring 156/204 ok [PASS]
+  seq1-B   step  1 cursor=(10, 14) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  2 cursor=(10, 13) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  3 cursor=(9, 13) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  4 cursor=(8, 13) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  5 cursor=(8, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  6 cursor=(9, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  7 cursor=(10, 14) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step  8 cursor=(10, 15) cam=(96, 240) hud=L A=+5 D=+0: 60532/60532 match, 0 differ, ring 158/204 ok [PASS]
+  seq1-B   step  9 cursor=(10, 14) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-B   step 10 cursor=(9, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  0 cursor=(10, 15) cam=(96, 240) hud=L A=+5 D=+0: 60532/60532 match, 0 differ, ring 156/204 ok [PASS]
+  seq1-C   step  1 cursor=(10, 14) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  2 cursor=(10, 13) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  3 cursor=(9, 13) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  4 cursor=(8, 13) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  5 cursor=(8, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  6 cursor=(9, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  7 cursor=(10, 14) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step  8 cursor=(10, 15) cam=(96, 240) hud=L A=+5 D=+0: 60532/60532 match, 0 differ, ring 156/204 ok [PASS]
+  seq1-C   step  9 cursor=(10, 14) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  seq1-C   step 10 cursor=(9, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  0 cursor=(9, 14) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  1 cursor=(9, 13) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  2 cursor=(9, 12) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  3 cursor=(9, 11) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  4 cursor=(9, 10) cam=(96, 216) hud=L A=+0 D=+0: 62839/62839 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  5 cursor=(9, 9) cam=(96, 192) hud=L A=+0 D=+0: 63812/63812 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  6 cursor=(9, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  7 cursor=(8, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  8 cursor=(7, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step  9 cursor=(6, 8) cam=(96, 168) hud=L A=-5 D=+10: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step 10 cursor=(5, 8) cam=(96, 168) hud=L A=-5 D=+10: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step 11 cursor=(4, 8) cam=(72, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step 12 cursor=(3, 8) cam=(48, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step 13 cursor=(2, 8) cam=(24, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge     step 14 cursor=(1, 8) cam=(0, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  0 cursor=(1, 8) cam=(0, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  1 cursor=(1, 9) cam=(0, 168) hud=L A=+0 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  2 cursor=(1, 10) cam=(0, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  3 cursor=(1, 11) cam=(0, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  4 cursor=(1, 12) cam=(0, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  5 cursor=(1, 13) cam=(0, 168) hud=R A=-5 D=+10: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  6 cursor=(1, 14) cam=(0, 192) hud=R A=-5 D=+10: 63812/63812 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  7 cursor=(1, 15) cam=(0, 216) hud=R A=-5 D=+10: 62839/62839 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  8 cursor=(1, 16) cam=(0, 240) hud=R A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step  9 cursor=(2, 16) cam=(0, 240) hud=R A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 10 cursor=(3, 16) cam=(0, 240) hud=R A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 11 cursor=(4, 16) cam=(0, 240) hud=R A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 12 cursor=(5, 16) cam=(0, 240) hud=R A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 13 cursor=(6, 16) cam=(0, 240) hud=R A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 14 cursor=(7, 16) cam=(0, 240) hud=R A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 15 cursor=(8, 16) cam=(0, 240) hud=R A=+5 D=+0: 61100/61100 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 16 cursor=(9, 16) cam=(0, 240) hud=R A=+5 D=+0: 61100/61100 match, 0 differ, ring 158/204 ok [PASS]
+  edge2    step 17 cursor=(10, 16) cam=(0, 240) hud=L A=+5 D=+0: 60532/60532 match, 0 differ, ring 116/204 ok [PASS]
+  edge2    step 18 cursor=(11, 16) cam=(0, 240) hud=L A=+5 D=+0: 60532/60532 match, 0 differ, ring 162/204 ok [PASS]
+  edge2    step 19 cursor=(12, 16) cam=(24, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 20 cursor=(13, 16) cam=(48, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 21 cursor=(14, 16) cam=(72, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 22 cursor=(15, 16) cam=(96, 240) hud=L A=+5 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 23 cursor=(15, 15) cam=(96, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 24 cursor=(15, 14) cam=(96, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 25 cursor=(15, 13) cam=(96, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 26 cursor=(15, 12) cam=(96, 240) hud=L A=+0 D=+0: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 27 cursor=(15, 11) cam=(96, 240) hud=L A=-5 D=+10: 61108/61108 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 28 cursor=(15, 10) cam=(96, 216) hud=L A=-5 D=+10: 62839/62839 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 29 cursor=(15, 9) cam=(96, 192) hud=L A=+5 D=+0: 63812/63812 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 30 cursor=(15, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 31 cursor=(14, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+  edge2    step 32 cursor=(13, 8) cam=(96, 168) hud=L A=+5 D=+0: 64000/64000 match, 0 differ, ring 204/204 ok [PASS]
+== RESULT: PASS (camera/cursor independent check OK, 0 frame failures)
