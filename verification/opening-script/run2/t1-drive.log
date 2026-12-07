@@ -1,0 +1,216 @@
+[08:28:21] test copy ready: /tmp/fd2-t1-copy (diff -r clean, EXE SHA ok)
+[08:28:21] copy before: FD2.SAV sha=1ed49d725b5efb66
+[08:28:21] copy before: FD2.TMP sha=9bce91a08c0e3551
+[08:28:21] config written: /home/hatch/workspace/fd2_x86/verification/opening-script/run2/dosbox-fd2-t1.conf
+[08:28:22] dosbox launched pid=12204
+[08:28:24] dosbox window id=2097163
+[08:28:24] title poll 1 md5=63082d1e6e2dad4523f16e09b2366e88
+[08:28:29] title poll 2 md5=ea8638355f845b109163fc6762a05df1
+[08:28:35] title poll 3 md5=15ef68e7e19e605181b980b34fd62c9c
+[08:28:40] title poll 4 md5=610bc0e723b416722a14aa2eae24b5b4
+[08:28:45] title poll 5 md5=cd4eab68f0a792d40a58e45c6af6dee2
+[08:28:50] title poll 6 md5=07eeb423bd7b787af763d02c0b57edb7
+[08:28:55] title poll 7 md5=cc5044f65814fc343f3109ed74ba47a5
+[08:29:00] title poll 8 md5=51c2b6490887e2b9ac75abaa72bd2c0f
+[08:29:00] TITLE at poll 8 (39.3s after launch)
+[08:29:00] START pressed (Return on title) t0=39.3
+[08:29:01] walk shot 00 t=0.7s
+[08:29:02] walk shot 01 t=1.3s
+[08:29:02] walk shot 02 t=1.9s
+[08:29:03] walk shot 03 t=2.5s
+[08:29:04] walk shot 04 t=3.2s
+[08:29:04] walk shot 05 t=3.8s
+[08:29:05] walk shot 06 t=4.5s
+[08:29:05] walk shot 07 t=5.1s
+[08:29:06] walk shot 08 t=5.8s
+[08:29:07] walk shot 09 t=6.4s
+[08:29:07] walk shot 10 t=7.0s
+[08:29:08] walk shot 11 t=7.6s
+[08:29:09] walk shot 12 t=8.2s
+[08:29:09] walk shot 13 t=8.8s
+[08:29:10] walk shot 14 t=9.5s
+[08:29:10]   walk shot 14: dialogue box already up (bottom)
+[08:29:10] walk capture done t=9.5s
+[08:29:14] step 1 t=13.4s: box=bottom glyphs=14 hits=[(33, 0, 0, 0, 14)]
+[08:29:18] step 2 t=17.7s: box=top glyphs=23 hits=[(33, 0, 1, 0, 23)]
+[08:29:22] step 3 t=22.0s: box=bottom glyphs=7 hits=[(33, 0, 2, 0, 7)]
+[08:29:28] step 4 t=27.6s: box=top glyphs=37 hits=[(33, 0, 3, 0, 39)]
+[08:29:31] step 5 t=30.7s: box=top glyphs=14 hits=[(33, 0, 3, 25, 39)]
+[08:29:35] step 6 t=35.0s: box=top glyphs=19 hits=[(33, 0, 4, 0, 19)]
+[08:29:39] step 7 t=39.0s: box=bottom glyphs=4 hits=[(33, 0, 5, 0, 4)]
+[08:29:40] step 8 t=39.7s: NO dialogue box (scene #1)
+[08:29:41]   scene #1: frame changed after 1s (scripted motion)
+[08:29:50] step 9 t=49.4s: box=top glyphs=37 hits=[(33, 1, 0, 0, 60)]
+[08:29:54] step 10 t=53.8s: box=top glyphs=23 hits=[(33, 1, 0, 37, 60)]
+[08:30:00] step 11 t=59.2s: box=bottom glyphs=28 hits=[(33, 1, 1, 0, 28)]
+[08:30:04] step 12 t=63.5s: box=top glyphs=25 hits=[(33, 1, 2, 0, 25)]
+[08:30:08] step 13 t=67.8s: box=bottom glyphs=15 hits=[(33, 1, 3, 0, 15)]
+[08:30:12] step 14 t=72.1s: box=top glyphs=21 hits=[(33, 1, 4, 0, 21)]
+[08:30:18] step 15 t=77.5s: box=bottom glyphs=37 hits=[(33, 1, 5, 0, 56)]
+[08:30:23] step 16 t=82.2s: box=bottom glyphs=19 hits=[(33, 1, 5, 37, 56)]
+[08:30:29] step 17 t=88.2s: box=top glyphs=37 hits=[(33, 1, 6, 0, 89)]
+[08:30:35] step 18 t=94.2s: box=top glyphs=24 hits=[(33, 1, 6, 49, 89)]
+[08:30:40] step 19 t=99.3s: box=top glyphs=16 hits=[(33, 1, 6, 73, 89)]
+[08:30:44] step 20 t=103.7s: box=bottom glyphs=10 hits=[(33, 1, 7, 0, 10)]
+[08:30:50] step 21 t=109.7s: box=top glyphs=37 hits=[(33, 1, 8, 0, 115)]
+[08:30:56] step 22 t=115.9s: box=top glyphs=24 hits=[(33, 1, 8, 49, 115)]
+[08:31:02] step 23 t=121.9s: box=top glyphs=24 hits=[(33, 1, 8, 85, 115)]
+[08:31:06] step 24 t=125.3s: box=top glyphs=18 hits=[(33, 1, 8, 97, 115)]
+[08:31:12] step 25 t=131.3s: box=top glyphs=37 hits=[(33, 1, 9, 0, 57)]
+[08:31:16] step 26 t=136.0s: box=top glyphs=20 hits=[(33, 1, 9, 37, 57)]
+[08:31:21] step 27 t=140.6s: box=bottom glyphs=8 hits=[(33, 1, 10, 0, 8)]
+[08:31:26] step 28 t=146.1s: box=top glyphs=37 hits=[(33, 1, 11, 0, 58)]
+[08:31:31] step 29 t=150.5s: box=top glyphs=21 hits=[(33, 1, 11, 37, 58)]
+[08:31:35] step 30 t=154.7s: box=bottom glyphs=11 hits=[(33, 1, 12, 0, 11)]
+[08:31:36] step 31 t=155.4s: NO dialogue box (scene #2)
+[08:31:37]   scene #2: frame changed after 1s (scripted motion)
+[08:31:47] step 32 t=166.3s: box=top glyphs=34 hits=[(33, 2, 0, 0, 34)]
+[08:31:51] step 33 t=170.9s: box=bottom glyphs=4 hits=[(33, 2, 1, 0, 4)]
+[08:31:56] step 34 t=175.8s: box=top glyphs=18 hits=[(33, 2, 2, 0, 18)]
+[08:31:57] step 35 t=176.6s: NO dialogue box (scene #3)
+[08:31:58]   scene #3: dialogue box appeared after 1s
+[08:32:01] step 36 t=180.7s: box=bottom glyphs=6 hits=[(33, 2, 3, 0, 6)]
+[08:32:02] step 37 t=181.6s: NO dialogue box (scene #4)
+[08:32:03]   scene #4: dialogue box appeared after 1s
+[08:32:08] step 38 t=187.4s: box=top glyphs=33 hits=[(33, 2, 4, 0, 33)]
+[08:32:09] step 39 t=188.3s: NO dialogue box (scene #5)
+[08:32:10]   scene #5: dialogue box appeared after 1s
+[08:32:14] step 40 t=194.0s: box=top glyphs=15 hits=[(33, 3, 0, 0, 15)]
+[08:32:19] step 41 t=198.7s: box=bottom glyphs=11 hits=[(33, 3, 1, 0, 11)]
+[08:32:25] step 42 t=204.7s: box=top glyphs=32 hits=[(33, 3, 2, 0, 32)]
+[08:32:29] step 43 t=209.0s: box=top glyphs=12 hits=[(33, 3, 3, 0, 12)]
+[08:32:32] step 44 t=212.1s: box=top glyphs=4 hits=[(22, 0, 3, 0, 4), (33, 4, 0, 0, 4)]
+[08:32:37] step 45 t=216.4s: box=bottom glyphs=17 hits=[(33, 5, 0, 0, 17)]
+[08:32:42] step 46 t=222.1s: box=top glyphs=37 hits=[(33, 5, 1, 0, 41)]
+[08:32:46] step 47 t=225.3s: box=top glyphs=16 hits=[(33, 5, 1, 25, 41)]
+[08:32:51] step 48 t=230.8s: box=bottom glyphs=27 hits=[(33, 5, 2, 0, 27)]
+[08:32:56] step 49 t=235.2s: box=top glyphs=10 hits=[(33, 5, 3, 0, 10)]
+[08:33:01] step 50 t=240.8s: box=bottom glyphs=37 hits=[(33, 5, 4, 0, 55)]
+[08:33:06] step 51 t=245.6s: box=bottom glyphs=18 hits=[(33, 5, 4, 37, 55)]
+[08:33:11] step 52 t=250.5s: box=top glyphs=17 hits=[(33, 5, 5, 0, 17)]
+[08:33:12] step 53 t=251.4s: NO dialogue box (scene #6)
+[08:33:13]   scene #6: dialogue box appeared after 1s
+[08:33:18] step 54 t=257.4s: box=bottom glyphs=37 hits=[(33, 5, 6, 0, 96)]
+[08:33:24] step 55 t=263.8s: box=bottom glyphs=24 hits=[(33, 5, 6, 49, 96)]
+[08:33:29] step 56 t=268.8s: box=bottom glyphs=23 hits=[(33, 5, 6, 73, 96)]
+[08:33:34] step 57 t=273.7s: box=top glyphs=19 hits=[(33, 5, 7, 0, 19)]
+[08:33:40] step 58 t=279.9s: box=bottom glyphs=33 hits=[(33, 5, 8, 0, 33)]
+[08:33:45] step 59 t=284.6s: box=top glyphs=21 hits=[(33, 5, 9, 0, 21)]
+[08:33:51] step 60 t=291.0s: box=bottom glyphs=37 hits=[(33, 5, 10, 0, 46)]
+[08:33:56] step 61 t=295.8s: box=bottom glyphs=21 hits=[(33, 5, 10, 25, 46)]
+[08:34:01] step 62 t=300.7s: box=top glyphs=17 hits=[(33, 5, 11, 0, 17)]
+[08:34:02] last e33 block s5 b11 seen; watching for the battle/map transition
+[08:34:07]   after-s5b11 +5s box=None
+[08:34:07] step 63 t=306.8s: NO dialogue box (scene #7)
+[08:34:08]   scene #7: dialogue box appeared after 1s
+[08:34:14] step 64 t=313.2s: box=bottom glyphs=28 hits=[(32, 0, 0, 0, 28)]
+[08:34:19] step 65 t=319.0s: box=top glyphs=31 hits=[(32, 0, 1, 0, 31)]
+[08:34:25] step 66 t=324.6s: box=bottom glyphs=27 hits=[(32, 0, 2, 0, 27)]
+[08:34:26] step 67 t=325.4s: NO dialogue box (scene #8)
+[08:34:27]   scene #8: dialogue box appeared after 1s
+[08:34:31] step 68 t=330.7s: box=top glyphs=36 hits=[(32, 0, 3, 0, 36)]
+[08:34:32] step 69 t=331.4s: NO dialogue box (scene #9)
+[08:34:33]   scene #9: dialogue box appeared after 1s
+[08:34:37] step 70 t=336.5s: box=bottom glyphs=23 hits=[(32, 0, 4, 0, 23)]
+[08:34:38] step 71 t=337.2s: NO dialogue box (scene #10)
+[08:34:39]   scene #10: dialogue box appeared after 1s
+[08:34:41] step 72 t=341.1s: box=top glyphs=11 hits=[(32, 1, 0, 0, 11)]
+[08:34:42] step 73 t=341.8s: NO dialogue box (scene #11)
+[08:34:43]   scene #11: dialogue box appeared after 1s
+[08:34:46] step 74 t=345.9s: box=bottom glyphs=6 hits=[(32, 2, 0, 0, 6)]
+[08:34:47] step 75 t=346.7s: NO dialogue box (scene #12)
+[08:34:48]   scene #12: dialogue box appeared after 1s
+[08:34:51] step 76 t=351.0s: box=bottom glyphs=12 hits=[(32, 3, 0, 0, 12)]
+[08:34:56] step 77 t=355.8s: box=bottom glyphs=17 hits=[(32, 3, 1, 0, 17)]
+[08:34:57] step 78 t=356.6s: NO dialogue box (scene #13)
+[08:34:58]   scene #13: frame changed after 1s (scripted motion)
+[08:35:05] step 79 t=364.9s: box=top glyphs=22 hits=[(32, 4, 0, 0, 22)]
+[08:35:10] step 80 t=369.5s: box=bottom glyphs=7 hits=[(32, 4, 1, 0, 7)]
+[08:35:15] step 81 t=374.4s: box=top glyphs=8 hits=[(32, 5, 0, 0, 8)]
+[08:35:19] step 82 t=379.0s: box=bottom glyphs=8 hits=[(32, 5, 1, 0, 8)]
+[08:35:24] step 83 t=383.7s: box=bottom glyphs=7 hits=[(32, 5, 2, 0, 7)]
+[08:35:25] step 84 t=384.5s: NO dialogue box (scene #14)
+[08:35:26]   scene #14: dialogue box appeared after 1s
+[08:35:29] step 85 t=388.7s: box=bottom glyphs=12 hits=[(32, 6, 0, 0, 12)]
+[08:35:34] step 86 t=393.4s: box=top glyphs=14 hits=[(32, 6, 1, 0, 14)]
+[08:35:39] step 87 t=398.5s: box=bottom glyphs=23 hits=[(32, 6, 2, 0, 23)]
+[08:35:44] step 88 t=403.3s: box=top glyphs=22 hits=[(32, 6, 3, 0, 22)]
+[08:35:50] step 89 t=409.4s: box=bottom glyphs=29 hits=[(32, 6, 4, 0, 29)]
+[08:35:56] step 90 t=415.6s: box=top glyphs=37 hits=[(32, 6, 5, 0, 37)]
+[08:35:57] step 91 t=416.4s: NO dialogue box (scene #15)
+[08:35:58]   scene #15: dialogue box appeared after 1s
+[08:36:01] step 92 t=420.6s: box=top glyphs=13 hits=[(32, 7, 0, 0, 13)]
+[08:36:06] step 93 t=425.4s: box=top glyphs=12 hits=[(32, 7, 1, 0, 12)]
+[08:36:07] step 94 t=426.2s: NO dialogue box (scene #16)
+[08:36:08]   scene #16: frame changed after 1s (scripted motion)
+[08:36:13] step 95 t=433.1s: box=top glyphs=21 hits=[(32, 8, 0, 0, 21)]
+[08:36:19] step 96 t=439.0s: box=bottom glyphs=14 hits=[(32, 8, 1, 25, 39)]
+[08:36:24] step 97 t=443.9s: box=bottom glyphs=22 hits=[(32, 8, 2, 0, 22)]
+[08:36:31] step 98 t=450.2s: box=top glyphs=28 hits=[(32, 8, 3, 0, 28)]
+[08:36:35] step 99 t=455.0s: box=bottom glyphs=9 hits=[(32, 8, 4, 0, 9)]
+[08:36:40] step 100 t=459.9s: box=top glyphs=24 hits=[(32, 8, 5, 0, 24)]
+[08:36:45] step 101 t=464.6s: box=bottom glyphs=25 hits=[(32, 8, 6, 0, 25)]
+[08:36:49] step 102 t=468.9s: box=bottom glyphs=16 hits=[(32, 8, 7, 0, 16)]
+[08:36:50] step 103 t=469.6s: NO dialogue box (scene #17)
+[08:36:51]   scene #17: dialogue box appeared after 1s
+[08:36:56] step 104 t=476.0s: box=bottom glyphs=37 hits=[(32, 9, 0, 0, 49)]
+[08:37:01] step 105 t=480.5s: box=bottom glyphs=24 hits=[(32, 9, 0, 25, 49)]
+[08:37:05] step 106 t=484.8s: box=bottom glyphs=21 hits=[(32, 9, 1, 0, 21)]
+[08:37:11] step 107 t=490.4s: box=top glyphs=27 hits=[(32, 9, 2, 0, 27)]
+[08:37:16] step 108 t=496.1s: box=bottom glyphs=34 hits=[(32, 9, 3, 0, 34)]
+[08:37:22] step 109 t=501.6s: box=bottom glyphs=35 hits=[(32, 9, 4, 0, 42)]
+[08:37:25] step 110 t=504.8s: box=bottom glyphs=19 hits=[(32, 9, 4, 23, 42)]
+[08:37:29] step 111 t=509.1s: box=bottom glyphs=10 hits=[(32, 9, 5, 0, 10)]
+[08:37:35] step 112 t=514.9s: box=bottom glyphs=36 hits=[(32, 9, 6, 0, 36)]
+[08:37:36] step 113 t=515.6s: NO dialogue box (scene #18)
+[08:37:37]   scene #18: frame changed after 1s (scripted motion)
+[08:37:47] step 114 t=526.4s: box=bottom glyphs=14 hits=[(1, 0, 0, 0, 14)]
+[08:37:52] step 115 t=532.0s: box=top glyphs=29 hits=[(1, 0, 1, 0, 51)]
+[08:37:57] step 116 t=536.4s: box=top glyphs=22 hits=[(1, 0, 1, 29, 51)]
+[08:38:01] step 117 t=540.8s: box=bottom glyphs=25 hits=[]
+[08:38:06] step 118 t=545.1s: box=top glyphs=18 hits=[(1, 0, 3, 0, 18)]
+[08:38:10] step 119 t=549.4s: box=top glyphs=7 hits=[(1, 0, 4, 0, 7), (2, 2, 5, 0, 7)]
+[08:38:10] step 120 t=550.1s: NO dialogue box (scene #19)
+[08:38:12]   scene #19: frame changed after 1s (scripted motion)
+[08:38:19] step 121 t=558.8s: box=top glyphs=27 hits=[(1, 1, 0, 0, 27)]
+[08:38:24] step 122 t=563.2s: box=top glyphs=26 hits=[(1, 1, 1, 0, 29)]
+[08:38:24] step 123 t=563.8s: NO dialogue box (scene #20)
+[08:38:25]   scene #20: frame changed after 1s (scripted motion)
+[08:38:30] step 124 t=570.1s: box=bottom glyphs=19 hits=[(1, 2, 0, 0, 19)]
+[08:38:35] step 125 t=574.7s: box=bottom glyphs=20 hits=[(1, 2, 1, 0, 20)]
+[08:38:39] step 126 t=579.1s: box=bottom glyphs=15 hits=[(1, 2, 2, 0, 15)]
+[08:38:45] step 127 t=584.8s: box=bottom glyphs=33 hits=[(1, 2, 3, 0, 33)]
+[08:38:50] step 128 t=589.1s: box=bottom glyphs=20 hits=[(1, 2, 4, 0, 42)]
+[08:38:54] step 129 t=593.6s: box=bottom glyphs=22 hits=[(1, 2, 4, 20, 42)]
+[08:39:00] step 130 t=599.3s: box=bottom glyphs=23 hits=[(1, 2, 5, 0, 23)]
+[08:39:05] step 131 t=604.8s: box=top glyphs=27 hits=[(1, 2, 6, 0, 49)]
+[08:39:10] step 132 t=609.2s: box=top glyphs=22 hits=[(1, 2, 6, 27, 49)]
+[08:39:14] step 133 t=613.6s: box=bottom glyphs=15 hits=[(1, 2, 7, 0, 15)]
+[08:39:18] step 134 t=617.9s: box=bottom glyphs=9 hits=[(1, 2, 8, 0, 9)]
+[08:39:23] step 135 t=622.2s: box=bottom glyphs=25 hits=[(1, 2, 9, 0, 25)]
+[08:39:27] step 136 t=626.5s: box=top glyphs=14 hits=[(1, 2, 10, 0, 14)]
+[08:39:31] step 137 t=630.9s: box=top glyphs=11 hits=[(1, 2, 11, 0, 11)]
+[08:39:32] step 138 t=631.5s: NO dialogue box (scene #21)
+[08:39:33]   scene #21: frame changed after 1s (scripted motion)
+[08:39:39] step 139 t=638.9s: NO dialogue box (scene #22)
+[08:39:40]   scene #22: frame changed after 1s (scripted motion)
+[08:39:47] step 140 t=646.3s: NO dialogue box (scene #23)
+[08:39:48]   scene #23: frame changed after 1s (scripted motion)
+[08:39:54] step 141 t=653.7s: NO dialogue box (scene #24)
+[08:39:55]   scene #24: frame changed after 1s (scripted motion)
+[08:40:01] step 142 t=661.1s: NO dialogue box (scene #25)
+[08:40:03]   scene #25: frame changed after 1s (scripted motion)
+[08:40:09] step 143 t=668.5s: NO dialogue box (scene #26)
+[08:40:10]   scene #26: frame changed after 1s (scripted motion)
+[08:40:16] step 144 t=675.9s: NO dialogue box (scene #27)
+[08:40:17]   scene #27: frame changed after 1s (scripted motion)
+[08:40:24] step 145 t=683.3s: NO dialogue box (scene #28)
+[08:40:25]   scene #28: frame changed after 1s (scripted motion)
+[08:40:31] step 146 t=690.8s: NO dialogue box (scene #29)
+[08:40:32]   scene #29: frame changed after 1s (scripted motion)
+[08:40:39] step 147 t=698.2s: NO dialogue box (scene #30)
+[08:40:40]   scene #30: frame changed after 1s (scripted motion)
+[08:40:46] step 148 t=705.6s: NO dialogue box (scene #31)
+[08:40:47]   scene #31: frame changed after 1s (scripted motion)
+[08:40:53] step 149 t=712.9s: NO dialogue box (scene #32)
+[08:40:55]   scene #32: frame changed after 1s (scripted motion)

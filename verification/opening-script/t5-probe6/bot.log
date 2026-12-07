@@ -1,0 +1,21 @@
+DOSBox window: 2097163 on :98
+battle cut-in detected
+HUD up
+turn 1 units: {'hero': (7, 14, 1.0), 'friend': (8, 16, 1.0), 'whiteblue': (11, 17, 1.0), 'leader': (10, 15, 1.0), 'soldier1': (2, 18, 1.0), 'soldier2': (3, 18, 1.0), 'soldier3': (5, 19, 1.0)}
+  hero at (7, 14) -> dest (10, 14) target (10, 15)
+  hero attacked (10, 15)
+VICTORY after actions
+post-battle: capturing frames for 60 s
+  post frame 0 saved
+  post frame 1 saved
+  post frame 2 saved
+  post frame 3 saved
+  post frame 4 saved
+  post frame 5 saved
+  post frame 6 saved
+  post frame 7 saved
+  post frame 8 saved
+  post frame 9 saved
+  post frame 10 saved
+  post frame 11 saved
+RESULT: battle loop done; inspect post-*.png for the next scene

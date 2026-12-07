@@ -1,0 +1,23 @@
+== P1: hall dialogue pages (run2) ==
+run2 step-001 s0b0 box=bottom viewport=(68,476) exact=0.888 hero screen=(124,22) icon=7 453/453 hero map=[192, 498]
+run2 step-002 s0b1 box=top viewport=(68,92) exact=0.936 hero screen=(222,3) icon=7 113/453 hero map=None
+run2 step-003 s0b2 box=bottom viewport=(68,356) exact=0.909 hero screen=(296,176) icon=7 119/453 hero map=None
+run2 step-004 s0b3p1 box=top viewport=(68,92) exact=0.936 hero screen=(222,3) icon=7 113/453 hero map=None
+run2 step-005 s0b3p2 box=top viewport=(68,92) exact=0.936 hero screen=(222,3) icon=7 113/453 hero map=None
+run2 step-006 s0b4 box=top viewport=(68,92) exact=0.936 hero screen=(4,62) icon=7 107/453 hero map=None
+run2 step-007 s0b5 box=bottom viewport=(68,356) exact=0.908 hero screen=(296,176) icon=7 119/453 hero map=None
+control run2 step-009 s1b0 box=top viewport=(68,92) exact=0.925 (expect 68,92)
+== P1: entry walk (run1) ==
+run1 walk-01 viewport=(68,812) exact=0.909 hero screen=(76,46) icon=2 hero map=(144,858)
+run1 walk-05 viewport=(68,796) exact=0.840 hero screen=(124,22) icon=7 hero map=(192,818)
+run1 walk-10 viewport=(68,584) exact=0.907 hero screen=(124,22) icon=8 hero map=(192,606)
+run1 walk-13 viewport=(68,476) exact=0.500 hero screen=(124,22) icon=7 hero map=(192,498)
+== P3: fixed offset (68,812), hero masked ==
+walk-01-native.png exact=0.909 (hero 2 at (76,46), masked 864 px of 63136)
+d2-000-native.png exact=0.906 (hero 7 at (124,98), masked 864 px of 63136)
+d2-005-native.png exact=0.906 (hero 6 at (124,86), masked 864 px of 63136)
+d2-011-native.png exact=0.907 (hero 7 at (124,66), masked 864 px of 63136)
+d2-012-native.png exact=0.906 (hero 7 at (124,58), masked 864 px of 63136)
+step-008-native.png at (68, 356) exact=0.906
+step-009-native.png visible bottom half at (68, 92) exact=0.925
+wrote hall_camera.json

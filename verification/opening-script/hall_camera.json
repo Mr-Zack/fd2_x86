@@ -1,0 +1,311 @@
+{
+ "dialogue_pages": [
+  {
+   "step": 1,
+   "label": "s0b0",
+   "box": "bottom",
+   "viewport": [
+    68,
+    476
+   ],
+   "exact": 0.8885,
+   "hero_screen": [
+    124,
+    22
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    453,
+    453
+   ],
+   "hero_map": [
+    192,
+    498
+   ]
+  },
+  {
+   "step": 2,
+   "label": "s0b1",
+   "box": "top",
+   "viewport": [
+    68,
+    92
+   ],
+   "exact": 0.936,
+   "hero_screen": [
+    222,
+    3
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    113,
+    453
+   ],
+   "hero_map": null
+  },
+  {
+   "step": 3,
+   "label": "s0b2",
+   "box": "bottom",
+   "viewport": [
+    68,
+    356
+   ],
+   "exact": 0.9085,
+   "hero_screen": [
+    296,
+    176
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    119,
+    453
+   ],
+   "hero_map": null
+  },
+  {
+   "step": 4,
+   "label": "s0b3p1",
+   "box": "top",
+   "viewport": [
+    68,
+    92
+   ],
+   "exact": 0.936,
+   "hero_screen": [
+    222,
+    3
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    113,
+    453
+   ],
+   "hero_map": null
+  },
+  {
+   "step": 5,
+   "label": "s0b3p2",
+   "box": "top",
+   "viewport": [
+    68,
+    92
+   ],
+   "exact": 0.936,
+   "hero_screen": [
+    222,
+    3
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    113,
+    453
+   ],
+   "hero_map": null
+  },
+  {
+   "step": 6,
+   "label": "s0b4",
+   "box": "top",
+   "viewport": [
+    68,
+    92
+   ],
+   "exact": 0.936,
+   "hero_screen": [
+    4,
+    62
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    107,
+    453
+   ],
+   "hero_map": null
+  },
+  {
+   "step": 7,
+   "label": "s0b5",
+   "box": "bottom",
+   "viewport": [
+    68,
+    356
+   ],
+   "exact": 0.9079,
+   "hero_screen": [
+    296,
+    176
+   ],
+   "hero_icon": 7,
+   "hero_match": [
+    119,
+    453
+   ],
+   "hero_map": null
+  },
+  {
+   "step": 9,
+   "label": "s1b0",
+   "box": "top",
+   "viewport": [
+    68,
+    92
+   ],
+   "exact": 0.9255
+  }
+ ],
+ "walk_frames": [
+  {
+   "frame": "walk-01",
+   "viewport": [
+    68,
+    812
+   ],
+   "exact": 0.909,
+   "hero_screen": [
+    76,
+    46
+   ],
+   "hero_icon": 2,
+   "hero_map": [
+    144,
+    858
+   ]
+  },
+  {
+   "frame": "walk-05",
+   "viewport": [
+    68,
+    796
+   ],
+   "exact": 0.84,
+   "hero_screen": [
+    124,
+    22
+   ],
+   "hero_icon": 7,
+   "hero_map": [
+    192,
+    818
+   ]
+  },
+  {
+   "frame": "walk-10",
+   "viewport": [
+    68,
+    584
+   ],
+   "exact": 0.9067,
+   "hero_screen": [
+    124,
+    22
+   ],
+   "hero_icon": 8,
+   "hero_map": [
+    192,
+    606
+   ]
+  },
+  {
+   "frame": "walk-13",
+   "viewport": [
+    68,
+    476
+   ],
+   "exact": 0.5002,
+   "hero_screen": [
+    124,
+    22
+   ],
+   "hero_icon": 7,
+   "hero_map": [
+    192,
+    498
+   ]
+  }
+ ],
+ "p3_fixed": [
+  {
+   "frame": "walk-01-native.png",
+   "offset": [
+    68,
+    812
+   ],
+   "exact": 0.909,
+   "hero": [
+    2,
+    76,
+    46
+   ]
+  },
+  {
+   "frame": "d2-000-native.png",
+   "offset": [
+    68,
+    812
+   ],
+   "exact": 0.9059,
+   "hero": [
+    7,
+    124,
+    98
+   ]
+  },
+  {
+   "frame": "d2-005-native.png",
+   "offset": [
+    68,
+    812
+   ],
+   "exact": 0.9059,
+   "hero": [
+    6,
+    124,
+    86
+   ]
+  },
+  {
+   "frame": "d2-011-native.png",
+   "offset": [
+    68,
+    812
+   ],
+   "exact": 0.9066,
+   "hero": [
+    7,
+    124,
+    66
+   ]
+  },
+  {
+   "frame": "d2-012-native.png",
+   "offset": [
+    68,
+    812
+   ],
+   "exact": 0.906,
+   "hero": [
+    7,
+    124,
+    58
+   ]
+  },
+  {
+   "frame": "step-008-native.png",
+   "offset": [
+    68,
+    356
+   ],
+   "exact": 0.9058
+  },
+  {
+   "frame": "step-009-native.png",
+   "offset": [
+    68,
+    92
+   ],
+   "exact": 0.9255,
+   "visible_half": "bottom"
+  }
+ ]
+}

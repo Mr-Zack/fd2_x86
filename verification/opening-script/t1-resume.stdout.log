@@ -1,0 +1,36 @@
+[08:20:12] RESUME: attaching to running DOSBox; last step=75 scene_n=31 seen=[(33, 0, 0), (33, 0, 1), (33, 0, 2), (33, 0, 3), (33, 0, 3), (33, 0, 4), (33, 0, 5), (33, 1, 0), (33, 1, 0), (33, 1, 1), (33, 1, 2), (33, 1, 3), (33, 1, 4), (33, 1, 5), (33, 1, 5), (33, 1, 6), (33, 1, 6), (33, 1, 6), (33, 1, 7), (33, 1, 8), (33, 1, 8), (33, 1, 8), (33, 1, 8), (33, 1, 9), (33, 1, 9), (33, 1, 10), (33, 1, 11), (33, 1, 11), (33, 1, 12), (33, 2, 0), (33, 2, 1), (33, 2, 2), (33, 2, 3), (33, 2, 4), (33, 3, 0), (33, 3, 1), (33, 3, 2), (33, 3, 3), (22, 0, 3), (33, 5, 0), (33, 5, 1), (33, 5, 1), (33, 5, 2), (33, 5, 3)]
+[08:20:12] RESUME: window id=2097163 t=451.3s
+[08:20:15] step 76 t=454.1s: box=bottom glyphs=37 hits=[(33, 5, 4, 0, 55)]
+[08:20:19] step 77 t=458.7s: box=bottom glyphs=18 hits=[(33, 5, 4, 37, 55)]
+[08:20:24] step 78 t=463.1s: box=top glyphs=17 hits=[(33, 5, 5, 0, 17)]
+[08:20:29] step 79 t=468.8s: box=bottom glyphs=37 hits=[(33, 5, 6, 0, 96)]
+[08:20:35] step 80 t=474.5s: box=bottom glyphs=24 hits=[(33, 5, 6, 49, 96)]
+[08:20:39] step 81 t=478.9s: box=bottom glyphs=23 hits=[(33, 5, 6, 73, 96)]
+[08:20:44] step 82 t=483.3s: box=top glyphs=19 hits=[(33, 5, 7, 0, 19)]
+[08:20:49] step 83 t=488.8s: box=bottom glyphs=33 hits=[(33, 5, 8, 0, 33)]
+[08:20:54] step 84 t=493.2s: box=top glyphs=21 hits=[(33, 5, 9, 0, 21)]
+[08:20:59] step 85 t=498.9s: box=bottom glyphs=37 hits=[(33, 5, 10, 0, 46)]
+[08:21:04] step 86 t=503.4s: box=bottom glyphs=21 hits=[(33, 5, 10, 25, 46)]
+[08:21:08] step 87 t=507.8s: box=top glyphs=17 hits=[(33, 5, 11, 0, 17)]
+[08:21:09] last e33 block s5 b11 seen; watching for the battle/map transition
+[08:21:14]   after-s5b11 +5s box=None
+[08:21:14] step 88 t=513.7s: NO dialogue box (scene #32)
+[08:21:15]   scene #32: dialogue box appeared after 1s
+[08:21:19] step 89 t=518.8s: box=bottom glyphs=28 hits=[(32, 0, 0, 0, 28)]
+[08:21:25] step 90 t=524.4s: box=top glyphs=31 hits=[(32, 0, 1, 0, 31)]
+[08:21:31] step 91 t=530.0s: box=bottom glyphs=27 hits=[(32, 0, 2, 0, 27)]
+[08:21:36] step 92 t=535.7s: box=top glyphs=36 hits=[(32, 0, 3, 0, 36)]
+[08:21:41] step 93 t=540.0s: box=bottom glyphs=23 hits=[(32, 0, 4, 0, 23)]
+[08:21:41] step 94 t=540.7s: NO dialogue box (scene #33)
+[08:21:42]   scene #33: dialogue box appeared after 1s
+[08:21:45] step 95 t=544.5s: box=top glyphs=11 hits=[(32, 1, 0, 0, 11)]
+[08:21:46] step 96 t=545.2s: NO dialogue box (scene #34)
+[08:21:47]   scene #34: dialogue box appeared after 1s
+[08:21:49] step 97 t=549.0s: box=bottom glyphs=6 hits=[(32, 2, 0, 0, 6)]
+[08:21:50] s5 b11 seen + 3 post-s5 scenes recorded; ending loop
+[08:21:50] loop ended: steps=97 scenes=34 seen-blocks=[(33, 0, 0), (33, 0, 1), (33, 0, 2), (33, 0, 3), (33, 0, 3), (33, 0, 4), (33, 0, 5), (33, 1, 0), (33, 1, 0), (33, 1, 1), (33, 1, 2), (33, 1, 3), (33, 1, 4), (33, 1, 5), (33, 1, 5), (33, 1, 6), (33, 1, 6), (33, 1, 6), (33, 1, 7), (33, 1, 8), (33, 1, 8), (33, 1, 8), (33, 1, 8), (33, 1, 9), (33, 1, 9), (33, 1, 10), (33, 1, 11), (33, 1, 11), (33, 1, 12), (33, 2, 0), (33, 2, 1), (33, 2, 2), (33, 2, 3), (33, 2, 4), (33, 3, 0), (33, 3, 1), (33, 3, 2), (33, 3, 3), (22, 0, 3), (33, 5, 0), (33, 5, 1), (33, 5, 1), (33, 5, 2), (33, 5, 3), (33, 5, 4), (33, 5, 4), (33, 5, 5), (33, 5, 6), (33, 5, 6), (33, 5, 6), (33, 5, 7), (33, 5, 8), (33, 5, 9), (33, 5, 10), (33, 5, 10), (33, 5, 11), (32, 0, 0), (32, 0, 1), (32, 0, 2), (32, 0, 3), (32, 0, 4), (32, 1, 0), (32, 2, 0)]
+[08:21:52] final shot: /home/hatch/workspace/fd2_x86/verification/opening-script/shots/final.png
+[08:21:52] copy after: FD2.SAV sha=1ed49d725b5efb66
+[08:21:52] copy after: FD2.TMP sha=9e72920696f4908d
+[08:21:55] original FD2.EXE SHA still 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b (expected 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b)
+[08:21:55] T1 RESUME DONE
