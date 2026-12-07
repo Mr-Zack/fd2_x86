@@ -19,6 +19,7 @@ build-final/
 
 # Ghidra project database
 analysis/ghidra-project/
+analysis/ghidra-project-t8/
 
 # Python bytecode
 __pycache__/

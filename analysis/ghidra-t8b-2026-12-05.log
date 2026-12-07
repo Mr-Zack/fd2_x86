@@ -1,0 +1,58 @@
+2026-12-05 07:06:09 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-05 07:06:09 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-t8b-2026-12-05.log  
+2026-12-05 07:06:09 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-05 07:06:09 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-05 07:06:09 INFO  (ClassSearcher) Searching for classes...  
+2026-12-05 07:06:12 INFO  (ClassSearcher) Class search complete (2242 ms)  
+2026-12-05 07:06:13 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-05 07:06:13 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-05 07:06:13 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-05 07:06:13 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-05 07:06:13 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-05 07:06:13 ERROR (DefaultTrustManagerFactory) Default Java Truststore load failed: CA Certificates file not found: /usr/lib/jvm/java-25-openjdk-amd64/lib/security/cacerts  
+2026-12-05 07:06:16 INFO  (AnalyzeHeadless) Headless startup complete (13543 ms)  
+2026-12-05 07:06:16 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-05 07:06:17 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-05 07:06:17 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-05 07:06:17 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project-t8/FD2T8  
+2026-12-05 07:06:19 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project-t8/FD2T8  
+2026-12-05 07:06:24 DEBUG (SleighLanguage) Took 2185ms (1136ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-05 07:06:27 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-05 07:06:30 INFO  (HeadlessAnalyzer) REPORT: Execute script: DecompileT8b   
+2026-12-05 07:06:36 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DecompileT8b.java  
+2026-12-05 07:06:36 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: 710 function addrs from Dec-2 list  
+2026-12-05 07:06:42 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: functions existed=479 created=231 failed=0  
+2026-12-05 07:06:42 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x117e7  
+2026-12-05 07:06:43 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x18890  
+2026-12-05 07:06:43 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x13512  
+2026-12-05 07:06:44 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x13536  
+2026-12-05 07:06:44 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x1a30b  
+2026-12-05 07:06:44 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x115b6  
+2026-12-05 07:06:45 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x16f55  
+2026-12-05 07:06:45 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x17aed  
+2026-12-05 07:06:45 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: done 0x12d7b  
+2026-12-05 07:06:45 INFO  (GhidraScript) DecompileT8b.java> DecompileT8b: ALL DONE  
+2026-12-05 07:06:46 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  

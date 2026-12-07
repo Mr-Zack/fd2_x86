@@ -184,6 +184,19 @@ struct CombatResult {
     std::uint16_t rngStateAfter = 0;
 };
 
+// Battle outcome (T5, 2026-12-03): the F7 engine had no battle-end
+// handling -- a battle with all enemies dead just continued. The
+// opening battle needs a clear win/lose exit, so Battle tracks the
+// result (checked after every combat resolution and after the enemy
+// phase). Victory = no enemies remain; Defeat = no friendlies remain.
+// What the game does AFTER the first battle (story continuation) is
+// beyond the opening goal's scope; the caller exits cleanly on either.
+enum class BattleResult {
+    InProgress,
+    Victory,
+    Defeat,
+};
+
 enum class BattleState {
     Map,         // cursor on the map (F4 rules)
     MenuA,       // action menu (4 icons around the cursor tile)
@@ -232,6 +245,84 @@ public:
     BattleState state() const { return state_; }
     int turn() const { return turn_; }
     const std::vector<BattleUnit>& units() const { return units_; }
+    // --- T5: opening-battle setup -----------------------------------
+    // Replaces the unit table (the constructor loads the X3 map-3
+    // table). The caller provides the full BattleUnit records
+    // (positions, stats, faction); saveIdx is reassigned 0..n-1 in
+    // array order and the map mirror is rebuilt. Resets the battle
+    // state (turn 1, Map, no selection, result InProgress).
+    void setUnits(const std::vector<BattleUnit>& units);
+    // HUD visibility override (T5): the opening battle shows no HUD
+    // for ~2 s after the cut-in (the original's setup phase; T5
+    // audit clean re-measurement 1.89 s, overturning the T1 ~5 s
+    // claim), then the HUD appears. Default true (X3 behaviour
+    // unchanged).
+    void setHudVisible(bool v) { hudVisible_ = v; }
+    // Battle outcome (T5): InProgress until all enemies (Victory)
+    // or all friendlies (Defeat) are gone.
+    BattleResult result() const { return result_; }
+    // Phase-reset camera / cursor (T5): after the player phase the
+    // camera returns to the battle's initial view and the cursor to
+    // the hero's tile. Defaults are the X3 values (96,240)/(10,16);
+    // the opening battle sets (0,312)/(7,14).
+    void setInitialCamera(int x, int y) {
+        initCamX_ = x;
+        initCamY_ = y;
+    }
+    void setHeroTile(int x, int y) {
+        heroX_ = x;
+        heroY_ = y;
+    }
+    // March formation (T5): the friendly redeployment tiles (in unit
+    // order, friendlies first) and the post-march camera. Defaults
+    // are the X3 kMarchPos / (96,216). The opening battle's march
+    // formation is UNVERIFIED (measured from the original if
+    // possible; otherwise the deployment tiles).
+    void setMarchFormation(const std::vector<std::pair<int, int>>& pos,
+                           int camX, int camY) {
+        marchPos_ = pos;
+        marchCamX_ = camX;
+        marchCamY_ = camY;
+    }
+    // Hero MenuA (T5): whether Return on the un-acted hero (unit
+    // index 0) opens MenuA (march/END/settings/MenuB) instead of the
+    // status window. Default true = the F7 X3 behaviour (verified:
+    // Return on the X3 hero opens MenuA). The opening battle sets
+    // false: the original's map handler (FUN_000117e7) sends Return
+    // on ANY un-acted friendly (save byte 6 == 2, which includes
+    // the hero) to the p1 action executor (FUN_00018890), and the
+    // hero must be able to attack in the opening battle -- MenuA
+    // has no attack option. The F7 X3 hero->MenuA observation is
+    // kept for the X3 battle; whether the opening hero opens MenuA
+    // or the status window is confirmed by the live original probe
+    // (T5 verification) and recorded there.
+    void setHeroOpensMenuA(bool v) { heroMenuA_ = v; }
+    // R2 (T5 audit): after a march the original auto-enters the enemy
+    // phase ~5.4 s later and shows the ENEMY PHASE banner; the port
+    // used to wait for a manual END. Battle has no clock, so the main
+    // loop feeds it the time once per frame via noteTick(nowMs);
+    // doMarch() arms the timer and maybeAutoEnemyPhase() fires it
+    // once the delay has elapsed and the battle is back on the map
+    // (state Map). The delay is 0 (disabled) unless set; the opening
+    // battle sets 5400 ms via loadOpeningBattle, X3 leaves it 0 so
+    // accept_f7 is unchanged. The manual END path is untouched (it
+    // disarms the timer by leaving Map state). (The 10000 ms value
+    // used first came from the T5 first-round coarse 10 s upper
+    // bound; the audit's precise re-measurement is 5.4 s.)
+    void setMarchAutoPhaseDelayMs(std::uint32_t ms) {
+        marchAutoPhaseDelayMs_ = ms;
+    }
+    void noteTick(std::uint32_t nowMs) { lastTickMs_ = nowMs; }
+    void maybeAutoEnemyPhase();
+    // --- T5: opening battle (first battle, map 00) ----------------
+    // Load the 7 opening-battle units (kOpeningBattleUnits: hero,
+    // friend, white-blue reinforcement, bandit leader, 3 soldiers),
+    // camera (0,312), hero tile (7,14), the placeholder march
+    // formation, and the hero status route (the hero must be able
+    // to attack -- see setHeroOpensMenuA). Resets the battle state
+    // (turn 1, result InProgress). The caller shows the HUD after
+    // the ~2 s cut-in delay via setHudVisible(true).
+    void loadOpeningBattle();
     // The unit whose menu/status is open, or nullptr.
     const BattleUnit* selectedUnit() const;
     ConfirmKind confirmKind() const { return confirm_; }
@@ -263,6 +354,10 @@ public:
     // table). Set from main via --battle-scenario / default load.
     void setTerrainCategories(const std::vector<std::uint8_t>& cats) {
         terrainCat_ = cats;
+        // T5: forward to the view so the HUD A/D (MapView::
+        // cursorTerrain) uses the same category table -- needed
+        // for map 0, whose tileset has no verified frame table.
+        view_.setTerrainCategories(cats);
     }
     // RNG seed for combat (default 1; see CombatRng note above).
     void setRngSeed(std::uint16_t seed) { rng_.seed(seed); }
@@ -323,6 +418,9 @@ private:
     void doMarch();
     // Advances from the enemy phase to the player phase / next turn.
     void advancePhase();
+    // T5: updates result_ (Victory/Defeat) from the live unit table.
+    // Called after every combat resolution and after the enemy phase.
+    void checkBattleEnd();
     // Opens the status window for the unit at the cursor.
     void openStatus();
     // Renders the war-report screen (title / main box / bottom
@@ -533,6 +631,26 @@ private:
     const FontTable& font_;
     const IconSet* icons_;
     std::vector<BattleUnit> units_;
+    // --- T5 members ---------------------------------------------------
+    BattleResult result_ = BattleResult::InProgress;
+    bool hudVisible_ = true;   // HUD delay override (opening battle)
+    int initCamX_ = 96, initCamY_ = 240;  // phase-reset camera (X3)
+    int heroX_ = 10, heroY_ = 16;         // phase-reset cursor (X3)
+    // March formation + post-march camera (X3 defaults; the opening
+    // battle overrides via setMarchFormation).
+    std::vector<std::pair<int, int>> marchPos_;
+    int marchCamX_ = 96, marchCamY_ = 216;
+    // Hero MenuA gate (T5): true = X3 behaviour (Return on the
+    // un-acted hero opens MenuA); false = the hero uses the status
+    // window route like other friendlies (opening battle).
+    bool heroMenuA_ = true;
+    // R2 auto-enemy-phase after a march (see setMarchAutoPhaseDelayMs
+    // above): delay 0 = disabled; pending + marchEndMs_ armed by
+    // doMarch(); lastTickMs_ fed by the main loop via noteTick().
+    std::uint32_t marchAutoPhaseDelayMs_ = 0;
+    bool marchAutoPhasePending_ = false;
+    std::uint32_t marchEndMs_ = 0;
+    std::uint32_t lastTickMs_ = 0;
     // MapUnit mirror of units_ (positions/numbers only), installed
     // on the view so the sprites + HUD follow a redeployment.
     // Updated in place (never reallocated) so the view's pointer

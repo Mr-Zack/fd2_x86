@@ -203,6 +203,82 @@ const BattleUnit kInitialUnits[] = {
     {7, 5, 1081, 30, 30, 15, 3, true, false, {0, 0}, 30, 15, 90, 31, 15, 86, 6, 3, 5, 53, 1, 1, 0, 0, 5, true, false},    // u23 mage B
 };
 
+// --- T5: opening-battle units (first battle, e1 s2 b11 trigger) -------
+// Positions + icons: template-matched against FDICON on the original
+// battle frame (run2 step-138, map 00 viewport (0,312)), all PERFECT
+// scores (see verification/opening-script/t5_match_units.py):
+//   hero      icon 1    (7,14)  454/454
+//   friend    icon 49   (8,16)  459/459
+//   leader    icon 109  (10,15) 398/398 (red-haired bandit leader)
+//   whiteblue icon 361  (11,17) 430/430 (white-armoured reinforcement)
+//   soldier   icon 1153 (2,18)  461/461
+//   soldier   icon 1153 (3,18)  461/461
+//   soldier   icon 1153 (5,19)  461/461
+// Factions: hero/friend/whiteblue friendly (whiteblue = the
+// reinforcement, cls-30 sprite = a friendly class in the X3 save);
+// the icon-109 leader + 3 soldiers are the 4 bandits. The
+// white-blue identity (reinforcement vs child) is UNLOCATED (T1
+// item 7); friendly is the best-supported reading (cls-30 sprite,
+// positioned with the party, distinct from the 4 red-hat bandits).
+// Stats: ONLY the hero's number/HP (42) is verified (HUD "042" on
+// step-140). Every other number is an UNVERIFIED placeholder taken
+// from the X3 save records of the same iconBase/class (hero u0,
+// friend ~ u2 L cls 4, whiteblue ~ u3 cls 30, soldiers = X3 cls-96
+// soldiers, leader = soldier stats). The ch1 battle's real stats
+// (levels, HP, weapons) are NOT in the X3 save and were not
+// reverse-engineered here; the battle is playable and winnable with
+// these, but damage numbers are NOT claimed to match the original.
+// Fields: x, y, iconBase, number, hp, mp, level, enemy, acted,
+//   name, maxHp, maxMp, cls, ap, dp, hit, ev, mv, moveIdx,
+//   weaponId, minR, maxR, type, param, critIdx, spells, items,
+//   aiByte, b1f, b25, b26, b27, mvrec
+// (aiByte/b1f/mvrec are the X3 save values of the same class, needed
+// by the enemy AI; the ch1 values are unverified placeholders.)
+const BattleUnit kOpeningBattleUnits[] = {
+    // --- friendlies (array order = hero first: Battle treats
+    // index 0 as the hero for the MenuA/status rule) ---
+    {7, 14, 1, 42, 42, 0, 1, false, false, {0x024, 0x025}, 42, 0, 0, 12, 10, 100, 8, 4, 5, 0, 1, 1, 0, 0, 1, false, true, 0xce, 1, 0, 0, 0, 1},    // hero 索爾, icon 1, HUD 042
+    //   VERIFIED (original status window, t5 probe 2026-12-03): LV 1,
+    //   HP 042/042, MV 04, EV 008, AP 012, weapon 短劍 (+AP 010, id 0,
+    //   minR/maxR 1), armor 皮甲 (+DP 008), item 藥草 (+HP 040).
+    //   DP 10 / HIT 100 are UNVERIFIED placeholders (status window
+    //   shows no DP/HIT number; the F7 hit field is not the weapon's
+    //   +95). ap=12 is the status AP:012 (total incl. weapon).
+    {8, 16, 49, 35, 35, 0, 1, false, false, {0, 0}, 35, 0, 4, 12, 8, 95, 8, 7, 3, 20, 1, 2, 0, 0, 3, false, true, 0xee, 1, 0, 0, 0, 3},         // friend, icon 49 (cls 4, ~ u2 L)
+    //   UNVERIFIED placeholder (ch1-plausible; no status window read).
+    {11, 17, 361, 50, 50, 0, 1, false, false, {0, 0}, 50, 0, 30, 11, 10, 95, 7, 4, 5, 72, 1, 1, 0, 0, 25, false, true, 0x10, 6, 0, 0, 0, 25},        // white-blue reinforcement, icon 361 (cls 30, ~ u3)
+    //   HP 50 VERIFIED (original status window, t5 probe: LV 01 HP 050);
+    //   other stats UNVERIFIED placeholders.
+    // --- enemies (4 bandits) ---
+    //   UNVERIFIED placeholders (ch1-plausible: the hero's verified
+    //   AP 12 must be able to hurt them, and they must be able to
+    //   hurt the hero's DP 10 -- hence AP 12-14, DP 5-6, HP 25-35.
+    //   The X3 soldier HP 70 / AP 55 would make the opening battle
+    //   unwinnable with AP 12, so those are NOT used here.)
+    {10, 15, 109, 35, 35, 0, 3, true, false, {0, 0}, 35, 0, 96, 14, 6, 95, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // bandit leader, icon 109 (red-haired)
+    {2, 18, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit, icon 1153 (X3 cls-96 soldier sprite)
+    {3, 18, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit
+    {5, 19, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit
+};
+
+// Opening-battle march formation (T5): VERIFIED against the original.
+// t5_probe_march3.py drove the original through MenuA -> Left -> Return
+// (confirm) -> Return (YES) and captured the frame 0.6 s after the
+// confirming Return (t5-probe4/m3-post-01.png): all 7 units are on
+// their deployment tiles -- hero (7,14) icon 1, friend (8,16) icon 49,
+// leader (10,15) icon 109, white-blue (11,17) icon 361, soldiers
+// (2,18)/(3,18)/(5,19) icon 1152, all template-matched at full score.
+// So the opening march redeploys the friendlies onto the tiles they
+// already occupy (a no-op for positions); the camera stays (0,312).
+// (Later frames, >=0.9 s, show the hero/leader leaving those tiles --
+// the enemy phase starting -- which is the F7 turn flow, not the
+// march itself.)
+const int kOpeningMarchPos[][2] = {
+    {7, 14},   // hero
+    {8, 16},   // friend
+    {11, 17},  // white-blue
+};
+
 // March redeployment (verified fixed formation, S coordinates -- the old
 // table was F coordinates, i.e. one row too high; see F7-IMPLEMENT-PLAN
 // §1/§2.3). Only the 7 southern friendlies redeploy (indices 0-6 of
@@ -305,15 +381,6 @@ const std::uint16_t kTextRecord[] = {0x14e, 0x150, 0x151, 0x152,
 // E.g. L (byte0x20=3) -> 3%, hero (1) -> 5%, soldiers (7) -> 0%.
 const int kCritTable[24] = {5, 3, 3, 5, 3, 3, 0, 18, 5, 3, 3, 12,
                             3, 3, 12, 10, 6, 3, 3, 7, 3, 3, 30, 18};
-
-// Terrain A/D adjustment (%), indexed by the FDSHAP entry-7
-// movement category of the unit's tile. FD2.EXE obj2+0x1a12
-// (attacker) / +0x1a2a (defender); only the first 6 entries are
-// code -- beyond that is string data. Verified against the F4
-// per-frame A/D: grass cat0 (+5,0), road cat1 (0,0), tree cat2
-// (-5,+10). (FUN_0002f7b6; see F7-UNBLOCK-2-STATIC.md §3.)
-const int kTerrainAttPct[6] = {5, 0, -5, -5, -5, 0};
-const int kTerrainDefPct[6] = {0, 0, 10, 10, -5, 0};
 
 // Move-record cost tables (FD2.EXE file offset 0x7a65a,
 // 20 bytes/record, indexed by movement category; see
@@ -551,6 +618,80 @@ const BattleUnit* Battle::selectedUnit() const {
     return &units_[static_cast<std::size_t>(selectedUnit_)];
 }
 
+// T5: replace the unit table (opening battle). The constructor loads
+// the X3 map-3 table; this swaps in the caller's records and resets
+// the battle state. saveIdx is reassigned in array order (the stable
+// identity the enemy AI uses); mvrec keeps the record's own value
+// (the constructor's per-unit overrides apply only to the X3 table).
+void Battle::setUnits(const std::vector<BattleUnit>& units) {
+    units_ = units;
+    for (std::size_t i = 0; i < units_.size(); ++i)
+        units_[i].saveIdx = static_cast<int>(i);
+    mapUnits_.clear();
+    for (const auto& u : units_)
+        mapUnits_.push_back(
+            MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
+    if (icons_) view_.setSprites(icons_, mapUnits_.data(), mapUnits_.size());
+    state_ = BattleState::Map;
+    turn_ = 1;
+    selectedUnit_ = -1;
+    statusUnit_ = -1;
+    statusRange_.clear();
+    p1Unit_ = -1;
+    p2Unit_ = -1;
+    hasLastCombat_ = false;
+    result_ = BattleResult::InProgress;
+    checkBattleEnd();
+}
+
+// T5: load the opening battle (first battle, map 00). Applies the
+// 7-unit table, the (0,312) cut-in camera, the hero tile (7,14),
+// the placeholder march formation (deployment tiles, post-march
+// camera (0,312)), and the hero status route. The HUD starts hidden
+// (setHudVisible(false)); the caller shows it after the ~2 s
+// cut-in delay.
+void Battle::loadOpeningBattle() {
+    std::vector<BattleUnit> units(
+        kOpeningBattleUnits,
+        kOpeningBattleUnits +
+            sizeof(kOpeningBattleUnits) / sizeof(kOpeningBattleUnits[0]));
+    setUnits(units);
+    std::vector<std::pair<int, int>> march;
+    for (std::size_t i = 0;
+         i < sizeof(kOpeningMarchPos) / sizeof(kOpeningMarchPos[0]); ++i)
+        march.emplace_back(kOpeningMarchPos[i][0], kOpeningMarchPos[i][1]);
+    setMarchFormation(march, 0, 312);
+    setInitialCamera(0, 312);
+    setHeroTile(7, 14);
+    setHeroOpensMenuA(false);
+    setHudVisible(false);
+    // R2: after a march the original auto-enters the enemy phase
+    // ~5.4 s later (ENEMY PHASE banner; audit precise re-measurement
+    // 5.4 s, superseding the T5 first-round coarse 10 s upper bound).
+    // The main loop drives the timer via noteTick/maybeAutoEnemyPhase;
+    // X3 leaves it disabled.
+    setMarchAutoPhaseDelayMs(5400);
+    view_.setCamera(0, 312);
+    view_.setCursor(7, 14);
+}
+
+// T5: Victory = no enemies remain; Defeat = no friendlies remain.
+// Called after every combat resolution and after the enemy phase.
+void Battle::checkBattleEnd() {
+    if (result_ != BattleResult::InProgress) return;
+    bool anyEnemy = false, anyFriendly = false;
+    for (const auto& u : units_) {
+        if (u.isEnemy)
+            anyEnemy = true;
+        else
+            anyFriendly = true;
+    }
+    if (!anyEnemy)
+        result_ = BattleResult::Victory;
+    else if (!anyFriendly)
+        result_ = BattleResult::Defeat;
+}
+
 const BattleUnit* Battle::unitAtCursor() const {
     for (const auto& u : units_)
         if (u.x == view_.cursorX() && u.y == view_.cursorY()) return &u;
@@ -591,11 +732,24 @@ void Battle::doMarch() {
     // Only the 7 southern friendlies redeploy (kMarchPos has 7
     // entries); the northern enemies stay in place (whether a march
     // moves them is unverified).
-    for (std::size_t i = 0;
-         i < units_.size() && i < sizeof(kMarchPos) / sizeof(kMarchPos[0]);
-         ++i) {
-        units_[i].x = kMarchPos[i][0];
-        units_[i].y = kMarchPos[i][1];
+    // T5: the formation comes from marchPos_ when set (opening
+    // battle via setMarchFormation); otherwise the X3 kMarchPos.
+    // The formation is in unit order (friendlies first) and only
+    // covers as many units as it has entries.
+    if (!marchPos_.empty()) {
+        for (std::size_t i = 0; i < units_.size() && i < marchPos_.size();
+             ++i) {
+            units_[i].x = marchPos_[i].first;
+            units_[i].y = marchPos_[i].second;
+        }
+    } else {
+        for (std::size_t i = 0;
+             i < units_.size() &&
+             i < sizeof(kMarchPos) / sizeof(kMarchPos[0]);
+             ++i) {
+            units_[i].x = kMarchPos[i][0];
+            units_[i].y = kMarchPos[i][1];
+        }
     }
     // Verified post-march state: camera (96,216). The cursor
     // does NOT follow the hero: it stays on its pre-march tile
@@ -616,9 +770,20 @@ void Battle::doMarch() {
     // window); do NOT re-add acted=true without an original frame
     // proving both the grey rendering and the Return behaviour.
     syncMapUnits();
-    view_.setCamera(96, 216);
+    // T5: post-march camera is marchCamX_/marchCamY_ (X3 default
+    // (96,216); the opening battle sets its own via
+    // setMarchFormation).
+    view_.setCamera(marchCamX_, marchCamY_);
     selectedUnit_ = -1;
     state_ = BattleState::Map;
+    // R2: arm the auto-enemy-phase timer (fired by
+    // maybeAutoEnemyPhase once the delay elapses and the battle is
+    // back on the map). The march time is the last tick the main
+    // loop fed via noteTick.
+    if (marchAutoPhaseDelayMs_ > 0) {
+        marchAutoPhasePending_ = true;
+        marchEndMs_ = lastTickMs_;
+    }
 }
 
 void Battle::advancePhase() {
@@ -628,6 +793,9 @@ void Battle::advancePhase() {
         // F7-IMPLEMENT-2026-12-03.md §6), then the banner
         // advances to PLAYER PHASE.
         advanceEnemies();
+        // T5: a friendly wiped out during the enemy phase ends the
+        // battle (Defeat); the caller checks result().
+        checkBattleEnd();
         state_ = BattleState::PlayerPhase;
         return;
     }
@@ -648,17 +816,39 @@ void Battle::advancePhase() {
         // for the north-shifted post-march formation; END without
         // a march returns to (96,240). March-then-END is
         // unverified.)
-        view_.setCamera(96, 240);
+        // T5: the reset camera / cursor are initCamX_/initCamY_ /
+        // heroX_/heroY_ (X3 defaults (96,240)/(10,16); the opening
+        // battle sets (0,312)/(7,14)).
+        view_.setCamera(initCamX_, initCamY_);
         // Verified: after the player phase the cursor is on
         // (10,16), the hero's tile -- the ring corners sit at
         // screen (148,148)/(171,148) in three turn-2 frames, and
         // the HUD thumbnail shows 029 (the hero, the unit on the
         // cursor tile). The "next unit" rule behind this is not
         // fully determined (march-then-END is unverified).
-        view_.setCursor(10, 16);
+        view_.setCursor(heroX_, heroY_);
         state_ = BattleState::Map;
         return;
     }
+}
+
+// R2: auto-enter the enemy phase after a march. Called once per
+// frame by the main loop (after noteTick). Fires only when the
+// battle is back on the map -- never interrupts a menu, a confirm,
+// a status window or an action (p1/p2/target); if the player is
+// mid-action when the delay elapses, it fires when they return to
+// the map. Same transition as confirming END: the friendlies are
+// done for the turn, and the ENEMY PHASE banner shows.
+void Battle::maybeAutoEnemyPhase() {
+    if (!marchAutoPhasePending_) return;
+    if (state_ != BattleState::Map) return;
+    if (lastTickMs_ - marchEndMs_ < marchAutoPhaseDelayMs_) return;
+    for (auto& u : units_)
+        if (!u.isEnemy) u.acted = true;
+    syncMapUnits();
+    selectedUnit_ = -1;
+    marchAutoPhasePending_ = false;
+    state_ = BattleState::EnemyPhase;
 }
 
 void Battle::confirmYes() {
@@ -672,6 +862,9 @@ void Battle::confirmYes() {
                 if (!u.isEnemy) u.acted = true;
             syncMapUnits();
             selectedUnit_ = -1;
+            // R2: a manual END disarms the march auto-enemy-phase
+            // timer (it is already entering the enemy phase).
+            marchAutoPhasePending_ = false;
             state_ = BattleState::EnemyPhase;
             break;
         }
@@ -1016,6 +1209,9 @@ CombatResult Battle::resolveCombat(int attackerIdx, int targetIdx) {
     statusUnit_ = -1;
     p2Unit_ = -1;
     targets_.clear();
+    // T5: a kill can end the battle (last enemy -> Victory, last
+    // friendly -> Defeat); the caller checks result().
+    checkBattleEnd();
     return r;
 }
 
@@ -1865,7 +2061,12 @@ std::string Battle::applyKey(const std::string& key) {
             // `isEnemy || acted` missed un-acted non-hero
             // friendlies such as u1 at (10,17); with F coordinates
             // that tile looked like "enemy C", which hid the gap.)
-            if (u->isEnemy || u->acted || idx != 0) {
+            // T5: heroMenuA_ gates the hero exception. When false
+            // (opening battle) the hero uses the status route like
+            // every other friendly, so the hero can enter p1 and
+            // attack (MenuA has no attack option). See the
+            // setHeroOpensMenuA comment.
+            if (u->isEnemy || u->acted || idx != 0 || !heroMenuA_) {
                 openStatus();
                 return "status window (unit " + std::to_string(idx) + ")";
             }
@@ -2264,7 +2465,9 @@ void Battle::render(Framebuffer& fb) const {
                            state_ == BattleState::TargetSelect);
     // The war report hides the HUD (verified: the original
     // war-report frame shows plain map in the left HUD rect).
-    view_.setHudVisible(state_ != BattleState::WarReport);
+    // T5: hudVisible_ is the opening battle's ~2 s cut-in delay
+    // (false until the HUD appears); default true (X3 unchanged).
+    view_.setHudVisible(state_ != BattleState::WarReport && hudVisible_);
     // Base: map + cursor + sprites + HUD (F4/F5).
     view_.render(fb);
     if (state_ == BattleState::Map) {

@@ -450,3 +450,40 @@ void MapView::render(Framebuffer& fb) const {
     drawRow(kGlyph_A, t.attack, 169);
     drawRow(kGlyph_D, t.defence, 180);
 }
+
+// T2 cutscene (hall) rendering: the map full-screen (320x200, no
+// border/cursor/HUD) at a pixel camera, then the cutscene sprites.
+// The hall cutscene's cameras are non-negative, so plain integer
+// division gives the first visible tile. Sprites are clipped to the
+// full frame (the original clips hall sprites to the frame edge).
+void MapView::renderCutscene(Framebuffer& fb, int cameraX, int cameraY,
+                             const IconSet* icons,
+                             const CutsceneSprite* sprites,
+                             std::size_t spriteCount) const {
+    fb.clear(0);
+    // Map tiles, full-screen at the pixel camera.
+    int firstTx = cameraX / kTilePx;
+    int firstTy = cameraY / kTilePx;
+    int lastTx = (cameraX + Framebuffer::kWidth - 1) / kTilePx;
+    int lastTy = (cameraY + Framebuffer::kHeight - 1) / kTilePx;
+    for (int ty = firstTy; ty <= lastTy; ++ty) {
+        for (int tx = firstTx; tx <= lastTx; ++tx) {
+            if (tx < 0 || tx >= map_.width() || ty < 0 ||
+                ty >= map_.height())
+                continue;
+            const Image& img = tiles_.frame(map_.tileIndex(tx, ty));
+            fb.blit(img, tx * kTilePx - cameraX, ty * kTilePx - cameraY);
+        }
+    }
+    // Cutscene sprites (caller-resolved icons), clipped to the full
+    // frame. No cursor, no HUD: the hall cutscene has neither.
+    if (icons != nullptr) {
+        for (std::size_t i = 0; i < spriteCount; ++i) {
+            const CutsceneSprite& s = sprites[i];
+            fb.blitClipped(icons->icon(static_cast<std::size_t>(s.icon)),
+                           s.mapX - cameraX, s.mapY - cameraY, 0, 0,
+                           Framebuffer::kWidth - 1,
+                           Framebuffer::kHeight - 1);
+        }
+    }
+}

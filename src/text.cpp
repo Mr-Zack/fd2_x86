@@ -41,8 +41,17 @@ bool flowBlockLines(TextBlock& block, std::string& error) {
     for (std::size_t i = 0; i < block.body.size(); ++i) {
         std::uint16_t v = block.body[i];
         if (v == kLineBreak || v == kPause) {
-            if (v == kPause) pauseNext = true;
+            // The 0xFFFD pause belongs to the NEXT line, not the one
+            // ending here: the original types the line before the
+            // 0xFFFD, then pauses before the following line (T3:
+            // e33 s1 b0's paused page shows 3 lines, not 2 -- the
+            // 0xFFFD at body[41] follows line 2's 12 glyphs). So
+            // flush first, then mark the next line as pauseBefore.
+            // (Setting pauseNext before flush() mis-assigns the
+            // pause to the line that just ended.)
+            bool wasPause = (v == kPause);
             flush();
+            if (wasPause) pauseNext = true;
             // The control parameter (0x00B5, a blank glyph used as a
             // marker) usually follows, but it is OPTIONAL: e1 s0 has
             // an 0xFFFE followed directly by a glyph (0x0248) with no
@@ -80,6 +89,30 @@ bool flowBlockLines(TextBlock& block, std::string& error) {
         }
     }
     flush();
+    // Kinsoku: a line consisting of a single closing punctuation
+    // (comma 370, closing quote 561) cannot start a line in CJK
+    // typesetting, so the original appends it to the previous line
+    // instead of starting a new row -- but only when the merged line
+    // still fits at the margin (first line holds 13 glyphs; the
+    // continuation indent holds 12). Evidence (T3): e1 s0 b2's
+    // single-comma line merges into the 12-glyph line before it
+    // (13 glyphs at x=95, the margin, since 13 at the indent would
+    // overflow the right edge), while e33 s0 b0's single closing
+    // quote does NOT merge (its line is already 13 glyphs; 14 would
+    // overflow even at the margin). A line behind a pause is never
+    // merged (the pause must stay attached to its own line).
+    for (std::size_t i = 1; i < block.lines.size(); ++i) {
+        TextBlock::Line& ln = block.lines[i];
+        if (ln.glyphs.size() != 1 || ln.pauseBefore) continue;
+        std::uint16_t g = ln.glyphs[0];
+        if (g != 370 && g != 561) continue;
+        TextBlock::Line& prev = block.lines[i - 1];
+        if (prev.glyphs.size() + 1 > 13) continue;
+        prev.glyphs.push_back(g);
+        block.lines.erase(block.lines.begin() +
+                          static_cast<std::ptrdiff_t>(i));
+        --i;
+    }
     // An empty body is legal (entry 0 has 89 empty sub-strings that
     // are just [0xFFFF]); it yields a block with no display lines.
     return true;
@@ -261,22 +294,35 @@ void FontTable::glyphBitmap(std::uint16_t index,
 // --- Dialog geometry ------------------------------------------------
 
 DialogGeometry dialogGeometry(DialogSide side) {
+    // Measured from the original's own frames (T3, 2026-12-03;
+    // step-001/002/004/007, e32/e1/wild pages agree). The F6 geometry
+    // had the bottom box 14 px too high (fill y101-185, box y100-187);
+    // the original's bottom box is fill y115-194, box y112-198, and
+    // the top box is box y2-87 (fill y5-84). Text lineYs were already
+    // right (the text matched 96.8% in T2) and are unchanged.
+    // Frame (both boxes, x4-315): 3-row top border (light 189, dark
+    // 99, black 0), fill, bottom border (black, light, dark; the
+    // bottom box adds a 4th black row). Side borders are 4 columns:
+    // outer = text index 205, dark 99, light 189, inner black 0
+    // (mirrored on the right). Corner chamfer pixels (a grey ramp at
+    // x5-6/x12-14 and x304-306/x313-314) are NOT reproduced -- the
+    // renderer draws solid bevel colours there (residual, ~60 px/box).
     DialogGeometry g;
     if (side == DialogSide::Top) {
-        g.boxX0 = 4; g.boxY0 = 4; g.boxX1 = 315; g.boxY1 = 87;
-        g.fillX0 = 8; g.fillY0 = 5; g.fillX1 = 311; g.fillY1 = 85;
-        g.lineY[0] = 9; g.lineY[1] = 28; g.lineY[2] = 47;
+        g.boxX0 = 4; g.boxY0 = 2; g.boxX1 = 315; g.boxY1 = 87;
+        g.fillX0 = 8; g.fillY0 = 5; g.fillX1 = 311; g.fillY1 = 84;
+        g.lineY[0] = 9; g.lineY[1] = 28; g.lineY[2] = 47; g.lineY[3] = 66;
         g.firstLineX0 = 15; g.contLineX0 = 31; g.rightEdge = 223;
-        g.portraitX0 = 230; g.portraitY0 = 5; g.portraitX1 = 319;
-        g.portraitY1 = 99;
+        g.portraitX0 = 232; g.portraitY0 = 5; g.portraitX1 = 311;
+        g.portraitY1 = 84;
         g.moreX0 = 112; g.moreY0 = 72; g.moreX1 = 124; g.moreY1 = 80;
     } else {
-        g.boxX0 = 4; g.boxY0 = 100; g.boxX1 = 315; g.boxY1 = 187;
-        g.fillX0 = 8; g.fillY0 = 101; g.fillX1 = 311; g.fillY1 = 185;
-        g.lineY[0] = 119; g.lineY[1] = 138; g.lineY[2] = 157;
+        g.boxX0 = 4; g.boxY0 = 112; g.boxX1 = 315; g.boxY1 = 198;
+        g.fillX0 = 8; g.fillY0 = 115; g.fillX1 = 311; g.fillY1 = 194;
+        g.lineY[0] = 119; g.lineY[1] = 138; g.lineY[2] = 157; g.lineY[3] = 176;
         g.firstLineX0 = 95; g.contLineX0 = 111; g.rightEdge = 303;
-        g.portraitX0 = 0; g.portraitY0 = 100; g.portraitX1 = 99;
-        g.portraitY1 = 195;
+        g.portraitX0 = 8; g.portraitY0 = 115; g.portraitX1 = 87;
+        g.portraitY1 = 194;
         g.moreX0 = 193; g.moreY0 = 182; g.moreX1 = 205; g.moreY1 = 190;
     }
     return g;
@@ -339,14 +385,59 @@ bool DialogPlayer::complete() const {
 std::vector<DialogPlayer::VisibleLine> DialogPlayer::visibleLines() const {
     std::vector<VisibleLine> out;
     if (lines_.empty()) return out;
-    // The box shows the most recent 3 lines that have typed glyphs.
+    // The box shows the most recent lines that have typed glyphs.
     // The current line shows only its typed prefix.
     std::size_t last = lineIdx_;
     if (last >= lines_.size()) last = lines_.size() - 1;
-    std::size_t first = (last >= 2) ? last - 2 : 0;
+    // When paused (or just advanced) at the start of a line, that
+    // line has no typed glyphs yet; the visible window ends at the
+    // previous line (the last one with typed glyphs). Without this
+    // the window shifts up one line and the bottom row is blank:
+    // T3 showed the paused page as lines 1-2 + blank instead of
+    // lines 0-2. (A complete block has lineIdx_ == lines_.size(),
+    // so the guard lineIdx_ < lines_.size() leaves it alone.)
+    if (glyphIdx_ == 0 && last > 0 && lineIdx_ < lines_.size())
+        last = lineIdx_ - 1;
+    // Window size: 3 lines normally (the F6 scrolling window), but
+    // 4 lines when a no-pause block's lines were formed by explicit
+    // 0xFFFE breaks rather than capacity wrapping -- the original
+    // shows all 4 lines (the 4th at y=66 top / y=176 bottom) instead
+    // of scrolling. Evidence (T3): e1 s1 b1 (lines 6/9/11/3) and
+    // e1 s0 b2 (8/12/1/6, merged to 8/13/6) show every line, while
+    // e32 s8 b1 (13/12/12/2, all capacity-full) scrolls to the last
+    // 3. A block with a pause keeps the 3-line window (its pages are
+    // split by the pause, and the resumed page is a 3-line window).
+    std::size_t window = 3;
+    {
+        bool hasPause = false;
+        bool hasExplicitBreak = false;
+        for (std::size_t i = 0; i < lines_.size(); ++i) {
+            if (lines_[i].pauseBefore) hasPause = true;
+            std::size_t cap = (i == 0) ? 13 : 12;
+            if (i + 1 < lines_.size() &&
+                lines_[i].glyphs.size() < cap)
+                hasExplicitBreak = true;
+        }
+        if (!hasPause && hasExplicitBreak && lines_.size() <= 4)
+            window = 4;
+    }
+    std::size_t first = (last >= window - 1) ? last - (window - 1) : 0;
     for (std::size_t li = first; li <= last; ++li) {
         VisibleLine vl;
         vl.isFirstLine = (li == 0);
+        // Margin (firstLineX0) for the first line, for a line made
+        // overlong by the kinsoku merge (more glyphs than the line's
+        // own capacity: 13 for the first line, 12 for the rest --
+        // a merged 13-glyph continuation line would overflow the
+        // right edge at the continuation indent), and for the line
+        // after an overlong line (the layout stays at the margin
+        // once it shifts there -- T3: e1 s0 b2).
+        std::size_t cap = (li == 0) ? 13 : 12;
+        bool overlong = lines_[li].glyphs.size() > cap;
+        std::size_t prevCap = (li - 1 == 0) ? 13 : 12;
+        bool prevOverlong =
+            li > 0 && lines_[li - 1].glyphs.size() > prevCap;
+        vl.useMargin = vl.isFirstLine || overlong || prevOverlong;
         std::size_t n = lines_[li].glyphs.size();
         if (li == lineIdx_ && lineIdx_ < lines_.size())
             n = glyphIdx_;
@@ -393,32 +484,54 @@ void DialogRenderer::setPortrait(const Image* portrait, int x, int y) {
 
 void DialogRenderer::render(Framebuffer& fb,
                             const DialogPlayer& player) const {
-    // Fill + border (the border is the light frame on the left/right
-    // and the two lines at the bottom; the top edge is the fill).
+    // Fill + bevel frame (measured from the original, T3).
+    // Fill: the fill rect. Frame: 3-row top border (light 189, dark
+    // 99, black 0), 4-column side borders (outer = text index 205,
+    // dark 99, light 189, inner black 0; mirrored on the right), and
+    // a bottom border (black, light, dark; the bottom box adds a 4th
+    // black row). Side borders run the full box height; the top and
+    // bottom border rows run between the side borders' inner black
+    // columns. The corner chamfer pixels (a grey ramp at x5-6/x12-14
+    // and x304-306/x313-314) are drawn as solid bevel colours
+    // (residual, ~60 px/box); the outer column's colour cycles with
+    // the original's palette (the port draws static index 205).
+    auto put = [&](int x, int y, std::uint8_t v) {
+        if (x >= 0 && x < Framebuffer::kWidth && y >= 0 &&
+            y < Framebuffer::kHeight)
+            fb.data()[static_cast<std::size_t>(y) * Framebuffer::kWidth +
+                      x] = v;
+    };
     for (int y = geom_.fillY0; y <= geom_.fillY1; ++y)
         for (int x = geom_.fillX0; x <= geom_.fillX1; ++x)
             fb.data()[static_cast<std::size_t>(y) * Framebuffer::kWidth +
                       x] = fill_;
+    // Side borders, full box height.
     for (int y = geom_.boxY0; y <= geom_.boxY1; ++y) {
-        for (int x = geom_.boxX0; x < geom_.fillX0; ++x)
-            fb.data()[static_cast<std::size_t>(y) * Framebuffer::kWidth +
-                      x] = borderLight_;
-        for (int x = geom_.fillX1 + 1; x <= geom_.boxX1; ++x)
-            fb.data()[static_cast<std::size_t>(y) * Framebuffer::kWidth +
-                      x] = borderLight_;
+        put(geom_.fillX0 - 4, y, text_);
+        put(geom_.fillX0 - 3, y, borderDark_);
+        put(geom_.fillX0 - 2, y, borderLight_);
+        put(geom_.fillX0 - 1, y, 0);
+        put(geom_.fillX1 + 1, y, 0);
+        put(geom_.fillX1 + 2, y, borderDark_);
+        put(geom_.fillX1 + 3, y, borderLight_);
+        put(geom_.fillX1 + 4, y, text_);
     }
-    // Bottom border: light line then dark line (measured).
-    int by = geom_.fillY1 + 1;
-    if (by <= geom_.boxY1) {
-        for (int x = geom_.boxX0; x <= geom_.boxX1; ++x)
-            fb.data()[static_cast<std::size_t>(by) * Framebuffer::kWidth +
-                      x] = borderLight_;
+    // Top border rows (between the side borders' inner columns).
+    const std::uint8_t kTop[3] = {borderLight_, borderDark_, 0};
+    for (int i = 0; i < 3; ++i) {
+        int y = geom_.fillY0 - 3 + i;
+        for (int x = geom_.fillX0 - 1; x <= geom_.fillX1 + 1; ++x)
+            put(x, y, kTop[i]);
     }
-    if (by + 1 <= geom_.boxY1) {
-        for (int x = geom_.boxX0; x <= geom_.boxX1; ++x)
-            fb.data()[static_cast<std::size_t>(by + 1) *
-                          Framebuffer::kWidth +
-                      x] = borderDark_;
+    // Bottom border rows (between the side borders' inner columns).
+    // Row 1 black, row 2 light, row 3 dark, row 4 (bottom box only,
+    // when boxY1 reaches it) black.
+    const std::uint8_t kBottom[4] = {0, borderLight_, borderDark_, 0};
+    for (int i = 0; i < 4; ++i) {
+        int y = geom_.fillY1 + 1 + i;
+        if (y > geom_.boxY1) break;
+        for (int x = geom_.fillX0 - 1; x <= geom_.fillX1 + 1; ++x)
+            put(x, y, kBottom[i]);
     }
     // Portrait (if supplied; otherwise the area stays dialog fill).
     if (portrait_ != nullptr) {
@@ -431,8 +544,8 @@ void DialogRenderer::render(Framebuffer& fb,
     auto lines = player.visibleLines();
     for (std::size_t li = 0; li < lines.size(); ++li) {
         int y = geom_.lineY[li];
-        int x0 = lines[li].isFirstLine ? geom_.firstLineX0
-                                       : geom_.contLineX0;
+        int x0 = lines[li].useMargin ? geom_.firstLineX0
+                                     : geom_.contLineX0;
         for (std::size_t gi = 0; gi < lines[li].glyphs.size(); ++gi) {
             std::uint16_t idx = lines[li].glyphs[gi];
             if (!font_.valid(idx)) continue;

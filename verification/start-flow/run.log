@@ -1,4 +1,4 @@
-launched pid 23021
+launched pid 6920
 fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
 fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
 fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
@@ -23,24 +23,136 @@ ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directo
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
 fd2x86: menu action: START (new game)
-fd2x86: opening walk: hero (148,142) -> (148,66), 76 px, 4 px/tick, icons 6/7/8
-fd2x86: opening walk complete: 19 steps, 76 px, 1054 ms
-fd2x86: opening walk: hero at top (148,66) on icon 8, dialogue at 7799 ms
-fd2x86: opening dialogue: FDTXT entry 33 sub 0, 6 blocks
-fd2x86: opening dialogue block 1/6 (header=0xffee speaker=0, 2 lines, 14 glyphs)
-fd2x86: opening dialogue block 2/6 (header=0xffed speaker=0, 2 lines, 23 glyphs)
-fd2x86: opening dialogue block 3/6 (header=0xffee speaker=0, 1 lines, 7 glyphs)
-fd2x86: opening dialogue block 4/6 (header=0xffed speaker=0, 4 lines, 39 glyphs)
-fd2x86: opening dialogue block 5/6 (header=0xffed speaker=1, 2 lines, 19 glyphs)
-fd2x86: opening dialogue block 6/6 (header=0xffee speaker=0, 1 lines, 4 glyphs)
-fd2x86: opening dialogue complete (6 blocks), entering map 3
-fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
-fd2x86: map palette FDOTHER entry 0 loaded
-fd2x86: map 3: 20x20 tiles, tileset 6: 192 frames (0 failed decode, left blank)
+fd2x86: opening walk: hero map (192,1010) -> (192,498), 512 px, 4 px/tick, icons 6/7/8, camera (68,812->476)
+fd2x86: opening walk complete: 128 steps, 512 px, 7044 ms
+fd2x86: opening walk: hero at top (124,22) on icon 7, dialogue at 9007 ms
+fd2x86: opening dialogue chain: typewriter 5 ms/glyph
+fd2x86: dialogue entry 33 sub 0: 6 blocks
+fd2x86: dialogue entry 33 sub 0 block 1/6 (header=0xffee speaker=0, 2 lines, 14 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 0 block 2/6 (header=0xffed speaker=0, 2 lines, 23 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 0 block 3/6 (header=0xffee speaker=0, 1 lines, 7 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 0 block 4/6 (header=0xffed speaker=0, 4 lines, 39 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 0 block 5/6 (header=0xffed speaker=1, 2 lines, 19 glyphs, DATO 66 top)
+fd2x86: dialogue entry 33 sub 0 block 6/6 (header=0xffee speaker=0, 1 lines, 4 glyphs, DATO 0 bottom)
+fd2x86: stairs walk: hard cut to camera (68,356), hero map (192,466) screen (124,110), then up to map (192,186) camera (68,92)
+fd2x86: stairs walk complete: 11 ticks, 602 ms (skipped)
+fd2x86: dialogue entry 33 sub 1: 13 blocks
+fd2x86: dialogue entry 33 sub 1 block 1/13 (header=0xffed speaker=0, 5 lines, 60 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 1 block 2/13 (header=0xffee speaker=0, 3 lines, 28 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 1 block 3/13 (header=0xffed speaker=0, 2 lines, 25 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 1 block 4/13 (header=0xffee speaker=0, 2 lines, 15 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 1 block 5/13 (header=0xffed speaker=0, 2 lines, 21 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 1 block 6/13 (header=0xffee speaker=0, 5 lines, 56 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 1 block 7/13 (header=0xffed speaker=0, 8 lines, 89 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 1 block 8/13 (header=0xffee speaker=0, 1 lines, 10 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 1 block 9/13 (header=0xffed speaker=0, 10 lines, 115 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 1 block 10/13 (header=0xffed speaker=1, 5 lines, 57 glyphs, DATO 66 top)
+fd2x86: dialogue entry 33 sub 1 block 11/13 (header=0xffee speaker=0, 1 lines, 8 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 1 block 12/13 (header=0xffed speaker=0, 5 lines, 58 glyphs, DATO 48 top)
+fd2x86: dialogue entry 33 sub 1 block 13/13 (header=0xffee speaker=0, 1 lines, 11 glyphs, DATO 0 bottom)
+fd2x86: fade through black (stairs -> wild)
+fd2x86: fade complete, wild field
+fd2x86: dialogue entry 33 sub 2: 5 blocks
+fd2x86: dialogue entry 33 sub 2 block 1/5 (header=0xffed speaker=4, 3 lines, 34 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 2 block 2/5 (header=0xffec speaker=3, 1 lines, 4 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 2 block 3/5 (header=0xffed speaker=4, 2 lines, 18 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 2 block 4/5 (header=0xffec speaker=3, 1 lines, 6 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 2 block 5/5 (header=0xffed speaker=4, 3 lines, 33 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 3: 4 blocks
+fd2x86: dialogue entry 33 sub 3 block 1/4 (header=0xffed speaker=4, 2 lines, 15 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 3 block 2/4 (header=0xffec speaker=3, 1 lines, 11 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 3 block 3/4 (header=0xffed speaker=4, 3 lines, 32 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 3 block 4/4 (header=0xffed speaker=3, 1 lines, 12 glyphs, DATO 0 top)
+fd2x86: dialogue entry 33 sub 4: 1 blocks
+fd2x86: dialogue entry 33 sub 4 block 1/1 (header=0xffed speaker=4, 1 lines, 4 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 5: 12 blocks
+fd2x86: dialogue entry 33 sub 5 block 1/12 (header=0xffec speaker=3, 2 lines, 17 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 5 block 2/12 (header=0xffed speaker=4, 4 lines, 41 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 5 block 3/12 (header=0xffec speaker=3, 3 lines, 27 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 5 block 4/12 (header=0xffed speaker=4, 1 lines, 10 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 5 block 5/12 (header=0xffec speaker=3, 5 lines, 55 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 5 block 6/12 (header=0xffed speaker=4, 2 lines, 17 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 5 block 7/12 (header=0xffec speaker=3, 8 lines, 96 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 5 block 8/12 (header=0xffed speaker=4, 2 lines, 19 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 5 block 9/12 (header=0xffec speaker=3, 3 lines, 33 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 5 block 10/12 (header=0xffed speaker=4, 2 lines, 21 glyphs, DATO 4 top)
+fd2x86: dialogue entry 33 sub 5 block 11/12 (header=0xffec speaker=3, 4 lines, 46 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 33 sub 5 block 12/12 (header=0xffed speaker=4, 2 lines, 17 glyphs, DATO 4 top)
+fd2x86: dialogue entry 32 sub 0: 5 blocks
+fd2x86: dialogue entry 32 sub 0 block 1/5 (header=0xffec speaker=0, 3 lines, 28 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 0 block 2/5 (header=0xffed speaker=1, 3 lines, 31 glyphs, DATO 4 top)
+fd2x86: dialogue entry 32 sub 0 block 3/5 (header=0xffec speaker=0, 3 lines, 27 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 0 block 4/5 (header=0xffed speaker=1, 3 lines, 36 glyphs, DATO 4 top)
+fd2x86: dialogue entry 32 sub 0 block 5/5 (header=0xffec speaker=0, 2 lines, 23 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 1: 1 blocks
+fd2x86: dialogue entry 32 sub 1 block 1/1 (header=0xffed speaker=1, 1 lines, 11 glyphs, DATO 4 top)
+fd2x86: dialogue entry 32 sub 2: 1 blocks
+fd2x86: dialogue entry 32 sub 2 block 1/1 (header=0xffec speaker=0, 1 lines, 6 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 3: 2 blocks
+fd2x86: dialogue entry 32 sub 3 block 1/2 (header=0xffec speaker=0, 1 lines, 12 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 3 block 2/2 (header=0xffec speaker=1, 2 lines, 17 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 4: 2 blocks
+fd2x86: dialogue entry 32 sub 4 block 1/2 (header=0xffed speaker=3, 2 lines, 22 glyphs, DATO 30 top)
+fd2x86: dialogue entry 32 sub 4 block 2/2 (header=0xffec speaker=1, 1 lines, 7 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 5: 3 blocks
+fd2x86: dialogue entry 32 sub 5 block 1/3 (header=0xffed speaker=4, 1 lines, 8 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 5 block 2/3 (header=0xffec speaker=1, 1 lines, 8 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 5 block 3/3 (header=0xffec speaker=0, 1 lines, 7 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 6: 6 blocks
+fd2x86: dialogue entry 32 sub 6 block 1/6 (header=0xffec speaker=0, 1 lines, 12 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 6 block 2/6 (header=0xffed speaker=4, 2 lines, 14 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 6 block 3/6 (header=0xffec speaker=0, 2 lines, 23 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 6 block 4/6 (header=0xffed speaker=4, 2 lines, 22 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 6 block 5/6 (header=0xffec speaker=0, 3 lines, 29 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 6 block 6/6 (header=0xffed speaker=4, 3 lines, 37 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 7: 2 blocks
+fd2x86: dialogue entry 32 sub 7 block 1/2 (header=0xffed speaker=3, 1 lines, 13 glyphs, DATO 30 top)
+fd2x86: dialogue entry 32 sub 7 block 2/2 (header=0xffed speaker=4, 1 lines, 12 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 8: 8 blocks
+fd2x86: dialogue entry 32 sub 8 block 1/8 (header=0xffed speaker=3, 2 lines, 21 glyphs, DATO 30 top)
+fd2x86: dialogue entry 32 sub 8 block 2/8 (header=0xffec speaker=1, 4 lines, 39 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 8 block 3/8 (header=0xffec speaker=0, 2 lines, 22 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 8 block 4/8 (header=0xffed speaker=4, 3 lines, 28 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 8 block 5/8 (header=0xffec speaker=0, 1 lines, 9 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 8 block 6/8 (header=0xffed speaker=4, 2 lines, 24 glyphs, DATO 9 top)
+fd2x86: dialogue entry 32 sub 8 block 7/8 (header=0xffec speaker=0, 2 lines, 25 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 8 block 8/8 (header=0xffec speaker=1, 2 lines, 16 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 9: 7 blocks
+fd2x86: dialogue entry 32 sub 9 block 1/7 (header=0xffec speaker=1, 4 lines, 49 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 9 block 2/7 (header=0xffec speaker=0, 2 lines, 21 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 9 block 3/7 (header=0xffed speaker=1, 3 lines, 27 glyphs, DATO 4 top)
+fd2x86: dialogue entry 32 sub 9 block 4/7 (header=0xffec speaker=0, 3 lines, 34 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 9 block 5/7 (header=0xffec speaker=1, 4 lines, 42 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 32 sub 9 block 6/7 (header=0xffec speaker=0, 1 lines, 10 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 32 sub 9 block 7/7 (header=0xffec speaker=1, 3 lines, 36 glyphs, DATO 4 bottom)
+fd2x86: night walk (dark forest hold, ~11 s)
+fd2x86: dialogue entry 1 sub 0: 5 blocks
+fd2x86: dialogue entry 1 sub 0 block 1/5 (header=0xffee speaker=0, 2 lines, 14 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 0 block 2/5 (header=0xffef speaker=4, 5 lines, 51 glyphs, DATO 4 top)
+fd2x86: dialogue entry 1 sub 0 block 3/5 (header=0xffee speaker=0, 3 lines, 27 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 0 block 4/5 (header=0xffef speaker=9, 2 lines, 18 glyphs, DATO 9 top)
+fd2x86: dialogue entry 1 sub 0 block 5/5 (header=0xffef speaker=30, 1 lines, 7 glyphs, DATO 30 top)
+fd2x86: dialogue entry 1 sub 1: 2 blocks
+fd2x86: dialogue entry 1 sub 1 block 1/2 (header=0xffed speaker=10, 3 lines, 27 glyphs, DATO 96 top)
+fd2x86: dialogue entry 1 sub 1 block 2/2 (header=0xffed speaker=9, 4 lines, 29 glyphs, DATO 96 top)
+fd2x86: dialogue entry 1 sub 2: 12 blocks
+fd2x86: dialogue entry 1 sub 2 block 1/12 (header=0xffee speaker=0, 2 lines, 19 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 2 block 2/12 (header=0xffee speaker=4, 2 lines, 20 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 2 block 3/12 (header=0xffee speaker=0, 2 lines, 15 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 2 block 4/12 (header=0xffee speaker=4, 3 lines, 33 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 2 block 5/12 (header=0xffee speaker=0, 4 lines, 42 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 2 block 6/12 (header=0xffee speaker=4, 3 lines, 23 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 2 block 7/12 (header=0xffed speaker=11, 5 lines, 49 glyphs, DATO 96 top)
+fd2x86: dialogue entry 1 sub 2 block 8/12 (header=0xffee speaker=9, 2 lines, 15 glyphs, DATO 9 bottom)
+fd2x86: dialogue entry 1 sub 2 block 9/12 (header=0xffee speaker=4, 1 lines, 9 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 2 block 10/12 (header=0xffee speaker=0, 3 lines, 25 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 2 block 11/12 (header=0xffed speaker=10, 2 lines, 14 glyphs, DATO 96 top)
+fd2x86: dialogue entry 1 sub 2 block 12/12 (header=0xffed speaker=11, 2 lines, 11 glyphs, DATO 96 top)
+fd2x86: opening dialogue complete (e33 41 + e32 40 (s10 skipped) + e1 19 blocks), battle trigger (T5)
+fd2x86: opening battle: map 0: 24x24 tiles, tileset 0: 288 frames (0 failed decode, left blank)
 fd2x86: FDICON.B24 loaded: 1680 icons (0 failed decode, left blank)
-fd2x86: 24 map-3 units with sprites
-fd2x86: map step 0: key=- cursor=(10,15) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
-fd2x86: map window 640x400 open
+fd2x86: terrain categories (FDSHAP entry 7) loaded
+fd2x86: opening battle loaded (map 0, 7 units, camera (0,312), cursor (7,14), HUD delayed ~2 s)
 ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
 ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
@@ -50,30 +162,24 @@ ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned err
 ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
-fd2x86: map step 1: key=Down cursor=(10,16) cam=(96,240) hud=L A=+5 D=+0 spritePhase=0
-fd2x86: map step 2: key=Down cursor=(10,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=2
-fd2x86: map step 3: key=Right cursor=(11,17) cam=(96,264) hud=L A=+5 D=+0 spritePhase=3
-fd2x86: ok (--map 3)
-step  icon  y     exp_y  exp_icon  diff  (best match)
-00    6     142   142    6         0     OK
-01    7     138   138    7         0     OK
-02    8     134   134    8         0     OK
-03    6     130   130    6         0     OK
-04    7     126   126    7         0     OK
-05    8     122   122    8         0     OK
-06    6     118   118    6         0     OK
-07    7     114   114    7         0     OK
-08    8     110   110    8         0     OK
-09    6     106   106    6         0     OK
-10    7     102   102    7         0     OK
-11    8     98    98     8         0     OK
-12    6     94    94     6         0     OK
-13    7     90    90     7         0     OK
-14    8     86    86     8         0     OK
-15    6     82    82     6         0     OK
-16    7     78    78     7         0     OK
-17    8     74    74     8         0     OK
-18    6     70    70     6         0     OK
-19    7     66    66     7         0     OK
-displacement: step-00 y=142 -> step-19 y=66 = 76 px (expected 76)
-PASS: all 20 frames match expected icon and y (0 diff)
+fd2x86: battle HUD shown (~2 s after cut-in)
+fd2x86: ok (opening battle)
+fd2x86: ok (opening complete, battle done)
+dump frames: 137
+frame icon y    exp_y exp_icon diff  vis_wr (best match)
+000   6    198   198   6        0     28     OK
+001   7    194   194   7        0     88     OK
+002   8    190   190   8        0     194    OK
+003   6    186   186   6        0     270    OK
+004   7    182   182   7        0     340    OK
+005   8    178   178   8        0     424    OK
+025   7    98    98    7        0     453    OK
+026   8    94    94    8        0     449    OK
+044   8    22    22    8        0     449    OK
+045   6    22    22    6        0     449    OK
+127   7    22    22    7        0     453    OK
+128   8    22    22    8        0     449    OK
+walk: tick 0 y=198 -> tick 128 y=22 (hero at top, screen 22)
+idle frames: 8 (hero at (124,22), icon in {6,7,8})
+guards checked in 9 top/idle frames (icon 816/817/818 at (52,22)/(220,22))
+PASS: walk 129 frames + 8 idle frames match the T2 model (0 diff)

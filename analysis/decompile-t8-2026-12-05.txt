@@ -1,0 +1,95 @@
+########## target 0x117e7 function=NONE ##########
+
+########## target 0x18890 function=NONE ##########
+
+########## target 0x13512 function=NONE ##########
+
+########## target 0x13536 function=NONE ##########
+
+########## target 0x1a30b function=NONE ##########
+
+########## target 0x115b6 function=NONE ##########
+
+########## target 0x16f55 function=NONE ##########
+
+########## target 0x17aed function=NONE ##########
+
+########## target 0x12d7b function=FUN_00012d7b body=[[00012d7b, 00012dab]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00012d7b(int param_1)
+
+{
+  undefined1 *puVar1;
+  
+  FUN_0003702f(0xc);
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  FUN_00012cea(*puVar1,puVar1[1]);
+  return;
+}
+
+
+
+########## CALL targets inside FUN_000117e7 ##########
+
+########## xrefs to _DAT_00003a45 (unit table ptr) ##########
+0002ae51 in FUN_0002ae18 type=READ
+0001b73a in FUN_0001b722 type=READ
+0001b8c1 in FUN_0001b8a6 type=READ
+0002f80a in FUN_0002f7b6 type=READ
+0001b85b in FUN_0001b83d type=READ
+0001f19b in FUN_0001f183 type=READ
+0002fae5 in FUN_0002facd type=READ
+00018c90 in FUN_00018c6d type=READ
+000163af in FUN_00015f84 type=READ
+0001642b in FUN_00015f84 type=READ
+00012c71 in FUN_00012c60 type=READ
+00012823 in FUN_000127e0 type=READ
+00012a60 in FUN_000129ec type=READ
+0001ae22 in FUN_0001acf3 type=READ
+00012c19 in FUN_00012c0d type=READ
+000348ac in FUN_00034894 type=READ
+000281bc in FUN_0002810b type=READ
+000282cf in FUN_0002825b type=READ
+00028664 in FUN_00028632 type=READ
+00031b70 in ? type=READ
+00031a9c in ? type=READ
+00031aa6 in ? type=READ
+00031abd in ? type=READ
+00031ac9 in ? type=READ
+00031ad3 in ? type=READ
+0002e301 in FUN_0002e2b0 type=READ
+0001f0f7 in FUN_0001f0dc type=READ
+0002e9c8 in FUN_0002e9a8 type=READ
+0002ec8a in FUN_0002ebe1 type=READ
+00031e5d in FUN_00031c49 type=READ
+000109b7 in FUN_0001088d type=READ
+000109c0 in FUN_0001088d type=READ
+000109db in FUN_0001088d type=WRITE
+00010a0b in FUN_0001088d type=READ
+00010c79 in FUN_00010c50 type=READ
+000145de in FUN_000145cd type=READ
+0001b76e in FUN_0001b750 type=READ
+0001152f in FUN_00011506 type=READ
+00032a2e in ? type=READ
+00032b24 in ? type=READ
+00032b5f in ? type=READ
+00032c4d in ? type=READ
+00032c8a in ? type=READ
+00012d93 in FUN_00012d7b type=READ
+000134ee in FUN_000134e4 type=READ
+0001376d in FUN_0001366a type=READ
+000137dd in FUN_0001366a type=READ
+00013891 in FUN_0001366a type=READ
+00013975 in FUN_0001366a type=READ
+00032295 in FUN_00032230 type=READ
+0001aa47 in FUN_0001aa1d type=READ
+0001b900 in FUN_0001b8e7 type=READ
+00017f12 in FUN_00017eef type=READ
+00017fe3 in FUN_00017fc0 type=READ
+000184df in FUN_000184c0 type=READ
+0001ba12 in FUN_0001b9de type=READ
+0001bba5 in FUN_0001bb8c type=READ
+total xrefs to 0x3a45: 57

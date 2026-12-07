@@ -91,6 +91,18 @@ struct TerrainMod {
     int defence;
 };
 
+// Terrain A/D adjustment (%), indexed by the FDSHAP entry-7
+// movement category of the unit's tile. FD2.EXE obj2+0x1a12
+// (attacker) / +0x1a2a (defender); only the first 6 entries are
+// code -- beyond that is string data. Verified against the F4
+// per-frame A/D: grass cat0 (+5,0), road cat1 (0,0), tree cat2
+// (-5,+10). (FUN_0002f7b6; see F7-UNBLOCK-2-STATIC.md §3.)
+// T5: moved here from battle.cpp so MapView::cursorTerrain() (the
+// HUD A/D) can use the same category table for every tileset -- the
+// old tileset-6 frame table only covered map 3.
+inline constexpr int kTerrainAttPct[6] = {5, 0, -5, -5, -5, 0};
+inline constexpr int kTerrainDefPct[6] = {0, 0, 10, 10, -5, 0};
+
 // Verified (A,D) table for tileset 6 (map 3). Frames not listed here
 // are UNVERIFIED; terrainMod() returns (0,0) for them as an explicit
 // placeholder (never exercised by the F4 acceptance sequences).
@@ -141,7 +153,29 @@ public:
     // has no path in the original); the initial side is L, matching
     // the CONTINUE load.
     bool hudOnRight() const { return hudRight_; }
+    // Terrain categories per FDSHAP tile-frame index (FDSHAP.DAT
+    // entry 7, byte 1 of each 4-byte record, 300 bytes). When set,
+    // cursorTerrain() uses the category table (kTerrainAttPct /
+    // kTerrainDefPct) for the HUD A/D -- the tileset-independent
+    // rule, verified for map 0 by the opening battle's HUD (hero
+    // tile (7,14) = A+05 D+00). When unset it falls back to the
+    // tileset-6 frame table (map 3 only). Set by Battle::
+    // setTerrainCategories (which forwards to the view).
+    void setTerrainCategories(const std::vector<std::uint8_t>& cats) {
+        terrainCat_ = cats;
+    }
     TerrainMod cursorTerrain() const {
+        if (!terrainCat_.empty()) {
+            int frame = map_.tileIndex(cx_, cy_);
+            if (frame >= 0 &&
+                frame < static_cast<int>(terrainCat_.size())) {
+                int cat = terrainCat_[static_cast<std::size_t>(frame)];
+                if (cat >= 0 && cat < 6)
+                    return TerrainMod{kTerrainAttPct[cat],
+                                     kTerrainDefPct[cat]};
+            }
+            return TerrainMod{0, 0};
+        }
         if (tilesetIndex_ == 6)
             return terrainModTileset6(map_.tileIndex(cx_, cy_));
         return TerrainMod{0, 0};  // other tilesets: unverified
@@ -187,6 +221,29 @@ public:
         heroIcon_ = iconIndex;
     }
     void clearHeroOverride() { heroOverride_ = false; }
+    // Cutscene (hall) sprite: an FDICON icon at a map-pixel position
+    // (icon top-left in map coordinates). T2 (2026-12-03): the hall
+    // cutscene renders map 32 full-screen (see renderCutscene) with
+    // sprites positioned in map pixels, so the caller passes the
+    // resolved icon per frame (walk cycle / animator phase) and the
+    // map position; renderCutscene converts to screen coords with
+    // the given camera and clips to the full 320x200 frame.
+    struct CutsceneSprite {
+        int icon = 0;   // FDICON index
+        int mapX = 0;   // icon top-left, map pixels
+        int mapY = 0;
+    };
+    // Renders the map full-screen (320x200, no border/cursor/HUD) at
+    // the given pixel camera (non-negative), then the cutscene
+    // sprites (caller-resolved icons). Tiles are blitted at
+    // (tx*24 - cameraX, ty*24 - cameraY); sprites at
+    // (mapX - cameraX, mapY - cameraY), clipped to the full frame.
+    // The animator is NOT advanced here; the caller ticks it and
+    // resolves guard icons via spriteIconIndex().
+    void renderCutscene(Framebuffer& fb, int cameraX, int cameraY,
+                        const IconSet* icons,
+                        const CutsceneSprite* sprites,
+                        std::size_t spriteCount) const;
     void setSpritePhase(int phase) { animator_.setPhase(phase); }
     bool tickSprites(std::uint32_t dosTicks) {
         return animator_.tick(dosTicks);
@@ -224,5 +281,8 @@ private:
     int heroIcon_ = 0;           // override FDICON index
     bool cursorVisible_ = true;  // F7: hidden after a march
     bool hudVisible_ = true;     // F7: hidden in the war report
+    // Terrain categories (FDSHAP entry 7) for the HUD A/D; empty =
+    // fall back to the tileset-6 frame table (see cursorTerrain).
+    std::vector<std::uint8_t> terrainCat_;
     SpriteAnimator animator_;
 };

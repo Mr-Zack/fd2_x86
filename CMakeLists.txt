@@ -30,6 +30,11 @@ add_library(fd2_text src/text.cpp)
 target_include_directories(fd2_text PUBLIC src)
 target_link_libraries(fd2_text PUBLIC fd2_dat fd2_render)
 
+# T3: DATO.DAT portrait decoder (FUN_0004ec66 RLE, 80x80 chunk 0).
+add_library(fd2_dato src/dato.cpp)
+target_include_directories(fd2_dato PUBLIC src)
+target_link_libraries(fd2_dato PUBLIC fd2_dat fd2_render)
+
 add_library(fd2_battle src/battle.cpp)
 target_include_directories(fd2_battle PUBLIC src)
 target_link_libraries(fd2_battle PUBLIC fd2_dat fd2_render fd2_map
@@ -44,7 +49,7 @@ target_link_libraries(fd2_audio PUBLIC fd2_dat ${SDL2_LIBRARIES})
 
 add_executable(fd2x86 src/main.cpp)
 target_link_libraries(fd2x86 PRIVATE fd2_dat fd2_render fd2_map
-                      fd2_sprite fd2_text fd2_battle fd2_audio ${SDL2_LIBRARIES})
+                      fd2_sprite fd2_text fd2_dato fd2_battle fd2_audio ${SDL2_LIBRARIES})
 
 add_executable(dat-inspect tools/dat-inspect.cpp)
 target_link_libraries(dat-inspect PRIVATE fd2_dat)

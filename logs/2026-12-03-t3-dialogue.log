@@ -1,0 +1,199 @@
+# T3 对话场景引擎 — 开发日志（2026-12-03）
+
+目标：FD2 开场动画与全部对话剧情还原（goal_4ae42c1041bf），T3。
+任务：按 T1 剧本实现开场全部对话播放（e33 王宫+好友 41 块、e32 森林遇童 40 块、
+e1 s0–s2 休息点+強盜 19 块），覆盖立绘、对话框与打字机、场景切换、大厅无光标框/HUD、
+行走与对话衔接。验收：与原版同一场景、同一操作逐页比对；回归 f6、accept_f4、accept_f7 全过。
+不做：调色板循环、标题→大厅淡入。
+
+## 改动文件
+
+### 新增
+- `src/dato.h`、`src/dato.cpp`：DATO.DAT 立绘解码。`decodeDatoChunk`（RLE，
+  严格校验：恰好 w*h 像素且恰好耗尽载荷）、`DatoPortraits`（136 条目，chunk 0 解码 +
+  缓存，`portraitFlipped` 返回水平翻转副本供下框用）。CMake 新增 `fd2_dato` 库
+  （链接 fd2_dat + fd2_render），链入 fd2x86。
+- `src/dialogue_bg.inc`：7 张合成背景的 C++ 静态数组（`kDialogueBg_wild`、
+  `kDialogueBg_forestA`、`kDialogueBg_forestC`、`kDialogueBg_forestB`、
+  `kDialogueBg_e1s0`、`kDialogueBg_e1s1`、`kDialogueBg_e1s2`，各 64000 字节，
+  十进制文本，约 1.3 MB）。由 `verification/opening-script/composite_bg.py` 生成。
+- `verification/opening-script/speaker-portrait-map.json`：逐页立绘模板匹配结果
+  （`mapping` 按 header:speaker 聚合——有分票、不可单独用；`pages` 为逐页实测，
+  含 step、block、box、header、speaker、best_entry、best_frac）。
+- `verification/opening-script/backgrounds/*.npy`：7 张合成背景（200×320 uint8）。
+- `verification/opening-script/t3_compare.py`：逐页对照驱动（见“验证”）。
+- `verification/opening-script/t3_verify2.py`：原版补跑驱动（见“验证”）。
+- `verification/opening-script/t3_typecheck.py`：打字实时核对。
+- `verification/opening-script/map_portraits.py`：立绘映射推导。
+- `verification/opening-script/composite_bg.py`：背景合成。
+
+### 修改
+- `src/main.cpp`：对话链重写（`playDialogueSub`、`playStairsWalk`、
+  `playOpeningDialogue`；`kOpeningPortraits` 映射表、`dialogueSide`、
+  `dialogueTypeIntervalMs`）。START 流程播完在战斗切入点退出 0，不再进 map 3。
+  另加 `#include "dato.h"`、`#include "dialogue_bg.inc"`。
+- `src/text.h`、`src/text.cpp`：
+  - `dialogGeometry()`：框几何修正（见下）。
+  - `DialogGeometry::lineY` 由 3 项扩为 4 项（第 4 行 y66/176）。
+  - `DialogPlayer::VisibleLine` 新增 `useMargin`。
+  - `flowBlockLines()`：禁则合并（见下）+ 0xFFFD 暂停归属修复（见下）。
+  - `DialogPlayer::visibleLines()`：4 行窗口 + `useMargin` 计算 + 暂停页窗口修正（见下）。
+  - `DialogRenderer::render()`：用 `useMargin` 选 x0（替代 `isFirstLine`）。
+- `verification/opening-script/fdtext_dump.py`：`flow_lines` 同修 0xFFFD 归属 +
+  禁则合并；重生成 `fdtext-dump.json`（e1 s0 b2 由 [8,12,1,6] 变为 [8,13,6]）。
+- `verification/start-flow/test-start-flow.sh`：更新为 T3 流程（`build/fd2x86`、
+  完整对话链、战斗切入退出 0；`FD2X86_TYPE_MS=5` 快进）。
+- `docs/RUN.md` §4、`docs/PLAN.md`：更新为 T3 流程与结论。
+
+## 关键发现（均有实测证据）
+
+### DATO.DAT 立绘格式（UNLOCATED 2 已关闭）
+- Ghidra 复用既有工程：FUN_00015f84（0x15f84–0x164e7）为对话解释器，
+  u16 操作码：0xFFFF 结束、0xFFFE 换行、0xFFFD 暂停、0xFFEF/0xFFEE 按流索引取
+  上/下立绘、0xFFED/0xFFEC 按表索引（表记录步长 80，取第 7 字节）取上/下立绘。
+- FUN_0004ebff 上立绘正向 blit（VGA 偏移 0x728 → 屏 (232,5)）；
+  FUN_0004ec31 下立绘反向 blit（edi--，水平镜像；VGA 偏移 0x9017 → 屏 (87,115)，
+  图像占 x8–87、y115–194）。
+- FUN_0004ec66 RLE：AH≠0 时 AH-- 返回 AL（重复）；否则读字节 B，B≤0xC0 为字面
+  调色板索引，B≥0xC1 为游程（AH=B−0xC1，再读一字节 V，共 B−0xC1+1 份）。
+- DATO.DAT：LLLLLL + 137 个 u32 偏移表，136 条目；每条目 u32 count=16 + 3 个
+  u32 块偏移，分 4 块；块 0 有 16 字节预头，块 1–3 直接开始；每块 u16 w=80、
+  u16 h=80 + RLE 流；全部块解码恰为 80×80 且恰好耗尽载荷。对话只画块 0。
+- 块 1–3 为同一立绘的动画变体（与块 0 相似度 95.5–99.5%，差异在口/眼），
+  但对话中无立绘动画证据（国王立绘调色板索引在多帧中相同），故只渲染块 0；
+  块 1–3 记为残差。
+- 说话者→DATO 映射：(header, speaker) 单独不能确定立绘（speaker 是逐 FDTXT
+  entry 的角色表索引）；按 (FDTXT entry, header, speaker) 键则 117 页 100% 一致、
+  无分票、覆盖全部 20 对。7 张立绘：0 索爾、4 好友、9 红发少女、30 白盔随从、
+  48 国王、66 王后、96 蒙面強盜。边：0xFFEE/0xFFEC 为下框，0xFFEF/0xFFED 为上框
+  （修正了 T3 前 main.cpp 把 0xFFEC 误判为上框的 bug）。
+
+### 对话框几何（F6 几何有误，已修正）
+- 上框外 (4,2)–(315,87)、填充 (8,5)–(311,84)；下框外 (4,112)–(315,198)、
+  填充 (8,115)–(311,194)。F6 的下框高了 14 px（填充 y101–185、框 y100–187），
+  上框 boxY0=4/fillY1=85 也略有偏差；水平几何本就正确。这解释了 T2 的框边沿残差。
+- 边框：上边 3 行（亮 189、暗 99、黑 0）、下边 3 行（黑、亮、暗；下框多第 4 行黑）、
+  左右 4 列（外=text 索引 205、暗 99、亮 189、内黑 0，右侧镜像）。文字行 y：
+  上 {9,28,47}、下 {119,138,157}（文字位置本就正确，故 T2 文字 96.8%）。
+  第 1 行 x0=15/95、续行 x0=31/111、右缘 223/303。
+- 残差：角倒角像素（灰色斜坡，约 60 px/框）未复现，渲染为实色斜面。
+
+### 打字机速度（实测）
+- 原版约 90 ms/字（约 11 字/秒；d2 burst 帧：s0 b0 首行 2 字→13 字约 12 帧）。
+  移植版原 45 ms 快一倍，已改为 90 ms（`FD2X86_TYPE_MS` 可覆盖，默认 90）。
+  实时核对 t3_typecheck.py PASS（s0 b0 14 字约 1.5 秒，含采样延迟）。
+
+### text.cpp 两处真实缺陷（T3 对照中发现并修复）
+1. 0xFFFD 暂停归属错行：`flowBlockLines` 在 `flush()` 之前置 `pauseNext`，
+   导致暂停归属到 0xFFFD 之前结束的那行，打字机在该行之前就暂停（暂停页
+   只显示 2 行）。原版先打完该行再暂停（暂停页显示 3 行）。证据：e33 s1 b0
+   的 0xFFFD 在 body[41]、第 2 行 12 字之后；原版暂停页（run2 step-009）在
+   y47–61 有第 2 行字形像素，修复前移植版该处为空白（差 1620 px，恰为第 2 行
+   字形）。修复：先 `flush()` 再置 `pauseNext`。`fdtext_dump.py` 同修并重生成。
+2. `visibleLines()` 暂停页窗口错位：暂停在某行开头（lineIdx_=该行、glyphIdx_=0）
+   时窗口显示 [N−2, N−1, 空白暂停行]，而非最后 3 行已打字形（文字区差约 45%）。
+   修复：`glyphIdx_==0 && last>0 && lineIdx_<lines_.size()` 时 `last=lineIdx_-1`。
+
+### 禁则（kinsoku）合并与 4 行窗口（T3 对照最后 2 页的根因）
+- e1 s1 b1（4 行、无暂停、行 [6,9,11,3]）：原版显示全部 4 行（第 4 行 y66），
+  不滚动；移植版 3 行窗口只显示后 3 行（text 0.647）。
+- e1 s0 b2（4 行、无暂停、行 [8,12,1,6]）：原版第 2 行（单字逗号 370）并入
+  第 1 行（13 字、x95 边距），第 3 行也在 x95；移植版滚动且续行 x111（text 0.671）。
+- 对照：e32 s8 b1（4 行、无暂停、行 [13,12,12,2]，全部容量满）原版滚动显示
+  后 3 行——与移植版一致、通过。故规则：无暂停且含显式换行（非末行短于容量）
+  的 ≤4 行块显示全部 4 行；全部容量满的块仍滚动。e33 s0 b0 的单字 』 不合并
+  （其行已 13 字，合并成 14 字会溢出边距）。
+- 实现：`flowBlockLines` 后处理——单字闭合标点行（，370/』561、无暂停前置）
+  在合并后 ≤13 字时并入上一行；`visibleLines` 无暂停+显式换行+≤4 行时窗口
+  为 4；`useMargin`：首行、超长行（>本行容量：首行 13、续行 12）、超长行后
+  一行用边距 x0（e1 s0 b2 各行均 x95）。初版 `useMargin` 用固定 >12 判超长，
+  误伤首行满 13 字的块（第 2 行被移到边距，40 页 text 跌至 0.83–0.90），已按
+  逐行容量修正。
+
+### 场景背景（诚实说明：截图合成，非 FDFIELD 地图渲染）
+- 野外/森林/战斗的 FDFIELD 地图 ID 仍未定位（UNLOCATED 1；T1 半分辨率候选
+  全分辨率仅 0.35–0.55）。6 张非大厅背景由原版截图转调色板索引合成
+  （`composite_bg.py`：FDOTHER entry 0 调色板；逐像素取众数去调色板循环；
+  上框页供 0–99 行、下框页供 100–199 行，88–99 行重叠校验）。
+- 分簇实测：e32 s2→forestA、e32 s3→自有 forestC（与 forestB 仅 0.759、与
+  forestA 0.405，±48 px 平移搜索无改善——树与精灵位置确实不同，是另一镜头）、
+  e32 s4→forestB。最终：wild=e33 s2–s5；forestA=e32 s0,s1,s2；forestC=e32 s3；
+  forestB=e32 s4–s9；e1s0=e1 s0；e1s1=e1 s1；e1s2=e1 s2。大厅/楼梯为地图 32 渲染。
+- 借用行（永不可见，已核对）：e1s1 的 0–87 行借 e1s2（s1 全程上框遮 y4–87，
+  转场须直接硬切到带框页）；forestC 的 112–199 行借 forestB（s3 全程下框遮）。
+  e1s1 与 forestC 均无精灵跨越借用边界。背景精灵为烘焙静态（无待机动画）。
+- 野外用无框关键帧 `key-shots/08-field-no-box.png`（s2→s3 间隙帧），与 s2–s5
+  页可见区一致度 0.979–0.985。
+
+### 楼梯与夜行
+- s1 对话镜头固定 (68,92)（22 页全测：上框页可见行 88–199 对地图 32 y=180，
+  下框页 0–99 行亦然）；主角地图 (192,186)→屏 (124,94)，守卫在视口外（裁剪处理）。
+- 楼梯行走为三段插值（仅两端锚点实测：切入视口 (68,356)、主角屏 (124,110)/
+  地图 (192,466)；对话起点视口 (68,92)、主角屏 (124,94)/地图 (192,186)）：
+  镜头定 356、主角 466→378（22 滴答）；主角屏定 22、镜头 356→164、主角 378→186
+  （48 滴答）；主角定 186、镜头 164→92（18 滴答）。共 88 滴答约 4.8 秒。
+  楼梯对话主角图标取楼梯行走结束时待机动画当前图标（建模选择，原版未单独实测）。
+- 夜行为森林背景调暗至约 25% 的静态停留约 11 秒（4 精灵行走动画未复现，
+  已记录的简化）。
+
+## 验证
+
+### 逐页对照（t3_compare.py，run6，最终）
+- 驱动：`build/fd2x86`（`FD2X86_TYPE_MS=5` 快进，`--quit-after-ms 900000`），
+  Xvfb :99；等 "audio init failed" 后再发 Return（ALSA 初始化期间按键丢失）；
+  按日志块行跟踪当前块，过渡行（楼梯/淡场/夜行）后等待、不截图、不按键；
+  每页静置 0.9 s 后截图（640×400→320×200），Return 前进。
+- 结果：**T3-COMPARE: PASS（117/117 页，0 失败）**。full min 0.928 / mean 0.973；
+  portrait min 0.986 / mean 1.000；**text min 1.000 / mean 1.000**；
+  frame min 0.885 / mean 0.927；bg min 0.887 / mean 0.968。
+  通过标准：立绘身份正确 且 text ≥0.90 且 frame ≥0.80 且 bg ≥0.80。
+- 历程：run4 为 115/117（余 e1 s0 b2 text 0.671、e1 s1 b1 text 0.647）；
+  run5 因 `useMargin` 超长判定用固定 >12（误伤首行满 13 字块）跌至 40 失败，
+  已按逐行容量修正；run6 为 117/117。
+- 余 2 页的定性：初版判为 T1 截帧伪影（step-117 仅 25 字、step-122 仅 26 字，
+  皆为打字中途截帧）。原版补跑 `t3_verify2.py`（DOSBox-X 测试副本，全打字后
+  截帧）证实：e1 s1 b1 全打字后原版显示 4 行（第 4 行 y66），e1 s0 b2 全打字后
+  原版第 2 行单逗号并入第 1 行——皆为移植版行为差异，非截帧伪影；已按上述
+  规则修复并复核通过。`t3_verify2.py` 驱动复用 t1_drive.py 的 conf 重写法与
+  “名含 FD2 且不含 Quit”窗口选取；其 `current_block()` 须经 `read_dialogue`
+  + `match()`（`read_frame` 不返回 block 字段）。
+
+### 打字实时核对（t3_typecheck.py）
+- 默认 90 ms 下 s0 b0（14 字）：0.27 s→1 字、0.56 s→4 字、0.84 s→7 字、
+  1.12 s→9 字、1.42 s→12 字、1.77 s→14 字。PASS（约 90 ms/字，含采样延迟）。
+
+### 回归
+- `tools/f6-text-test --check-opening`：exit 0。
+- `verification/f4-map/accept_f4.py`：PASS（0 帧失败）。
+- `verification/f7-battle/accept_f7.py`：ALL CHECKS PASSED。
+- `verification/start-flow/test-start-flow.sh`（已更新为 T3 流程）：PASS，
+  全流程退出 0（行走 128 步、对话链完整、淡场、夜行、战斗切入退出）。
+- 原版 `~/workspace/fd2/FD2.EXE` SHA256
+  `8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b`、
+  `FD2.SAV` SHA256
+  `1ed49d725b5efb667fb0a4c869b0a05b7a01aebca0f0b15ea61006550fe662af`——
+  与 T3 前一致，未变；`data/` 副本亦一致。
+
+## 没做的部分
+- 调色板循环（原版大厅/野外闪烁；移植版静态；调色器 tick 单位未证实）。
+- 标题→大厅淡入（原版约 1.3 秒淡入；移植版直接切入）。
+- 首战本身（T5 范围）：播完在战斗切入点退出 0。
+- 立绘块 1–3（说话/眨眼变体）未用；对话中无立绘动画证据。
+- 框角倒角像素未复现（约 60 px/框）。
+- 野外/森林/战斗的 FDFIELD 地图 ID 未定位（UNLOCATED 1）；非大厅背景为截图
+  合成、精灵烘焙静态；楼梯行走为插值；夜行无行走动画。
+- e32 s10 的 3 块仍跳过（原版不显示，分支条件未知）。
+
+## 已知残差（度量）
+- full 帧 min 0.928：差额主要为框角倒角（约 60 px/框）、调色板循环（背景
+  闪烁，bg min 0.887）、非大厅背景精灵相位（烘焙静态 vs 原版待机）。
+- frame min 0.885：框角倒角 + 边框调色板循环色差。
+- portrait min 0.986：调色板循环致立绘区个别像素色差，身份无误。
+- text 1.000（全部 117 页逐像素一致）。
+
+## 证据
+- 对照：`verification/opening-script/t3-compare/`（port-000..116、
+  t3-port-run.log、side-*.png、verify2-e1s0b2.png、verify2-e1s1b1.png）。
+- 日志：`logs/2026-12-03-t3-dialogue.log`（本文件）。
+- 映射：`verification/opening-script/speaker-portrait-map.json`。
+- 背景：`verification/opening-script/backgrounds/*.npy`、`src/dialogue_bg.inc`。

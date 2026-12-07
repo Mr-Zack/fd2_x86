@@ -63,7 +63,7 @@ fd2x86 --sfx N [--quit-after-ms N]
 | Left / Right / Escape / 字母键 | 无反应（与原版一致；Escape 不退出） |
 | 关闭窗口 | 退出程序 |
 
-**注意：** 确认 START 后进入新游戏流程：同一窗口先播开场行走（主角背向沿 map 3 场景上行 76 像素，约 1.02 秒，图标 6/7/8 循环，到顶后背向待机 [7,6,7,8]，到约 7.8 秒进对话；行走中 Return/Space/Esc 可跳过），再播开场对话（FDTXT entry 33 sub 0，6 块，Return/Space 翻页，主角定格在行走终点、背向图标 8），播完进野外地图（map 3，见 §4 下文），不再退出。红毯大厅背景未复现（来源未定位，见 PLAN.md），行走在 map 3 场景上按实测位移/速度/时序播放。确认 LOAD 或 CONTINUE 后程序仍打印 `menu action: <LOAD|CONTINUE>` 并退出——这两个流程尚未接线。直接进地图仍可用 `--map 3 --sprites --animate`。行走测试钩子：`FD2X86_WALK_DUMP_DIR=DIR` 会把行走 20 帧写成 `step-NN.ppm`（见 `verification/start-flow/measure_walk.py`）。
+**注意：** 确认 START 后进入新游戏流程：同一窗口先播开场行走（主角背向沿红毯大厅、FDFIELD 地图 32 上行，从地图 (192,1010) 到王座平台 (192,498)，512 像素、128 滴答约 7.03 秒，4 px/滴答，图标 6/7/8 循环；镜头 x=68，y=min(812, 主角地图 y−22)，先固定 812 再跟随上摇到 476；到顶后背向待机 [7,6,7,8]，到约 9 秒进对话；行走中 Return/Space/Esc 可跳过），再播开场全部对话（T3：FDTXT e33 41 块→楼梯行走→e33 s1→淡入淡出经黑场到野外→e33 s2–s5→e32 40 块 [s10 跳过]→夜行→e1 s0–s2 19 块，共 117 页；立绘按 DATO.DAT 解码，框线与原版逐像素一致，打字机 90 ms/字，Return/Space 翻页；大厅对话期间无光标框与 HUD），播完在战斗切入点退出 0（`fd2x86: ok (opening complete, battle trigger -- first battle is T5 scope)`），首战本身是 T5 范围。确认 LOAD 或 CONTINUE 后程序仍打印 `menu action: <LOAD|CONTINUE>` 并退出——这两个流程尚未接线。直接进地图仍可用 `--map 3 --sprites --animate`（map 3 是 CONTINUE 目的地）。行走测试钩子：`FD2X86_WALK_DUMP_DIR=DIR` 会把行走+待机每视觉变化一帧写成 `step-NNN.ppm`（见 `verification/start-flow/measure_walk.py`）。打字速度可用 `FD2X86_TYPE_MS` 覆盖（默认 90）。
 
 ### 地图窗口（`--map N`）
 

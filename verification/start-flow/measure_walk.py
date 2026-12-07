@@ -1,16 +1,33 @@
 #!/usr/bin/env python3
-"""Measure the START opening walk from dumped walk frames.
+"""Measure the T2 START opening walk from dumped walk frames.
 
-Reads FD2X86_WALK_DUMP_DIR/step-NN.ppm (20 frames: initial + 19 steps),
-decodes FDICON icons 6/7/8 from data/FDICON.B24, and template-matches
-each frame at the hero's fixed screen x (148) to report the best icon,
-its top y, and the pixel difference. Expected: step s shows icon
-6 + (s % 3) at y = 142 - 4*s (76 px over 19 steps, 4 px/step).
+Reads FD2X86_WALK_DUMP_DIR/step-NNN.ppm and template-matches the hero
+(FDICON icons 6/7/8) at the fixed screen x (124) to report the best
+icon, its top y, and the pixel difference.
+
+T2 walk model (verification/opening-script/SCRIPT.md, hall_camera.py):
+hero map x 192, camera x 68, so screen x = 124. Hero map y walks
+1010 -> 498 at 4 px/tick (128 ticks); camera y = min(812, heroMapY-22);
+screen y = heroMapY - cameraY. So the expected screen y for walk
+frame f (tick f, 0..128) is:
+  f=0..25:  198 - 4*f        (camera fixed at 812, hero climbs screen)
+  f=26..44: 198 - 4*f        (same formula; reaches 22 at f=44)
+  f=45..128: 22              (camera tracks the hero)
+i.e. y = max(22, 198 - 4*f). Expected icon is 6 + (f % 3).
+Frames after f=128 are the idle wait (hero at (124,22), icon from
+the shared animator [7,6,7,8], i.e. one of 6/7/8); their count is
+timing-dependent, so they are only checked for position + icon set.
+
+Also checks the upper hall guards in the last walk frame and the idle
+frames: FDICON base 817 ([817,816,817,818]) at screen (52,22) and
+(220,22) once the camera reaches 476.
 
 Run from the repo root: python3 verification/start-flow/measure_walk.py [dir]
-Exits 0 only if every frame matches the expected icon and y exactly
-(0 differing pixels on the icon's written mask).
+Exits 0 only if every walk frame matches the expected icon and y
+exactly (0 differing pixels on the icon's written mask) and the guards
+match in the top/idle frames.
 """
+import glob
 import os
 import struct
 import sys
@@ -54,45 +71,112 @@ def read_ppm(path):
     return im
 
 
+def best_icon_at(frame, icons, x, y_lo, y_hi):
+    """Best (diff, icon, y) for icons at screen x, y in [y_lo, y_hi]."""
+    best = None
+    for idx, (rgb, m) in icons.items():
+        for y in range(y_lo, y_hi + 1):
+            region = frame[y:y + 24, x:x + 24]
+            if region.shape != (24, 24, 3):
+                continue
+            diff = int(np.abs(region - rgb)[m].sum())
+            if best is None or diff < best[0]:
+                best = (diff, idx, y)
+    return best
+
+
+def diff_at(frame, rgb, mask, x, y):
+    """Diff of one icon at (x, y), restricted to the rows visible in
+    the 200-row frame (the hero enters from the bottom edge, so early
+    walk frames show only his top rows). Returns (diff, visible
+    written pixels)."""
+    vis_h = min(24, 200 - y)
+    if vis_h <= 0:
+        return None, 0
+    region = frame[y:y + vis_h, x:x + 24]
+    m = mask[:vis_h]
+    return int(np.abs(region - rgb[:vis_h])[m].sum()), int(m.sum())
+
+
 def main():
     dump_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
         ROOT, 'verification', 'start-flow', 'walk-steps')
+    files = sorted(glob.glob(os.path.join(dump_dir, 'step-*.ppm')))
+    print('dump frames:', len(files))
+    if len(files) < 129:
+        print('FAIL: expected at least 129 walk frames (ticks 0..128), '
+              'got %d' % len(files))
+        return 1
     pal = np.array(map_palette(), dtype=int)  # 256x3
     icons = {}
-    for idx in (6, 7, 8):
+    for idx in (6, 7, 8, 816, 817, 818):
         px, wr = fdicon_entry(idx)
         arr = np.frombuffer(px, dtype=np.uint8).reshape(24, 24)
         rgb = pal[arr]
         m = np.frombuffer(wr, dtype=np.uint8).reshape(24, 24).astype(bool)
         icons[idx] = (rgb, m)
-    hero_x = 148
+    hero_icons = {k: icons[k] for k in (6, 7, 8)}
+    guard_icons = {k: icons[k] for k in (816, 817, 818)}
+    hero_x = 124
     fails = 0
-    ys = []
-    print('step  icon  y     exp_y  exp_icon  diff  (best match)')
-    for s in range(20):
-        frame = read_ppm(os.path.join(dump_dir, 'step-%02d.ppm' % s))
-        best = None
-        for idx, (rgb, m) in icons.items():
-            for y in range(30, 161):
-                region = frame[y:y + 24, hero_x:hero_x + 24]
-                diff = np.abs(region - rgb)[m].sum()
-                if best is None or diff < best[0]:
-                    best = (diff, idx, y)
-        diff, idx, y = best
-        ys.append(y)
-        exp_y = 142 - 4 * s
-        exp_icon = 6 + (s % 3)
-        ok = (diff == 0 and y == exp_y and idx == exp_icon)
+    print('frame icon y    exp_y exp_icon diff  vis_wr (best match)')
+    for f in range(129):
+        frame = read_ppm(files[f])
+        exp_y = max(22, 198 - 4 * f)
+        exp_icon = 6 + (f % 3)
+        if exp_y + 24 <= 200:
+            # Hero fully in-frame: the best match over all icons/ys
+            # must be exactly the expected icon at the expected y.
+            diff, idx, y = best_icon_at(frame, hero_icons, hero_x, 0, 176)
+            ok = (diff == 0 and y == exp_y and idx == exp_icon)
+            vis = int(hero_icons[exp_icon][1].sum())
+        else:
+            # Hero entering from the bottom edge (only his top rows
+            # visible): check the expected icon at the expected y on
+            # the visible written pixels.
+            rgb, m = hero_icons[exp_icon]
+            diff, vis = diff_at(frame, rgb, m, hero_x, exp_y)
+            idx, y = exp_icon, exp_y
+            ok = (diff == 0 and vis >= 5)
         if not ok:
             fails += 1
-        print('%02d    %d     %-4d  %-5d  %-8d  %-5d %s' % (
-            s, idx, y, exp_y, exp_icon, diff, 'OK' if ok else 'MISMATCH'))
-    print('displacement: step-00 y=%d -> step-19 y=%d = %d px '
-          '(expected 76)' % (ys[0], ys[19], ys[0] - ys[19]))
+        if f < 6 or f in (25, 26, 44, 45, 127, 128) or not ok:
+            print('%03d   %d    %-4d  %-5d %-8d %-5d %-6d %s' % (
+                f, idx, y, exp_y, exp_icon, diff, vis,
+                'OK' if ok else 'MISMATCH'))
+    print('walk: tick 0 y=%d -> tick 128 y=%d (hero at top, screen 22)'
+          % (max(22, 198), max(22, 198 - 4 * 128)))
+    # Idle frames (129+): hero frozen at (124,22), animator icon.
+    idle = 0
+    for fi in range(129, len(files)):
+        frame = read_ppm(files[fi])
+        diff, idx, y = best_icon_at(frame, hero_icons, hero_x, 20, 24)
+        ok = (diff == 0 and y == 22 and idx in (6, 7, 8))
+        if not ok:
+            fails += 1
+            print('idle %03d MISMATCH: icon %d y %d diff %d'
+                  % (fi, idx, y, diff))
+        idle += 1
+    print('idle frames: %d (hero at (124,22), icon in {6,7,8})' % idle)
+    # Upper guards in the last walk frame + idle frames (camera 476):
+    # FDICON 816/817/818 at screen (52,22) and (220,22).
+    guard_frames = [128] + list(range(129, len(files)))
+    for fi in guard_frames:
+        frame = read_ppm(files[fi])
+        for gx in (52, 220):
+            diff, idx, y = best_icon_at(frame, guard_icons, gx, 20, 24)
+            ok = (diff == 0 and y == 22 and idx in (816, 817, 818))
+            if not ok:
+                fails += 1
+                print('guard frame %03d x=%d MISMATCH: icon %d y %d '
+                      'diff %d' % (fi, gx, idx, y, diff))
+    print('guards checked in %d top/idle frames '
+          '(icon 816/817/818 at (52,22)/(220,22))' % len(guard_frames))
     if fails:
-        print('FAIL: %d/20 frames mismatch' % fails)
+        print('FAIL: %d mismatches' % fails)
         return 1
-    print('PASS: all 20 frames match expected icon and y (0 diff)')
+    print('PASS: walk 129 frames + %d idle frames match the T2 model '
+          '(0 diff)' % idle)
     return 0
 
 

@@ -1,0 +1,924 @@
+########## target 0x117e7 function=FUN_000117e7 body=[[000117e7, 000118ab] [000118b3, 00011aa7]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_000117e7(void)
+
+{
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  FUN_0003702f(0x18);
+  iVar2 = FUN_00011aa8();
+  if (((iVar2 == 1) || (iVar2 == 0x2c)) || (iVar2 == 0x4c)) {
+    bVar1 = false;
+    iVar2 = _DAT_00003ae9;
+    for (iVar4 = 0; iVar4 < _DAT_00003beb; iVar4 = iVar4 + 1) {
+      iVar3 = iVar2 * 0x50 + _DAT_00003a45;
+      if ((((*(byte *)(iVar3 + 5) & 0x85) == 0) && (*(char *)(iVar3 + 6) == '\x02')) && (!bVar1)) {
+        FUN_00012d7b(iVar2);
+        _DAT_00003ae9 = iVar2 + 1;
+        if (_DAT_00003ae9 == _DAT_00003beb) {
+          _DAT_00003ae9 = 0;
+        }
+        bVar1 = true;
+      }
+      iVar2 = iVar2 + 1;
+      if (iVar2 == _DAT_00003beb) {
+        iVar2 = 0;
+      }
+    }
+LAB_0001187a:
+    FUN_0004e381();
+    return 0;
+  }
+  if ((iVar2 == 0x39) || (iVar2 == 0x1c)) {
+    if (DAT_00001a42 != '\0') {
+      DAT_00001a42 = DAT_00001a42 + -1;
+    }
+    iVar2 = FUN_00012c0d();
+    if (iVar2 == -1) {
+      do {
+        iVar2 = FUN_00016f55();
+      } while (iVar2 == 0);
+      if (iVar2 == 1) {
+        iVar2 = 0;
+      }
+      return iVar2;
+    }
+    iVar4 = iVar2 * 0x50 + _DAT_00003a45;
+    _DAT_00003ec8 = 0;
+    if ((*(char *)(iVar4 + 7) != 'y') && (*(char *)(iVar4 + 0x1f) != '\n')) {
+      if ((*(char *)(iVar4 + 6) == '\x02') &&
+         (((*(byte *)(iVar4 + 5) & 0x80) == 0 && (*(char *)(iVar4 + 0x26) == '\0')))) {
+        FUN_00025a96(_DAT_00003eec,7,1);
+        do {
+          iVar4 = FUN_00018890(iVar2);
+        } while (iVar4 == 0);
+      }
+      else {
+        FUN_00017aed(iVar2);
+      }
+      FUN_00011cac(0);
+      if (99 < _DAT_00003ec8) {
+        _DAT_00003ec8 = 99;
+      }
+      FUN_0001e292(iVar2);
+      (**(code **)(_DAT_00003c03 * 4 + 0x1b19))(iVar2);
+      FUN_00013565();
+      if (_DAT_00001a8f != 0xff) {
+        (**(code **)(_DAT_00001a8f * 4 + 0x1b91))(iVar2);
+      }
+      _DAT_00001a8f = 0xff;
+      goto LAB_0001187a;
+    }
+  }
+  else if (iVar2 != 0x22) {
+    if ((iVar2 == 0x3b) || (iVar2 == 0x49)) {
+      FUN_0002000a();
+      return 0;
+    }
+    if ((iVar2 == 0x3c) || (iVar2 == 0x47)) {
+      iVar2 = FUN_00012c0d();
+      if ((iVar2 != -1) &&
+         ((iVar4 = _DAT_00003a45 + iVar2 * 0x50, *(char *)(iVar4 + 7) != 'y' &&
+          (*(char *)(iVar4 + 0x1f) != '\n')))) {
+        FUN_00017aed(iVar2);
+        return 0;
+      }
+    }
+    else {
+      if (iVar2 == 0x48) {
+        FUN_00025a96(_DAT_00003eec,0,1);
+        FUN_00011b48();
+        return 0;
+      }
+      if (iVar2 == 0x50) {
+        FUN_00025a96(_DAT_00003eec,0,1);
+        FUN_00011b9b();
+        return 0;
+      }
+      if (iVar2 == 0x4b) {
+        FUN_00025a96(_DAT_00003eec,0,1);
+        FUN_00011c59();
+        return 0;
+      }
+      if (iVar2 == 0x4d) {
+        FUN_00025a96(_DAT_00003eec,0,1);
+        FUN_00011bfa();
+      }
+    }
+  }
+  return 0;
+}
+
+
+
+########## target 0x18890 function=FUN_00018890 body=[[00018890, 00018b83]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_00018890(int param_1)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined1 uVar4;
+  undefined4 *puVar5;
+  undefined1 *puVar6;
+  undefined4 *puVar7;
+  undefined4 auStack_3c [4];
+  int iStack_2c;
+  int iStack_28;
+  uint uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  
+  FUN_0003702f();
+  puVar5 = (undefined4 *)0x3f12;
+  puVar7 = auStack_3c;
+  for (iVar3 = 4; iVar3 != 0; iVar3 = iVar3 + -1) {
+    *puVar7 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar7 = puVar7 + 1;
+  }
+  _DAT_00003c53 = 0;
+  _DAT_00001a8f = 0xff;
+  puVar6 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  uStack_24 = (uint)(byte)puVar6[0x3b];
+  uVar4 = puVar6[0x20];
+  iVar3 = FUN_0001f183(param_1);
+  if (iVar3 == 0) {
+    if (puVar6[7] == '\x1c') {
+      uVar4 = 0x10;
+    }
+  }
+  else {
+    uVar4 = 0x13;
+  }
+  uVar2 = FUN_0004e8a5(uVar4);
+  uStack_20 = FUN_0003706e(uStack_24);
+  uStack_1c = uStack_20;
+  FUN_000145cd(1);
+  FUN_0004e390(uVar2,_DAT_00003ab1,_DAT_00003ab5,uStack_24,_DAT_00003a51,_DAT_00003a69);
+  FUN_000146d1(param_1,1);
+  uStack_14 = _DAT_00003ab1;
+  uStack_18 = _DAT_00003ab5;
+  FUN_00018b84(param_1);
+  iStack_2c = FUN_000115b6(4,0,0);
+  FUN_0004df4c(_DAT_00003a51);
+  if (iStack_2c == -1) {
+    FUN_00012cea(uStack_14,uStack_18);
+    uVar2 = uStack_20;
+LAB_000189b6:
+    FUN_0003776e(uVar2);
+LAB_00018b77:
+    iVar3 = 1;
+  }
+  else {
+    FUN_000145cd(1);
+    iVar3 = FUN_0004e4f6(uVar2,uStack_14,uStack_18,uStack_24,uStack_20,_DAT_00003ab1,_DAT_00003ab5,0
+                         ,_DAT_00003a51,_DAT_00003a69);
+    iStack_28 = iVar3;
+    FUN_0004df4c(_DAT_00003a51);
+    _DAT_00001a83 = 0;
+    FUN_00012cea(uStack_14,uStack_18);
+    _DAT_00001a83 = 1;
+    if ((iVar3 == 0) || (iVar3 == 0xff)) {
+      if (iStack_28 != 0) goto LAB_00018b77;
+      do {
+        iVar3 = FUN_00018d8c(param_1,auStack_3c,0);
+      } while (iVar3 == 0);
+      if (iVar3 != -1) {
+        FUN_00013a44(*puVar6,puVar6[1],1);
+        uVar2 = uStack_1c;
+        goto LAB_000189b6;
+      }
+      FUN_0003776e(uStack_1c);
+      if (_DAT_00003c53 != 0) goto LAB_00018adb;
+    }
+    else {
+      FUN_00013488(param_1,uStack_20,iVar3);
+      FUN_000134e4();
+      cVar1 = puVar6[7];
+      if (((cVar1 != '\x12') && (cVar1 != '\x13')) && (cVar1 != '\"')) {
+        auStack_3c[1] = 1;
+      }
+      do {
+        iVar3 = FUN_00018d8c(param_1,auStack_3c,1);
+      } while (iVar3 == 0);
+      if (iVar3 != -1) {
+        FUN_00013a44(*puVar6,puVar6[1],1);
+        FUN_0003776e(uStack_1c);
+        return iVar3;
+      }
+      FUN_0003776e(uStack_1c);
+      if (_DAT_00003c53 == 0) {
+        puVar6 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+        *puVar6 = (undefined1)uStack_14;
+        puVar6[1] = (undefined1)uStack_18;
+        FUN_00012cea(uStack_14,uStack_18);
+      }
+      else {
+LAB_00018adb:
+        FUN_00013512(param_1);
+        FUN_00013a44(*puVar6,puVar6[1],1);
+      }
+    }
+    iVar3 = _DAT_00003c53;
+  }
+  return iVar3;
+}
+
+
+
+########## target 0x13512 function=FUN_00013512 body=[[00013512, 00013535]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00013512(int param_1)
+
+{
+  byte *pbVar1;
+  
+  FUN_0003702f(4);
+  pbVar1 = (byte *)(_DAT_00003a45 + 5 + param_1 * 0x50);
+  *pbVar1 = *pbVar1 | 0x80;
+  return;
+}
+
+
+
+########## target 0x13536 function=FUN_00013536 body=[[00013536, 00013564]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00013536(void)
+
+{
+  byte *pbVar1;
+  int iVar2;
+  
+  FUN_0003702f(8);
+  for (iVar2 = 0; iVar2 < _DAT_00003beb; iVar2 = iVar2 + 1) {
+    pbVar1 = (byte *)(iVar2 * 0x50 + 5 + _DAT_00003a45);
+    *pbVar1 = *pbVar1 & 0x7f;
+  }
+  return;
+}
+
+
+
+########## target 0x1a30b function=FUN_0001a30b body=[[0001a30b, 0001a7bc]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0001a30b(void)
+
+{
+  bool bVar1;
+  uint uVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  undefined4 uVar6;
+  
+  FUN_0003702f(0x34);
+  uVar6 = 0;
+  bVar1 = false;
+  FUN_00017aa9(1,0);
+  for (iVar4 = 0; iVar4 < _DAT_00003beb; iVar4 = iVar4 + 1) {
+    iVar3 = iVar4 * 0x50 + _DAT_00003a45;
+    if (((*(char *)(iVar3 + 6) == '\x02') && ((*(byte *)(iVar3 + 5) & 0x81) == 0)) &&
+       ((*(char *)(iVar3 + 0x25) == '\0' &&
+        ((*(char *)(iVar3 + 0x26) == '\0' && (*(short *)(iVar3 + 0x40) != *(short *)(iVar3 + 0x42)))
+        )))) {
+      FUN_0001da16(_DAT_00003a49 + 0x8088,0x1c8,iVar4,2,0xfd);
+      bVar1 = true;
+    }
+  }
+  FUN_00011eb0(0xa0504,0x140,_DAT_00003a49 + 0x8088,0x1c8,0x138,0xc0);
+  if (bVar1) {
+    FUN_00025a96(_DAT_00003eec,4,1);
+  }
+  FUN_00017aa9(uVar6);
+  for (iVar4 = 0; iVar4 < _DAT_00003beb; iVar4 = iVar4 + 1) {
+    iVar3 = iVar4 * 0x50 + _DAT_00003a45;
+    uVar2 = (uint)*(ushort *)(iVar3 + 0x42);
+    if ((((*(char *)(iVar3 + 6) == '\x02') && ((*(byte *)(iVar3 + 5) & 0x81) == 0)) &&
+        (*(char *)(iVar3 + 0x25) == '\0')) &&
+       ((*(char *)(iVar3 + 0x26) == '\0' && (*(ushort *)(iVar3 + 0x40) != uVar2)))) {
+      uVar5 = (uint)*(ushort *)(iVar3 + 0x40) + uVar2 / 5;
+      if (uVar2 < uVar5) {
+        uVar5 = uVar2;
+      }
+      *(short *)(iVar3 + 0x40) = (short)uVar5;
+      FUN_0001da16(_DAT_00003a49 + 0x8088,0x1c8,iVar4,0,0);
+      FUN_00013512(iVar4);
+    }
+  }
+  FUN_00011eb0(0xa0504,0x140,_DAT_00003a49 + 0x8088,0x1c8,0x138,0xc0);
+  FUN_00017aa9(uVar6);
+  FUN_00011cac(0);
+  FUN_0001a813(1);
+  FUN_0001a866(1);
+  if (_DAT_00003ecc == 0) {
+    FUN_0001a7bd();
+    FUN_0001d80b();
+    FUN_0001a7f1();
+    if (_DAT_00003ecc == 0) {
+      if (*(char *)(_DAT_00003c03 + 0x1e63) != *(char *)(_DAT_00003c03 + 0x1e81)) {
+        FUN_00025977(0xffffffff,0);
+      }
+      FUN_0001f1cc(0x52);
+      thunk_FUN_0003e01d(0x14);
+      FUN_0001f30a(0x52);
+      FUN_00013536();
+      FUN_00011cac(0);
+      FUN_0001a813(0);
+      FUN_0001a866(0);
+      if (_DAT_00003ecc == 0) {
+        FUN_00025977(*(undefined1 *)(_DAT_00003c03 + 0x1e81),0);
+        FUN_0001a7bd();
+        FUN_0001d8ba();
+        FUN_0001a7f1();
+        if (_DAT_00003ecc == 0) {
+          _DAT_00003bef = _DAT_00003bef + 1;
+          if (*(char *)(_DAT_00003c03 + 0x1e63) != *(char *)(_DAT_00003c03 + 0x1e81)) {
+            FUN_00025977(0xffffffff,0);
+          }
+          FUN_0001f1cc(0x50);
+          thunk_FUN_0003e01d(0x96);
+          FUN_0001f30a(0x50);
+          _DAT_00001a83 = 0;
+          FUN_00013536();
+          FUN_00011cac(0);
+          FUN_00025977(*(undefined1 *)(_DAT_00003c03 + 0x1e63),0);
+          for (iVar4 = 0; iVar4 < 9; iVar4 = iVar4 + 1) {
+            uVar6 = FUN_00015f0e(_DAT_00003a81,0xa0000,0x140,0x78,0x54,iVar4 + 0x53);
+            if (6 < iVar4) {
+              FUN_000187d6(0xa726b,0x140,_DAT_00003bef,0x2a,3);
+            }
+            thunk_FUN_0003e01d(0x46);
+            if (iVar4 == 8) {
+              thunk_FUN_0003e01d(500);
+            }
+            FUN_00015e71(uVar6,0xa0000,0x140);
+          }
+          for (iVar4 = 2; iVar4 < 6; iVar4 = iVar4 + 1) {
+            if (iVar4 == 5) {
+              iVar4 = 9;
+            }
+            uVar6 = FUN_00015f0e(_DAT_00003a81,_DAT_00003a49 + 0x8088,0x1c8,0x74,
+                                 iVar4 * iVar4 + 0x54,0x5b);
+            FUN_000187d6(_DAT_00003a49 + 0x812f + (iVar4 * iVar4 + 0x5a) * 0x1c8,0x1c8,_DAT_00003bef
+                         ,0x2a,3);
+            FUN_00011eb0(0xa0504,0x140,_DAT_00003a49 + 0x8088,0x1c8,0x138,0xc0);
+            FUN_00017aa9(1);
+            FUN_00015e71(uVar6,_DAT_00003a49 + 0x8088,0x1c8);
+          }
+          FUN_00011cac(0);
+          thunk_FUN_0003e01d(200);
+          _DAT_00003ae9 = 0;
+          FUN_0001a813(2);
+          FUN_0001a866(2);
+          _DAT_00001a83 = 1;
+          FUN_00012d7b(0);
+          FUN_0004e381();
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+
+########## target 0x115b6 function=FUN_000115b6 body=[[000115b6, 000117e6]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_000115b6(int param_1,uint param_2,byte *param_3)
+
+{
+  byte bVar1;
+  byte *pbVar2;
+  int iVar3;
+  undefined1 uVar4;
+  uint uVar5;
+  uint uVar6;
+  bool bVar7;
+  undefined1 auStack_24 [5];
+  byte bStack_1f;
+  int iStack_1c;
+  uint uStack_18;
+  char cStack_14;
+  
+  FUN_0003702f();
+  uVar6 = 0;
+  if (param_1 == 6) {
+    uStack_18 = param_2;
+    param_2 = 0;
+  }
+  iStack_1c = _DAT_00001a83;
+  if (1 < _DAT_00001a83) {
+    iStack_1c = _DAT_00001a83 + -1;
+  }
+  if (param_2 == 0) goto LAB_000117a9;
+  bVar1 = *param_3;
+  do {
+    if (*(char *)(_DAT_00003a45 + 7 + (uint)bVar1 * 0x50) != 'y') {
+      FUN_00012d7b((uint)bVar1);
+    }
+LAB_000117a9:
+    while( true ) {
+      iVar3 = FUN_00012dac();
+      if (iVar3 == 1) {
+        return 0xffffffff;
+      }
+      if ((iVar3 != 0x39) && (iVar3 != 0x1c)) break;
+      if (param_1 != 6) goto LAB_00011719;
+      cStack_14 = '\0';
+      for (uVar5 = 0; (int)uVar5 < _DAT_00003beb; uVar5 = uVar5 + 1) {
+        pbVar2 = (byte *)(_DAT_00003a45 + uVar5 * 0x50);
+        if ((((uVar5 != uStack_18) && (*pbVar2 == _DAT_00003ab1)) && (pbVar2[1] == _DAT_00003ab5))
+           && (iVar3 = FUN_00034894(uVar5), iVar3 == 0)) {
+          cStack_14 = '\x01';
+        }
+      }
+      if (cStack_14 == '\0') {
+        uVar4 = *(undefined1 *)(_DAT_00003a45 + 0x20 + uStack_18 * 0x50);
+        if (*(char *)(_DAT_00003a45 + 7 + uStack_18 * 0x50) == '\x1c') {
+          uVar4 = 1;
+        }
+        iVar3 = FUN_0001f183(uStack_18);
+        if (iVar3 != 0) {
+          uVar4 = 0x13;
+        }
+        iVar3 = FUN_0004e8a5(uVar4);
+        FUN_00012e38(_DAT_00003ab1,_DAT_00003ab5,auStack_24);
+        bVar7 = *(char *)(iVar3 + (uint)bStack_1f) == '\x14';
+        goto LAB_00011709;
+      }
+    }
+    if (((iVar3 != 0x2c) && (iVar3 != 0x4c)) || (param_2 == 0)) {
+      if (iVar3 == 0x48) {
+        FUN_00011b48();
+      }
+      else if (iVar3 == 0x50) {
+        FUN_00011b9b();
+      }
+      else if (iVar3 == 0x4b) {
+        FUN_00011c59();
+      }
+      else {
+        if (iVar3 != 0x4d) goto LAB_000117a9;
+        FUN_00011bfa();
+      }
+      FUN_00025a96(_DAT_00003eec,0,1);
+      goto LAB_000117a9;
+    }
+    uVar6 = uVar6 + 1;
+    if (uVar6 == param_2) {
+      uVar6 = uVar6 ^ param_2;
+    }
+    bVar1 = param_3[uVar6];
+  } while( true );
+LAB_00011719:
+  if ((param_1 != 5) &&
+     (*(char *)(_DAT_00003a51 + 7 + (_DAT_00003ab5 * _DAT_00003ac1 + _DAT_00003ab1) * 4) != -1)) {
+    if (param_1 != 4) {
+      iVar3 = FUN_00014742(_DAT_00003ab1,_DAT_00003ab5,iStack_1c,0,param_1);
+      bVar7 = iVar3 == 0;
+LAB_00011709:
+      if (bVar7) goto LAB_000117a9;
+    }
+    return 1;
+  }
+  goto LAB_000117a9;
+}
+
+
+
+########## target 0x16f55 function=FUN_00016f55 body=[[00016f55, 0001728b]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_00016f55(void)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined1 *puVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  undefined4 auStack_2c [4];
+  undefined4 auStack_1c [4];
+  
+  FUN_0003702f();
+  puVar5 = (undefined4 *)0x1e9f;
+  puVar6 = auStack_2c;
+  for (iVar4 = 4; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *puVar6 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar6 = puVar6 + 1;
+  }
+  puVar5 = (undefined4 *)0x3ef2;
+  puVar6 = auStack_1c;
+  for (iVar4 = 4; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *puVar6 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar6 = puVar6 + 1;
+  }
+  _DAT_00003c57 = 0;
+  FUN_0001741c(auStack_2c,auStack_1c);
+  do {
+    iVar4 = FUN_000177fc(auStack_2c,auStack_1c);
+  } while (iVar4 == 0);
+  FUN_000176b4(auStack_2c,auStack_1c);
+  FUN_00011cac(0);
+  if (iVar4 != -1) {
+    if (_DAT_00003c57 == 0) {
+      uVar2 = FUN_00019df7();
+      return uVar2;
+    }
+    if (_DAT_00003c57 == 1) {
+      FUN_0001956b(*(undefined1 *)(_DAT_00003a45 + 7));
+      FUN_00015f84(_DAT_00003a7d,0x1a1,0xa9f23,0x140,0xcd,0x4c,0x4a,0x13,1);
+      FUN_00016559(0);
+      iVar4 = FUN_00019953();
+      FUN_000197e5();
+      if ((iVar4 == 1) && (_DAT_00003c57 == 0)) {
+        FUN_00015f84(_DAT_00003a7d,0x1a2,0xab6e3,0x140,0xcd,0x4c,0x4a,0x13,1);
+        thunk_FUN_0003e01d(200);
+        FUN_000196cb();
+        uVar1 = _DAT_00003ab5;
+        uVar2 = _DAT_00003ab1;
+        _DAT_00001a83 = 0;
+        DAT_00001aac = 0;
+        for (iVar4 = 0; iVar4 < _DAT_00003beb; iVar4 = iVar4 + 1) {
+          puVar3 = (undefined1 *)(_DAT_00003a45 + iVar4 * 0x50);
+          if (((puVar3[5] & 0x85) == 0) && (puVar3[6] == '\x02')) {
+            FUN_00012cea(*puVar3,puVar3[1]);
+            _DAT_00001a8f = 0xff;
+            FUN_00014b78(uVar2,uVar1,iVar4,1);
+            if (_DAT_00001a8f != 0xff) {
+              (**(code **)(_DAT_00001a8f * 4 + 0x1b91))(iVar4);
+            }
+            FUN_000134e4();
+            FUN_00013512(iVar4);
+          }
+        }
+        FUN_00011cac(0);
+        FUN_0001a30b();
+        _DAT_00001a83 = 1;
+        DAT_00001aac = 1;
+        return 1;
+      }
+    }
+    else {
+      if (_DAT_00003c57 == 2) {
+        FUN_0001728c();
+        return 0;
+      }
+      if (_DAT_00003c57 != 3) {
+        return 0;
+      }
+      FUN_0001956b(0x4b);
+      FUN_00015f84(_DAT_00003a7d,0x1a3,0xa9f23,0x140,0xcd,0x4c,0x4a,0x13,1);
+      FUN_00016559(0);
+      iVar4 = FUN_00019953();
+      FUN_000197e5();
+      if ((iVar4 == 1) && (_DAT_00003c57 == 0)) {
+        FUN_00015f84(_DAT_00003a7d,0x1a4,0xab6e3,0x140,0xcd,0x4c,0x4a,0x13,1);
+        thunk_FUN_0003e01d(200);
+        FUN_000196cb();
+        DAT_00001aac = 0;
+        FUN_0001a30b();
+        DAT_00001aac = 1;
+        return 1;
+      }
+    }
+    FUN_00015f84(_DAT_00003a7d,0x19c,0xab6e3,0x140,0xcd,0x4c,0x4a,0x13,1);
+    thunk_FUN_0003e01d(200);
+    FUN_000196cb();
+  }
+  return 1;
+}
+
+
+
+########## target 0x17aed function=FUN_00017aed body=[[00017aed, 00017d6e]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00017aed(undefined4 param_1)
+
+{
+  int iVar1;
+  
+  FUN_0003702f(0x18);
+  FUN_00017e0b(param_1);
+  FUN_00016c57(0);
+  iVar1 = FUN_0001c269(param_1,0);
+  if (iVar1 != 0) {
+    FUN_00025a96(_DAT_00003eec,6,1);
+    for (iVar1 = 0; iVar1 < 7; iVar1 = iVar1 + 1) {
+      FUN_0003771c(_DAT_00003c5b,_DAT_00003c5f,64000);
+      FUN_000182ad(5,_DAT_00003c5b,_DAT_00003c63);
+      FUN_00018312(7,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0001839b(iVar1 * 0x10 + 0x5e,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0003771c(0xa0000,_DAT_00003c5b,64000);
+    }
+    FUN_0003771c(_DAT_00003c5b,_DAT_00003c5f,64000);
+    FUN_000182ad(5,_DAT_00003c5b,_DAT_00003c63);
+    FUN_00018312(7,_DAT_00003c5b,_DAT_00003c63);
+    FUN_0003771c(0xa0000,_DAT_00003c5b,64000);
+    FUN_0004ebff(_DAT_00003c63 + 0x7585,_DAT_00003a81 + *(int *)(_DAT_00003a81 + 0x5a),0x140);
+    FUN_0001ceed(param_1,0xffffffff,_DAT_00003c63);
+    FUN_00025a96(_DAT_00003eec,5,1);
+    for (iVar1 = 6; -1 < iVar1; iVar1 = iVar1 + -1) {
+      FUN_0003771c(_DAT_00003c5b,_DAT_00003c5f,64000);
+      FUN_000182ad(5,_DAT_00003c5b,_DAT_00003c63);
+      FUN_00018312(7,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0001839b(iVar1 * 0x10 + 0x5e,_DAT_00003c5b,_DAT_00003c63);
+      FUN_0003771c(0xa0000,_DAT_00003c5b,64000);
+    }
+    FUN_00016c57(0);
+  }
+  for (iVar1 = 0; iVar1 < 0xc; iVar1 = iVar1 + 1) {
+    if ((iVar1 == 0) || (iVar1 == 7)) {
+      FUN_00025a96(_DAT_00003eec,6,1);
+    }
+    FUN_00018409(iVar1,_DAT_00003c5b,_DAT_00003c63,_DAT_00003c5f);
+  }
+  FUN_0003771c(0xa0000,_DAT_00003c5f,64000);
+  FUN_0003776e(_DAT_00003c5b);
+  FUN_0003776e(_DAT_00003c5f);
+  FUN_0003776e(_DAT_00003c63);
+  return;
+}
+
+
+
+########## target 0x12d7b function=FUN_00012d7b body=[[00012d7b, 00012dab]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00012d7b(int param_1)
+
+{
+  undefined1 *puVar1;
+  
+  FUN_0003702f(0xc);
+  puVar1 = (undefined1 *)(_DAT_00003a45 + param_1 * 0x50);
+  FUN_00012cea(*puVar1,puVar1[1]);
+  return;
+}
+
+
+
+########## CALL targets inside FUN_000117e7 ##########
+000117ec  CALL 0x0003702f
+000117f3  CALL 0x00011aa8
+00011846  CALL 0x00012d7b
+0001187a  CALL 0x0004e381
+000118b3  CALL 0x00012c0d
+000118c1  CALL 0x00016f55
+00011926  CALL 0x00017aed
+0001193a  CALL 0x00025a96
+00011943  CALL 0x00018890
+00011951  CALL 0x00011cac
+0001196d  CALL 0x0001e292
+0001197b  CALL dword ptr [EAX*0x4 + 0x1b19]
+00011985  CALL 0x00013565
+0001199c  CALL dword ptr [EAX*0x4 + 0x1b91]
+000119c8  CALL 0x0002000a
+00011a3b  CALL 0x00011b48
+00011a5c  CALL 0x00011b9b
+00011a7d  CALL 0x00011c59
+00011a9e  CALL 0x00011bfa
+
+########## xrefs to _DAT_00003a45 (unit table ptr) ##########
+0002ae51 in FUN_0002ae18 type=READ
+0001b73a in FUN_0001b722 type=READ
+0001b8c1 in FUN_0001b8a6 type=READ
+0002f80a in FUN_0002f7b6 type=READ
+0001b85b in FUN_0001b83d type=READ
+0001f19b in FUN_0001f183 type=READ
+0002fae5 in FUN_0002facd type=READ
+00018c90 in FUN_00018c6d type=READ
+000163af in FUN_00015f84 type=READ
+0001642b in FUN_00015f84 type=READ
+00012c71 in FUN_00012c60 type=READ
+00012823 in FUN_000127e0 type=READ
+00012a60 in FUN_000129ec type=READ
+0001ae22 in FUN_0001acf3 type=READ
+00012c19 in FUN_00012c0d type=READ
+000348ac in FUN_00034894 type=READ
+000281bc in FUN_0002810b type=READ
+000282cf in FUN_0002825b type=READ
+00028664 in FUN_00028632 type=READ
+00031b70 in ? type=READ
+00031a9c in ? type=READ
+00031aa6 in ? type=READ
+00031abd in ? type=READ
+00031ac9 in ? type=READ
+00031ad3 in ? type=READ
+0002e301 in FUN_0002e2b0 type=READ
+0001f0f7 in FUN_0001f0dc type=READ
+0002e9c8 in FUN_0002e9a8 type=READ
+0002ec8a in FUN_0002ebe1 type=READ
+00031e5d in FUN_00031c49 type=READ
+000109b7 in FUN_0001088d type=READ
+000109c0 in FUN_0001088d type=READ
+000109db in FUN_0001088d type=WRITE
+00010a0b in FUN_0001088d type=READ
+00010c79 in FUN_00010c50 type=READ
+000145de in FUN_000145cd type=READ
+0001b76e in FUN_0001b750 type=READ
+0001152f in FUN_00011506 type=READ
+00032a2e in ? type=READ
+00032b24 in ? type=READ
+00032b5f in ? type=READ
+00032c4d in ? type=READ
+00032c8a in ? type=READ
+00012d93 in FUN_00012d7b type=READ
+000134ee in FUN_000134e4 type=READ
+0001376d in FUN_0001366a type=READ
+000137dd in FUN_0001366a type=READ
+00013891 in FUN_0001366a type=READ
+00013975 in FUN_0001366a type=READ
+00032295 in FUN_00032230 type=READ
+0001aa47 in FUN_0001aa1d type=READ
+0001b900 in FUN_0001b8e7 type=READ
+00017f12 in FUN_00017eef type=READ
+00017fe3 in FUN_00017fc0 type=READ
+000184df in FUN_000184c0 type=READ
+0001ba12 in FUN_0001b9de type=READ
+0001bba5 in FUN_0001bb8c type=READ
+0001029f in FUN_00010010 type=READ
+000102a8 in FUN_00010010 type=READ
+000102c3 in FUN_00010010 type=WRITE
+0001030b in FUN_00010010 type=READ
+00010377 in FUN_00010010 type=READ
+0001038c in FUN_00010010 type=READ
+00011607 in FUN_000115b6 type=READ
+0001165d in FUN_000115b6 type=READ
+000116b0 in FUN_000115b6 type=READ
+0001477d in FUN_00014742 type=READ
+0001182a in FUN_000117e7 type=READ
+000118e2 in FUN_000117e7 type=READ
+000119f5 in FUN_000117e7 type=READ
+0001358d in FUN_00013565 type=READ
+00017001 in FUN_00016f55 type=READ
+000170dd in FUN_00016f55 type=READ
+0001352a in FUN_00013512 type=READ
+00014b97 in FUN_00014b78 type=READ
+00012ecf in FUN_00012eaa type=READ
+00013032 in FUN_0001300d type=READ
+000131aa in FUN_00013185 type=READ
+0001333a in FUN_00013315 type=READ
+000146e6 in FUN_000146d1 type=READ
+000188d1 in FUN_00018890 type=READ
+00018ab4 in FUN_00018890 type=READ
+00018eb1 in FUN_00018d8c type=READ
+00013fef in FUN_00013fd4 type=READ
+0001495c in FUN_00014818 type=READ
+0001910c in FUN_000190ac type=READ
+00019e91 in FUN_00019df7 type=READ
+0001a028 in FUN_00019df7 type=READ
+0001a349 in FUN_0001a30b type=READ
+0001a412 in FUN_0001a30b type=READ
+00013550 in FUN_00013536 type=READ
+0001a88f in FUN_0001a866 type=READ
+0001a972 in FUN_0001a866 type=READ
+0001b61c in FUN_0001b5f1 type=READ
+0001b6e5 in FUN_0001b6b7 type=READ
+0001bdc5 in FUN_0001bbdc type=READ
+0001c15c in FUN_0001c142 type=READ
+0001c1dd in FUN_0001c1c3 type=READ
+0001c28e in FUN_0001c269 type=READ
+00014ad8 in FUN_000149f8 type=READ
+0001d552 in FUN_0001d51d type=READ
+0001d84b in FUN_0001d80b type=READ
+00013ac2 in FUN_00013a9f type=READ
+00013b9c in FUN_00013a9f type=READ
+00013c96 in FUN_00013a9f type=READ
+00013d6a in FUN_00013a9f type=READ
+00013dc4 in FUN_00013a9f type=READ
+00013e64 in FUN_00013a9f type=READ
+00013ed2 in FUN_00013e9c type=READ
+00013f04 in FUN_00013e9c type=READ
+00014142 in FUN_00014121 type=READ
+00014266 in FUN_00014237 type=READ
+00014523 in FUN_00014237 type=READ
+00014f31 in FUN_00014ef0 type=READ
+00015074 in FUN_00015055 type=READ
+000156b1 in FUN_0001567e type=READ
+000158fd in FUN_00015880 type=READ
+0001596d in FUN_00015880 type=READ
+000159c1 in FUN_0001598a type=READ
+00015c07 in FUN_00015b77 type=READ
+00015c7a in FUN_00015b77 type=READ
+00015ce5 in FUN_00015b77 type=READ
+00015d1d in FUN_00015b77 type=READ
+00015d50 in FUN_00015b77 type=READ
+00015dd9 in FUN_00015da2 type=READ
+0001b67d in FUN_0001b653 type=READ
+0001d8f1 in FUN_0001d8ba type=READ
+0001d9a9 in FUN_0001d8ba type=READ
+0001da35 in FUN_0001da16 type=READ
+0001db93 in FUN_0001db65 type=READ
+0001dc51 in FUN_0001db65 type=READ
+0001dcf3 in FUN_0001db65 type=READ
+0001dd3c in FUN_0001db65 type=READ
+0001ded8 in FUN_0001debe type=READ
+0001e2b6 in FUN_0001e292 type=READ
+0001d7c7 in FUN_0001d79c type=READ
+0001e813 in FUN_0001e7f6 type=READ
+0001e881 in FUN_0001e856 type=READ
+0001e9e5 in FUN_0001e98c type=READ
+0001ec47 in FUN_0001ec2a type=READ
+0001ecef in FUN_0001ecc7 type=READ
+0001f065 in FUN_0001f04a type=READ
+0002022f in FUN_0002000a type=READ
+00020e28 in FUN_00020c6f type=READ
+00020f1d in FUN_00020c6f type=READ
+0001c37c in FUN_0001c2da type=READ
+0001c57f in FUN_0001c4cc type=READ
+0001c78d in FUN_0001c75e type=READ
+0001c83e in FUN_0001c81f type=READ
+0001c9fc in FUN_0001c9dd type=READ
+0001ce1e in FUN_0001cd17 type=READ
+0001e02e in FUN_0001df58 type=READ
+0001e10e in FUN_0001e0db type=READ
+0001e201 in FUN_0001e1dc type=READ
+000210c8 in FUN_00021082 type=READ
+0001cc34 in FUN_0001cb94 type=READ
+0001c935 in FUN_0001c916 type=READ
+000218bd in FUN_0002189a type=READ
+000221c0 in FUN_0002218a type=READ
+0001cab0 in FUN_0001ca89 type=READ
+000222c0 in FUN_00022253 type=READ
+0002278b in FUN_00022721 type=READ
+000228d0 in FUN_00022866 type=READ
+00022a01 in FUN_00022997 type=READ
+00022b5d in FUN_00022af6 type=READ
+00022d94 in FUN_00022d1b type=READ
+0002dff1 in FUN_0002dfc8 type=READ
+000300d4 in FUN_0002ff01 type=READ
+0003020c in FUN_0002ff01 type=READ
+000302c5 in FUN_0002ff01 type=READ
+0002d053 in FUN_0002cf30 type=READ
+0002d21a in FUN_0002cf30 type=READ
+0002d2a2 in FUN_0002cf30 type=READ
+0002d44a in FUN_0002cf30 type=READ
+0002d876 in FUN_0002d80d type=READ
+0002de02 in FUN_0002d80d type=READ
+00030e5d in FUN_00030e25 type=READ
+00030f0d in FUN_00030e9d type=READ
+0003298d in FUN_00032975 type=READ
+0001fa5c in FUN_0001f894 type=READ
+0001fa65 in FUN_0001f894 type=READ
+0001fa80 in FUN_0001f894 type=WRITE
+0002617f in FUN_00026152 type=READ
+00026188 in FUN_00026152 type=READ
+00026196 in FUN_00026152 type=WRITE
+0002634c in FUN_00026152 type=WRITE
+00026356 in FUN_00026152 type=WRITE
+000267e1 in FUN_0002670e type=WRITE
+000267eb in FUN_0002670e type=WRITE
+00026810 in FUN_0002670e type=WRITE
+00026985 in FUN_0002670e type=WRITE
+000289fb in FUN_0002872b type=READ
+00028db6 in FUN_00028cbd type=READ
+00028d17 in FUN_00028cbd type=READ
+00029098 in FUN_00028f65 type=READ
+00028fa8 in FUN_00028f65 type=READ
+00029187 in FUN_00028f65 type=READ
+0002a547 in FUN_0002a43e type=READ
+0002a219 in FUN_0002a0c2 type=READ
+0002ab22 in FUN_0002aa00 type=READ
+0002a7dd in FUN_0002a694 type=READ
+0002ac98 in FUN_0002ac7d type=READ
+0002b465 in FUN_0002b439 type=READ
+0002b879 in FUN_0002b843 type=READ
+0002fbb6 in FUN_0002fb2c type=READ
+000312ab in FUN_00031266 type=READ
+total xrefs to 0x3a45: 206

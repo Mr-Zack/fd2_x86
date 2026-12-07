@@ -147,7 +147,11 @@ enum class DialogSide { Top, Bottom };
 struct DialogGeometry {
     int boxX0 = 4, boxY0 = 4, boxX1 = 315, boxY1 = 87;
     int fillX0 = 8, fillY0 = 5, fillX1 = 311, fillY1 = 85;
-    int lineY[3] = {9, 28, 47};
+    // Text line slots, 19 px apart. The box fits 4 lines: the 4th
+    // slot (y=66 top / y=176 bottom) is used when a no-pause block's
+    // lines were formed by explicit 0xFFFE breaks (T3: e1 s1 b1 shows
+    // all 4 lines; capacity-wrapped blocks scroll to the last 3).
+    int lineY[4] = {9, 28, 47, 66};
     int firstLineX0 = 15, contLineX0 = 31, rightEdge = 223;
     int portraitX0 = 230, portraitY0 = 5, portraitX1 = 319,
         portraitY1 = 99;
@@ -185,6 +189,12 @@ public:
     struct VisibleLine {
         std::vector<std::uint16_t> glyphs;
         bool isFirstLine = false;  // the block's first line (x0 15/95)
+        // Draw at the margin (firstLineX0) instead of the continuation
+        // indent (contLineX0). True for the first line, for a line
+        // overlong by merging (see flowBlockLines), and for the line
+        // after an overlong line (T3: e1 s0 b2's lines all start at
+        // the margin once its merged 13-glyph line shifts there).
+        bool useMargin = false;
     };
     std::vector<VisibleLine> visibleLines() const;
     // True when more text follows in this block (the "more" triangle

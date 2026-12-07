@@ -1,0 +1,182 @@
+# T4 日志：野外/森林/战斗地图定位与真实渲染 + T3 跟进修复
+# 日期：2026-12-03（CST 晚）
+# 目标：goal_4ae42c1041bf「FD2 开场动画与全部对话剧情还原」
+# 任务来源：主控经 fd2 旁聊派发；T3 已验收通过（AUDIT-REPORT-T3.md）
+
+## 任务
+1. 定位野外草地、森林、战斗三张地图的 FDFIELD 编号（候选 13/31/00，
+   用 T1 的滑动比对方法逐个验证，给出每张的像素一致率与视口；
+   定位不到要写清缺了什么、卡在哪）。
+2. 把对话链里的截图合成背景换成真实地图渲染（大厅已是地图 32
+   真实渲染，保持不动），逐页对照与原版一致。
+3. R1 夜行亮度修复：原版夜行是日间亮度的一半，移植版做成了
+   四分之一，暗了约一倍，改成一半。
+4. R2：t3_compare.py 第 158 行 key_return 的双反斜杠正则导致
+   xdotool search 匹配不到窗口（rc=1），按提交的脚本跑会在 START
+   处收不到按键；改成审核用的窗口 id 直接发键写法。
+验收：三张地图编号有实测依据、逐页对照与原版一致；夜行亮度与
+原版一致；回归 f6、accept_f4、accept_f7、test-start-flow.sh 全过。
+不做（T5）：首战本身。
+
+## 1. 地图定位（方法与结果）
+
+### 方法
+- 参考：T3 合成背景 7 张（verification/opening-script/backgrounds/
+  *.npy，200x320 调色板索引）与 33 张 FDFIELD 地图全图渲染
+  （verification/f4-map/allmaps/，render_all.py：FDOTHER entry 0
+  调色板 + FDSHAP tileset 2g；本轮复用其渲染逻辑取索引图，
+  t4_locate_maps.py 的 map_index()）。
+- 滑动比对（两阶段）：阶段 1 在 24 px（一格）网格上对 33 张地图
+  全量初筛（1/16 像素采样）；阶段 2 对前 3 名在 ±24 px 内 1 px
+  精修（全分辨率精确索引匹配）。另用 RGB 平均绝对差（MAD）
+  复核（t4_locate_mad.py），并用逐子首帧（t4_locate_frames2.py，
+  仅可见行带：上框行 88–199、下框行 0–99）复核逐子视口。
+- 判定口径：已确认场景的精确匹配约 0.88–0.93、RGB MAD 约 5–6
+  （残差为调色板循环约 12% + 精灵）；未确认场景最佳仅
+  0.42–0.53、MAD 15–24（地形本身错位）。
+
+### 结果：三张地图编号已确认（与 T1 候选一致）
+| 场景 | 地图 | FDFIELD entry | 证据 |
+|---|---|---|---|
+| 野外草地 | 13 | 39 | 33 张地图中最佳（0.42–0.47）；T1 候选一致 |
+| 森林 | 31 | 93 | 33 张地图中最佳；forestB/C 视口已确认 0.88–0.93 |
+| 战斗/休息点 | 00 | 0 | 33 张地图中最佳；e1s0 视口已确认 0.90 |
+
+### 视口：已确认 2 处，未确认 4 处
+已确认（精确匹配 + RGB MAD 双口径）：
+- 森林 B/C（e32 s3–s9）：地图 31 @ (92,980)，一致率 0.88–0.93
+  （forestC 0.916、forestB 0.909；逐子首帧 s3 0.900、s4 0.929、
+  s9 0.884）。forestB 与 forestC 地形相同（原版行 88–99 互比
+  0.941），差异仅在精灵位置——T3 把二者分为两个背景是精灵
+  不同，不是地形不同。
+- 休息点 e1 s0：地图 00 @ (92,284)，一致率 0.905（逐子首帧
+  0.900）。
+未确认（穷举 33 张地图、4 px 网格、1 px 精修、精确匹配与
+RGB MAD 双口径，均未找到确认匹配）：
+- 野外（e33 s2–s5）：地图 13，最佳 (212,596) 0.422 / (92,500)
+  0.44（逐子首帧 s2–s4 均 (92,500) 0.44–0.45，s5 (212,596)
+  0.47）；RGB MAD 17.5。原版 s2 与 s5 行 88–99 互比 0.935，
+  说明野外只有一个视口，但该视口在地图 13 上找不到确认匹配。
+- 森林 A（e32 s0–s2）：地图 31，最佳 (92,980) 0.528 / (68,980)
+  0.58（逐子首帧）；RGB MAD 15.2。原版 forestA 与 forestB/C
+  行 88–99 互比仅 0.50/0.52，说明森林 A 是另一个视口，但该
+  视口在地图 31 上找不到确认匹配。
+- e1 s1：地图 00，最佳 (20,356) 0.419；RGB MAD 23.9。
+- e1 s2：地图 00，最佳 (20,332) 0.525；RGB MAD 21.7。
+  e1 s0/s1/s2 原版行 88–99 互比分别为 0.217/0.102/0.377，
+  说明三者视口各不相同（镜头在 s0→s1→s2 间移动）。
+卡在哪（诚实记录）：
+- 树/土路位置错位：对比图（t4-locate/cmp-*.png、frame-*.png）
+  显示，候选视口的地图渲染与原版帧的树/土路位置对不上；
+  已确认场景的渲染则对得上。不是调色板循环所致（已确认
+  场景 MAD 仅 5–6，未确认场景 MAD 15–24）。
+- 地图渲染本身无解码失败（tileset 26/62/0/64 解码失败均为 0），
+  排除渲染器故障。
+- 可能原因（未证实）：视口在搜索未覆盖的渲染差异处；或该
+  区域地块为动画帧（渲染取帧 0 与原版当前帧不同）；或对话
+  场景用了不同的图块集。最直接的下一步：从脚本引擎/存档
+  读当前地图编号与视口坐标（UNLOCATED 5），或逐图块特征
+  匹配（土路/树木位置星座），见 UNLOCATED.md 1。
+- 影响：野外、森林 A、e1 s1/s2 保留 T3 合成背景（见 §2），
+  不换错视口；其地图编号已定，视口待后续定位。
+
+## 2. 真实地图渲染（已确认视口）
+
+实现（src/main.cpp）：
+- 新增 loadDialogueMap(dataDir, mapNumber, fmap, tiles)：按地图号
+  加载 FDFIELD entry 3g + FDSHAP entry 2g。
+- playOpeningDialogue() 内加载地图 31（forestMap/forestTiles）
+  与地图 0（restMap/restTiles），建 MapView viewForest（tileset
+  62）与 viewRest（tileset 0），与大厅 view（地图 32）并存。
+- forestC（e32 s3）与 forestB（e32 s4–s9）改用地图 31 @(92,980)
+  真实渲染；e1 s0 改用地图 0 @(92,284) 真实渲染。forestA
+  （s0–s2）、野外、e1 s1/s2 保留 T3 合成背景（视口未确认）。
+- 精灵（t4_locate_sprites.py：合成背景与地图渲染求差 → 连通域
+  → FDICON 全表模板匹配；位置为地图像素 = 屏上位置 + 视口）：
+  - forestB：118@(120,1050)、367@(168,1050)、1@(192,1050)、
+    52@(216,1050)。第 4 精灵图标 52 仅 135/361，低置信度（见下）。
+  - forestC：360@(120,1026)、900@(120,1050)。
+  - e1s0：0@(168,330)、114@(240,354)、55@(192,378)、
+    367@(264,402)。
+  精灵位置已目视核对（t4-locate/sprites-*.png，红框与人物对齐）。
+- 夜行仍用 forestB 合成背景（静态停留，见 T3 残差），仅亮度
+  按 R1 修正（§3）。
+
+## 3. R1 夜行亮度修复
+- 改动：src/main.cpp 夜行段，调色板乘数由 0.25 改为 0.5（注释
+  同步更新：T3 审计实测原版夜行 31.5/37.3、日间森林 62.6，
+  约 50%，不是 T3 日志假设的 25%）。
+- 验证（t4_night_check.py，实窗口跑到夜行中段截图）：
+  移植版夜行帧均值 31.4（原版 step-113 为 31.5，审计另一帧
+  37.3；T3 移植版为 15.5）；日间 forestB 均值 62.2；
+  夜/日比值 0.50（目标约 0.50，T3 为 0.25）。对照图
+  t4-locate/side-night-r1.png（左原版 step-113、右移植版，
+  同一暗林场景、同一 4 人位置，亮度一致）。
+
+## 4. R2 t3_compare.py 按键修复
+- 问题：key_return() 第 158 行用双反斜杠正则
+  'FD2 \\\\(native port\\\\) - title'，xdotool search 匹配不到
+  窗口（rc=1），按提交的脚本跑会在 START 处收不到按键。
+  （注：win_geom() 用的单反斜杠 raw 字符串写法是对的，
+  只有 key_return() 这一处是错的。）
+- 修复：新增 win_id(name_pat)（单反斜杠 raw 字符串搜索，返回
+  窗口 id）；key_return(wid) 改为 `xdotool key --window <wid>
+  Return` 直接发键；drive() 在标题窗口出现后捕获一次 wid，
+  两处 key_return 调用均传 wid（整条链共用同一窗口）。
+- 验证：修复后的 t3_compare.py 全程跑通（117 页捕获完成，
+  见 §5），START 确认正常。
+
+## 5. 验证
+- 逐页对照：t3_compare.py（R2 修复后），117/117 通过，0 FAIL
+  （/tmp/t4_compare1.log；捕获在 verification/opening-script/
+  t3-compare/port-000..116.png）。
+  full min 0.920 / mean 0.956；portrait min 0.986 / mean 1.000；
+  text min 1.000 / mean 1.000；frame min 0.885 / mean 0.923；
+  bg min 0.887 / mean 0.949。
+  （T3 run6 为 full min 0.928 / mean 0.973、bg mean 0.968；
+  本轮均值略降是真实渲染的调色板循环与合成图模式平均的
+  差异所致，仍远高于阈值。）
+  真实渲染页：forestB/C（e32 s3–s9）bg 0.89–0.94 全过；
+  e1s0 bg 0.92–0.94 全过。
+- 回归（全部通过）：
+  - build/f6-text-test --check-opening：exit 0。
+  - accept_f4.py：PASS（0 帧失败）。
+  - accept_f7.py：ALL CHECKS PASSED。
+  - test-start-flow.sh：PASS（行走 129 帧 + 待机 8 帧与 T2
+    模型 0 差异，START-FLOW TEST DONE）。
+- 原版 FD2.EXE / FD2.SAV SHA256 未变（原版与 data/ 副本均
+  8f4fdf4a…566cb96b / 1ed49d72…50fe662af）。
+- 夜行亮度：见 §3（31.4，比值 0.50）。
+
+## 6. 没做的部分与已知残差
+- 野外（地图 13）、森林 A（地图 31）、e1 s1/s2（地图 0）仍为
+  T3 截图合成背景：地图编号已定，视口未确认（见 §1）；换错
+  视口会劣化对照，故保留合成背景，待视口定位后再换。
+- forestB 第 4 精灵图标 52 低置信度（135/361）：该精灵在原版
+  帧中为绿衣人物，模板匹配得分低；对照仍通过（bg 0.89–0.94），
+  但该精灵图标未完全证实，审核时可重点看 forestB 页。
+- 夜行仍为静态停留（无 4 精灵行走动画），T3 已披露的简化。
+- 调色板循环、标题→大厅淡入、框角倒角未做（不在 T4 范围）。
+- 首战本身为 T5 范围，本轮未动。
+
+## 7. 改动文件
+- src/main.cpp：R1 夜行 0.25→0.5；新增 loadDialogueMap()；
+  加载地图 31/0 与 viewForest/viewRest；forestBackdrop /
+  restBackdrop；forest（s3/s4–s9）与 e1 s0 改真实渲染。
+- verification/opening-script/t3_compare.py：R2 key_return 改
+  窗口 id 直接发键（新增 win_id()）。
+- 新增脚本：t4_locate_maps.py、t4_locate_maps2.py、
+  t4_locate_frames.py（有行对齐 bug，已废弃，由
+  t4_locate_frames2.py 取代）、t4_locate_frames2.py、
+  t4_locate_mad.py、t4_locate_sprites.py、t4_night_check.py。
+- 新增证据：t4-map-locate.json、t4-map-locate2.json、
+  t4-frame-viewports.json、t4-locate/（cmp-*.png、frame-*.png、
+  sprites-*.png、side-*.png、t4-night-port.png）。
+- 文档：docs/PLAN.md 追加 T4 条目。
+- 未动：原版 ~/workspace/fd2（只读）、data/、GitHub、邮件。
+
+## 8. 对照图（左原版、右移植版）
+- t4-locate/side-forestB-real.png（e32 s4 b0，森林 B 真实渲染）
+- t4-locate/side-forestC-real.png（e32 s3 b0，森林 C 真实渲染）
+- t4-locate/side-e1s0-real.png（e1 s0 b0，休息点真实渲染）
+- t4-locate/side-night-r1.png（夜行，R1 亮度修复）
