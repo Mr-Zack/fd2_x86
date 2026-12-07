@@ -1,0 +1,786 @@
+[   2.26] DOSBox window 2097163 on :99
+[  21.25] dialogue page 1: dialogue_bottom -> dlg-01-dialogue_bottom.png
+[  22.39] dialogue page 2: dialogue_top -> dlg-02-dialogue_top.png
+[  23.58] dialogue page 3: dialogue_bottom -> dlg-03-dialogue_bottom.png
+[  24.69] dialogue page 4: dialogue_top -> dlg-04-dialogue_top.png
+[  25.89] dialogue page 5: dialogue_top -> dlg-05-dialogue_top.png
+[  26.98] dialogue page 6: dialogue_top -> dlg-06-dialogue_top.png
+[  28.17] dialogue page 7: dialogue_bottom -> dlg-07-dialogue_bottom.png
+[  33.69] dialogue page 8: dialogue_top -> dlg-08-dialogue_top.png
+[  34.89] dialogue page 9: dialogue_top -> dlg-09-dialogue_top.png
+[  35.99] dialogue page 10: dialogue_bottom -> dlg-10-dialogue_bottom.png
+[  37.19] dialogue page 11: dialogue_top -> dlg-11-dialogue_top.png
+[  38.28] dialogue page 12: dialogue_bottom -> dlg-12-dialogue_bottom.png
+[  39.39] dialogue page 13: dialogue_top -> dlg-13-dialogue_top.png
+[  40.49] dialogue page 14: dialogue_bottom -> dlg-14-dialogue_bottom.png
+[  41.66] dialogue page 15: dialogue_bottom -> dlg-15-dialogue_bottom.png
+[  42.79] dialogue page 16: dialogue_top -> dlg-16-dialogue_top.png
+[  43.98] dialogue page 17: dialogue_top -> dlg-17-dialogue_top.png
+[  45.15] dialogue page 18: dialogue_top -> dlg-18-dialogue_top.png
+[  46.27] dialogue page 19: dialogue_bottom -> dlg-19-dialogue_bottom.png
+[  47.38] dialogue page 20: dialogue_top -> dlg-20-dialogue_top.png
+[  48.55] dialogue page 21: dialogue_top -> dlg-21-dialogue_top.png
+[  49.69] dialogue page 22: dialogue_top -> dlg-22-dialogue_top.png
+[  50.87] dialogue page 23: dialogue_top -> dlg-23-dialogue_top.png
+[  51.99] dialogue page 24: dialogue_top -> dlg-24-dialogue_top.png
+[  53.09] dialogue page 25: dialogue_top -> dlg-25-dialogue_top.png
+[  54.19] dialogue page 26: dialogue_bottom -> dlg-26-dialogue_bottom.png
+[  55.35] dialogue page 27: dialogue_top -> dlg-27-dialogue_top.png
+[  56.49] dialogue page 28: dialogue_top -> dlg-28-dialogue_top.png
+[  57.58] dialogue page 29: dialogue_bottom -> dlg-29-dialogue_bottom.png
+[  63.16] dialogue page 30: dialogue_top -> dlg-30-dialogue_top.png
+[  64.31] dialogue page 31: dialogue_bottom -> dlg-31-dialogue_bottom.png
+[  65.50] dialogue page 32: dialogue_top -> dlg-32-dialogue_top.png
+[  66.69] dialogue page 33: dialogue_bottom -> dlg-33-dialogue_bottom.png
+[  67.86] dialogue page 34: dialogue_top -> dlg-34-dialogue_top.png
+[  70.20] dialogue page 35: dialogue_top -> dlg-35-dialogue_top.png
+[  71.39] dialogue page 36: dialogue_bottom -> dlg-36-dialogue_bottom.png
+[  72.56] dialogue page 37: dialogue_top -> dlg-37-dialogue_top.png
+[  73.76] dialogue page 38: dialogue_top -> dlg-38-dialogue_top.png
+[  74.99] dialogue page 39: dialogue_top -> dlg-39-dialogue_top.png
+[  76.10] dialogue page 40: dialogue_bottom -> dlg-40-dialogue_bottom.png
+[  77.39] dialogue page 41: dialogue_top -> dlg-41-dialogue_top.png
+[  78.68] dialogue page 42: dialogue_top -> dlg-42-dialogue_top.png
+[  79.77] dialogue page 43: dialogue_bottom -> dlg-43-dialogue_bottom.png
+[  80.98] dialogue page 44: dialogue_top -> dlg-44-dialogue_top.png
+[  82.19] dialogue page 45: dialogue_bottom -> dlg-45-dialogue_bottom.png
+[  83.38] dialogue page 46: dialogue_bottom -> dlg-46-dialogue_bottom.png
+[  84.59] dialogue page 47: dialogue_top -> dlg-47-dialogue_top.png
+[  85.81] dialogue page 48: dialogue_bottom -> dlg-48-dialogue_bottom.png
+[  87.07] dialogue page 49: dialogue_bottom -> dlg-49-dialogue_bottom.png
+[  88.37] dialogue page 50: dialogue_bottom -> dlg-50-dialogue_bottom.png
+[  89.55] dialogue page 51: dialogue_top -> dlg-51-dialogue_top.png
+[  90.75] dialogue page 52: dialogue_bottom -> dlg-52-dialogue_bottom.png
+[  91.96] dialogue page 53: dialogue_top -> dlg-53-dialogue_top.png
+[  93.09] dialogue page 54: dialogue_bottom -> dlg-54-dialogue_bottom.png
+[  94.31] dialogue page 55: dialogue_bottom -> dlg-55-dialogue_bottom.png
+[  95.57] dialogue page 56: dialogue_top -> dlg-56-dialogue_top.png
+[ 103.48] dialogue page 57: dialogue_bottom -> dlg-57-dialogue_bottom.png
+[ 104.67] dialogue page 58: dialogue_top -> dlg-58-dialogue_top.png
+[ 105.79] dialogue page 59: dialogue_bottom -> dlg-59-dialogue_bottom.png
+[ 106.99] dialogue page 60: dialogue_top -> dlg-60-dialogue_top.png
+[ 108.17] dialogue page 61: dialogue_bottom -> dlg-61-dialogue_bottom.png
+[ 110.47] dialogue page 62: dialogue_top -> dlg-62-dialogue_top.png
+[ 111.66] dialogue page 63: dialogue_bottom -> dlg-63-dialogue_bottom.png
+[ 112.86] dialogue page 64: dialogue_bottom -> dlg-64-dialogue_bottom.png
+[ 114.00] dialogue page 65: dialogue_bottom -> dlg-65-dialogue_bottom.png
+[ 118.76] dialogue page 66: dialogue_top -> dlg-66-dialogue_top.png
+[ 119.95] dialogue page 67: dialogue_bottom -> dlg-67-dialogue_bottom.png
+[ 121.40] dialogue page 68: dialogue_top -> dlg-68-dialogue_top.png
+[ 122.60] dialogue page 69: dialogue_bottom -> dlg-69-dialogue_bottom.png
+[ 124.00] dialogue page 70: dialogue_bottom -> dlg-70-dialogue_bottom.png
+[ 125.16] dialogue page 71: dialogue_bottom -> dlg-71-dialogue_bottom.png
+[ 126.40] dialogue page 72: dialogue_top -> dlg-72-dialogue_top.png
+[ 127.59] dialogue page 73: dialogue_bottom -> dlg-73-dialogue_bottom.png
+[ 128.79] dialogue page 74: dialogue_top -> dlg-74-dialogue_top.png
+[ 129.99] dialogue page 75: dialogue_bottom -> dlg-75-dialogue_bottom.png
+[ 131.19] dialogue page 76: dialogue_top -> dlg-76-dialogue_top.png
+[ 132.39] dialogue page 77: dialogue_top -> dlg-77-dialogue_top.png
+[ 133.58] dialogue page 78: dialogue_top -> dlg-78-dialogue_top.png
+[ 136.97] dialogue page 79: dialogue_top -> dlg-79-dialogue_top.png
+[ 138.10] dialogue page 80: dialogue_bottom -> dlg-80-dialogue_bottom.png
+[ 139.29] dialogue page 81: dialogue_bottom -> dlg-81-dialogue_bottom.png
+[ 140.50] dialogue page 82: dialogue_top -> dlg-82-dialogue_top.png
+[ 141.67] dialogue page 83: dialogue_bottom -> dlg-83-dialogue_bottom.png
+[ 142.81] dialogue page 84: dialogue_top -> dlg-84-dialogue_top.png
+[ 143.97] dialogue page 85: dialogue_bottom -> dlg-85-dialogue_bottom.png
+[ 145.11] dialogue page 86: dialogue_bottom -> dlg-86-dialogue_bottom.png
+[ 147.57] dialogue page 87: dialogue_bottom -> dlg-87-dialogue_bottom.png
+[ 149.11] dialogue page 88: dialogue_bottom -> dlg-88-dialogue_bottom.png
+[ 150.29] dialogue page 89: dialogue_top -> dlg-89-dialogue_top.png
+[ 151.44] dialogue page 90: dialogue_bottom -> dlg-90-dialogue_bottom.png
+[ 152.71] dialogue page 91: dialogue_bottom -> dlg-91-dialogue_bottom.png
+[ 153.90] dialogue page 92: dialogue_bottom -> dlg-92-dialogue_bottom.png
+[ 155.09] dialogue page 93: dialogue_bottom -> dlg-93-dialogue_bottom.png
+[ 156.30] dialogue page 94: dialogue_bottom -> dlg-94-dialogue_bottom.png
+[ 164.21] dialogue page 95: dialogue_bottom -> dlg-95-dialogue_bottom.png
+[ 165.41] dialogue page 96: dialogue_top -> dlg-96-dialogue_top.png
+[ 166.69] dialogue page 97: dialogue_top -> dlg-97-dialogue_top.png
+[ 167.81] dialogue page 98: dialogue_bottom -> dlg-98-dialogue_bottom.png
+[ 168.99] dialogue page 99: dialogue_top -> dlg-99-dialogue_top.png
+[ 170.19] dialogue page 100: dialogue_top -> dlg-100-dialogue_top.png
+[ 174.90] dialogue page 101: dialogue_top -> dlg-101-dialogue_top.png
+[ 176.11] dialogue page 102: dialogue_top -> dlg-102-dialogue_top.png
+[ 178.50] dialogue page 103: dialogue_bottom -> dlg-103-dialogue_bottom.png
+[ 179.69] dialogue page 104: dialogue_bottom -> dlg-104-dialogue_bottom.png
+[ 180.89] dialogue page 105: dialogue_bottom -> dlg-105-dialogue_bottom.png
+[ 182.10] dialogue page 106: dialogue_bottom -> dlg-106-dialogue_bottom.png
+[ 183.21] dialogue page 107: dialogue_bottom -> dlg-107-dialogue_bottom.png
+[ 184.55] dialogue page 108: dialogue_bottom -> dlg-108-dialogue_bottom.png
+[ 185.78] dialogue page 109: dialogue_bottom -> dlg-109-dialogue_bottom.png
+[ 186.90] dialogue page 110: dialogue_top -> dlg-110-dialogue_top.png
+[ 188.10] dialogue page 111: dialogue_top -> dlg-111-dialogue_top.png
+[ 189.31] dialogue page 112: dialogue_bottom -> dlg-112-dialogue_bottom.png
+[ 190.60] dialogue page 113: dialogue_bottom -> dlg-113-dialogue_bottom.png
+[ 191.79] dialogue page 114: dialogue_bottom -> dlg-114-dialogue_bottom.png
+[ 192.99] dialogue page 115: dialogue_top -> dlg-115-dialogue_top.png
+[ 194.16] dialogue page 116: dialogue_top -> dlg-116-dialogue_top.png
+[ 195.50] battle cut-in detected
+[ 196.60] HUD up
+[ 198.38] battle start: state=map cursor=(7, 14) cam=(0, 312)
+[ 199.18] units: {'hero': (7, 14), 'friend': (8, 16), 'whiteblue': (11, 17), 'leader': (10, 15), 'soldier1': (2, 18), 'soldier2': (3, 18), 'soldier3': (5, 19)}
+[ 201.06] turn 1 start: cam=(0, 312) units {'hero': (7, 14), 'friend': (8, 16), 'whiteblue': (11, 17), 'leader': (10, 15), 'soldier1': (2, 18), 'soldier2': (3, 18), 'soldier3': (5, 19)}
+[ 201.06]   turn 1 focus target: (5, 19)
+[ 201.06] turn 1: act hero at (7, 14); enemies {'leader': (10, 15), 'soldier1': (2, 18), 'soldier2': (3, 18), 'soldier3': (5, 19)}
+[ 202.66]   status open for hero
+[ 204.00]   p1 cursor at (7, 14) (unit at (7, 14))
+[ 204.23] camera (0, 312) -> (0, 288) (icon search)
+[ 210.88]   p1 ring at (5, 16) (wanted (5, 16))
+[ 213.47]   p2 open for hero at (5, 16) (walked from (7, 14))
+[ 213.47]   p2 top box: kArt_p2_top_disabled (0.792)
+[ 213.47]   turn 1: holding fire (standby)
+[ 213.47]   attack disabled for hero; standby
+[ 217.10]   hero standby at (5, 16); state=map_hud cursor=(5, 16)
+[ 220.41]   units after hero: {'hero': None, 'friend': (8, 16), 'whiteblue': (11, 17), 'leader': (10, 15), 'soldier1': (3, 18), 'soldier2': (5, 19), 'soldier3': None}
+[ 220.41] turn 1: act friend at (8, 16); enemies {'leader': (10, 15), 'soldier1': (3, 18), 'soldier2': (5, 19)}
+[ 226.00]   status open for friend
+[ 227.40]   p1 cursor at (8, 15) (unit at (8, 16))
+[ 234.38]   p1 ring at (5, 17) (wanted (5, 17))
+[ 237.11]   p2 open for friend at (5, 17) (walked from (8, 16))
+[ 237.11]   p2 top box: kArt_p2_top_enabled_sel (0.981)
+[ 237.11]   turn 1: holding fire (standby)
+[ 237.11]   attack disabled for friend; standby
+[ 240.75]   friend standby at (5, 17); state=map cursor=(5, 17)
+[ 244.10]   units after friend: {'hero': None, 'friend': None, 'whiteblue': (11, 17), 'leader': (10, 15), 'soldier1': (3, 18), 'soldier2': (5, 19), 'soldier3': None}
+[ 244.10] turn 1: act whiteblue at (11, 17); enemies {'leader': (10, 15), 'soldier1': (3, 18), 'soldier2': (5, 19)}
+[ 253.49]   status open for whiteblue
+[ 254.89]   p1 cursor at (11, 16) (unit at (11, 17))
+[ 261.88]   p1 ring at (7, 17) (wanted (7, 17))
+[ 264.46]   p2 open for whiteblue at (7, 17) (walked from (11, 17))
+[ 264.46]   p2 top box: kArt_p2_top_disabled (0.773)
+[ 264.46]   turn 1: holding fire (standby)
+[ 264.46]   attack disabled for whiteblue; standby
+[ 268.09]   whiteblue standby at (7, 17); state=map cursor=(7, 17)
+[ 271.27]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': None, 'leader': (10, 15), 'soldier1': (3, 18), 'soldier2': (5, 19), 'soldier3': None}
+[ 271.27] turn 1: ending turn (manual END)
+[ 274.50]   MenuA? tile=(7, 16) state=map cursor=None
+[ 275.76]   after Down: state=map cursor=None
+[ 277.47]   after END Return: state=dialogue_bottom cursor=None banner=None
+[ 277.47]   confirm still open; pressing Return again (YES)
+[ 279.20]   after 2nd Return: state=banner cursor=None banner=enemy
+[ 279.20] turn 1: waiting for enemy phase
+[ 279.61]   ENEMY PHASE banner up
+[ 291.57] dialogue page 117: dialogue_bottom -> dlg-117-dialogue_bottom.png
+[ 292.76]   drained 1 dialogue pages enemy-phase
+[ 297.40] dialogue page 118: dialogue_bottom -> dlg-118-dialogue_bottom.png
+[ 298.66]   drained 1 dialogue pages enemy-phase
+[ 303.18] dialogue page 119: dialogue_bottom -> dlg-119-dialogue_bottom.png
+[ 304.37]   drained 1 dialogue pages enemy-phase
+[ 304.49]   PLAYER PHASE banner up
+[ 311.47]   player phase resumed: state=map_hud cursor=(5, 15)
+[ 313.05] camera (0, 288) -> (0, 312) (terrain)
+[ 313.40] turn 2 start: cam=(0, 312) units {'hero': (5, 16), 'friend': (5, 17), 'whiteblue': (7, 17), 'leader': (10, 15), 'soldier1': (4, 16), 'soldier2': (4, 17), 'soldier3': (6, 17)}
+[ 313.40]   turn 2 focus target: (4, 16)
+[ 313.40] turn 2: act hero at (5, 16); enemies {'leader': (10, 15), 'soldier1': (4, 16), 'soldier2': (4, 17), 'soldier3': (6, 17)}
+[ 315.00]   status open for hero
+[ 316.38]   p1 cursor at (5, 15) (unit at (5, 16))
+[ 317.99]   p1 ring at (4, 15) (wanted (4, 15))
+[ 320.57]   p2 open for hero at (4, 15) (walked from (5, 16))
+[ 320.57]   p2 top box: kArt_p2_top_enabled_sel (0.790)
+[ 320.57]   hero attacks from (4, 15)
+[ 323.52]   TargetSelect cursor at (4, 16) (enemies {'leader': (10, 15), 'soldier1': (4, 16), 'soldier2': (4, 17), 'soldier3': (6, 17)})
+[ 323.52]   attacking enemy at (4, 16)
+[ 326.71] dialogue page 120: dialogue_bottom -> dlg-120-dialogue_bottom.png
+[ 328.64]   drained 1 dialogue pages after-attack-hero
+[ 328.83]   after attack: state=map cursor=(4, 16) (drained 1 dlg)
+[ 332.09]   units after hero: {'hero': None, 'friend': (5, 17), 'whiteblue': (7, 17), 'leader': (10, 15), 'soldier1': (4, 16), 'soldier2': (4, 17), 'soldier3': (6, 17)}
+[ 332.09] turn 2: act friend at (5, 17); enemies {'leader': (10, 15), 'soldier1': (4, 16), 'soldier2': (4, 17), 'soldier3': (6, 17)}
+[ 336.88]   status open for friend
+[ 338.38]   p1 cursor at (5, 16) (unit at (5, 17))
+[ 340.92]   p2 open for friend at (5, 16) (walked from (5, 17))
+[ 340.92]   p2 top box: kArt_p2_top_enabled_sel (0.981)
+[ 340.92]   friend attacks from (5, 16)
+[ 344.00]   TargetSelect cursor at (4, 16) (enemies {'leader': (10, 15), 'soldier1': (4, 16), 'soldier2': (4, 17), 'soldier3': (6, 17)})
+[ 344.00]   attacking enemy at (4, 16)
+[ 347.40]   after attack: state=map cursor=None (drained 0 dlg)
+[ 349.29] dialogue page 121: dialogue_bottom -> dlg-121-dialogue_bottom.png
+[ 350.49] dialogue page 122: dialogue_bottom -> dlg-122-dialogue_bottom.png
+[ 351.71] dialogue page 123: dialogue_bottom -> dlg-123-dialogue_bottom.png
+[ 353.00] dialogue page 124: dialogue_bottom -> dlg-124-dialogue_bottom.png
+[ 354.22] dialogue page 125: dialogue_bottom -> dlg-125-dialogue_bottom.png
+[ 355.40]   drained 5 dialogue pages after-attack-settle-friend
+[ 358.55]   units after friend: {'hero': None, 'friend': None, 'whiteblue': (7, 17), 'leader': (10, 15), 'soldier1': (4, 17), 'soldier2': (6, 17), 'soldier3': None}
+[ 358.55] turn 2: act whiteblue at (7, 17); enemies {'leader': (10, 15), 'soldier1': (4, 17), 'soldier2': (6, 17)}
+[ 365.68]   status open for whiteblue
+[ 367.08]   p1 cursor at (7, 16) (unit at (7, 17))
+[ 368.65]   p1 ring at (6, 16) (wanted (6, 16))
+[ 371.28]   p2 open for whiteblue at (6, 16) (walked from (7, 17))
+[ 371.28]   p2 top box: kArt_p2_top_enabled_sel (0.748)
+[ 371.28]   whiteblue attacks from (6, 16)
+[ 374.35]   TargetSelect cursor at (6, 17) (enemies {'leader': (10, 15), 'soldier1': (4, 17), 'soldier2': (6, 17)})
+[ 374.35]   attacking enemy at (6, 17)
+[ 377.76]   after attack: state=map cursor=None (drained 0 dlg)
+[ 378.90] dialogue page 126: dialogue_bottom -> dlg-126-dialogue_bottom.png
+[ 380.08]   drained 1 dialogue pages after-attack-settle-whiteblue
+[ 383.03]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': None, 'leader': (10, 15), 'soldier1': (4, 17), 'soldier2': None, 'soldier3': None}
+[ 383.03] turn 2: ending turn (manual END)
+[ 386.27]   MenuA? tile=(7, 17) state=map cursor=None
+[ 387.46]   after Down: state=map cursor=None
+[ 389.19]   after END Return: state=dialogue_bottom cursor=None banner=None
+[ 389.19]   confirm still open; pressing Return again (YES)
+[ 390.85]   after 2nd Return: state=banner cursor=None banner=enemy
+[ 390.85] turn 2: waiting for enemy phase
+[ 391.29]   ENEMY PHASE banner up
+[ 405.18] dialogue page 127: dialogue_bottom -> dlg-127-dialogue_bottom.png
+[ 406.29]   drained 1 dialogue pages enemy-phase
+[ 406.46]   PLAYER PHASE banner up
+[ 413.67]   player phase resumed: state=map_hud cursor=(4, 17)
+[ 415.48] camera (0, 312) -> (0, 264)
+[ 415.56] turn 3 start: cam=(0, 264) units {'hero': (4, 15), 'friend': (5, 16), 'whiteblue': (6, 16), 'leader': (10, 15), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 415.56]   turn 3 focus target: None
+[ 415.56] turn 3: act hero at (4, 15); enemies {'leader': (10, 15)}
+[ 417.19]   status open for hero
+[ 418.58]   p1 cursor at (4, 14) (unit at (4, 15))
+[ 425.68]   p1 ring at (8, 15) (wanted (8, 15))
+[ 428.28]   p2 open for hero at (8, 15) (walked from (4, 15))
+[ 428.28]   p2 top box: kArt_p2_top_disabled (0.790)
+[ 428.28]   attack disabled for hero; standby
+[ 431.87]   hero standby at (8, 15); state=map cursor=(8, 15)
+[ 435.08]   units after hero: {'hero': None, 'friend': (5, 16), 'whiteblue': (6, 16), 'leader': (10, 15), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 435.08] turn 3: act friend at (5, 16); enemies {'leader': (10, 15)}
+[ 442.09]   status open for friend
+[ 443.47]   p1 cursor at (5, 15) (unit at (5, 16))
+[ 446.39]   p1 ring at (7, 15) (wanted (7, 15))
+[ 449.09]   p2 open for friend at (7, 15) (walked from (5, 16))
+[ 449.09]   p2 top box: kArt_p2_top_disabled (0.825)
+[ 449.09]   attack disabled for friend; standby
+[ 452.67]   friend standby at (7, 15); state=map cursor=(7, 15)
+[ 456.02]   units after friend: {'hero': None, 'friend': None, 'whiteblue': (6, 16), 'leader': (10, 15), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 456.02] turn 3: act whiteblue at (6, 16); enemies {'leader': (10, 15)}
+[ 460.40]   status open for whiteblue
+[ 461.78]   p1 cursor at (6, 15) (unit at (6, 16))
+[ 466.14]   p1 ring at (9, 15) (wanted (9, 15))
+[ 468.76]   p2 open for whiteblue at (9, 15) (walked from (6, 16))
+[ 468.76]   p2 top box: kArt_p2_top_disabled (0.769)
+[ 468.76]   attack disabled for whiteblue; standby
+[ 472.40]   whiteblue standby at (9, 15); state=map cursor=(9, 15)
+[ 475.76]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': None, 'leader': (10, 15), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 475.76] turn 3: ending turn (manual END)
+[ 478.90]   MenuA? tile=(9, 14) state=map cursor=None
+[ 480.10]   after Down: state=map cursor=None
+[ 481.81]   after END Return: state=dialogue_bottom cursor=None banner=None
+[ 481.81]   confirm still open; pressing Return again (YES)
+[ 483.50]   after 2nd Return: state=map cursor=None banner=None
+[ 483.50] turn 3: waiting for enemy phase
+[ 485.51] dialogue page 128: dialogue_top -> dlg-128-dialogue_top.png
+[ 486.69]   drained 1 dialogue pages enemy-phase
+[ 487.50] dialogue page 129: dialogue_top -> dlg-129-dialogue_top.png
+[ 488.75] dialogue page 130: dialogue_top -> dlg-130-dialogue_top.png
+[ 489.96] dialogue page 131: dialogue_top -> dlg-131-dialogue_top.png
+[ 491.15] dialogue page 132: dialogue_top -> dlg-132-dialogue_top.png
+[ 492.37] dialogue page 133: dialogue_top -> dlg-133-dialogue_top.png
+[ 493.49] dialogue page 134: dialogue_top -> dlg-134-dialogue_top.png
+[ 494.69] dialogue page 135: dialogue_bottom -> dlg-135-dialogue_bottom.png
+[ 495.87] dialogue page 136: dialogue_top -> dlg-136-dialogue_top.png
+[ 497.09] dialogue page 137: dialogue_bottom -> dlg-137-dialogue_bottom.png
+[ 498.29] dialogue page 138: dialogue_bottom -> dlg-138-dialogue_bottom.png
+[ 499.50] dialogue page 139: dialogue_bottom -> dlg-139-dialogue_bottom.png
+[ 500.71] dialogue page 140: dialogue_bottom -> dlg-140-dialogue_bottom.png
+[ 501.90] dialogue page 141: dialogue_top -> dlg-141-dialogue_top.png
+[ 503.08]   drained 13 dialogue pages enemy-phase
+[ 503.37]   ENEMY PHASE banner up
+[ 511.48]   PLAYER PHASE banner up
+[ 518.36]   player phase resumed: state=map cursor=(5, 17)
+[ 519.86] camera (0, 264) -> (0, 312) (terrain)
+[ 520.13] camera (0, 312) -> (72, 216)
+[ 520.21] turn 4 start: cam=(72, 216) units {'hero': (8, 15), 'friend': (7, 15), 'whiteblue': (9, 15), 'leader': (10, 15), 'soldier1': (6, 10), 'soldier2': (6, 11), 'soldier3': (7, 11), 'soldier4': (7, 12)}
+[ 520.21]   turn 4 focus target: (7, 12)
+[ 520.21] turn 4: act hero at (8, 15); enemies {'leader': (10, 15), 'soldier1': (6, 10), 'soldier2': (6, 11), 'soldier3': (7, 11), 'soldier4': (7, 12)}
+[ 521.80]   status open for hero
+[ 523.19]   p1 cursor at (8, 14) (unit at (8, 15))
+[ 526.19]   p1 ring at (7, 13) (wanted (7, 13))
+[ 528.86]   p2 open for hero at (7, 13) (walked from (8, 15))
+[ 528.86]   p2 top box: kArt_p2_top_enabled (0.808)
+[ 528.86]   hero attacks from (7, 13)
+[ 531.99]   TargetSelect cursor at (7, 12) (enemies {'leader': (10, 15), 'soldier1': (6, 10), 'soldier2': (6, 11), 'soldier3': (7, 11), 'soldier4': (7, 12)})
+[ 531.99]   attacking enemy at (7, 12)
+[ 535.40]   after attack: state=map cursor=None (drained 0 dlg)
+[ 538.86]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 542.97]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 547.06]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 550.49]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 553.97]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 557.48]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 559.97] dialogue page 142: dialogue_bottom -> dlg-142-dialogue_bottom.png
+[ 561.09] dialogue page 143: dialogue_top -> dlg-143-dialogue_top.png
+[ 562.28] dialogue page 144: dialogue_bottom -> dlg-144-dialogue_bottom.png
+[ 563.40] dialogue page 145: dialogue_top -> dlg-145-dialogue_top.png
+[ 564.60] dialogue page 146: dialogue_top -> dlg-146-dialogue_top.png
+[ 565.75] dialogue page 147: dialogue_top -> dlg-147-dialogue_top.png
+[ 566.89] dialogue page 148: dialogue_bottom -> dlg-148-dialogue_bottom.png
+[ 568.10]   drained 7 dialogue pages after-attack-settle-hero
+[ 568.20]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 572.40] dialogue page 149: dialogue_top -> dlg-149-dialogue_top.png
+[ 573.65] dialogue page 150: dialogue_top -> dlg-150-dialogue_top.png
+[ 574.76] dialogue page 151: dialogue_bottom -> dlg-151-dialogue_bottom.png
+[ 575.95] dialogue page 152: dialogue_top -> dlg-152-dialogue_top.png
+[ 577.10] dialogue page 153: dialogue_bottom -> dlg-153-dialogue_bottom.png
+[ 578.19] dialogue page 154: dialogue_top -> dlg-154-dialogue_top.png
+[ 579.30] dialogue page 155: dialogue_bottom -> dlg-155-dialogue_bottom.png
+[ 580.49] dialogue page 156: dialogue_bottom -> dlg-156-dialogue_bottom.png
+[ 581.59] dialogue page 157: dialogue_top -> dlg-157-dialogue_top.png
+[ 582.77] dialogue page 158: dialogue_top -> dlg-158-dialogue_top.png
+[ 583.95] dialogue page 159: dialogue_top -> dlg-159-dialogue_top.png
+[ 585.07] dialogue page 160: dialogue_bottom -> dlg-160-dialogue_bottom.png
+[ 586.18] dialogue page 161: dialogue_top -> dlg-161-dialogue_top.png
+[ 587.36] dialogue page 162: dialogue_top -> dlg-162-dialogue_top.png
+[ 588.50] dialogue page 163: dialogue_top -> dlg-163-dialogue_top.png
+[ 589.70] dialogue page 164: dialogue_top -> dlg-164-dialogue_top.png
+[ 590.88] dialogue page 165: dialogue_top -> dlg-165-dialogue_top.png
+[ 592.06] dialogue page 166: dialogue_top -> dlg-166-dialogue_top.png
+[ 593.17] dialogue page 167: dialogue_bottom -> dlg-167-dialogue_bottom.png
+[ 594.28] dialogue page 168: dialogue_top -> dlg-168-dialogue_top.png
+[ 595.40] dialogue page 169: dialogue_top -> dlg-169-dialogue_top.png
+[ 596.50] dialogue page 170: dialogue_bottom -> dlg-170-dialogue_bottom.png
+[ 597.66]   drained 22 dialogue pages after-attack-settle-hero
+[ 601.56]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 602.55] dialogue page 171: dialogue_top -> dlg-171-dialogue_top.png
+[ 603.70] dialogue page 172: dialogue_bottom -> dlg-172-dialogue_bottom.png
+[ 604.89] dialogue page 173: dialogue_top -> dlg-173-dialogue_top.png
+[ 606.08] dialogue page 174: dialogue_bottom -> dlg-174-dialogue_bottom.png
+[ 607.31] dialogue page 175: dialogue_top -> dlg-175-dialogue_top.png
+[ 608.48]   drained 5 dialogue pages after-attack-settle-hero
+[ 608.67]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 609.66] dialogue page 176: dialogue_top -> dlg-176-dialogue_top.png
+[ 610.81] dialogue page 177: dialogue_bottom -> dlg-177-dialogue_bottom.png
+[ 612.00] dialogue page 178: dialogue_top -> dlg-178-dialogue_top.png
+[ 613.19] dialogue page 179: dialogue_top -> dlg-179-dialogue_top.png
+[ 614.41] dialogue page 180: dialogue_top -> dlg-180-dialogue_top.png
+[ 615.57] dialogue page 181: dialogue_bottom -> dlg-181-dialogue_bottom.png
+[ 616.75] dialogue page 182: dialogue_top -> dlg-182-dialogue_top.png
+[ 617.98] dialogue page 183: dialogue_top -> dlg-183-dialogue_top.png
+[ 619.10] dialogue page 184: dialogue_bottom -> dlg-184-dialogue_bottom.png
+[ 620.39] dialogue page 185: dialogue_top -> dlg-185-dialogue_top.png
+[ 621.59] dialogue page 186: dialogue_bottom -> dlg-186-dialogue_bottom.png
+[ 622.80] dialogue page 187: dialogue_bottom -> dlg-187-dialogue_bottom.png
+[ 624.06] dialogue page 188: dialogue_top -> dlg-188-dialogue_top.png
+[ 625.21] dialogue page 189: dialogue_bottom -> dlg-189-dialogue_bottom.png
+[ 626.48] dialogue page 190: dialogue_bottom -> dlg-190-dialogue_bottom.png
+[ 628.01] dialogue page 191: dialogue_bottom -> dlg-191-dialogue_bottom.png
+[ 629.25] dialogue page 192: dialogue_top -> dlg-192-dialogue_top.png
+[ 630.40] dialogue page 193: dialogue_bottom -> dlg-193-dialogue_bottom.png
+[ 631.65] dialogue page 194: dialogue_top -> dlg-194-dialogue_top.png
+[ 632.87] dialogue page 195: dialogue_bottom -> dlg-195-dialogue_bottom.png
+[ 634.08] dialogue page 196: dialogue_bottom -> dlg-196-dialogue_bottom.png
+[ 635.28] dialogue page 197: dialogue_top -> dlg-197-dialogue_top.png
+[ 636.48]   drained 22 dialogue pages after-attack-settle-hero
+[ 636.61]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 640.69]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 642.50] dialogue page 198: dialogue_bottom -> dlg-198-dialogue_bottom.png
+[ 643.69] dialogue page 199: dialogue_top -> dlg-199-dialogue_top.png
+[ 644.80] dialogue page 200: dialogue_bottom -> dlg-200-dialogue_bottom.png
+[ 645.99] dialogue page 201: dialogue_top -> dlg-201-dialogue_top.png
+[ 647.13] dialogue page 202: dialogue_bottom -> dlg-202-dialogue_bottom.png
+[ 648.29]   drained 5 dialogue pages after-attack-settle-hero
+[ 648.49]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 649.50] dialogue page 203: dialogue_top -> dlg-203-dialogue_top.png
+[ 650.62] dialogue page 204: dialogue_bottom -> dlg-204-dialogue_bottom.png
+[ 651.77] dialogue page 205: dialogue_bottom -> dlg-205-dialogue_bottom.png
+[ 652.90] dialogue page 206: dialogue_bottom -> dlg-206-dialogue_bottom.png
+[ 654.06]   drained 4 dialogue pages after-attack-settle-hero
+[ 654.20]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 656.91] dialogue page 207: dialogue_top -> dlg-207-dialogue_top.png
+[ 658.08] dialogue page 208: dialogue_bottom -> dlg-208-dialogue_bottom.png
+[ 659.28] dialogue page 209: dialogue_top -> dlg-209-dialogue_top.png
+[ 660.51] dialogue page 210: dialogue_bottom -> dlg-210-dialogue_bottom.png
+[ 661.76] dialogue page 211: dialogue_bottom -> dlg-211-dialogue_bottom.png
+[ 662.88] dialogue page 212: dialogue_bottom -> dlg-212-dialogue_bottom.png
+[ 664.00] dialogue page 213: dialogue_top -> dlg-213-dialogue_top.png
+[ 665.21] dialogue page 214: dialogue_bottom -> dlg-214-dialogue_bottom.png
+[ 666.40] dialogue page 215: dialogue_top -> dlg-215-dialogue_top.png
+[ 667.59] dialogue page 216: dialogue_bottom -> dlg-216-dialogue_bottom.png
+[ 668.71] dialogue page 217: dialogue_top -> dlg-217-dialogue_top.png
+[ 669.89] dialogue page 218: dialogue_top -> dlg-218-dialogue_top.png
+[ 671.07] dialogue page 219: dialogue_top -> dlg-219-dialogue_top.png
+[ 672.25]   drained 13 dialogue pages after-attack-settle-hero
+[ 672.40]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 674.20] dialogue page 220: dialogue_top -> dlg-220-dialogue_top.png
+[ 675.41] dialogue page 221: dialogue_bottom -> dlg-221-dialogue_bottom.png
+[ 676.67] dialogue page 222: dialogue_bottom -> dlg-222-dialogue_bottom.png
+[ 677.81] dialogue page 223: dialogue_top -> dlg-223-dialogue_top.png
+[ 679.05] dialogue page 224: dialogue_bottom -> dlg-224-dialogue_bottom.png
+[ 680.20] dialogue page 225: dialogue_top -> dlg-225-dialogue_top.png
+[ 681.40] dialogue page 226: dialogue_bottom -> dlg-226-dialogue_bottom.png
+[ 682.60] dialogue page 227: dialogue_bottom -> dlg-227-dialogue_bottom.png
+[ 683.70]   drained 8 dialogue pages after-attack-settle-hero
+[ 683.91]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 685.00] dialogue page 228: dialogue_bottom -> dlg-228-dialogue_bottom.png
+[ 686.20] dialogue page 229: dialogue_bottom -> dlg-229-dialogue_bottom.png
+[ 687.41] dialogue page 230: dialogue_bottom -> dlg-230-dialogue_bottom.png
+[ 688.76] dialogue page 231: dialogue_top -> dlg-231-dialogue_top.png
+[ 689.90] dialogue page 232: dialogue_bottom -> dlg-232-dialogue_bottom.png
+[ 691.08] dialogue page 233: dialogue_bottom -> dlg-233-dialogue_bottom.png
+[ 692.45] dialogue page 234: dialogue_bottom -> dlg-234-dialogue_bottom.png
+[ 693.68] dialogue page 235: dialogue_bottom -> dlg-235-dialogue_bottom.png
+[ 694.85] dialogue page 236: dialogue_bottom -> dlg-236-dialogue_bottom.png
+[ 695.98]   drained 9 dialogue pages after-attack-settle-hero
+[ 696.11]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 699.48]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 703.07] dialogue page 237: dialogue_bottom -> dlg-237-dialogue_bottom.png
+[ 704.19] dialogue page 238: dialogue_top -> dlg-238-dialogue_top.png
+[ 705.39] dialogue page 239: dialogue_top -> dlg-239-dialogue_top.png
+[ 706.59] dialogue page 240: dialogue_bottom -> dlg-240-dialogue_bottom.png
+[ 707.70] dialogue page 241: dialogue_top -> dlg-241-dialogue_top.png
+[ 708.86] dialogue page 242: dialogue_top -> dlg-242-dialogue_top.png
+[ 709.99]   drained 6 dialogue pages after-attack-settle-hero
+[ 710.18]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 713.79] dialogue page 243: dialogue_top -> dlg-243-dialogue_top.png
+[ 715.01] dialogue page 244: dialogue_top -> dlg-244-dialogue_top.png
+[ 716.20]   drained 2 dialogue pages after-attack-settle-hero
+[ 716.40]   settle (after-attack-settle-hero): no cursor for 3s, pressing Space to advance cut-in
+[ 717.39] dialogue page 245: dialogue_bottom -> dlg-245-dialogue_bottom.png
+[ 718.50] dialogue page 246: dialogue_bottom -> dlg-246-dialogue_bottom.png
+[ 719.67] dialogue page 247: dialogue_bottom -> dlg-247-dialogue_bottom.png
+[ 720.80] dialogue page 248: dialogue_bottom -> dlg-248-dialogue_bottom.png
+[ 721.95] dialogue page 249: dialogue_bottom -> dlg-249-dialogue_bottom.png
+[ 723.18] dialogue page 250: dialogue_bottom -> dlg-250-dialogue_bottom.png
+[ 724.35] dialogue page 251: dialogue_bottom -> dlg-251-dialogue_bottom.png
+[ 725.50] dialogue page 252: dialogue_top -> dlg-252-dialogue_top.png
+[ 726.76] dialogue page 253: dialogue_top -> dlg-253-dialogue_top.png
+[ 727.90] dialogue page 254: dialogue_bottom -> dlg-254-dialogue_bottom.png
+[ 729.10] dialogue page 255: dialogue_bottom -> dlg-255-dialogue_bottom.png
+[ 730.27] dialogue page 256: dialogue_bottom -> dlg-256-dialogue_bottom.png
+[ 731.40] dialogue page 257: dialogue_top -> dlg-257-dialogue_top.png
+[ 732.60] dialogue page 258: dialogue_top -> dlg-258-dialogue_top.png
+[ 733.79]   drained 14 dialogue pages after-attack-settle-hero
+[ 736.74] camera (72, 216) -> (0, 288)
+[ 736.83]   units after hero: {'hero': (7, 13), 'friend': (8, 15), 'whiteblue': (11, 16), 'leader': (10, 14), 'soldier1': (2, 17), 'soldier2': (3, 17), 'soldier3': (5, 18)}
+[ 736.83] turn 4: act friend at (8, 15); enemies {'leader': (10, 14), 'soldier1': (2, 17), 'soldier2': (3, 17), 'soldier3': (5, 18)}
+[ 742.48]   status open for friend
+[ 743.87]   p1 cursor at (8, 14) (unit at (8, 15))
+[ 750.74]   p1 ring at (5, 16) (wanted (5, 16))
+[ 753.37]   p2 open for friend at (5, 16) (walked from (8, 15))
+[ 753.37]   p2 top box: kArt_p2_top_enabled_sel (0.996)
+[ 753.37]   friend attacks from (5, 16)
+[ 756.47]   TargetSelect cursor at (5, 18) (enemies {'leader': (10, 14), 'soldier1': (2, 17), 'soldier2': (3, 17), 'soldier3': (5, 18)})
+[ 756.47]   attacking enemy at (5, 18)
+[ 759.62] dialogue page 259: dialogue_bottom -> dlg-259-dialogue_bottom.png
+[ 760.79]   drained 1 dialogue pages after-attack-friend
+[ 761.02]   after attack: state=map cursor=(5, 18) (drained 1 dlg)
+[ 764.17]   units after friend: {'hero': (7, 13), 'friend': None, 'whiteblue': (11, 16), 'leader': (10, 14), 'soldier1': (2, 17), 'soldier2': (3, 17), 'soldier3': (5, 18)}
+[ 764.17] turn 4: act whiteblue at (11, 16); enemies {'leader': (10, 14), 'soldier1': (2, 17), 'soldier2': (3, 17), 'soldier3': (5, 18)}
+[ 776.38]   status open for whiteblue
+[ 777.75]   p1 cursor at (11, 15) (unit at (11, 16))
+[ 784.61]   p1 ring at (7, 16) (wanted (7, 16))
+[ 787.25]   p2 open for whiteblue at (7, 16) (walked from (11, 16))
+[ 787.25]   p2 top box: kArt_p2_top_disabled (0.752)
+[ 787.25]   attack disabled for whiteblue; standby
+[ 790.86]   whiteblue standby at (7, 16); state=map cursor=(7, 16)
+[ 793.99]   units after whiteblue: {'hero': (7, 13), 'friend': None, 'whiteblue': None, 'leader': (10, 14), 'soldier1': (2, 17), 'soldier2': (3, 17), 'soldier3': (5, 18)}
+[ 793.99] turn 4: ending turn (manual END)
+[ 797.21]   MenuA? tile=(7, 15) state=map cursor=None
+[ 798.46]   after Down: state=map cursor=None
+[ 800.19]   after END Return: state=dialogue_bottom cursor=None banner=None
+[ 800.19]   confirm still open; pressing Return again (YES)
+[ 801.88]   after 2nd Return: state=banner cursor=None banner=enemy
+[ 801.88] turn 4: waiting for enemy phase
+[ 802.30]   ENEMY PHASE banner up
+[ 815.35] dialogue page 260: dialogue_bottom -> dlg-260-dialogue_bottom.png
+[ 816.56]   drained 1 dialogue pages enemy-phase
+[ 822.06] dialogue page 261: dialogue_bottom -> dlg-261-dialogue_bottom.png
+[ 823.26]   drained 1 dialogue pages enemy-phase
+[ 827.61]   PLAYER PHASE banner up
+[ 835.30]   player phase resumed: state=map_hud cursor=(7, 13)
+[ 836.88] camera (0, 288) -> (0, 312) (terrain)
+[ 837.17] camera (0, 312) -> (0, 288)
+[ 837.26] turn 5 start: cam=(0, 288) units {'hero': (7, 13), 'friend': None, 'whiteblue': (7, 16), 'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': (5, 15), 'soldier3': (6, 16)}
+[ 837.26]   turn 5 focus target: (5, 15)
+[ 837.26] turn 5: act hero at (7, 13); enemies {'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': (5, 15), 'soldier3': (6, 16)}
+[ 838.86]   status open for hero
+[ 840.27]   p1 cursor at (7, 13) (unit at (7, 13))
+[ 840.52] camera (0, 288) -> (0, 264) (icon search)
+[ 845.71]   p1 ring at (5, 14) (wanted (5, 14))
+[ 848.25]   p2 open for hero at (5, 14) (walked from (7, 13))
+[ 848.25]   p2 top box: kArt_p2_top_enabled (0.790)
+[ 848.25]   hero attacks from (5, 14)
+[ 851.36]   TargetSelect cursor at (5, 15) (enemies {'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': (5, 15), 'soldier3': (6, 16)})
+[ 851.36]   attacking enemy at (5, 15)
+[ 854.75]   after attack: state=map cursor=None (drained 0 dlg)
+[ 855.75] dialogue page 262: dialogue_bottom -> dlg-262-dialogue_bottom.png
+[ 856.90]   drained 1 dialogue pages after-attack-settle-hero
+[ 859.91]   units after hero: {'hero': None, 'friend': None, 'whiteblue': (7, 16), 'leader': None, 'soldier1': (4, 16), 'soldier2': (6, 16), 'soldier3': None}
+[ 859.91] turn 5: act friend at (5, 16); enemies {'soldier1': (4, 16), 'soldier2': (6, 16)}
+[ 872.89] TIMEOUT waiting for status-friend
+[ 872.89]   FAIL: status did not open for friend
+[ 874.08]   dropping friend from tracking (stale tile (5, 16))
+[ 874.42]   units after friend: {'hero': None, 'friend': None, 'whiteblue': (7, 16), 'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': (6, 16), 'soldier3': None}
+[ 874.42] turn 5: act whiteblue at (7, 16); enemies {'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': (6, 16)}
+[ 878.66]   status open for whiteblue
+[ 880.01]   p1 cursor at (7, 15) (unit at (7, 16))
+[ 881.60]   p1 ring at (6, 15) (wanted (6, 15))
+[ 884.20]   p2 open for whiteblue at (6, 15) (walked from (7, 16))
+[ 884.20]   p2 top box: kArt_p2_top_enabled_sel (0.748)
+[ 884.20]   whiteblue attacks from (6, 15)
+[ 887.28]   TargetSelect cursor at (6, 16) (enemies {'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': (6, 16)})
+[ 887.28]   attacking enemy at (6, 16)
+[ 890.71]   after attack: state=map cursor=None (drained 0 dlg)
+[ 891.78] dialogue page 263: dialogue_bottom -> dlg-263-dialogue_bottom.png
+[ 892.97]   drained 1 dialogue pages after-attack-settle-whiteblue
+[ 896.05]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': None, 'leader': (10, 14), 'soldier1': (4, 16), 'soldier2': None, 'soldier3': None}
+[ 896.05] turn 5: ending turn (manual END)
+[ 899.18]   MenuA? tile=(7, 16) state=map cursor=None
+[ 900.37]   after Down: state=map cursor=None
+[ 902.09]   after END Return: state=dialogue_bottom cursor=None banner=None
+[ 902.09]   confirm still open; pressing Return again (YES)
+[ 903.78]   after 2nd Return: state=banner cursor=None banner=enemy
+[ 903.78] turn 5: waiting for enemy phase
+[ 904.25]   ENEMY PHASE banner up
+[ 917.26] dialogue page 264: dialogue_bottom -> dlg-264-dialogue_bottom.png
+[ 918.39]   drained 1 dialogue pages enemy-phase
+[ 918.57]   PLAYER PHASE banner up
+[ 925.60]   player phase resumed: state=map cursor=(5, 15)
+[ 927.09] camera (0, 264) -> (0, 312) (terrain)
+[ 927.42] camera (0, 312) -> (0, 240)
+[ 927.55] turn 6 start: cam=(0, 240) units {'hero': (5, 14), 'friend': None, 'whiteblue': (6, 15), 'leader': (10, 14), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 927.55]   turn 6 focus target: None
+[ 927.55] turn 6: act hero at (5, 14); enemies {'leader': (10, 14)}
+[ 929.38]   status open for hero
+[ 930.76]   p1 cursor at (5, 13) (unit at (5, 14))
+[ 937.61]   p1 ring at (9, 14) (wanted (9, 14))
+[ 940.20]   p2 open for hero at (9, 14) (walked from (5, 14))
+[ 940.20]   p2 top box: kArt_p2_top_disabled (0.790)
+[ 940.20]   attack disabled for hero; standby
+[ 943.81]   hero standby at (9, 14); state=map cursor=(9, 14)
+[ 947.00]   units after hero: {'hero': None, 'friend': None, 'whiteblue': (6, 15), 'leader': (10, 14), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 947.00] turn 6: act whiteblue at (6, 15); enemies {'leader': (10, 14)}
+[ 953.77]   status open for whiteblue
+[ 955.16]   p1 cursor at (6, 14) (unit at (6, 15))
+[ 961.96]   p1 ring at (10, 15) (wanted (10, 15))
+[ 964.55]   p2 open for whiteblue at (10, 15) (walked from (6, 15))
+[ 964.56]   p2 top box: kArt_p2_top_disabled (0.767)
+[ 964.56]   attack disabled for whiteblue; standby
+[ 968.16]   whiteblue standby at (10, 15); state=map cursor=(10, 15)
+[ 971.37]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': None, 'leader': (10, 14), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[ 971.37] turn 6: ending turn (manual END)
+[ 974.48]   MenuA? tile=(11, 15) state=map cursor=None
+[ 975.67]   after Down: state=map cursor=None
+[ 977.39]   after END Return: state=dialogue_bottom cursor=None banner=None
+[ 977.39]   confirm still open; pressing Return again (YES)
+[ 979.08]   after 2nd Return: state=map cursor=None banner=None
+[ 979.08] turn 6: waiting for enemy phase
+[ 981.16] dialogue page 265: dialogue_top -> dlg-265-dialogue_top.png
+[ 982.30]   drained 1 dialogue pages enemy-phase
+[ 983.11] dialogue page 266: dialogue_top -> dlg-266-dialogue_top.png
+[ 984.30] dialogue page 267: dialogue_top -> dlg-267-dialogue_top.png
+[ 985.46] dialogue page 268: dialogue_top -> dlg-268-dialogue_top.png
+[ 986.70] dialogue page 269: dialogue_top -> dlg-269-dialogue_top.png
+[ 987.85] dialogue page 270: dialogue_top -> dlg-270-dialogue_top.png
+[ 988.99] dialogue page 271: dialogue_top -> dlg-271-dialogue_top.png
+[ 990.18] dialogue page 272: dialogue_bottom -> dlg-272-dialogue_bottom.png
+[ 991.35] dialogue page 273: dialogue_top -> dlg-273-dialogue_top.png
+[ 992.60] dialogue page 274: dialogue_bottom -> dlg-274-dialogue_bottom.png
+[ 993.80] dialogue page 275: dialogue_bottom -> dlg-275-dialogue_bottom.png
+[ 995.00] dialogue page 276: dialogue_bottom -> dlg-276-dialogue_bottom.png
+[ 996.20] dialogue page 277: dialogue_bottom -> dlg-277-dialogue_bottom.png
+[ 997.40] dialogue page 278: dialogue_top -> dlg-278-dialogue_top.png
+[ 998.50]   drained 13 dialogue pages enemy-phase
+[ 998.87]   ENEMY PHASE banner up
+[1006.70]   PLAYER PHASE banner up
+[1014.60]   player phase resumed: state=map_hud cursor=(5, 16)
+[1016.13] camera (0, 240) -> (0, 312) (terrain)
+[1016.43] camera (0, 312) -> (96, 192)
+[1016.52] turn 7 start: cam=(96, 192) units {'hero': (9, 14), 'friend': None, 'whiteblue': (10, 15), 'leader': (10, 14), 'soldier1': (7, 9), 'soldier2': (7, 10), 'soldier3': (8, 10)}
+[1016.52]   turn 7 focus target: (8, 10)
+[1016.52] turn 7: act hero at (9, 14); enemies {'leader': (10, 14), 'soldier1': (7, 9), 'soldier2': (7, 10), 'soldier3': (8, 10)}
+[1018.11]   status open for hero
+[1019.57]   p1 cursor at (9, 13) (unit at (9, 14))
+[1023.73]   p1 ring at (8, 11) (wanted (8, 11))
+[1026.36]   p2 open for hero at (8, 11) (walked from (9, 14))
+[1026.36]   p2 top box: kArt_p2_top_enabled (0.808)
+[1026.36]   hero attacks from (8, 11)
+[1029.47]   TargetSelect cursor at (8, 10) (enemies {'leader': (10, 14), 'soldier1': (7, 9), 'soldier2': (7, 10), 'soldier3': (8, 10)})
+[1029.47]   attacking enemy at (8, 10)
+[1032.61] dialogue page 279: dialogue_bottom -> dlg-279-dialogue_bottom.png
+[1033.77]   drained 1 dialogue pages after-attack-hero
+[1033.97]   after attack: state=map cursor=(8, 10) (drained 1 dlg)
+[1037.23]   units after hero: {'hero': None, 'friend': None, 'whiteblue': (10, 15), 'leader': (10, 14), 'soldier1': (7, 9), 'soldier2': (7, 10), 'soldier3': (8, 10)}
+[1037.23] turn 7: act whiteblue at (10, 15); enemies {'leader': (10, 14), 'soldier1': (7, 9), 'soldier2': (7, 10), 'soldier3': (8, 10)}
+[1052.80] TIMEOUT waiting for ring-(10, 15)
+[1052.97]   FAIL ring -> (10, 15) (ring-(10, 15)): state=map cursor=(10, 14)
+[1060.36] TIMEOUT waiting for ring-(10, 15)
+[1060.56]   FAIL ring -> (10, 15) (ring-(10, 15)): state=map cursor=(10, 14)
+[1067.95] TIMEOUT waiting for ring-(10, 15)
+[1068.17]   FAIL ring -> (10, 15) (ring-(10, 15)): state=map cursor=(10, 14)
+[1068.41]   move_ring: ring read stuck at (10, 14) (3 steps); aborting
+[1068.41]   move_ring missed whiteblue at (10, 15); trying Escape-cycling
+[1083.18]   Escape-cycling did not reach whiteblue at (10, 15) (ring at (11, 9))
+[1083.18]   FAIL: ring did not reach whiteblue at (10, 15)
+[1083.47] camera (96, 192) -> (96, 240)
+[1083.55]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': (10, 15), 'leader': (10, 14), 'soldier1': None, 'soldier2': None, 'soldier3': None}
+[1083.55] turn 7: ending turn (manual END)
+[1091.08] TIMEOUT waiting for ring-(11, 10)
+[1091.27]   FAIL ring -> (11, 10) (ring-(11, 10)): state=map cursor=(11, 11)
+[1098.40] TIMEOUT waiting for ring-(11, 10)
+[1098.50]   FAIL ring -> (11, 10) (ring-(11, 10)): state=map cursor=(11, 11)
+[1105.69] TIMEOUT waiting for ring-(11, 10)
+[1105.87]   FAIL ring -> (11, 10) (ring-(11, 10)): state=map cursor=(11, 11)
+[1106.10]   move_ring: ring read stuck at (11, 11) (3 steps); aborting
+[1106.10]   ring did not reach empty tile (11, 10); trying next
+[1109.91]   MenuA? tile=(12, 11) state=map cursor=None
+[1111.21]   after Down: state=map cursor=None
+[1112.98]   after END Return: state=dialogue_bottom cursor=None banner=None
+[1112.98]   confirm still open; pressing Return again (YES)
+[1114.60]   after 2nd Return: state=banner cursor=None banner=enemy
+[1114.60] turn 7: waiting for enemy phase
+[1115.10]   ENEMY PHASE banner up
+[1120.00] dialogue page 280: dialogue_top -> dlg-280-dialogue_top.png
+[1121.19] dialogue page 281: dialogue_top -> dlg-281-dialogue_top.png
+[1122.45]   drained 2 dialogue pages enemy-phase
+[1130.39] dialogue page 282: dialogue_bottom -> dlg-282-dialogue_bottom.png
+[1131.61] dialogue page 283: dialogue_bottom -> dlg-283-dialogue_bottom.png
+[1132.85] dialogue page 284: dialogue_bottom -> dlg-284-dialogue_bottom.png
+[1134.10] dialogue page 285: dialogue_bottom -> dlg-285-dialogue_bottom.png
+[1135.37] dialogue page 286: dialogue_bottom -> dlg-286-dialogue_bottom.png
+[1136.61] dialogue page 287: dialogue_bottom -> dlg-287-dialogue_bottom.png
+[1137.77]   drained 6 dialogue pages enemy-phase
+[1143.57]   PLAYER PHASE banner up
+[1151.68]   player phase resumed: state=map_hud cursor=(5, 11)
+[1153.16] camera (96, 240) -> (0, 312) (terrain)
+[1153.46] camera (0, 312) -> (168, 240)
+[1153.54] turn 8 start: cam=(168, 240) units {'hero': (8, 11), 'friend': None, 'whiteblue': (10, 15), 'leader': (10, 14), 'soldier1': (7, 11), 'soldier2': (14, 17), 'soldier3': (16, 17), 'soldier4': (17, 17)}
+[1153.54]   turn 8 focus target: (7, 11)
+[1153.54] turn 8: act hero at (8, 11); enemies {'leader': (10, 14), 'soldier1': (7, 11), 'soldier2': (14, 17), 'soldier3': (16, 17), 'soldier4': (17, 17)}
+[1155.18]   status open for hero
+[1156.58]   p1 cursor at (8, 11) (unit at (8, 11))
+[1156.81] camera (168, 240) -> (168, 216) (icon search)
+[1163.98] TIMEOUT waiting for ring-(7, 10)
+[1164.18]   FAIL ring -> (7, 10) (ring-(7, 10)): state=map cursor=(8, 10)
+[1164.40] camera (168, 216) -> (144, 216) (icon search)
+[1164.40]   p1 ring at (7, 10) (wanted (7, 10))
+[1176.77] TIMEOUT waiting for p2-hero
+[1176.96]   FAIL no-ring (p2-hero): state=map cursor=(7, 10)
+[1176.96]   FAIL: p2 did not open for hero (ring still at (7, 10))
+[1181.33]   units after hero: {'hero': (8, 11), 'friend': None, 'whiteblue': (10, 15), 'leader': (10, 14), 'soldier1': (7, 10), 'soldier2': (7, 11), 'soldier3': (8, 10)}
+[1181.33] turn 8: act whiteblue at (10, 15); enemies {'leader': (10, 14), 'soldier1': (7, 10), 'soldier2': (7, 11), 'soldier3': (8, 10)}
+[1190.78]   status open for whiteblue
+[1192.19]   p1 cursor at (10, 14) (unit at (10, 15))
+[1196.43]   p1 ring at (7, 14) (wanted (7, 14))
+[1199.08]   p2 open for whiteblue at (7, 14) (walked from (10, 15))
+[1199.08]   p2 top box: kArt_p2_top_disabled (0.748)
+[1199.08]   attack disabled for whiteblue; standby
+[1202.69]   whiteblue standby at (7, 14); state=map cursor=(7, 14)
+[1205.96]   units after whiteblue: {'hero': (8, 11), 'friend': None, 'whiteblue': None, 'leader': (10, 14), 'soldier1': (7, 10), 'soldier2': (7, 11), 'soldier3': (8, 10)}
+[1205.96] turn 8: ending turn (manual END)
+[1209.15]   MenuA? tile=(7, 13) state=map cursor=None
+[1210.38]   after Down: state=map cursor=None
+[1212.16]   after END Return: state=dialogue_bottom cursor=None banner=None
+[1212.16]   confirm still open; pressing Return again (YES)
+[1213.79]   after 2nd Return: state=banner cursor=None banner=enemy
+[1213.79] turn 8: waiting for enemy phase
+[1214.29]   ENEMY PHASE banner up
+[1218.25] dialogue page 288: dialogue_top -> dlg-288-dialogue_top.png
+[1219.46] dialogue page 289: dialogue_bottom -> dlg-289-dialogue_bottom.png
+[1220.66] dialogue page 290: dialogue_bottom -> dlg-290-dialogue_bottom.png
+[1221.86] dialogue page 291: dialogue_bottom -> dlg-291-dialogue_bottom.png
+[1223.07] dialogue page 292: dialogue_bottom -> dlg-292-dialogue_bottom.png
+[1224.26] dialogue page 293: dialogue_bottom -> dlg-293-dialogue_bottom.png
+[1225.46] dialogue page 294: dialogue_top -> dlg-294-dialogue_top.png
+[1226.67] dialogue page 295: dialogue_bottom -> dlg-295-dialogue_bottom.png
+[1227.90] dialogue page 296: dialogue_bottom -> dlg-296-dialogue_bottom.png
+[1229.11] dialogue page 297: dialogue_bottom -> dlg-297-dialogue_bottom.png
+[1230.31] dialogue page 298: dialogue_top -> dlg-298-dialogue_top.png
+[1231.47]   drained 11 dialogue pages enemy-phase
+[1234.91] dialogue page 299: dialogue_bottom -> dlg-299-dialogue_bottom.png
+[1236.09]   drained 1 dialogue pages enemy-phase
+[1239.80] dialogue page 300: dialogue_bottom -> dlg-300-dialogue_bottom.png
+[1240.96]   drained 1 dialogue pages enemy-phase
+[1246.16] dialogue page 301: dialogue_bottom -> dlg-301-dialogue_bottom.png
+[1247.39] dialogue page 302: dialogue_bottom -> dlg-302-dialogue_bottom.png
+[1248.58]   drained 2 dialogue pages enemy-phase
+[1261.29]   PLAYER PHASE banner up
+[1269.17]   player phase resumed: state=map_hud cursor=(14, 10)
+[1270.61] camera (144, 216) -> (0, 264) (terrain)
+[1270.89] camera (0, 264) -> (0, 240)
+[1270.99] turn 9 start: cam=(0, 240) units {'hero': (8, 11), 'friend': None, 'whiteblue': (7, 14), 'leader': (10, 14), 'soldier1': (3, 17), 'soldier2': (7, 11), 'soldier3': (7, 12), 'soldier4': (7, 13), 'soldier5': (11, 16), 'soldier6': (12, 15)}
+[1270.99]   turn 9 focus target: (7, 11)
+[1270.99] turn 9: act hero at (8, 11); enemies {'leader': (10, 14), 'soldier1': (3, 17), 'soldier2': (7, 11), 'soldier3': (7, 12), 'soldier4': (7, 13), 'soldier5': (11, 16), 'soldier6': (12, 15)}
+[1272.66]   status open for hero
+[1274.06]   p1 cursor at (8, 11) (unit at (8, 11))
+[1274.28] camera (0, 240) -> (0, 216) (icon search)
+[1275.56]   p1 ring at (7, 10) (wanted (7, 10))
+[1278.17]   p2 open for hero at (7, 10) (walked from (8, 11))
+[1278.17]   p2 top box: kArt_p2_top_enabled_sel (0.808)
+[1278.17]   hero attacks from (7, 10)
+[1281.28]   TargetSelect cursor at (7, 11) (enemies {'leader': (10, 14), 'soldier1': (3, 17), 'soldier2': (7, 11), 'soldier3': (7, 12), 'soldier4': (7, 13), 'soldier5': (11, 16), 'soldier6': (12, 15)})
+[1281.28]   attacking enemy at (7, 11)
+[1284.70]   after attack: state=map cursor=None (drained 0 dlg)
+[1285.78] dialogue page 303: dialogue_bottom -> dlg-303-dialogue_bottom.png
+[1287.06]   drained 1 dialogue pages after-attack-settle-hero
+[1290.13]   units after hero: {'hero': None, 'friend': None, 'whiteblue': (7, 14), 'leader': (10, 14), 'soldier1': (7, 12), 'soldier2': (7, 13), 'soldier3': (11, 16), 'soldier4': (12, 15)}
+[1290.13] turn 9: act whiteblue at (7, 14); enemies {'leader': (10, 14), 'soldier1': (7, 12), 'soldier2': (7, 13), 'soldier3': (11, 16), 'soldier4': (12, 15)}
+[1295.79]   status open for whiteblue
+[1297.19]   p1 cursor at (7, 13) (unit at (7, 14))
+[1298.81]   p1 ring at (6, 13) (wanted (6, 13))
+[1301.41]   p2 open for whiteblue at (6, 13) (walked from (7, 14))
+[1301.41]   p2 top box: kArt_p2_top_enabled_sel (0.750)
+[1301.41]   whiteblue attacks from (6, 13)
+[1304.48]   TargetSelect cursor at (7, 13) (enemies {'leader': (10, 14), 'soldier1': (7, 12), 'soldier2': (7, 13), 'soldier3': (11, 16), 'soldier4': (12, 15)})
+[1304.48]   attacking enemy at (7, 13)
+[1307.87]   after attack: state=map cursor=None (drained 0 dlg)
+[1308.89] dialogue page 304: dialogue_bottom -> dlg-304-dialogue_bottom.png
+[1310.10] dialogue page 305: dialogue_bottom -> dlg-305-dialogue_bottom.png
+[1311.38] dialogue page 306: dialogue_bottom -> dlg-306-dialogue_bottom.png
+[1312.60] dialogue page 307: dialogue_bottom -> dlg-307-dialogue_bottom.png
+[1313.86] dialogue page 308: dialogue_bottom -> dlg-308-dialogue_bottom.png
+[1315.08] dialogue page 309: dialogue_bottom -> dlg-309-dialogue_bottom.png
+[1316.27]   drained 6 dialogue pages after-attack-settle-whiteblue
+[1319.44]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': None, 'leader': (10, 14), 'soldier1': (7, 12), 'soldier2': (11, 16), 'soldier3': (12, 15)}
+[1319.44] turn 9: ending turn (manual END)
+[1322.57]   MenuA? tile=(8, 13) state=map cursor=None
+[1323.78]   after Down: state=map cursor=None
+[1325.48]   after END Return: state=dialogue_bottom cursor=None banner=None
+[1325.49]   confirm still open; pressing Return again (YES)
+[1327.19]   after 2nd Return: state=map cursor=None banner=None
+[1327.19] turn 9: waiting for enemy phase
+[1329.22] dialogue page 310: dialogue_top -> dlg-310-dialogue_top.png
+[1330.49] dialogue page 311: dialogue_bottom -> dlg-311-dialogue_bottom.png
+[1331.67] dialogue page 312: dialogue_top -> dlg-312-dialogue_top.png
+[1332.88] dialogue page 313: dialogue_top -> dlg-313-dialogue_top.png
+[1334.56] dialogue page 314: dialogue_bottom -> dlg-314-dialogue_bottom.png
+[1335.79] dialogue page 315: dialogue_bottom -> dlg-315-dialogue_bottom.png
+[1337.00] dialogue page 316: dialogue_top -> dlg-316-dialogue_top.png
+[1338.21]   drained 7 dialogue pages enemy-phase
+[1350.56]   ENEMY PHASE banner up
+[1357.31] dialogue page 317: dialogue_bottom -> dlg-317-dialogue_bottom.png
+[1358.57]   drained 1 dialogue pages enemy-phase
+[1380.28]   PLAYER PHASE banner up
+[1388.29]   player phase resumed: state=map_hud cursor=(5, 10)
+[1389.82] camera (0, 216) -> (0, 312) (terrain)
+[1390.13] camera (0, 312) -> (48, 216)
+[1390.22] turn 10 start: cam=(48, 216) units {'hero': (7, 10), 'friend': None, 'whiteblue': (6, 13), 'leader': None, 'soldier1': (5, 15), 'soldier2': (5, 16), 'soldier3': (6, 16), 'soldier4': (7, 16), 'soldier5': (9, 14), 'soldier6': (10, 13), 'soldier7': (13, 14), 'soldier8': (14, 13)}
+[1390.22]   turn 10 focus target: (7, 16)
+[1390.22] turn 10: act hero at (7, 10); enemies {'soldier1': (5, 15), 'soldier2': (5, 16), 'soldier3': (6, 16), 'soldier4': (7, 16), 'soldier5': (9, 14), 'soldier6': (10, 13), 'soldier7': (13, 14), 'soldier8': (14, 13)}
+[1391.81]   status open for hero
+[1393.21]   p1 cursor at (7, 10) (unit at (7, 10))
+[1393.47] camera (48, 216) -> (48, 192) (icon search)
+[1400.06]   p1 ring at (7, 14) (wanted (7, 14))
+[1402.68]   p2 open for hero at (7, 14) (walked from (7, 10))
+[1402.68]   p2 top box: kArt_p2_top_disabled (0.790)
+[1402.68]   attack disabled for hero; standby
+[1406.20]   hero standby at (7, 14); state=map cursor=(7, 14)
+[1409.45]   units after hero: {'hero': None, 'friend': None, 'whiteblue': (6, 13), 'leader': None, 'soldier1': (5, 15), 'soldier2': (9, 14), 'soldier3': (10, 13), 'soldier4': (13, 14), 'soldier5': (14, 13)}
+[1409.45] turn 10: act whiteblue at (6, 13); enemies {'soldier1': (5, 15), 'soldier2': (9, 14), 'soldier3': (10, 13), 'soldier4': (13, 14), 'soldier5': (14, 13)}
+[1413.70]   status open for whiteblue
+[1415.10]   p1 cursor at (6, 12) (unit at (6, 13))
+[1419.67]   p1 ring at (5, 14) (wanted (5, 14))
+[1422.21]   p2 open for whiteblue at (5, 14) (walked from (6, 13))
+[1422.21]   p2 top box: kArt_p2_top_enabled (0.769)
+[1422.21]   whiteblue attacks from (5, 14)
+[1425.40]   TargetSelect cursor at (5, 14) (enemies {'soldier1': (5, 15), 'soldier2': (9, 14), 'soldier3': (10, 13), 'soldier4': (13, 14), 'soldier5': (14, 13)})
+[1432.65] TIMEOUT waiting for ring-(5, 15)
+[1432.80]   FAIL ring -> (5, 15) (ring-(5, 15)): state=map cursor=(5, 14)
+[1440.40] TIMEOUT waiting for ring-(5, 15)
+[1440.57]   FAIL ring -> (5, 15) (ring-(5, 15)): state=map cursor=(5, 14)
+[1447.77] TIMEOUT waiting for ring-(5, 15)
+[1447.95]   FAIL ring -> (5, 15) (ring-(5, 15)): state=map cursor=(5, 14)
+[1448.15]   move_ring: ring read stuck at (5, 14) (3 steps); aborting
+[1448.15]   FAIL: TargetSelect cursor did not reach (5, 15)
+[1448.45] camera (48, 192) -> (48, 288)
+[1448.53]   units after whiteblue: {'hero': None, 'friend': None, 'whiteblue': (5, 14), 'leader': None, 'soldier1': (5, 15), 'soldier2': (5, 16), 'soldier3': (6, 16), 'soldier4': (7, 16), 'soldier5': (9, 14), 'soldier6': (10, 13), 'soldier7': (13, 14), 'soldier8': (14, 13)}
+[1448.53] turn 10: ending turn (manual END)
+[1451.70]   MenuA? tile=(5, 17) state=map cursor=(5, 17)
+[1452.91]   after Down: state=map cursor=(5, 18)
+[1454.68]   after END Return: state=map cursor=(5, 18) banner=None
+[1454.69] turn 10: waiting for enemy phase
+[1605.65]   TIMEOUT waiting for enemy phase to finish: state=map cursor=(5, 18) banner=None
+[1605.66] FAIL: enemy phase did not resolve
