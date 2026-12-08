@@ -75,7 +75,26 @@ def read_frame(path):
     for ri, y0 in enumerate(g["rows"]):
         row = []
         x0 = g["x0"][ri]
-        for ci in range(13 if ri == 0 else 12):
+        if ri == 0:
+            # fd2-4 task 14 tool fix (audit found, 2026-12-08): row 0
+            # starts at the margin (x0 15 top / 95 bottom) only when
+            # it holds the block's first line. On a scrolled or
+            # continuation page the first visible line is a
+            # continuation line, which starts at the indent
+            # (x0 31 top / 111 bottom). Reading row 0 only at the
+            # margin misses that line and shifts every row down by
+            # one (s6 b2 / s9 b1 were misread as a 2+3 page split).
+            # Probe both: use the margin when it has ink, else the
+            # indent.
+            _, _, n_margin = read_cell(a, x0, y0)
+            if n_margin == 0:
+                _, _, n_indent = read_cell(a, g["x0"][1], y0)
+                if n_indent > 0:
+                    x0 = g["x0"][1]
+        # 13 cells only at the margin; a continuation row at the
+        # indent holds 12 like the other rows.
+        ncols = 13 if (ri == 0 and x0 == g["x0"][0]) else 12
+        for ci in range(ncols):
             x = x0 + ci * 16
             idx, dist, n = read_cell(a, x, y0)
             if idx is None:

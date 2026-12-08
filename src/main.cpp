@@ -57,6 +57,7 @@
 //   Window is 640x400 (2x integer scale) with vsync present.
 #include <SDL.h>
 
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -106,6 +107,23 @@ void usage(const char* prog) {
                  "--battle-scenario opening-s3 loads the T3-end state "
                  "(3 original soldiers dead) so the s3 story event can "
                  "be tested (task 12). "
+                 "--battle-scenario opening-t6 loads the T6-start state "
+                 "(boss + s3 reinforcements + SE wave, s6 armed) for "
+                 "the north-wave + boss-departure test (task 14). "
+                 "--battle-scenario opening-final loads the T7-start "
+                 "state (friendlies only, board clear of faction-0) "
+                 "for the final-wave + victory test (task 14). "
+                 "--battle-scenario opening-agroup loads the T7-start "
+                 "state (friendlies + 4 A-group only, waves "
+                 "exhausted) for the faction-1 victory test (task "
+                 "14). "
+                 "--battle-scenario opening-defeat loads the T6-start "
+                 "state (friendlies at 5 HP) for the defeat + "
+                 "red-sword test (task 14). "
+                 "--battle-scenario opening-victory loads the T7-start "
+                 "state (friendlies + 1 wounded soldier at 1 HP, waves "
+                 "exhausted) for the post-battle s7/s8/s9 test (task "
+                 "15). "
                  "--battle-rng-seed N seeds the combat RNG (default 1).\n"
                  "       %s --music N [--music-loop] [--quit-after-ms N]\n"
                  "         F8 audio test: play FDMUS entry N (once, or "
@@ -2124,6 +2142,292 @@ int runMapMode(const MapModeArgs& a) {
 // and returns 0 (the post-battle story is out of scope for the
 // opening goal -- see the T5 log); SDL_QUIT and --quit-after-ms
 // also return 0.
+
+// --- fd2-4 task 13: boss full-body cut-in ---------------------------
+// FDOTHER.DAT entry 100 (320x200): grey armour + blue trim, dark-red
+// background (measured T13-S5-TRIGGER-CUTIN.md §6: background red
+// pixel-identical (1.0) to the saved black-knight frame, knight shape
+// IoU 0.994). Decoded with the same decoder as the DATO portraits and
+// shown with the FDOTHER entry-0 palette (already active for the
+// battle). Shown full-screen before the s5 dialogue in the T5 enemy
+// phase, after the ENEMY PHASE banner: the audit's order is cut-in ->
+// dialogue, and the original shows s5 ~4 s after the banner, the gap
+// the cut-in fills. The intro cut-in itself has no saved frame (the
+// only behavioural evidence is battle 16's ~24 s window after a T4
+// attack), so this placement is the audit's order applied to the
+// measured main-mode timing, not a frame-verified position.
+// Space/Return advances (the audit's "Return returns to title" is
+// unconfirmed, so Return advances here like the rest of the port's
+// dialogue). Returns 0 = advanced, 1 = data error, 2 = window closed.
+int playBossCutin(const DatArchive& fdother, SDL_Renderer* renderer,
+                  SDL_Texture* texture, Framebuffer& fb,
+                  const std::function<void()>& uploadTexture) {
+    if (fdother.count() <= 100) {
+        std::fprintf(stderr,
+                     "fd2x86: boss cut-in: FDOTHER.DAT has no entry 100 "
+                     "(%zu entries)\n",
+                     fdother.count());
+        return 1;
+    }
+    Image img;
+    {
+        std::string err;
+        if (!decodeImage(fdother.entryData(100), fdother.length(100), img,
+                         err)) {
+            std::fprintf(stderr, "fd2x86: boss cut-in: decode failed: "
+                                 "%s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    std::printf("fd2x86: boss cut-in: FDOTHER entry 100 (%dx%d)\n", img.w,
+                img.h);
+    auto present = [&]() {
+        fb.clear(0);
+        fb.blit(img, 0, 0);
+        uploadTexture();
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, texture, nullptr, nullptr);
+        SDL_RenderPresent(renderer);
+    };
+    present();
+    while (true) {
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_QUIT) {
+                std::printf("fd2x86: boss cut-in aborted (window "
+                            "closed)\n");
+                return 2;
+            }
+            if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
+                if (ev.key.keysym.sym == SDLK_RETURN ||
+                    ev.key.keysym.sym == SDLK_KP_ENTER ||
+                    ev.key.keysym.sym == SDLK_SPACE) {
+                    return 0;
+                }
+            }
+        }
+        SDL_Delay(16);
+    }
+}
+
+// --- fd2-4 task 14: defeat transition (red sword light) --------------
+// The original's defeat sequence (C-lane T14-REDSWORD-VALUES.md
+// §1): after the s5 dialogue + UI pages are drained, the enemy
+// phase shows a full-screen animation -- black background, two
+// fixed white mist edges, a set of fixed-shape red curved sword
+// slashes scrolling vertically, transient blue sweeps / orange
+// slashes -- then a full dark-red frame, a pure-red frame, and the
+// title screen. It is NOT a stored image (FDOTHER/BG/FDSHAP all
+// checked, no hit), so it is drawn here at runtime.
+//   * The mist edges are fixed: left band x17-63, right x255-293,
+//     full height, wavy, bright grey-white (186,211,239).
+//   * The 7 main slashes are the measured bboxes (§1.2), drawn as
+//     thick arcs in dark red (32,0,0) with a bright-red (154,0,0)
+//     edge; the whole slash layer scrolls down and wraps.
+//   * The true frame count / rate is UNPROVEN (the bot sampled one
+//     frame per ~5.1 s, so the real animation is far more frames
+//     than the 5-7 sampled ones): this plays as a looping animation
+//     (~10 fps, ~3.5 s or until a keypress), not a fixed frame list.
+//   * The gold seal / boss full-body frames of the sequence are NOT
+//     drawn here (the seal has no stored image either, and its
+//     identity is unproven; the boss image is FDOTHER 100, already
+//     used for the s5 cut-in) -- only the red-sword animation
+//     itself, ending in pure red.
+// Colours are resolved to the nearest palette index at runtime
+// (the battle palette, FDOTHER entry 0), so the animation works in
+// the palette the battle already uses. Returns 0, or 2 if the
+// window was closed.
+int playRedSword(SDL_Renderer* renderer, SDL_Texture* texture,
+                 Framebuffer& fb, const Palette& palette,
+                 const std::function<void()>& uploadTexture) {
+    auto nearest = [&](int r, int g, int b) {
+        int best = 0, bestD = 1 << 30;
+        for (int i = 0; i < 256; ++i) {
+            int dr = static_cast<int>(palette.rgb[i][0]) - r;
+            int dg = static_cast<int>(palette.rgb[i][1]) - g;
+            int db = static_cast<int>(palette.rgb[i][2]) - b;
+            int d = dr * dr + dg * dg + db * db;
+            if (d < bestD) {
+                bestD = d;
+                best = i;
+            }
+        }
+        return static_cast<std::uint8_t>(best);
+    };
+    const std::uint8_t white = nearest(186, 211, 239);
+    const std::uint8_t redDark = nearest(32, 0, 0);
+    const std::uint8_t redBright = nearest(154, 0, 0);
+    const std::uint8_t blue = nearest(28, 52, 117);
+    const std::uint8_t orange = nearest(182, 89, 48);
+    const std::uint8_t redFull = nearest(255, 0, 0);
+    std::printf("fd2x86: red sword: palette indices white=%d red=%d/%d "
+                "blue=%d orange=%d full-red=%d\n",
+                white, redDark, redBright, blue, orange, redFull);
+    auto setPx = [&](int x, int y, std::uint8_t idx) {
+        if (x < 0 || x >= Framebuffer::kWidth || y < 0 ||
+            y >= Framebuffer::kHeight)
+            return;
+        fb.data()[static_cast<std::size_t>(y) * Framebuffer::kWidth + x] =
+            idx;
+    };
+    auto disc = [&](int cx, int cy, int r, std::uint8_t idx) {
+        for (int dy = -r; dy <= r; ++dy)
+            for (int dx = -r; dx <= r; ++dx)
+                if (dx * dx + dy * dy <= r * r) setPx(cx + dx, cy + dy, idx);
+    };
+    // One slash: a quadratic Bezier arc inside its measured bbox,
+    // drawn thick (dark red, radius 3) with a bright-red edge
+    // offset by 2 px. (x0,y0) start, (cx,cy) control, (x1,y1) end;
+    // yOff scrolls it. Radius 3 matches the original's slash pixel
+    // count (C-lane §1.2: 2235 red px in t5-10, red-frac 0.035);
+    // radius 4 drew ~70% too many red pixels (red-frac 0.059).
+    auto slash = [&](int x0, int y0, int cx, int cy, int x1, int y1,
+                     int yOff) {
+        for (int rep = 0; rep < 2; ++rep) {
+            int off = yOff + rep * -Framebuffer::kHeight;
+            for (int s = 0; s <= 40; ++s) {
+                double t = s / 40.0;
+                double u = 1.0 - t;
+                int x = static_cast<int>(u * u * x0 + 2 * u * t * cx +
+                                         t * t * x1);
+                int y = static_cast<int>(u * u * y0 + 2 * u * t * cy +
+                                         t * t * y1) +
+                        off;
+                disc(x, y, 3, redDark);
+                disc(x + 2, y - 2, 1, redBright);
+            }
+        }
+    };
+    // The 7 measured slashes (C-lane §1.2: bbox + pixel count).
+    struct SlashDef {
+        int x0, y0, cx, cy, x1, y1;
+    };
+    static const SlashDef kSlashes[] = {
+        {108, 190, 108, 141, 156, 141},  // 452 px, y141-190, x108-156
+        {43, 199, 43, 158, 69, 158},     // 414 px, y158-199, x43-69
+        {45, 142, 81, 142, 81, 75},      // 378 px, y75-142, x45-81
+        {205, 172, 218, 172, 218, 105},  // 344 px, y105-172, x205-218
+        {87, 42, 117, 42, 117, 0},       // 338 px, y0-42, x87-117
+        {219, 21, 247, 21, 247, 0},      // 151 px, y0-21, x219-247
+        {139, 95, 165, 95, 165, 76},     // 148 px, y76-95, x139-165
+    };
+    auto present = [&]() {
+        uploadTexture();
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, texture, nullptr, nullptr);
+        SDL_RenderPresent(renderer);
+    };
+    const std::uint32_t start = SDL_GetTicks();
+    auto pollAdvance = [&]() {
+        // 0 = keep playing, 1 = advance (key), 2 = window closed.
+        // Ignore keypresses in the first 1500 ms: the Return that
+        // triggered the enemy phase (and thus DEFEAT + this
+        // animation) can still be in flight when the animation
+        // starts, and it is not a deliberate skip (runC: the
+        // animation was skipped at frame 9 / 0.82 s by that
+        // Return). Only a key pressed after the grace period
+        // skips.
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_QUIT) return 2;
+            if (ev.type == SDL_KEYDOWN && !ev.key.repeat &&
+                SDL_GetTicks() - start >= 1500)
+                return 1;
+        }
+        return 0;
+    };
+    int frame = 0;
+    // Drain any keypresses queued by the battle's END /
+    // advance-phase input before the animation starts: a stale
+    // Return would otherwise be read by pollAdvance() on frame 0
+    // and skip the whole animation (runC: the driver saw DEFEAT,
+    // then the port had already exited when it screenshotted 1 s
+    // later). Only keys pressed during the animation skip it.
+    {
+        SDL_Event ev;
+        while (SDL_PollEvent(&ev)) {
+            if (ev.type == SDL_QUIT) return 2;
+        }
+    }
+    while (true) {
+        if (SDL_GetTicks() - start > 3500) break;
+        fb.clear(0);
+        // Mist edges: thin wavy vertical lines, not solid bands.
+        // The original's mist is a wispy smoke trail a few px wide
+        // whose centre sweeps across the measured band (left
+        // x17-63, dense column x23-28; right x255-293, dense
+        // column x279-285; C-lane §1.2). A solid fill of the whole
+        // band reads as two opaque walls (runC comparison: port
+        // bright-frac 0.89/0.95 vs original 0.11/0.15) -- the
+        // original is sparse by comparison.
+        for (int y = 0; y < Framebuffer::kHeight; ++y) {
+            int wob = static_cast<int>(14.0 * std::sin(y / 12.0));
+            int wob2 = static_cast<int>(14.0 * std::sin(y / 12.0 + 1.5));
+            for (int dx = -3; dx <= 3; ++dx) {
+                setPx(25 + wob + dx, y, white);
+                setPx(282 + wob2 + dx, y, white);
+            }
+        }
+        // Slashes, scrolling down (wraps every 200 px).
+        int yOff = (frame * 8) % Framebuffer::kHeight;
+        for (const auto& s : kSlashes)
+            slash(s.x0, s.y0, s.cx, s.cy, s.x1, s.y1, yOff);
+        // Transient overlays (the original shows a blue sweep and
+        // orange slashes on some frames only).
+        if (frame % 5 == 2) {
+            for (int y = 88; y < 108; ++y)
+                for (int x = 40; x < 280; ++x) setPx(x, y, blue);
+        }
+        if (frame % 7 == 4) {
+            for (int i = 0; i < 90; ++i)
+                disc(230 + i, 40 + i / 2, 3, orange);
+        }
+        present();
+        ++frame;
+        // Verification hook (runC): save frame 10's palette indices
+        // + palette so the render can be checked without depending
+        // on X-screenshot timing -- the port exits ~4 s after
+        // DEFEAT and `import` has capture latency, so X screenshots
+        // of the animation come back black. The driver measures
+        // this dump (mist density, red fraction) against the
+        // original's t5-10 frame.
+        if (frame == 10) {
+            FILE* f = std::fopen("/tmp/redsword-frame10.bin", "wb");
+            if (f) {
+                std::fwrite(fb.data(), 1,
+                            Framebuffer::kWidth * Framebuffer::kHeight,
+                            f);
+                std::fclose(f);
+            }
+            FILE* p = std::fopen("/tmp/redsword-palette.bin", "wb");
+            if (p) {
+                std::fwrite(palette.rgb, 1, 256 * 3, p);
+                std::fclose(p);
+            }
+        }
+        int rc = pollAdvance();
+        if (rc == 2) return 2;
+        if (rc == 1) {
+            std::printf("fd2x86: red sword: skipped by key at frame %d "
+                        "(%.2f s)\n",
+                        frame,
+                        (SDL_GetTicks() - start) / 1000.0);
+            break;
+        }
+        SDL_Delay(100);
+    }
+    std::printf("fd2x86: red sword: animation ran %d frames (%.2f s)\n",
+                frame, (SDL_GetTicks() - start) / 1000.0);
+    // Pure-red frame, then the caller returns to the title flow.
+    std::fill(fb.data(),
+              fb.data() + Framebuffer::kWidth * Framebuffer::kHeight,
+              redFull);
+    present();
+    SDL_Delay(600);
+    return 0;
+}
+
 int runOpeningBattle(const std::string& dataDir,
                      const DatArchive& fdother, SDL_Window* window,
                      SDL_Renderer* renderer, SDL_Texture* texture,
@@ -2223,6 +2527,16 @@ int runOpeningBattle(const std::string& dataDir,
     // be tested without playing two turns of unverified combat.
     if (battleScenario == "opening-s3") {
         battle.applyScenarioOpeningS3();
+    } else if (battleScenario == "opening-t6") {
+        battle.applyScenarioOpeningT6();
+    } else if (battleScenario == "opening-final") {
+        battle.applyScenarioOpeningFinal();
+    } else if (battleScenario == "opening-agroup") {
+        battle.applyScenarioOpeningAGroup();
+    } else if (battleScenario == "opening-defeat") {
+        battle.applyScenarioOpeningDefeat();
+    } else if (battleScenario == "opening-victory") {
+        battle.applyScenarioOpeningVictory();
     } else if (!battleScenario.empty()) {
         std::fprintf(stderr,
                      "fd2x86: unknown --battle-scenario for the "
@@ -2254,6 +2568,12 @@ int runOpeningBattle(const std::string& dataDir,
     const std::uint32_t battleStart = SDL_GetTicks();
     bool hudShown = false;
     bool running = true;
+    // fd2-4 task 15: the Victory result line is logged once, when
+    // Victory is first seen -- the loop now keeps running after
+    // Victory so the post-battle s7/s8/s9 sequence can play at its
+    // phase slots, so the bottom check below runs many times while
+    // Victory is pending and must not spam the result line.
+    bool victoryLogged = false;
     int stepNo = 0;
     while (running) {
         // R3 (T5 audit): HUD cut-in delay. The T1 "re-measured ~5 s"
@@ -2369,6 +2689,304 @@ int runOpeningBattle(const std::string& dataDir,
                             }
                         }
                     }
+                    // fd2-4 task 13: s5 story event. Armed by a T4
+                    // friendly attack on a reinforcement soldier; plays
+                    // in the T5 enemy phase AFTER the ENEMY PHASE banner
+                    // (gated on enemyPhaseBannerShown, set by render();
+                    // the original shows s5 ~4 s after the banner).
+                    // Boss cut-in (FDOTHER entry 100) first, then s5
+                    // b0-b11 over the bare battle map; success arms s6
+                    // for the T6 pre-banner slot. A closed window
+                    // (rc 2) ends the battle loop; a data error
+                    // (rc 1) clears the flag without arming s6.
+                    if (battle.hasPendingS5Event() &&
+                        battle.enemyPhaseBannerShown() &&
+                        battle.turn() == 5) {
+                        DatArchive fdtext;
+                        FdText text;
+                        DatoPortraits portraits;
+                        std::string err;
+                        bool loaded =
+                            loadArchive(joinPath(dataDir, "FDTXT.DAT"),
+                                        fdtext) &&
+                            text.load(fdtext, err) &&
+                            portraits.load(
+                                joinPath(dataDir, "DATO.DAT"), err);
+                        if (!loaded) {
+                            std::fprintf(
+                                stderr,
+                                "fd2x86: s5 story event: data load "
+                                "failed: %s\n",
+                                err.c_str());
+                            battle.clearPendingS5Event();
+                        } else {
+                            const int typeMs =
+                                dialogueTypeIntervalMs();
+                            auto mapBackdrop =
+                                [&](Framebuffer& f, std::size_t) {
+                                    battle.renderMapOnly(f);
+                                };
+                            int rcCut = playBossCutin(
+                                fdother, renderer, texture, fb,
+                                uploadTexture);
+                            int rc5 = (rcCut == 0)
+                                          ? playDialogueSub(
+                                                text, battleFont, portraits,
+                                                1, 5, mapBackdrop,
+                                                std::function<bool()>{},
+                                                renderer, texture, fb,
+                                                uploadTexture, typeMs)
+                                          : rcCut;
+                            if (rc5 == 0) {
+                                battle.armS6Event();
+                                battle.clearPendingS5Event();
+                                std::printf(
+                                    "fd2x86: s5 story event played "
+                                    "(cut-in + s5), s6 armed\n");
+                            } else if (rc5 == 2) {
+                                // Window closed mid-dialogue.
+                                battle.clearPendingS5Event();
+                                running = false;
+                            } else {
+                                std::fprintf(
+                                    stderr,
+                                    "fd2x86: s5 story event: dialogue "
+                                    "failed (rc %d), s6 not armed\n",
+                                    rc5);
+                                battle.clearPendingS5Event();
+                            }
+                        }
+                    }
+                    // fd2-4 task 13: s6 story event. Armed when s5
+                    // plays; flagged at the T6 END confirm and played
+                    // in the pre-banner slot, like s3 at T3 (battle
+                    // 55/58). 6 blocks / 7 pages (b2 spans 2 pages).
+                    if (battle.hasPendingS6Event()) {
+                        DatArchive fdtext;
+                        FdText text;
+                        DatoPortraits portraits;
+                        std::string err;
+                        bool loaded =
+                            loadArchive(joinPath(dataDir, "FDTXT.DAT"),
+                                        fdtext) &&
+                            text.load(fdtext, err) &&
+                            portraits.load(
+                                joinPath(dataDir, "DATO.DAT"), err);
+                        if (!loaded) {
+                            std::fprintf(
+                                stderr,
+                                "fd2x86: s6 story event: data load "
+                                "failed: %s\n",
+                                err.c_str());
+                            battle.clearPendingS6Event();
+                        } else {
+                            const int typeMs =
+                                dialogueTypeIntervalMs();
+                            auto mapBackdrop =
+                                [&](Framebuffer& f, std::size_t) {
+                                    battle.renderMapOnly(f);
+                                };
+                            int rc6 = playDialogueSub(
+                                text, battleFont, portraits, 1, 6,
+                                mapBackdrop, std::function<bool()>{},
+                                renderer, texture, fb, uploadTexture,
+                                typeMs);
+                            if (rc6 == 0) {
+                                battle.clearPendingS6Event();
+                                std::printf(
+                                    "fd2x86: s6 story event played\n");
+                            } else if (rc6 == 2) {
+                                // Window closed mid-dialogue.
+                                battle.clearPendingS6Event();
+                                running = false;
+                            } else {
+                                std::fprintf(
+                                    stderr,
+                                    "fd2x86: s6 story event: dialogue "
+                                    "failed (rc %d)\n",
+                                    rc6);
+                                battle.clearPendingS6Event();
+                            }
+                        }
+                    }
+                    // fd2-4 task 15: s7 story event. Armed by
+                    // checkBattleEnd on Victory; plays in the next
+                    // enemy phase AFTER the ENEMY PHASE banner
+                    // (gated on enemyPhaseBannerShown, like s5 --
+                    // the original plays s7 at T12, battle 125, in
+                    // the enemy phase after the banner; the T11
+                    // enemy phase with 0 enemies has only 1 exp
+                    // page, no s7). 4 blocks b0-b3 over the bare
+                    // battle map. Success marks s7 played (which
+                    // lets confirmYes trigger s8 at the next player
+                    // phase end). A closed window (rc 2) ends the
+                    // battle loop; a data error (rc 1) clears the
+                    // flag without marking s7 played.
+                    if (battle.hasPendingS7Event() &&
+                        battle.enemyPhaseBannerShown()) {
+                        DatArchive fdtext;
+                        FdText text;
+                        DatoPortraits portraits;
+                        std::string err;
+                        bool loaded =
+                            loadArchive(joinPath(dataDir, "FDTXT.DAT"),
+                                        fdtext) &&
+                            text.load(fdtext, err) &&
+                            portraits.load(
+                                joinPath(dataDir, "DATO.DAT"), err);
+                        if (!loaded) {
+                            std::fprintf(
+                                stderr,
+                                "fd2x86: s7 story event: data load "
+                                "failed: %s\n",
+                                err.c_str());
+                            battle.clearPendingS7Event();
+                            // The battle is won; the post-battle
+                            // dialogue cannot play, so end the loop
+                            // instead of hanging on a Victory that
+                            // never reaches s8 (confirmYes triggers
+                            // s8 only after s7 has played).
+                            battle.markPostBattleDone();
+                            running = false;
+                        } else {
+                            const int typeMs =
+                                dialogueTypeIntervalMs();
+                            auto mapBackdrop =
+                                [&](Framebuffer& f, std::size_t) {
+                                    battle.renderMapOnly(f);
+                                };
+                            int rc7 = playDialogueSub(
+                                text, battleFont, portraits, 1, 7,
+                                mapBackdrop, std::function<bool()>{},
+                                renderer, texture, fb, uploadTexture,
+                                typeMs);
+                            if (rc7 == 0) {
+                                battle.markS7Played();
+                                battle.clearPendingS7Event();
+                                std::printf(
+                                    "fd2x86: s7 story event played\n");
+                            } else if (rc7 == 2) {
+                                // Window closed mid-dialogue.
+                                battle.clearPendingS7Event();
+                                running = false;
+                            } else {
+                                std::fprintf(
+                                    stderr,
+                                    "fd2x86: s7 story event: dialogue "
+                                    "failed (rc %d)\n",
+                                    rc7);
+                                battle.clearPendingS7Event();
+                                battle.markPostBattleDone();
+                                running = false;
+                            }
+                        }
+                    }
+                    // fd2-4 task 15: s8 + s9 story events. s8 is
+                    // flagged at the END confirm after s7 has
+                    // played (pre-banner slot, like s3/s6 -- the
+                    // original plays s8 at the T13 player phase
+                    // end, battle 125, after all friendlies
+                    // standby). s9 follows immediately (1.13 s
+                    // later in the original): 13 blocks b0-b12
+                    // over the bare battle map -- father thanks the
+                    // party, asks them to take his son, the son
+                    // Harugo introduces himself and joins, the
+                    // father stays on the island. After s9 the son
+                    // joins (joinSon: his NPC leaves (11,13); the
+                    // father stays) and the scene cuts directly to
+                    // the town shop -- no boat/boarding scene is
+                    // invented (fd2's ruling). The town shop scene
+                    // itself (interior illustration, shopkeeper,
+                    // shop menu) is NOT implemented in the port;
+                    // the cut is the immediate transition out of
+                    // the battle after s9, logged here. A closed
+                    // window (rc 2) ends the loop; a data error
+                    // (rc 1) also ends it (the battle is won; the
+                    // loop must not hang waiting for a dialogue
+                    // that cannot play).
+                    if (battle.hasPendingS8Event()) {
+                        DatArchive fdtext;
+                        FdText text;
+                        DatoPortraits portraits;
+                        std::string err;
+                        bool loaded =
+                            loadArchive(joinPath(dataDir, "FDTXT.DAT"),
+                                        fdtext) &&
+                            text.load(fdtext, err) &&
+                            portraits.load(
+                                joinPath(dataDir, "DATO.DAT"), err);
+                        if (!loaded) {
+                            std::fprintf(
+                                stderr,
+                                "fd2x86: s8 story event: data load "
+                                "failed: %s\n",
+                                err.c_str());
+                            battle.clearPendingS8Event();
+                            battle.markPostBattleDone();
+                            running = false;
+                        } else {
+                            const int typeMs =
+                                dialogueTypeIntervalMs();
+                            auto mapBackdrop =
+                                [&](Framebuffer& f, std::size_t) {
+                                    battle.renderMapOnly(f);
+                                };
+                            int rc8 = playDialogueSub(
+                                text, battleFont, portraits, 1, 8,
+                                mapBackdrop, std::function<bool()>{},
+                                renderer, texture, fb, uploadTexture,
+                                typeMs);
+                            if (rc8 == 0) {
+                                battle.markS8Played();
+                                battle.clearPendingS8Event();
+                                std::printf(
+                                    "fd2x86: s8 story event played\n");
+                                int rc9 = playDialogueSub(
+                                    text, battleFont, portraits, 1, 9,
+                                    mapBackdrop,
+                                    std::function<bool()>{}, renderer,
+                                    texture, fb, uploadTexture, typeMs);
+                                if (rc9 == 0) {
+                                    battle.markS9Played();
+                                    std::printf(
+                                        "fd2x86: s9 story event "
+                                        "played\n");
+                                    battle.joinSon();
+                                    std::printf(
+                                        "fd2x86: cut to town shop "
+                                        "(s9 done, son joined; town/"
+                                        "shop scene not implemented, "
+                                        "no boat scene)\n");
+                                    battle.markPostBattleDone();
+                                    running = false;
+                                } else if (rc9 == 2) {
+                                    battle.markPostBattleDone();
+                                    running = false;
+                                } else {
+                                    std::fprintf(
+                                        stderr,
+                                        "fd2x86: s9 story event: "
+                                        "dialogue failed (rc %d)\n",
+                                        rc9);
+                                    battle.markPostBattleDone();
+                                    running = false;
+                                }
+                            } else if (rc8 == 2) {
+                                // Window closed mid-dialogue.
+                                battle.clearPendingS8Event();
+                                running = false;
+                            } else {
+                                std::fprintf(
+                                    stderr,
+                                    "fd2x86: s8 story event: dialogue "
+                                    "failed (rc %d)\n",
+                                    rc8);
+                                battle.clearPendingS8Event();
+                                battle.markPostBattleDone();
+                                running = false;
+                            }
+                        }
+                    }
                     ++stepNo;
                     renderFrame();
                     TerrainMod t = view.cursorTerrain();
@@ -2396,11 +3014,46 @@ int runOpeningBattle(const std::string& dataDir,
         SDL_RenderPresent(renderer);
         SDL_Delay(16);
         if (battle.result() != BattleResult::InProgress) {
-            std::printf("fd2x86: battle result: %s\n",
-                        battle.result() == BattleResult::Victory
-                            ? "VICTORY"
-                            : "DEFEAT");
-            running = false;
+            // fd2-4 task 14: log the living faction-1 (A-group)
+            // count at the result -- Victory must fire while A-group
+            // units are still alive (they never block victory); a
+            // bare VICTORY line cannot prove that.
+            // fd2-4 task 15: the Victory line is logged once, when
+            // first seen. Victory alone does NOT exit the loop --
+            // the post-battle s7/s8/s9 sequence plays at its phase
+            // slots first (s7 in the next enemy phase, s8/s9 at the
+            // next player phase end); the loop exits only after
+            // the sequence is done (isPostBattleDone). Defeat exits
+            // immediately (red sword), as before.
+            if (battle.result() == BattleResult::Victory &&
+                !victoryLogged) {
+                int f1alive = 0;
+                for (const auto& u : battle.units())
+                    if (u.isEnemy && u.faction == 1 && u.hp > 0)
+                        ++f1alive;
+                std::printf("fd2x86: battle result: VICTORY "
+                            "(faction-1 alive: %d)\n",
+                            f1alive);
+                victoryLogged = true;
+            }
+            if (battle.result() == BattleResult::Defeat) {
+                int f1alive = 0;
+                for (const auto& u : battle.units())
+                    if (u.isEnemy && u.faction == 1 && u.hp > 0)
+                        ++f1alive;
+                std::printf("fd2x86: battle result: DEFEAT "
+                            "(faction-1 alive: %d)\n",
+                            f1alive);
+                int rcRed = playRedSword(renderer, texture, fb, palette,
+                                         uploadTexture);
+                if (rcRed == 2) {
+                    std::printf("fd2x86: red sword aborted (window "
+                                "closed)\n");
+                }
+                running = false;
+            } else if (battle.isPostBattleDone()) {
+                running = false;
+            }
         }
     }
     battleAudio.shutdown();

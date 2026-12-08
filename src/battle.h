@@ -121,6 +121,17 @@ struct BattleUnit {
                        // (status turns / acted-lock / silence)
     int mvrec = 5;     // save byte 0x20 (move-record index; also
                        // the spell-damage factor-table index)
+    // --- fd2-4 task 14: faction + targetability (original byte+6
+    //     faction and the p2-target rules; see T14-BOSS.md §4/§5) ---
+    // faction: 0 = enemy group B (counts toward the victory hook
+    // 0x205b4), 1 = enemy group A (does NOT count), 2 = friendly.
+    // Default 0 keeps every pre-existing unit's victory behaviour:
+    // all old tables predate factions and their enemies all count.
+    int faction = 0;
+    // targetable: false = the unit can never be an attack target
+    // (the opening boss: battle 44/45, p2 attack disabled in range
+    // even at 1-2 tiles). Default true.
+    bool targetable = true;
     int saveIdx = -1;  // save-order index 0..23: stable identity
                        // across combat erasures (units_ shifts)
     std::vector<int> spells;  // spell ids (save bytes 0x1a..0x1e,
@@ -354,6 +365,150 @@ public:
     void spawnS3Reinforcements();
     void renderMapOnly(Framebuffer& fb) const;
     void applyScenarioOpeningS3();
+    // --- fd2-4 task 14: wave/boss acceptance harnesses -------------
+    // applyScenarioOpeningT6(): the T6-start state (boss + 4 s3
+    // reinforcements + 4 SE soldiers on the map, s6 armed) for the
+    // north-wave spawn + boss departure test.
+    void applyScenarioOpeningT6();
+    // applyScenarioOpeningFinal(): the T7-start state (friendlies
+    // only, board clear of faction-0, SE + north spawned) for the
+    // final-wave spawn + waves-exhausted victory test.
+    void applyScenarioOpeningFinal();
+    // applyScenarioOpeningAGroup(): the faction-1 victory test (3
+    // friendlies + 4 A-group only, waves exhausted, 0 faction-0).
+    void applyScenarioOpeningAGroup();
+    // applyScenarioOpeningDefeat(): the defeat-transition test
+    // (T6-start state, friendlies at 5 HP).
+    void applyScenarioOpeningDefeat();
+    // --- fd2-4 task 14: waves, boss departure, victory --------------
+    // Called when an enemy phase starts (confirmYes EndTurn and
+    // maybeAutoEnemyPhase): spawns the wave scheduled for this turn
+    // (SE at T4, north at T6, final when the turn started with 0
+    // living faction-0 enemies) and removes the boss at T6.
+    // Spawned units have acted=true, so they skip their spawn
+    // phase (same rule as the s3 reinforcements).
+    void maybeSpawnWaves();
+    // Living enemies with faction 0 (the victory-hook group).
+    int livingFaction0Count() const;
+    // True when the wave schedule is done: every scheduled wave has
+    // spawned. Non-opening battles have no schedule, so this is true
+    // for them (checkBattleEnd then reduces to the old rule).
+    bool wavesExhausted() const;
+    // Silently removes the opening boss (unattackable, faction 0)
+    // from the battle -- the original's flags&1 disappearance
+    // (B-lane T14-BOSS.md §3.4, trigger unproven, T6 is the
+    // median of the T5-T7 window).
+    void departBoss();
+    // One wave unit at (x, y) (free-tile fallback); the SE wave
+    // (T4), the north wave (T6) and the final wave (turn >= 7 that
+    // started with 0 living faction-0 enemies).
+    int spawnWaveUnit(const BattleUnit& tmpl, int x, int y);
+    void spawnSEWave();
+    void spawnNorthWave();
+    void spawnFinalWave();
+    // --- fd2-4 task 13: s5 boss appearance + s6 kingdom team -------
+    // Measured (T13-S5-TRIGGER-CUTIN.md, T13-S5-S8-SEQUENCE.md,
+    // T13-S6-S7-S8-FRAMES.md; battle 49/51/55/56/58/59/60/125):
+    //   * s5 trigger: ANY friendly attacks a T3 reinforcement soldier
+    //     in T4 (attack itself triggers; a kill is NOT required --
+    //     the target survived in all 7 measured runs; the attacker
+    //     need not be the hero -- white-blue attacked in 5 runs).
+    //   * s5 plays in the T5 enemy phase, ~4 s AFTER the ENEMY PHASE
+    //     banner (5 runs: +3.70..+4.18 s), 11 blocks, one page each.
+    //     Battle only flags the event; the caller plays the boss
+    //     cut-in (FDOTHER entry 100) + sub 5 and then arms s6.
+    //   * s6 plays at T6, after the END confirm, BEFORE the ENEMY
+    //     PHASE banner (the same pre-banner slot as s3 at T3),
+    //     6 blocks / 7 pages (b2 spans 2 pages), only when s5 played.
+    //   * s7/s8 do NOT play in combat (6 runs, 1077 frames, zero
+    //     hits); they play only at battle end, so they are NOT part
+    //     of this event -- they belong to the post-battle flow
+    //     (task 15). No post-s5 repositioning: the audit's
+    //     "boss (11,13), soldiers (3,16)/(4,16)/(6,17), camera
+    //     (24,264)" was a battle-16 bot coordinate artifact (all 7
+    //     units offset (+1,-2) = the camera misread); three clean
+    //     runs show no such shift, so nothing is moved here.
+    //   hasPendingS5Event(): true from the T4 attack until the caller
+    //     clears it (after the cut-in + dialogue). It plays only in
+    //     the T5 enemy phase (turn == 5, gated in applyKey and in the
+    //     caller): the T4 enemy phase and the T5 player phase run
+    //     first, as in the original. The caller also gates playback
+    //     on enemyPhaseBannerShown() (set by render() when it draws
+    //     the banner, cleared on entering/leaving the phase), so the
+    //     dialogue plays after the banner, not at the END confirm.
+    //   hasPendingS6Event(): true from the T6 END confirm until the
+    //     caller clears it (after the dialogue). Armed by armS6Event()
+    //     (called by the caller after s5 plays).
+    bool hasPendingS5Event() const { return s5EventPending_; }
+    void clearPendingS5Event() { s5EventPending_ = false; }
+    bool hasPendingS6Event() const { return s6EventPending_; }
+    void clearPendingS6Event() { s6EventPending_ = false; }
+    void armS6Event() { s6EventArmed_ = true; }
+    bool enemyPhaseBannerShown() const { return enemyPhaseBannerShown_; }
+    // --- fd2-4 task 15: post-battle s7/s8/s9 (victory sequence) ---
+    // Measured (S1-S9-S11-LABEL-125.md; battle 125 sixth run fifth
+    // attempt, dlg-191-210): after the battle is won (0 enemies,
+    // waves exhausted), the scene function plays the post-battle
+    // sequence at phase boundaries, then cuts to the town shop:
+    //   * s7 (4 blocks b0-b3, son goes back to rest, father rages)
+    //     plays in the enemy phase AFTER the ENEMY PHASE banner
+    //     (T12; the T11 enemy phase with 0 enemies has only 1 exp
+    //     page, no s7 -- the waves were not yet confirmed exhausted).
+    //     In the port, Victory already implies wavesExhausted(), so
+    //     s7 plays at the FIRST enemy phase after Victory is set
+    //     (gated on enemyPhaseBannerShown(), like s5).
+    //   * s8 (1 block b0, boss "天亡我也") plays at the next player
+    //     phase end (T13, after all friendlies standby), flagged in
+    //     confirmYes EndTurn (pre-banner slot, like s3/s6), then s9
+    //     follows immediately (1.13 s later in the original).
+    //   * s9 (13 blocks b0-b12, 15 pages) is the post-battle
+    //     dialogue: father thanks the party, asks them to take his
+    //     son, the son Harugo (小千) introduces himself and joins,
+    //     the father stays on the island; after s9 the scene cuts
+    //     directly to the town shop (dlg-211, e0 s585 "有什麼事嗎？").
+    //     No boat scene, no s10/s11 in this run (task 16).
+    //   * s7/s8/s9 NEVER play in combat (task 13: 6 runs, 1077
+    //     frames, zero hits) -- they belong to this post-battle
+    //     flow only. Battle only flags the events; the caller
+    //     (runOpeningBattle) plays them.
+    //   hasPendingS7Event(): true from Victory until the caller
+    //     clears it (after the dialogue). Armed by checkBattleEnd
+    //     when it sets Victory.
+    //   hasPendingS8Event(): true from the END confirm after s7
+    //     until the caller clears it (after s8 + s9). Triggered in
+    //     confirmYes EndTurn when s7 has played.
+    //   joinSon(): the son Harugo joins the party -- sets
+    //     sonJoined_, removes his NPC sprite from (11,13) (he
+    //     leaves with the party; the father NPC stays on the
+    //     island), rebuilds the sprites. His battle stats
+    //     (class/HP/etc. for future battles) are UNMEASURED and
+    //     are NOT invented here -- no BattleUnit is added; the
+    //     party roster for future battles is a later task.
+    //   isPostBattleDone(): true after s9 + son joined + the town
+    //     cut have all run; the caller exits the battle loop then
+    //     (Victory alone does NOT exit -- the loop must keep
+    //     running so the phase machine can reach the s7/s8 slots).
+    bool hasPendingS7Event() const { return s7EventPending_; }
+    void clearPendingS7Event() { s7EventPending_ = false; }
+    void markS7Played() { s7Played_ = true; }
+    bool hasPlayedS7() const { return s7Played_; }
+    bool hasPendingS8Event() const { return s8EventPending_; }
+    void clearPendingS8Event() { s8EventPending_ = false; }
+    void markS8Played() { s8Played_ = true; }
+    bool hasPlayedS8() const { return s8Played_; }
+    bool hasPlayedS9() const { return s9Played_; }
+    void markS9Played() { s9Played_ = true; }
+    bool sonJoined() const { return sonJoined_; }
+    void joinSon();
+    bool isPostBattleDone() const { return postBattleDone_; }
+    void markPostBattleDone() { postBattleDone_ = true; }
+    // applyScenarioOpeningVictory(): acceptance harness for the
+    // post-battle sequence (T7, waves exhausted, one 1-HP
+    // faction-0 soldier left next to the hero) so the driver can
+    // trigger Victory with a single attack instead of a full
+    // 26-turn battle. The soldier is a test fixture (pre-wounded
+    // to 1 HP); the full-battle path is verified separately.
+    void applyScenarioOpeningVictory();
     ConfirmKind confirmKind() const { return confirm_; }
     // Applies one key ("Up"/"Down"/"Left"/"Right"/"Return"/"Enter"/
     // "Space"/"Escape"/"Tab"). Returns a short description of the
@@ -705,6 +860,63 @@ private:
     bool openingStoryEvents_ = false;
     bool s3EventFired_ = false;
     bool s3EventPending_ = false;
+    // --- fd2-4 task 13: s5/s6 event state ---------------------------
+    // saveIdx values of the 4 soldiers spawned by the s3 event
+    // (recorded in spawnS3Reinforcements; the s5 trigger checks the
+    // attacked unit against this list, so it works wherever the
+    // soldiers have moved to).
+    std::vector<int> s3ReinforcementSaveIdx_;
+    bool s5EventFired_ = false;
+    bool s5EventPending_ = false;
+    bool s6EventArmed_ = false;
+    bool s6EventFired_ = false;
+    bool s6EventPending_ = false;
+    // --- fd2-4 task 15: post-battle s7/s8/s9 state ------------------
+    // s7EventPending_: true from Victory (armed by checkBattleEnd)
+    // until the caller plays s7 in the next enemy phase.
+    // s7Played_/s8Played_: true after the caller plays s7/s8
+    // (success, rc 0). s8 triggers in confirmYes EndTurn only
+    // after s7 has played. s9Played_: true after s9 plays.
+    // sonJoined_: true after joinSon() (s9 played). postBattleDone_:
+    // true after s9 + join + town cut; the caller exits then.
+    bool s7EventPending_ = false;
+    bool s7Played_ = false;
+    bool s8EventPending_ = false;
+    bool s8Played_ = false;
+    bool s9Played_ = false;
+    bool sonJoined_ = false;
+    bool postBattleDone_ = false;
+    // Set by render() when it draws the ENEMY PHASE banner for the
+    // current enemy phase; cleared on entering the phase. The s5
+    // dialogue plays only after the banner.
+    mutable bool enemyPhaseBannerShown_ = false;
+    // --- fd2-4 task 14: wave schedule + boss departure -------------
+    // Fixed waves (A-lane T14-WAVE-SCHEDULE.md §1): the southeast
+    // wave spawns in the T4 enemy phase, the north wave in the T6
+    // enemy phase, both 4 soldiers at fixed tiles. The final wave
+    // (dragon + soldiers + A-group) spawns in the enemy phase of
+    // the first turn >= 7 that STARTED with 0 living faction-0
+    // enemies (turnStartFaction0_ == 0); the trigger in the original
+    // is the tile-event schedule, not the 0-soldier count itself
+    // (A-lane §1.6: 104 spawns with 1 soldier left, 58 does not
+    // spawn at T9 with 0 -- the schedule, not the count, decides),
+    // so this is an approximation, marked as such in the record.
+    // Waves are exhausted once all three have spawned; only then
+    // does killing the last faction-0 enemy end the battle
+    // (checkBattleEnd). Armed only by loadOpeningBattle.
+    bool seWaveSpawned_ = false;
+    bool northWaveSpawned_ = false;
+    bool finalWaveSpawned_ = false;
+    // Living faction-0 enemies when the current turn started
+    // (recorded in advancePhase when turn_ increments, and in
+    // loadOpeningBattle / applyScenarioOpeningS3). Drives the
+    // final-wave spawn (see above).
+    int turnStartFaction0_ = 0;
+    // The opening boss (unattackable, saveIdx 3) leaves silently
+    // in the T6 enemy phase -- approximation: the measured window
+    // is T5-T7 (B-lane T14-BOSS.md §3.2), median T6, trigger
+    // unproven. Set by departBoss().
+    bool bossDeparted_ = false;
     BattleState state_ = BattleState::Map;
     ConfirmKind confirm_ = ConfirmKind::March;
     int turn_ = 1;

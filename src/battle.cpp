@@ -231,34 +231,51 @@ const BattleUnit kInitialUnits[] = {
 // Fields: x, y, iconBase, number, hp, mp, level, enemy, acted,
 //   name, maxHp, maxMp, cls, ap, dp, hit, ev, mv, moveIdx,
 //   weaponId, minR, maxR, type, param, critIdx, spells, items,
-//   aiByte, b1f, b25, b26, b27, mvrec
+//   aiByte, b1f, b25, b26, b27, mvrec, faction, targetable
 // (aiByte/b1f/mvrec are the X3 save values of the same class, needed
 // by the enemy AI; the ch1 values are unverified placeholders.)
+// faction/targetable: fd2-4 task 14 (original byte+6 faction and the
+// p2-target rules; T14-BOSS.md §4/§5): friendlies 2, soldiers 0,
+// the boss 0 + untargetable. Soldier HP 28 / lv 2 are MEASURED
+// (T11 memory table, 16 soldiers identical; T14-WAVE-SCHEDULE.md
+// §2.3, T14-REDSWORD-VALUES.md §2.1) -- the old 25 / lv 5 were
+// placeholders. Soldier AP 12 / DP 5 stay placeholders: the memory
+// table's +0x37/+0x39/+0x3e values (14/2/2) have NO confirmed
+// AP/DP/MV mapping (C-lane §2.1), so they are not copied in.
+// The boss's HP 35 / cls 96 / lv 3 are still UNVERIFIED placeholders
+// (no direct read: he is unattackable, so no status window; T11
+// table has no identifiable boss record -- B-lane §2.5); cls 96
+// is most likely wrong, but there is no measured value to use.
 const BattleUnit kOpeningBattleUnits[] = {
     // --- friendlies (array order = hero first: Battle treats
     // index 0 as the hero for the MenuA/status rule) ---
-    {7, 14, 1, 42, 42, 0, 1, false, false, {0x024, 0x025}, 42, 0, 0, 12, 10, 100, 8, 4, 5, 0, 1, 1, 0, 0, 1, false, true, 0xce, 1, 0, 0, 0, 1},    // hero 索爾, icon 1, HUD 042
+    {7, 14, 1, 42, 42, 0, 1, false, false, {0x024, 0x025}, 42, 0, 0, 12, 10, 100, 8, 4, 5, 0, 1, 1, 0, 0, 1, false, true, 0xce, 1, 0, 0, 0, 1, 2, true},    // hero 索爾, icon 1, HUD 042
     //   VERIFIED (original status window, t5 probe 2026-12-03): LV 1,
     //   HP 042/042, MV 04, EV 008, AP 012, weapon 短劍 (+AP 010, id 0,
     //   minR/maxR 1), armor 皮甲 (+DP 008), item 藥草 (+HP 040).
     //   DP 10 / HIT 100 are UNVERIFIED placeholders (status window
     //   shows no DP/HIT number; the F7 hit field is not the weapon's
     //   +95). ap=12 is the status AP:012 (total incl. weapon).
-    {8, 16, 49, 35, 35, 0, 1, false, false, {0, 0}, 35, 0, 4, 12, 8, 95, 8, 7, 3, 20, 1, 2, 0, 0, 3, false, true, 0xee, 1, 0, 0, 0, 3},         // friend, icon 49 (cls 4, ~ u2 L)
+    {8, 16, 49, 35, 35, 0, 1, false, false, {0, 0}, 35, 0, 4, 12, 8, 95, 8, 7, 3, 20, 1, 2, 0, 0, 3, false, true, 0xee, 1, 0, 0, 0, 3, 2, true},         // friend, icon 49 (cls 4, ~ u2 L)
     //   UNVERIFIED placeholder (ch1-plausible; no status window read).
-    {11, 17, 361, 50, 50, 0, 1, false, false, {0, 0}, 50, 0, 30, 11, 10, 95, 7, 4, 5, 72, 1, 1, 0, 0, 25, false, true, 0x10, 6, 0, 0, 0, 25},        // white-blue reinforcement, icon 361 (cls 30, ~ u3)
+    //   C-lane side finding (T14-REDSWORD-VALUES.md §2.5): the friend's
+    //   lv-1 maxHP should be 48 (T11 analysis 48->65), not 35 -- left
+    //   at 35 here, out of the task-14 brief; fd2 to decide.
+    {11, 17, 361, 50, 50, 0, 1, false, false, {0, 0}, 50, 0, 30, 11, 10, 95, 7, 4, 5, 72, 1, 1, 0, 0, 25, false, true, 0x10, 6, 0, 0, 0, 25, 2, true},        // white-blue reinforcement, icon 361 (cls 30, ~ u3)
     //   HP 50 VERIFIED (original status window, t5 probe: LV 01 HP 050);
     //   other stats UNVERIFIED placeholders.
     // --- enemies (4 bandits) ---
-    //   UNVERIFIED placeholders (ch1-plausible: the hero's verified
-    //   AP 12 must be able to hurt them, and they must be able to
-    //   hurt the hero's DP 10 -- hence AP 12-14, DP 5-6, HP 25-35.
-    //   The X3 soldier HP 70 / AP 55 would make the opening battle
-    //   unwinnable with AP 12, so those are NOT used here.)
-    {10, 15, 109, 35, 35, 0, 3, true, false, {0, 0}, 35, 0, 96, 14, 6, 95, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // bandit leader, icon 109 (dark-blue hair + red headband; NOT red-haired -- T12 measurement note)
-    {2, 18, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit, icon 1153 (X3 cls-96 soldier sprite)
-    {3, 18, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit
-    {5, 19, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit
+    //   Soldier HP 28 / lv 2 MEASURED (T11 memory table; see the
+    //   table header). AP 12 / DP 5 are still UNVERIFIED placeholders
+    //   (the +0x37/+0x39/+0x3e mapping is unconfirmed). The leader's
+    //   HP 35 / cls 96 / lv 3 are UNVERIFIED placeholders (no direct
+    //   read; cls 96 is most likely wrong -- B-lane §2.5); the leader
+    //   is unattackable (targetable=false) and faction 0, and leaves
+    //   silently in the T6 enemy phase (departBoss, task 14).
+    {10, 15, 109, 35, 35, 0, 3, true, false, {0, 0}, 35, 0, 96, 14, 6, 95, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7, 0, false},  // bandit leader, icon 109 (dark-blue hair + red headband; NOT red-haired -- T12 measurement note)
+    {2, 18, 1153, 28, 28, 0, 2, true, false, {0, 0}, 28, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7, 0, true},  // soldier bandit, icon 1153 (X3 cls-96 soldier sprite)
+    {3, 18, 1153, 28, 28, 0, 2, true, false, {0, 0}, 28, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7, 0, true},  // soldier bandit
+    {5, 19, 1153, 28, 28, 0, 2, true, false, {0, 0}, 28, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7, 0, true},  // soldier bandit
 };
 
 // Opening-battle march formation (T5): VERIFIED against the original.
@@ -696,6 +713,30 @@ void Battle::loadOpeningBattle() {
     openingStoryEvents_ = true;
     s3EventFired_ = false;
     s3EventPending_ = false;
+    // fd2-4 task 14: reset the wave schedule + boss departure.
+    seWaveSpawned_ = false;
+    northWaveSpawned_ = false;
+    finalWaveSpawned_ = false;
+    bossDeparted_ = false;
+    turnStartFaction0_ = livingFaction0Count();
+    // fd2-4 task 13: arm the s5/s6 story events (T4 attack trigger
+    // for s5, s5-played trigger for s6).
+    s3ReinforcementSaveIdx_.clear();
+    s5EventFired_ = false;
+    s5EventPending_ = false;
+    s6EventArmed_ = false;
+    s6EventFired_ = false;
+    s6EventPending_ = false;
+    enemyPhaseBannerShown_ = false;
+    // fd2-4 task 15: reset the post-battle s7/s8/s9 state (armed
+    // only by checkBattleEnd on Victory; s8 only after s7 plays).
+    s7EventPending_ = false;
+    s7Played_ = false;
+    s8EventPending_ = false;
+    s8Played_ = false;
+    s9Played_ = false;
+    sonJoined_ = false;
+    postBattleDone_ = false;
 }
 
 // --- fd2-4 task 12: s3 reinforcement event --------------------------
@@ -711,12 +752,17 @@ void Battle::loadOpeningBattle() {
 // no victory counting); they render through the sprite mirror.
 void Battle::spawnS3Reinforcements() {
     static const int kNewSoldierTiles[][2] = {{6, 10}, {6, 11}, {7, 11}, {8, 11}};
+    // fd2-4 task 13: record the new soldiers' saveIdx values so the
+    // s5 trigger can recognise an attack on any of them, wherever
+    // they have moved to by T4.
+    s3ReinforcementSaveIdx_.clear();
     for (const auto& t : kNewSoldierTiles) {
         BattleUnit s = kOpeningBattleUnits[4];
         s.x = t[0];
         s.y = t[1];
         s.acted = true;
         s.saveIdx = static_cast<int>(units_.size());
+        s3ReinforcementSaveIdx_.push_back(s.saveIdx);
         units_.push_back(s);
         mapUnits_.push_back(
             MapUnit{s.x, s.y, s.iconBase, s.number, s.acted});
@@ -735,6 +781,443 @@ void Battle::spawnS3Reinforcements() {
                     "(%d,%d) hp=%d icon=%d acted=%d\n",
                     u.saveIdx, u.isEnemy ? 1 : 0, u.x, u.y, u.hp,
                     u.iconBase, u.acted ? 1 : 0);
+}
+
+// --- fd2-4 task 14: waves + boss departure -------------------------
+// Spawns one wave unit at (x, y), skipping to a nearby free tile
+// when the target is occupied (a wave must never stack on a live
+// unit). Returns the new unit's saveIdx, or -1 when no free tile
+// was found nearby. The unit is acted=true (it skips its spawn
+// enemy phase, like the s3 reinforcements) and joins the sprite
+// mirror via rebuildSprites().
+int Battle::spawnWaveUnit(const BattleUnit& tmpl, int x, int y) {
+    static const int kOffsets[][2] = {{0, 0}, {1, 0}, {-1, 0}, {0, 1},
+                                      {0, -1}, {1, 1}, {-1, -1}, {1, -1},
+                                      {-1, 1}, {2, 0}, {-2, 0}, {0, 2},
+                                      {0, -2}, {2, 1}, {-2, -1}};
+    // saveIdx must stay unique among LIVING units: units_.size()
+    // is wrong here -- the boss departure (T6) shrinks units_ by
+    // one, so a later spawn would reuse a live unit's saveIdx
+    // (e.g. the north wave's 18) and aiUnitIndexBySaveIdx would
+    // find the wrong unit. Take max+1 instead.
+    int nextSave = -1;
+    for (const auto& u : units_) nextSave = std::max(nextSave, u.saveIdx);
+    ++nextSave;
+    for (const auto& o : kOffsets) {
+        int tx = x + o[0], ty = y + o[1];
+        if (tx < 0 || ty < 0) continue;
+        bool occupied = false;
+        for (const auto& u : units_)
+            if (u.x == tx && u.y == ty) {
+                occupied = true;
+                break;
+            }
+        if (occupied) continue;
+        BattleUnit s = tmpl;
+        s.x = tx;
+        s.y = ty;
+        s.acted = true;
+        s.saveIdx = nextSave;
+        units_.push_back(s);
+        mapUnits_.push_back(
+            MapUnit{s.x, s.y, s.iconBase, s.number, s.acted});
+        return s.saveIdx;
+    }
+    std::printf("fd2x86: wave spawn: no free tile near (%d,%d), unit "
+                "skipped\\n",
+                x, y);
+    return -1;
+}
+
+void Battle::spawnSEWave() {
+    // Southeast wave, T4 enemy phase: 4 soldiers at the fixed tiles
+    // the original shows in battle 55/58 (identical in both;
+    // T14-WAVE-SCHEDULE.md §1.2). Same template as the original
+    // soldiers (HP 28 / lv 2, measured).
+    static const int kTiles[][2] = {{13, 19}, {14, 18}, {16, 18}, {17, 18}};
+    BattleUnit tmpl = kOpeningBattleUnits[4];
+    int n = 0;
+    for (const auto& t : kTiles)
+        if (spawnWaveUnit(tmpl, t[0], t[1]) >= 0) ++n;
+    seWaveSpawned_ = true;
+    rebuildSprites();
+    std::printf("fd2x86: SE wave spawned (T4 enemy phase): %d soldiers "
+                "(13,19)/(14,18)/(16,18)/(17,18); units=%zu\\n",
+                n, units_.size());
+}
+
+void Battle::spawnNorthWave() {
+    // North wave, T6 enemy phase (T7 start): 4 soldiers at the
+    // fixed tiles the original shows in battle 25/28/29 (identical
+    // in all three; T14-WAVE-SCHEDULE.md §1.4).
+    static const int kTiles[][2] = {{8, 8}, {8, 9}, {8, 10}, {9, 10}};
+    BattleUnit tmpl = kOpeningBattleUnits[4];
+    int n = 0;
+    for (const auto& t : kTiles)
+        if (spawnWaveUnit(tmpl, t[0], t[1]) >= 0) ++n;
+    northWaveSpawned_ = true;
+    rebuildSprites();
+    std::printf("fd2x86: north wave spawned (T6 enemy phase): %d "
+                "soldiers (8,8)/(8,9)/(8,10)/(9,10); units=%zu\\n",
+                n, units_.size());
+}
+
+void Battle::spawnFinalWave() {
+    // Final wave: the last wave of the schedule. Spawns in the enemy
+    // phase of the first turn >= 7 that started with 0 living
+    // faction-0 enemies (see maybeSpawnWaves). Composition follows
+    // the T11 memory table (T14-WAVE-SCHEDULE.md §2.3): the dragon
+    // (cls 97, lv 3, HP 72, faction 0 -- the only surviving enemy
+    // in the original's T11 table) + 4 soldiers (cls 96) + the
+    // A-group (cls 68, faction 1, does not count toward victory).
+    // The A-group's exact count / spawn turn is UNPROVEN (A-lane
+    // §5.4); 4 is used because the T11 table holds 4 A-group
+    // records in total and no earlier wave is known to carry them.
+    // Spawn tiles are the north-hut area (the original's final-wave
+    // map frames); the dragon spawns at (10,13), his T11 position.
+    // Icons follow the iconBase = cls*12+1 rule (battle.cpp:173,
+    // verified for cls 0/4/30/96): A-group cls 68 -> 817, dragon
+    // cls 97 -> 1165. Neither icon is directly measured; marked.
+    BattleUnit dragon = kOpeningBattleUnits[4];
+    dragon.iconBase = 97 * 12 + 1;  // 1165 (rule-derived, unmeasured)
+    dragon.number = 72;
+    dragon.hp = 72;
+    dragon.maxHp = 72;
+    dragon.level = 3;
+    dragon.cls = 97;
+    dragon.faction = 0;
+    // AP/DP/MV stay the soldier template's placeholders (12/5/4):
+    // the memory table's +0x37/+0x39/+0x3e words for the dragon are
+    // 24/9/6, but their AP/DP/MV mapping is UNCONFIRMED (C-lane
+    // §2.1) and must not be copied in as AP/DP. Recorded here for
+    // the mapping work: dragon words 24/9/6, A-group words 10/4/2.
+    BattleUnit aGroup = kOpeningBattleUnits[4];
+    aGroup.iconBase = 68 * 12 + 1;  // 817 (rule-derived, unmeasured)
+    aGroup.number = 36;
+    aGroup.hp = 36;
+    aGroup.maxHp = 36;
+    aGroup.level = 2;
+    aGroup.cls = 68;
+    aGroup.faction = 1;
+    BattleUnit soldier = kOpeningBattleUnits[4];
+    int n = 0;
+    if (spawnWaveUnit(dragon, 10, 13) >= 0) ++n;
+    static const int kSoldierTiles[][2] = {{6, 10}, {6, 11}, {7, 11}, {8, 11}};
+    for (const auto& t : kSoldierTiles)
+        if (spawnWaveUnit(soldier, t[0], t[1]) >= 0) ++n;
+    static const int kAGroupTiles[][2] = {{8, 8}, {8, 9}, {9, 10}, {9, 11}};
+    for (const auto& t : kAGroupTiles)
+        if (spawnWaveUnit(aGroup, t[0], t[1]) >= 0) ++n;
+    finalWaveSpawned_ = true;
+    rebuildSprites();
+    std::printf("fd2x86: final wave spawned: dragon + soldiers + "
+                "A-group (%d units); units=%zu\\n",
+                n, units_.size());
+}
+
+void Battle::maybeSpawnWaves() {
+    if (!openingStoryEvents_) return;
+    if (state_ != BattleState::EnemyPhase) return;
+    // Fixed waves (schedule-driven, A-lane §1.2/§1.4).
+    if (turn_ == 4 && !seWaveSpawned_) spawnSEWave();
+    if (turn_ == 6 && !northWaveSpawned_) spawnNorthWave();
+    // Boss departure (approximation, B-lane §5.6): the measured
+    // window is T5-T7, median T6. He leaves during the enemy phase,
+    // silently -- no dialogue, no cut-in, no camera change.
+    if (turn_ == 6 && !bossDeparted_) departBoss();
+    // Final wave: the first turn >= 7 that started with 0 living
+    // faction-0 enemies, once the fixed waves have spawned. The
+    // >= 7 guard keeps it from coinciding with the north wave at
+    // T6 (the original's final wave comes after the fixed waves,
+    // T10/T11 in the observed runs).
+    if (!finalWaveSpawned_ && seWaveSpawned_ && northWaveSpawned_ &&
+        turn_ >= 7 && turnStartFaction0_ == 0)
+        spawnFinalWave();
+}
+
+void Battle::departBoss() {
+    for (std::size_t i = 0; i < units_.size(); ++i) {
+        BattleUnit& u = units_[i];
+        if (!u.isEnemy || u.targetable) continue;
+        std::printf("fd2x86: boss departs (T%d enemy phase): saveIdx=%d "
+                    "at (%d,%d), silently removed\\n",
+                    turn_, u.saveIdx, u.x, u.y);
+        units_.erase(units_.begin() + static_cast<long>(i));
+        mapUnits_.clear();
+        for (const auto& m : units_)
+            mapUnits_.push_back(
+                MapUnit{m.x, m.y, m.iconBase, m.number, m.acted});
+        rebuildSprites();
+        bossDeparted_ = true;
+        return;
+    }
+    // Already gone (e.g. the scenario harness removed him).
+    bossDeparted_ = true;
+}
+
+// --- fd2-4 task 14: acceptance harnesses ---------------------------
+// applyScenarioOpeningT6(): the T6-start state -- the 3 original
+// soldiers dead, the s3 reinforcements + the SE wave on the map
+// (their spawn tiles), the boss still present, s5 played and s6
+// armed (so the s6 dialogue plays at the T6 END, as in battle
+// 55/58) -- so the north-wave spawn + the boss departure can be
+// tested without playing five turns of combat. The s3
+// reinforcements reuse saveIdx 4-7 (the dead soldiers' slots),
+// the SE soldiers take 8-11, as the live flow assigns them.
+void Battle::applyScenarioOpeningT6() {
+    units_.erase(
+        std::remove_if(units_.begin(), units_.end(),
+                       [](const BattleUnit& u) {
+                           return u.saveIdx >= 4 && u.saveIdx <= 6;
+                       }),
+        units_.end());
+    s3ReinforcementSaveIdx_.clear();
+    static const int kS3Tiles[][2] = {{6, 10}, {6, 11}, {7, 11}, {8, 11}};
+    for (const auto& t : kS3Tiles) {
+        BattleUnit s = kOpeningBattleUnits[4];
+        s.x = t[0];
+        s.y = t[1];
+        s.acted = false;
+        s.saveIdx = static_cast<int>(units_.size());
+        s3ReinforcementSaveIdx_.push_back(s.saveIdx);
+        units_.push_back(s);
+    }
+    static const int kSETiles[][2] = {{13, 19}, {14, 18}, {16, 18}, {17, 18}};
+    for (const auto& t : kSETiles) {
+        BattleUnit s = kOpeningBattleUnits[4];
+        s.x = t[0];
+        s.y = t[1];
+        s.acted = false;
+        s.saveIdx = static_cast<int>(units_.size());
+        units_.push_back(s);
+    }
+    mapUnits_.clear();
+    for (const auto& u : units_)
+        mapUnits_.push_back(
+            MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
+    for (auto& u : units_)
+        if (!u.isEnemy) u.acted = false;
+    rebuildSprites();
+    s3EventFired_ = true;
+    s5EventFired_ = true;
+    s6EventArmed_ = true;
+    s6EventFired_ = false;
+    seWaveSpawned_ = true;
+    northWaveSpawned_ = false;
+    finalWaveSpawned_ = false;
+    bossDeparted_ = false;
+    turnStartFaction0_ = livingFaction0Count();
+    turn_ = 6;
+    state_ = BattleState::Map;
+    selectedUnit_ = -1;
+    statusUnit_ = -1;
+    result_ = BattleResult::InProgress;
+    view_.setCamera(initCamX_, initCamY_);
+    view_.setCursor(heroX_, heroY_);
+    std::printf("fd2x86: scenario opening-t6: turn 6, %zu units "
+                "(boss + 4 s3 + 4 SE), s6 armed, camera (%d,%d)\n",
+                units_.size(), initCamX_, initCamY_);
+}
+
+// applyScenarioOpeningFinal(): the T7-start state with the board
+// clear of faction-0 enemies -- the 3 friendlies only, the boss
+// already departed, the SE + north waves already spawned -- so the
+// final-wave spawn (first turn >= 7 starting at 0 faction-0) and
+// the waves-exhausted victory can be tested directly. The A-group
+// (faction 1) is part of the final wave; the victory check must
+// fire while A-group units are still alive.
+void Battle::applyScenarioOpeningFinal() {
+    units_.erase(
+        std::remove_if(units_.begin(), units_.end(),
+                       [](const BattleUnit& u) { return u.isEnemy; }),
+        units_.end());
+    mapUnits_.clear();
+    for (const auto& u : units_)
+        mapUnits_.push_back(
+            MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
+    for (auto& u : units_)
+        if (!u.isEnemy) u.acted = false;
+    rebuildSprites();
+    s3EventFired_ = true;
+    s5EventFired_ = true;
+    s6EventArmed_ = true;
+    s6EventFired_ = true;
+    seWaveSpawned_ = true;
+    northWaveSpawned_ = true;
+    finalWaveSpawned_ = false;
+    bossDeparted_ = true;
+    turnStartFaction0_ = 0;
+    turn_ = 7;
+    state_ = BattleState::Map;
+    selectedUnit_ = -1;
+    statusUnit_ = -1;
+    result_ = BattleResult::InProgress;
+    view_.setCamera(initCamX_, initCamY_);
+    view_.setCursor(heroX_, heroY_);
+    std::printf("fd2x86: scenario opening-final: turn 7, %zu units "
+                "(friendlies only), final wave pending, camera "
+                "(%d,%d)\n",
+                units_.size(), initCamX_, initCamY_);
+}
+
+// applyScenarioOpeningAGroup(): the faction-1 victory test. The
+// board holds the 3 friendlies + ONLY the A-group (4 units, cls
+// 68, faction 1) -- no faction-0 enemy at all -- and every wave
+// flag is set (waves exhausted). The victory rule (checkBattleEnd:
+// no living faction-0 AND waves exhausted) must fire Victory on
+// the next END even though 4 A-group units are alive, proving
+// faction 1 never blocks victory. This is the focused form of the
+// runA claim: the full final-wave combat grinds the A-group to
+// death on counters before the dragon dies, so a 30-turn combat
+// cannot isolate the faction-1 rule. The A-group template is the
+// same as spawnFinalWave's (HP 36, lv 2, cls 68, faction 1).
+void Battle::applyScenarioOpeningAGroup() {
+    applyScenarioOpeningFinal();
+    BattleUnit aGroup = kOpeningBattleUnits[4];
+    aGroup.iconBase = 68 * 12 + 1;  // 817 (rule-derived, unmeasured)
+    aGroup.number = 36;
+    aGroup.hp = 36;
+    aGroup.maxHp = 36;
+    aGroup.level = 2;
+    aGroup.cls = 68;
+    aGroup.faction = 1;
+    static const int kAGroupTiles[][2] = {{8, 8}, {8, 9}, {9, 10}, {9, 11}};
+    int n = 0;
+    for (const auto& t : kAGroupTiles)
+        if (spawnWaveUnit(aGroup, t[0], t[1]) >= 0) ++n;
+    finalWaveSpawned_ = true;
+    turnStartFaction0_ = 0;
+    rebuildSprites();
+    std::printf("fd2x86: scenario opening-agroup: turn 7, %zu units "
+                "(3 friendlies + %d A-group, 0 faction-0), waves "
+                "exhausted\n",
+                units_.size(), n);
+}
+
+// applyScenarioOpeningDefeat(): the defeat-transition test. The
+// T6-start state (boss + 4 s3 + 4 SE soldiers) with every
+// friendly at 1 HP / 1 maxHP, clustered on row 12, and three
+// mobile SE soldiers repositioned adjacent to them (one per
+// friendly). An idle party cannot wipe by idling: the mobile
+// enemies deal ~3/hit and die to the party's 6-damage counters
+// after ~6 attacks each, ~86 damage total against 127 HP (runC
+// first try: 10 idle turns, 27 combats, nobody died). HP alone
+// does not work either: the enemy phase opens with the original
+// 1a30b friendly regen (HP += maxHP/5), which heals 7-10/turn
+// (runC second try). Clustering alone does not work either: the
+// enemy AI only ever engages the friend (8,16), and after she
+// dies it stops attacking the hero/whiteblue entirely (runC
+// third/fourth tries: 3-4 combats, 1 kill, then silence for
+// 7 turns -- an AI gap, recorded separately, not the defeat
+// transition). So the fixture puts an attacker adjacent to each
+// friendly at 1 HP: the T6 enemy phase kills all three in one
+// phase, DEFEAT fires, and the red-sword animation plays. The
+// defeat test is about the DEFEAT -> red-sword transition, not
+// combat balance or AI quality.
+void Battle::applyScenarioOpeningDefeat() {
+    applyScenarioOpeningT6();
+    for (auto& u : units_) {
+        if (!u.isEnemy) {
+            u.hp = 1;
+            u.maxHp = 1;
+            u.number = 1;
+        }
+    }
+    // Cluster the party on the enemy's approach path (row 12), not
+    // on the spread-out deployment tiles: at deployment only the
+    // friend (8,16) is ever reached.
+    static const int kDefeatTiles[][2] = {{7, 12}, {8, 12}, {9, 12}};
+    int fi = 0;
+    for (auto& u : units_) {
+        if (!u.isEnemy) {
+            u.x = kDefeatTiles[fi][0];
+            u.y = kDefeatTiles[fi][1];
+            ++fi;
+        }
+    }
+    // The T6 scenario left the cursor on the old hero tile (7,14);
+    // move it to the hero's new tile so END/menu input lands on
+    // the party.
+    view_.setCursor(kDefeatTiles[0][0], kDefeatTiles[0][1]);
+    // Put one mobile SE soldier adjacent to each friendly (south
+    // row, open ground): (7,13) by the hero, (8,13) by the
+    // friend, (9,13) by whiteblue. SE soldiers are saveIdx 8-11
+    // (mobile, AI runs them) with acted=false, so they attack in
+    // the T6 enemy phase. The friend was already attacked from
+    // (8,13) in an earlier runC, so that tile is a valid attack
+    // position.
+    static const int kAttackerTiles[][2] = {{7, 13}, {8, 13}, {9, 13}};
+    int ai = 0;
+    for (auto& u : units_) {
+        if (u.isEnemy && u.saveIdx >= 8 && u.saveIdx <= 10) {
+            u.x = kAttackerTiles[ai][0];
+            u.y = kAttackerTiles[ai][1];
+            ++ai;
+        }
+    }
+    syncMapUnits();
+    std::printf("fd2x86: scenario opening-defeat: turn 6, %zu units, "
+                "friendlies at 1 HP, 3 attackers adjacent\n",
+                units_.size());
+}
+
+// --- fd2-4 task 15: post-battle s7/s8/s9 ----------------------------
+// joinSon(): the son Harugo (小千) joins the party after s9. The
+// original's join is the s9 dialogue itself (b8: the son introduces
+// himself; b9: "以後你就是我們的伙伴了"; b10: he agrees) -- the
+// mechanical record here is the flag + the son leaving the map
+// with the party. His NPC sprite at (11,13) (FDICON 12) is
+// removed (he is no longer standing at the house); the father NPC
+// at (11,12) stays on the island (S1-S9-S11-LABEL-125.md §3).
+// His battle stats (class/HP/etc. for future battles) are
+// UNMEASURED and are NOT invented here -- no BattleUnit is added;
+// the party roster for future battles is a later task.
+void Battle::joinSon() {
+    if (sonJoined_) return;
+    sonJoined_ = true;
+    npcUnits_.erase(
+        std::remove_if(npcUnits_.begin(), npcUnits_.end(),
+                       [](const MapUnit& m) {
+                           return m.x == 11 && m.y == 13 &&
+                                  m.iconBase == 12;
+                       }),
+        npcUnits_.end());
+    rebuildSprites();
+    std::printf("fd2x86: son Harugo joined the party (left (11,13) "
+                "with the party; father stays on the island)\n");
+}
+
+// applyScenarioOpeningVictory(): the post-battle-sequence test.
+// T7, waves exhausted (SE + north + final all spawned), one
+// faction-0 soldier left at 1 HP next to the hero -- a single
+// hero attack kills it, Victory fires, and the s7/s8/s9 sequence
+// can be tested without a full 26-turn battle. The soldier is a
+// test fixture (pre-wounded to 1 HP; maxHp stays 28, the measured
+// value); the full-battle path (final wave fought to Victory) is
+// verified separately. The hero starts at (7,14), the soldier at
+// (7,12): the hero walks to (7,13) and attacks (adjacent).
+void Battle::applyScenarioOpeningVictory() {
+    applyScenarioOpeningFinal();
+    BattleUnit s = kOpeningBattleUnits[4];
+    s.x = 7;
+    s.y = 12;
+    s.hp = 1;
+    s.number = 1;
+    s.acted = true;
+    int idx = spawnWaveUnit(s, 7, 12);
+    finalWaveSpawned_ = true;
+    turnStartFaction0_ = livingFaction0Count();
+    s7EventPending_ = false;
+    s7Played_ = false;
+    s8EventPending_ = false;
+    s8Played_ = false;
+    s9Played_ = false;
+    sonJoined_ = false;
+    postBattleDone_ = false;
+    std::printf("fd2x86: scenario opening-victory: turn 7, %zu units "
+                "(3 friendlies + 1 wounded soldier at 1 HP, saveIdx "
+                "%d), waves exhausted, victory pending one kill\n",
+                units_.size(), idx);
 }
 
 // Dialogue backdrop for the story event: map + sprites only, no
@@ -765,6 +1248,14 @@ void Battle::applyScenarioOpeningS3() {
         if (!u.isEnemy) u.acted = false;
     rebuildSprites();
     turn_ = 3;
+    // fd2-4 task 14: the scenario starts at T3 with only the boss
+    // as a faction-0 enemy (the 3 soldiers are removed above); the
+    // wave schedule is unspawned.
+    seWaveSpawned_ = false;
+    northWaveSpawned_ = false;
+    finalWaveSpawned_ = false;
+    bossDeparted_ = false;
+    turnStartFaction0_ = livingFaction0Count();
     state_ = BattleState::Map;
     selectedUnit_ = -1;
     statusUnit_ = -1;
@@ -780,17 +1271,54 @@ void Battle::applyScenarioOpeningS3() {
 // Called after every combat resolution and after the enemy phase.
 void Battle::checkBattleEnd() {
     if (result_ != BattleResult::InProgress) return;
-    bool anyEnemy = false, anyFriendly = false;
+    // fd2-4 task 14: the default victory hook (0x205b4,
+    // S1-VICTORY-TRIGGER.md §1.3) -- the battle ends when no
+    // faction-0 enemy survives, AND the wave schedule is exhausted.
+    // Faction-1 enemies (the A-group, cls 68) never block victory;
+    // the boss is faction 0 but leaves on his own (departBoss), so
+    // he never blocks it either. Killing all visible enemies does
+    // NOT win while waves remain (the original keeps spawning --
+    // 53 T9 / 56 T8 kill-all but no s9, waves still scheduled).
+    // Defeat is unchanged: no friendly survives.
+    bool anyFaction0 = false, anyFriendly = false;
     for (const auto& u : units_) {
-        if (u.isEnemy)
-            anyEnemy = true;
-        else
+        if (u.isEnemy && u.faction == 0)
+            anyFaction0 = true;
+        else if (!u.isEnemy)
             anyFriendly = true;
     }
-    if (!anyEnemy)
+    if (!anyFaction0 && wavesExhausted()) {
         result_ = BattleResult::Victory;
-    else if (!anyFriendly)
+        // fd2-4 task 15: Victory arms the post-battle s7 event.
+        // The caller (runOpeningBattle) plays s7 in the next enemy
+        // phase (after the banner), then s8 at the next player
+        // phase end, then s9, then the son joins and the scene cuts
+        // to the town shop. Victory alone does NOT end the loop --
+        // the caller exits only after the post-battle sequence
+        // (isPostBattleDone). Only the opening battle has a
+        // post-battle sequence (openingStoryEvents_); X3 Victory
+        // is unaffected (its caller never reads s7).
+        if (openingStoryEvents_ && !s7EventPending_ && !s7Played_) {
+            s7EventPending_ = true;
+            std::printf("fd2x86: post-battle s7 armed (victory, turn "
+                        "%d)\n",
+                        turn_);
+        }
+    } else if (!anyFriendly)
         result_ = BattleResult::Defeat;
+}
+
+int Battle::livingFaction0Count() const {
+    int n = 0;
+    for (const auto& u : units_)
+        if (u.isEnemy && u.faction == 0) ++n;
+    return n;
+}
+
+bool Battle::wavesExhausted() const {
+    // Non-opening battles have no wave schedule: exhausted.
+    if (!openingStoryEvents_) return true;
+    return seWaveSpawned_ && northWaveSpawned_ && finalWaveSpawned_;
 }
 
 const BattleUnit* Battle::unitAtCursor() const {
@@ -897,11 +1425,21 @@ void Battle::advancePhase() {
         // T5: a friendly wiped out during the enemy phase ends the
         // battle (Defeat); the caller checks result().
         checkBattleEnd();
+        // fd2-4 task 13: leaving the enemy phase -- the banner is no
+        // longer showing. Without this the flag stays true from the
+        // previous enemy phase and the s5 dialogue would play at the
+        // T4 attack instead of after the T5 banner.
+        enemyPhaseBannerShown_ = false;
         state_ = BattleState::PlayerPhase;
         return;
     }
     if (state_ == BattleState::PlayerPhase) {
         ++turn_;
+        // fd2-4 task 14: record how many faction-0 enemies are
+        // alive when this turn starts -- the final wave spawns in
+        // the enemy phase of the first turn >= 7 that starts at 0
+        // (see maybeSpawnWaves).
+        turnStartFaction0_ = livingFaction0Count();
         // A new player turn: every friendly unit can act again.
         // (Verified: in the original, turn 2 the hero at (10,15)
         // is actionable after an END.) The END confirm marks them
@@ -949,6 +1487,9 @@ void Battle::maybeAutoEnemyPhase() {
     syncMapUnits();
     selectedUnit_ = -1;
     marchAutoPhasePending_ = false;
+    // fd2-4 task 13: a fresh enemy phase -- the banner has not been
+    // shown yet (the s5 dialogue waits for it).
+    enemyPhaseBannerShown_ = false;
     state_ = BattleState::EnemyPhase;
 }
 
@@ -966,6 +1507,9 @@ void Battle::confirmYes() {
             // R2: a manual END disarms the march auto-enemy-phase
             // timer (it is already entering the enemy phase).
             marchAutoPhasePending_ = false;
+            // fd2-4 task 13: a fresh enemy phase -- the banner has
+            // not been shown yet (the s5 dialogue waits for it).
+            enemyPhaseBannerShown_ = false;
             state_ = BattleState::EnemyPhase;
             // fd2-4 task 12: s3 trigger. The original plays s11 b0 +
             // s3 b0-b11 at the start of the T3 enemy phase, right
@@ -980,6 +1524,33 @@ void Battle::confirmYes() {
                 s3EventPending_ = true;
                 std::printf("fd2x86: s3 story event triggered (turn 3 "
                             "END, 3 original soldiers dead)\n");
+            }
+            // fd2-4 task 13: s6 trigger. The original plays s6 b0-b5
+            // at T6, after the END confirm and BEFORE the ENEMY PHASE
+            // banner (the same pre-banner slot as s3 at T3; battle
+            // 55/58), but only when s5 played in T5 (the caller arms
+            // it after the s5 dialogue). Flag it for the caller; the
+            // banner itself is rendered after the dialogue returns.
+            if (openingStoryEvents_ && turn_ == 6 && s6EventArmed_ &&
+                !s6EventFired_) {
+                s6EventFired_ = true;
+                s6EventPending_ = true;
+                std::printf("fd2x86: s6 story event triggered (turn 6 "
+                            "END, s5 played)\n");
+            }
+            // fd2-4 task 15: s8 trigger. The original plays s8 b0 at
+            // the player-phase end after s7 (T13, battle 125 -- all
+            // friendlies standby), then s9 follows immediately. Flag
+            // it for the caller (pre-banner slot, like s3/s6); the
+            // caller plays s8 + s9, then the son joins and the scene
+            // cuts to the town shop. Only after s7 has PLAYED (not
+            // just armed -- s7 plays in the enemy phase, s8 at the
+            // next player-phase end).
+            if (openingStoryEvents_ && s7Played_ && !s8Played_ &&
+                !s8EventPending_) {
+                s8EventPending_ = true;
+                std::printf("fd2x86: s8 story event triggered (player "
+                            "phase end, s7 played)\n");
             }
             break;
         }
@@ -1219,6 +1790,12 @@ std::vector<int> Battle::attackTargets(int unitIdx, int atX,
     for (std::size_t i = 0; i < units_.size(); ++i) {
         const BattleUnit& v = units_[i];
         if (!v.isEnemy) continue;
+        // fd2-4 task 14: the opening boss is unattackable (battle
+        // 44/45: p2 attack disabled in range; 918 attacks, 0 hit
+        // him -- T14-BOSS.md §2). He is never a target, so when
+        // only he is in range computeP2Flags() disables the attack
+        // slot (matching the original's p2 disabled frames).
+        if (!v.targetable) continue;
         int dist = std::abs(v.x - atX) + std::abs(v.y - atY);
         if (dist < u.weaponMinR) continue;  // min range (u5: 2)
         if (fl.count({v.x, v.y})) out.push_back(static_cast<int>(i));
@@ -2023,6 +2600,12 @@ void Battle::aiEnemyPhase() {
 }
 
 void Battle::advanceEnemies() {
+    // fd2-4 task 14: waves spawn / the boss departs during the
+    // enemy phase, before the AI acts -- so the s6 dialogue (which
+    // plays pre-banner, before this runs) still sees the boss on
+    // the map, as in the original (battle 55: s6 at T6 pre-banner,
+    // boss leaves inside the T6 enemy phase).
+    maybeSpawnWaves();
     // 1a30b step (1): friendly regen (HP += maxHP/5, capped).
     // No-op in turns 1-2 (all friendlies at full HP when the
     // enemy phase starts), but part of the original sequence.
@@ -2140,6 +2723,30 @@ std::string Battle::applyKey(const std::string& key) {
     // banner for a few seconds, then continues automatically).
     if (state_ == BattleState::EnemyPhase ||
         state_ == BattleState::PlayerPhase) {
+        // fd2-4 task 13: s5 plays after the ENEMY PHASE banner, before
+        // the enemies act -- but only in the T5 enemy phase (turn_ ==
+        // 5). The T4 attack arms it; the T4 enemy phase and the T5
+        // player phase run first (the original: T4 attack -> T4 enemy
+        // phase (s4) -> T5 player phase -> T5 enemy phase (s5)). The
+        // caller plays the cut-in + dialogue and clears the flag;
+        // this keypress only reports the pending event and does not
+        // advance the phase.
+        if (state_ == BattleState::EnemyPhase && s5EventPending_ &&
+            turn_ == 5) {
+            return "enemy-phase s5 story pending";
+        }
+        // fd2-4 task 15: s7 plays after the ENEMY PHASE banner in
+        // the first enemy phase after Victory (armed by
+        // checkBattleEnd). Same mechanism as s5: this keypress only
+        // reports the pending event and does not advance the phase,
+        // so the caller's s7 check (gated on
+        // enemyPhaseBannerShown) can fire before the flag is
+        // cleared. No turn gate: s7 is armed only on Victory, which
+        // happens once. (s5 and s7 cannot co-occur: s5 is T5, s7 is
+        // post-Victory at T7+.)
+        if (state_ == BattleState::EnemyPhase && s7EventPending_) {
+            return "enemy-phase s7 story pending";
+        }
         advancePhase();
         return state_ == BattleState::PlayerPhase
                    ? "enemy-phase -> player-phase"
@@ -2532,7 +3139,33 @@ std::string Battle::applyKey(const std::string& key) {
                 return "target select Return on non-target tile "
                        "(no-op)";
             int atk = p2Unit_;
+            // fd2-4 task 13: s5 trigger is checked against the target
+            // BEFORE resolveCombat (a kill erases the unit, and a
+            // counterattack kill can erase the attacker too, shifting
+            // indices). Any friendly attacking a T3 reinforcement
+            // soldier in T4 arms s5; the attack itself triggers, a
+            // kill is not required (battle 49/51/55/56/58/59/60: the
+            // target survived and s5 still played in the T5 enemy
+            // phase; the attacker need not be the hero).
+            int tgtSave = units_[static_cast<std::size_t>(tgt)].saveIdx;
+            int atkSave = units_[static_cast<std::size_t>(atk)].saveIdx;
+            bool atkIsEnemy =
+                units_[static_cast<std::size_t>(atk)].isEnemy;
+            bool tgtIsReinforcement =
+                std::find(s3ReinforcementSaveIdx_.begin(),
+                          s3ReinforcementSaveIdx_.end(),
+                          tgtSave) != s3ReinforcementSaveIdx_.end();
             CombatResult r = resolveCombat(atk, tgt);
+            if (turn_ == 4 && openingStoryEvents_ && s3EventFired_ &&
+                !s5EventFired_ && !s5EventPending_ && tgtIsReinforcement &&
+                !atkIsEnemy) {
+                s5EventFired_ = true;
+                s5EventPending_ = true;
+                std::printf("fd2x86: s5 story event triggered (turn 4, "
+                            "friendly unit %d attacked reinforcement "
+                            "soldier saveIdx=%d)\n",
+                            atkSave, tgtSave);
+            }
             p1Unit_ = -1;
             state_ = BattleState::Map;
             return "combat: unit " + std::to_string(atk) + " -> unit " +
@@ -2781,6 +3414,10 @@ void Battle::render(Framebuffer& fb) const {
         return;
     }
     if (state_ == BattleState::EnemyPhase) {
+        // fd2-4 task 13: the banner is now on screen; the s5 dialogue
+        // plays only after this (the original shows s5 ~4 s after
+        // the T5 banner).
+        enemyPhaseBannerShown_ = true;
         blitArt(fb, kBannerGlyph_enemy, 97, 87, 0);
         return;
     }
