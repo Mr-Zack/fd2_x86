@@ -1,0 +1,27 @@
+{"t": 0.22, "kind": "test_copy_ready_sha_ok"}
+{"t": 4.47, "kind": "dosbox_window", "wid": "2097163"}
+{"t": 46.44, "kind": "title_found", "poll": 9}
+{"t": 46.46, "kind": "start_pressed"}
+{"t": 55.79, "kind": "walk_done_dialogue_up", "shot": 13}
+{"t": 84.86, "kind": "s0b5_reached", "page": 6}
+{"t": 85.03, "kind": "dense_series_start", "n": 50, "interval": 0.15}
+{"t": 85.03, "kind": "dense_frame", "i": 0, "box": false, "box_kind": null}
+{"t": 85.32, "kind": "dense_frame", "i": 1, "box": false, "box_kind": null}
+{"t": 85.6, "kind": "dense_frame", "i": 2, "box": false, "box_kind": null}
+{"t": 85.89, "kind": "dense_frame", "i": 3, "box": false, "box_kind": null}
+{"t": 86.14, "kind": "dense_frame", "i": 4, "box": false, "box_kind": null}
+{"t": 86.43, "kind": "dense_frame", "i": 5, "box": false, "box_kind": null}
+{"t": 86.71, "kind": "dense_frame", "i": 6, "box": false, "box_kind": null}
+{"t": 87.01, "kind": "dense_frame", "i": 7, "box": false, "box_kind": null}
+{"t": 87.3, "kind": "dense_frame", "i": 8, "box": false, "box_kind": null}
+{"t": 87.59, "kind": "dense_frame", "i": 9, "box": false, "box_kind": null}
+{"t": 87.9, "kind": "dense_frame", "i": 10, "box": false, "box_kind": null}
+{"t": 88.2, "kind": "dense_frame", "i": 11, "box": false, "box_kind": null}
+{"t": 88.5, "kind": "dense_frame", "i": 12, "box": false, "box_kind": null}
+{"t": 88.8, "kind": "dense_frame", "i": 13, "box": false, "box_kind": null}
+{"t": 89.12, "kind": "dense_frame", "i": 14, "box": false, "box_kind": null}
+{"t": 89.43, "kind": "dense_frame", "i": 15, "box": false, "box_kind": null}
+{"t": 89.72, "kind": "dense_frame", "i": 16, "box": true, "box_kind": "top"}
+{"t": 90.03, "kind": "dense_frame", "i": 17, "box": true, "box_kind": "top"}
+{"t": 90.18, "kind": "dense_series_done_box_up", "i": 17}
+{"t": 90.18, "kind": "done"}

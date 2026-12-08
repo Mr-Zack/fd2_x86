@@ -57,8 +57,10 @@ private:
 };
 
 // Idle-animation phase. phase 0 = A (base), 1 = B (base-1),
-// 2 = A (base), 3 = C (base+1). Advances one phase per 5 DOS
+// 2 = C (base+1), 3 = B (base-1). Advances one phase per 5 DOS
 // timer ticks (5/18.2 s). All units share one phase.
+// (T9 REA: the original maps phase 3 back to frame 1, so the
+// cycle is [A,B,C,B], not [A,B,A,C].)
 class SpriteAnimator {
 public:
     static constexpr int kTicksPerPhase = 5;  // 5/18.2 s = 0.2747 s
@@ -70,9 +72,9 @@ public:
     int phase() const { return phase_; }
     void setPhase(int phase) { phase_ = ((phase % kPhases) + kPhases) % kPhases; }
     // Icon index for a unit with the given idle base at the current
-    // phase. Offsets: A=0, B=-1, A=0, C=+1.
+    // phase. Offsets: A=0, B=-1, C=+1, B=-1 (cycle [A,B,C,B]).
     int iconIndex(int iconBase) const {
-        static const int kOffset[kPhases] = {0, -1, 0, 1};
+        static const int kOffset[kPhases] = {0, -1, 1, -1};
         return iconBase + kOffset[phase_];
     }
 

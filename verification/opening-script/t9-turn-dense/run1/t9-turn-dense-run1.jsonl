@@ -1,0 +1,35 @@
+{"t": 0.34, "kind": "test_copy_ready_sha_ok"}
+{"t": 3.45, "kind": "dosbox_window", "wid": "2097163"}
+{"t": 41.0, "kind": "title_found", "poll": 8}
+{"t": 41.03, "kind": "start_pressed"}
+{"t": 50.25, "kind": "walk_done_dialogue_up", "shot": 11}
+{"t": 343.03, "kind": "scene", "page": 56}
+{"t": 395.42, "kind": "forestB_reached", "page": 65}
+{"t": 540.82, "kind": "s9b7_reached", "page": 94}
+{"t": 541.34, "kind": "night_series_start", "n": 44, "interval": 0.3}
+{"t": 545.94, "kind": "night_frame", "i": 0}
+{"t": 546.23, "kind": "night_frame", "i": 1}
+{"t": 546.51, "kind": "night_frame", "i": 2}
+{"t": 546.79, "kind": "night_frame", "i": 3}
+{"t": 547.05, "kind": "night_frame", "i": 4}
+{"t": 547.35, "kind": "night_frame", "i": 5}
+{"t": 547.66, "kind": "night_frame", "i": 6}
+{"t": 547.93, "kind": "night_frame", "i": 7}
+{"t": 548.19, "kind": "night_frame", "i": 8}
+{"t": 548.41, "kind": "night_frame", "i": 9}
+{"t": 548.59, "kind": "night_frame", "i": 10}
+{"t": 548.81, "kind": "night_frame", "i": 11}
+{"t": 549.09, "kind": "night_frame", "i": 12}
+{"t": 549.35, "kind": "night_frame", "i": 13}
+{"t": 549.61, "kind": "night_frame", "i": 14}
+{"t": 549.91, "kind": "night_frame", "i": 15}
+{"t": 550.15, "kind": "night_frame", "i": 16}
+{"t": 550.41, "kind": "night_frame", "i": 17}
+{"t": 550.69, "kind": "night_frame", "i": 18}
+{"t": 550.92, "kind": "night_frame", "i": 19}
+{"t": 551.16, "kind": "night_frame", "i": 20}
+{"t": 551.43, "kind": "night_frame", "i": 21}
+{"t": 551.72, "kind": "night_frame", "i": 22}
+{"t": 552.06, "kind": "night_frame", "i": 23}
+{"t": 552.32, "kind": "night_series_done_timeout"}
+{"t": 552.32, "kind": "done"}

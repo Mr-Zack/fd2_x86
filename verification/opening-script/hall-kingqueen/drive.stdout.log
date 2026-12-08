@@ -1,0 +1,33 @@
+[09:14:04] test copy OK: /tmp/fd2-hall-copy
+[09:14:04] config written
+[09:14:05] dosbox launched pid=2565
+[09:14:08] dosbox window id=2097163
+[09:14:44] TITLE at poll 8 (40.1s after launch)
+[09:14:44] START pressed (Return on title)
+[09:14:54] walk shot 13: dialogue box already up
+[09:14:54] walk capture done t=9.3s
+[09:14:57] s0b0 settled: box=bottom glyphs=14
+[09:15:02] s0b1 settled: box=top glyphs=23
+[09:15:06] s0b2 settled: box=bottom glyphs=7
+[09:15:11] s0b3p1 settled: box=top glyphs=37
+[09:15:14] s0b3p2 settled: box=top glyphs=14
+[09:15:18] s0b4 settled: box=top glyphs=19
+[09:15:21] s0b5 settled: box=bottom glyphs=4
+[09:15:22] s0 dialogue done t=37.6s
+[09:15:23] stairs shot 00: no box (walk)
+[09:15:23] stairs shot 01: no box (walk)
+[09:15:24] stairs shot 02: no box (walk)
+[09:15:25] stairs shot 03: no box (walk)
+[09:15:25] stairs shot 04: no box (walk)
+[09:15:26] stairs shot 05: no box (walk)
+[09:15:26] stairs shot 06: s1 dialogue box up (box=top)
+[09:15:27] stairs shot 07: s1 dialogue box up (box=top)
+[09:15:27] stairs capture done t=42.8s
+[09:15:31] s1b0 settled: box=top glyphs=37
+[09:15:35] s1b1 settled: box=top glyphs=23
+[09:15:40] s1b2 settled: box=bottom glyphs=28
+[09:15:41] s1 capture done t=56.6s
+[09:15:42] final shot: /home/hatch/workspace/fd2_x86/verification/opening-script/hall-kingqueen/shots/final.png
+[09:15:52] dosbox stopped (rc=None)
+[09:15:52] original FD2.EXE SHA still 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b (expected 8f4fdf4a86826b9e6a45a9464d30f313c2506febc67162d4a349094d566cb96b)
+[09:15:52] HALL DRIVER DONE

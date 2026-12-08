@@ -103,6 +103,9 @@ void usage(const char* prog) {
                  "loads the first battle (map 00, 7 units, camera "
                  "(0,312), cursor (7,14)); the HUD starts hidden (the "
                  "live window shows it ~2 s after the cut-in). "
+                 "--battle-scenario opening-s3 loads the T3-end state "
+                 "(3 original soldiers dead) so the s3 story event can "
+                 "be tested (task 12). "
                  "--battle-rng-seed N seeds the combat RNG (default 1).\n"
                  "       %s --music N [--music-loop] [--quit-after-ms N]\n"
                  "         F8 audio test: play FDMUS entry N (once, or "
@@ -110,9 +113,12 @@ void usage(const char* prog) {
                  "       %s --sfx N [--quit-after-ms N]\n"
                  "         F8 audio test: play FDOTHER entry-31 sample N "
                  "once.\n"
+                 "       %s --play-sub E S [--quit-after-ms N]\n"
+                 "         Dialogue test: play FDTXT entry E sub S over a "
+                 "plain backdrop and exit (acceptance harness, task 11).\n"
                  "       %s --no-audio\n"
                  "         F8: disable all audio (title/map music off).\n",
-                 prog, prog, prog, prog, prog, prog);
+                 prog, prog, prog, prog, prog, prog, prog);
 }
 
 std::string joinPath(const std::string& dir, const std::string& file) {
@@ -418,6 +424,26 @@ constexpr HallGuard kHallUpperGuards[2] = {{817, 120, 498},
                                            {817, 288, 498}};
 constexpr HallGuard kHallLowerGuards[2] = {{828, 120, 378},
                                            {828, 288, 378}};
+// Hall royals (fd2-4 task 1, 2026-12-07): the king and queen seated
+// on the thrones at the top of the hall (FDFIELD map 32 entry 98
+// records 0-1: king char 48 at tile (7,5), queen char 66 at tile
+// (10,5)). FDICON indices found by template-matching the original
+// s1b2 frame (verification/opening-script/hall-kingqueen/
+// kingqueen_probe.py): king 577 (473/473), queen 792 (478/498).
+// Map pixels follow the guard convention (tile*24, tile*24-6):
+// king (168,114), queen (240,114). They are STATIC (seated), so the
+// raw FDICON index is used directly -- NOT spriteIconIndex(), whose
+// SpriteAnimator phase offset (+0/-1/0/+1) would wobble them by 1
+// icon. The renderer clips them off-frame whenever the camera does
+// not show the throne area (walk, s0 top-box pages), so they are
+// added to every hall/stairs sprite list unconditionally.
+struct HallRoyal {
+    int icon;
+    int mapX;
+    int mapY;
+};
+constexpr HallRoyal kHallRoyals[2] = {{577, 168, 114},
+                                      {792, 240, 114}};
 int playOpeningWalk(const std::string& dataDir,
                     const DatArchive& fdother, SDL_Renderer* renderer,
                     SDL_Texture* texture, Framebuffer& fb,
@@ -474,7 +500,7 @@ int playOpeningWalk(const std::string& dataDir,
     // Dumps the frame when the hero's position or icon changes.
     auto presentWalk = [&](int heroMapY, int heroIcon) {
         int camY = std::min(kHallCameraTopY, heroMapY - 22);
-        MapView::CutsceneSprite sprites[5];
+        MapView::CutsceneSprite sprites[7];
         std::size_t n = 0;
         sprites[n++] = MapView::CutsceneSprite{heroIcon, kHallHeroMapX,
                                                heroMapY};
@@ -485,6 +511,10 @@ int playOpeningWalk(const std::string& dataDir,
         for (const HallGuard& g : kHallLowerGuards) {
             sprites[n++] = MapView::CutsceneSprite{
                 view.spriteIconIndex(g.iconBase), g.mapX, g.mapY};
+        }
+        for (const HallRoyal& r : kHallRoyals) {
+            sprites[n++] = MapView::CutsceneSprite{r.icon, r.mapX,
+                                                   r.mapY};
         }
         view.renderCutscene(fb, kHallCameraX, camY, &scene.icons,
                             sprites, n);
@@ -633,12 +663,20 @@ int playOpeningWalk(const std::string& dataDir,
 
 // (FDTXT entry, header, speaker) -> DATO portrait entry. Measured
 // from the original (verification/opening-script/
-// speaker-portrait-map.json): 20 pairs, 100% consistent across all
-// 117 pages, 0 disagreements. The speaker byte is a character-table
-// index whose meaning is per-FDTXT-entry, so the entry is part of
-// the key; (header, speaker) alone has split votes.
+// speaker-portrait-map.json: 20 pairs, 100% consistent across all
+// 117 pages, 0 disagreements; fd2-4 task 11, e1-s3-s11/
+// T11-PORTRAITS-A.md + T11-PORTRAITS-B.md: 7 more pairs, each
+// measured from original frames by pixel-matching the portrait
+// region against all 136 DATO entries). The speaker byte is a
+// character-table index whose meaning is per-FDTXT-entry, so the
+// entry is part of the key; (header, speaker) alone has split votes.
 // Portraits: 0 hero, 4 friend, 9 red-haired girl, 30 white-helmeted
-// attendant, 48 king, 66 queen, 96 masked bandit.
+// attendant, 48 king, 66 queen, 96 masked bandit (also s4's two
+// bandits, spk 15/16); task 11 adds 3 father, 1 son Haru,
+// 97 boss, 68 kingdom-team soldier.
+// NOTE: speaker number is NOT the DATO number in general: spk 15/16
+// map to DATO 96, not 15/16. Every pair here was measured; do not
+// derive a mapping from the speaker number.
 struct OpeningPortrait {
     int entry;
     std::uint16_t header;
@@ -649,6 +687,9 @@ constexpr OpeningPortrait kOpeningPortraits[] = {
     {1, 0xFFED, 9, 96},  {1, 0xFFED, 10, 96}, {1, 0xFFED, 11, 96},
     {1, 0xFFEE, 0, 0},   {1, 0xFFEE, 4, 4},   {1, 0xFFEE, 9, 9},
     {1, 0xFFEF, 4, 4},   {1, 0xFFEF, 9, 9},   {1, 0xFFEF, 30, 30},
+    {1, 0xFFED, 15, 96}, {1, 0xFFED, 16, 96},
+    {1, 0xFFEE, 3, 3},   {1, 0xFFEF, 3, 3},   {1, 0xFFEF, 1, 1},
+    {1, 0xFFEF, 97, 97}, {1, 0xFFEF, 68, 68},
     {32, 0xFFEC, 0, 0},  {32, 0xFFEC, 1, 4},  {32, 0xFFED, 1, 4},
     {32, 0xFFED, 3, 30}, {32, 0xFFED, 4, 9},
     {33, 0xFFEC, 3, 0},  {33, 0xFFED, 0, 48}, {33, 0xFFED, 1, 66},
@@ -822,20 +863,26 @@ int playDialogueSub(const FdText& text, const FontTable& font,
     return 0;
 }
 
-// Stairs walk (SCRIPT.md scene 3, T3): hard cut from the hall
-// dialogue (s0 b5) to the stairs at viewport (68,356), hero at map
-// (192,466), screen (124,110), icon 6. He walks up the stairs:
-// camera fixed at 356 while he climbs the screen (110 -> 22, map
-// 466 -> 378, 22 ticks), then the camera pans up with him fixed at
-// screen 22 (map 378 -> 186, camera 356 -> 164, 48 ticks), then the
-// camera alone pans to (68,92) (hero screen 22 -> 94, 18 ticks), so
-// the dialogue starts with him at map (192,186), screen (124,94),
-// just below the dialogue box. Guards idle-animate on the shared
-// phase throughout. Return/Space/Escape skips the walk (hero placed
-// at the top, camera (68,92)). heroEndIcon is set to the shared
-// animator's current idle icon (base 7) at the walk end, so the
-// stairs dialogue freezes the hero on it, like the hall dialogue
-// freezes on the walk-end idle icon.
+// Stairs walk (SCRIPT.md scene 3, T3; phase 1 start and phase 3
+// corrected fd2-4 task 7, 2026-12-07, dense original capture
+// t7_stairs_orig.py, 18 native frames ~0.3 s apart): hard cut from
+// the hall dialogue (s0 b5) to the stairs at viewport (68,356),
+// hero at map (192,498) -- the s0 position, no teleport -- screen
+// (124,142), icon 6. He walks up the stairs: camera fixed at 356
+// while he climbs the screen (142 -> 22, map 498 -> 378, 30 ticks),
+// then the camera pans up with him fixed at screen 22 (map
+// 378 -> 186, camera 356 -> 164, 48 ticks). There is NO phase-3
+// camera-only pan: the original cuts directly from the walk (hero
+// screen 22, camera 164) to the s1 dialogue (hero map (192,186),
+// screen (124,94), camera (68,92), top box up). The dense capture
+// shows the hero at screen 22 for ~2.4 s, then at screen 94 WITH
+// the box in the next frame 0.29 s later -- no no-box frame at
+// screen 94, so a ~1 s phase-3 pan cannot fit. Guards idle-animate
+// on the shared phase throughout. Return/Space/Escape skips the
+// walk (hero placed at the top, camera (68,92)). heroEndIcon is set
+// to the shared animator's current idle icon (base 7) at the walk
+// end, so the stairs dialogue freezes the hero on it, like the hall
+// dialogue freezes on the walk-end idle icon.
 // Returns 0 = walked/skipped, 1 = data error, 2 = window closed.
 int playStairsWalk(const HallScene& scene, MapView& view,
                    SDL_Renderer* renderer, SDL_Texture* texture,
@@ -845,19 +892,18 @@ int playStairsWalk(const HallScene& scene, MapView& view,
     constexpr int kStairsCameraX = 68;
     constexpr int kStairsCutCameraY = 356;
     constexpr int kStairsEndCameraY = 92;
-    constexpr int kHeroStartMapY = 466;
+    constexpr int kHeroStartMapY = 498;
     constexpr int kHeroScreenWalkEndMapY = 378;  // screen 22 at cam 356
     constexpr int kHeroEndMapY = 186;            // screen 94 at cam 92
     constexpr int kWalkIcons[3] = {6, 7, 8};
-    // Phase lengths in DOS ticks (4 px/tick): phase 1 = 22 ticks
-    // (466->378), phase 2 = 48 ticks (378->186), phase 3 = 18 ticks
-    // (camera-only pan 164->92, 72 px at 4 px/tick).
-    constexpr int kPhase1Ticks = 22;
+    // Phase lengths in DOS ticks (4 px/tick): phase 1 = 30 ticks
+    // (498->378), phase 2 = 48 ticks (378->186). No phase 3 (task 7):
+    // the original cuts directly to the s1 box at camera 92.
+    constexpr int kPhase1Ticks = 30;
     constexpr int kPhase2Ticks = 48;
-    constexpr int kPhase3Ticks = 18;
 
     auto presentStairs = [&](int heroMapY, int heroIcon, int camY) {
-        MapView::CutsceneSprite sprites[5];
+        MapView::CutsceneSprite sprites[7];
         std::size_t n = 0;
         sprites[n++] = MapView::CutsceneSprite{heroIcon, kHallHeroMapX,
                                                heroMapY};
@@ -868,6 +914,10 @@ int playStairsWalk(const HallScene& scene, MapView& view,
         for (const HallGuard& g : kHallLowerGuards) {
             sprites[n++] = MapView::CutsceneSprite{
                 view.spriteIconIndex(g.iconBase), g.mapX, g.mapY};
+        }
+        for (const HallRoyal& r : kHallRoyals) {
+            sprites[n++] = MapView::CutsceneSprite{r.icon, r.mapX,
+                                                   r.mapY};
         }
         view.renderCutscene(fb, kStairsCameraX, camY, &scene.icons,
                             sprites, n);
@@ -880,11 +930,11 @@ int playStairsWalk(const HallScene& scene, MapView& view,
     const std::uint32_t t0ms = SDL_GetTicks();
     const std::uint32_t startTick = SDL_GetTicks() / 55;
     std::printf("fd2x86: stairs walk: hard cut to camera (68,356), "
-                "hero map (192,466) screen (124,110), then up to map "
-                "(192,186) camera (68,92)\n");
+                "hero map (192,498) screen (124,142), then up to map "
+                "(192,186) camera (68,164), cut to (68,92) + s1 box\n");
     presentStairs(kHeroStartMapY, kWalkIcons[0], kStairsCutCameraY);
     int stepsDone = 0;
-    const int totalTicks = kPhase1Ticks + kPhase2Ticks + kPhase3Ticks;
+    const int totalTicks = kPhase1Ticks + kPhase2Ticks;
     bool skipped = false;
     bool done = false;
     std::uint32_t lastTick = startTick;
@@ -917,17 +967,11 @@ int playStairsWalk(const HallScene& scene, MapView& view,
                 // Phase 1: camera fixed at 356, hero climbs screen.
                 heroMapY = kHeroStartMapY - stepsDone * 4;
                 camY = kStairsCutCameraY;
-            } else if (stepsDone <= kPhase1Ticks + kPhase2Ticks) {
+            } else {
                 // Phase 2: hero fixed at screen 22, camera tracks.
                 int p2 = stepsDone - kPhase1Ticks;
                 heroMapY = kHeroScreenWalkEndMapY - p2 * 4;
                 camY = heroMapY - 22;
-            } else {
-                // Phase 3: hero fixed at map 186, camera pans to 92.
-                int p3 = stepsDone - kPhase1Ticks - kPhase2Ticks;
-                heroMapY = kHeroEndMapY;
-                camY = (kHeroEndMapY - 22) - p3 * 4;
-                if (camY < kStairsEndCameraY) camY = kStairsEndCameraY;
             }
             presentStairs(heroMapY, kWalkIcons[stepsDone % 3], camY);
         }
@@ -941,6 +985,72 @@ int playStairsWalk(const HallScene& scene, MapView& view,
     // (base 7), the icon the stairs dialogue shows him with.
     heroEndIcon = view.spriteIconIndex(7);
     return 0;
+}
+
+// --- Single-sub dialogue test mode (--play-sub ENTRY SUB) --------
+// fd2-4 task 11: plays one FDTXT sub over a plain backdrop and exits
+// with playDialogueSub's return code (0 = played through,
+// 1 = data error, e.g. a missing portrait mapping, 2 = window
+// closed). Acceptance-harness only: it exists so a sub whose
+// portraits were just mapped (e1 s3–s11) can be verified to play
+// without aborting, without running the whole opening chain.
+// The map palette (FDOTHER entry 0) is loaded so DATO portraits
+// render in the right colours, as in runOpeningBattle.
+int playSingleSub(const std::string& dataDir,
+                  const DatArchive& fdother, SDL_Renderer* renderer,
+                  SDL_Texture* texture, Framebuffer& fb,
+                  Palette& palette,
+                  const std::function<void()>& uploadTexture, int entry,
+                  int sub) {
+    DatArchive fdtext;
+    if (!loadArchive(joinPath(dataDir, "FDTXT.DAT"), fdtext)) return 1;
+    FdText text;
+    {
+        std::string err;
+        if (!text.load(fdtext, err)) {
+            std::fprintf(stderr, "fd2x86: FDTXT load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    FontTable font;
+    {
+        std::string err;
+        if (!font.load(fdother.entryData(4), fdother.length(4), err)) {
+            std::fprintf(stderr, "fd2x86: font load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    DatoPortraits portraits;
+    {
+        std::string err;
+        if (!portraits.load(joinPath(dataDir, "DATO.DAT"), err)) {
+            std::fprintf(stderr, "fd2x86: DATO load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    {
+        std::string err;
+        if (!loadPalette(fdother.entryData(0), fdother.length(0),
+                         palette, err)) {
+            std::fprintf(stderr,
+                         "fd2x86: map palette load failed: %s\n",
+                         err.c_str());
+            return 1;
+        }
+    }
+    const int typeMs = dialogueTypeIntervalMs();
+    std::printf("fd2x86: play-sub entry %d sub %d: typewriter %d "
+                "ms/glyph\n",
+                entry, sub, typeMs);
+    auto plainBackdrop = [&](Framebuffer& f, std::size_t) {
+        f.clear(0);
+    };
+    return playDialogueSub(text, font, portraits, entry, sub,
+                           plainBackdrop, std::function<bool()>{},
+                           renderer, texture, fb, uploadTexture, typeMs);
 }
 
 int playOpeningDialogue(const std::string& dataDir,
@@ -1013,7 +1123,7 @@ int playOpeningDialogue(const std::string& dataDir,
         int camY = kHallDialogueCamY[bi < 6 ? bi : 5];
         const int heroMapX = heroPose.x + kHallCameraX;
         const int heroMapY = heroPose.y + kHallDialogueCamY[0];
-        MapView::CutsceneSprite sprites[5];
+        MapView::CutsceneSprite sprites[7];
         std::size_t n = 0;
         sprites[n++] = MapView::CutsceneSprite{heroPose.icon, heroMapX,
                                                heroMapY};
@@ -1025,6 +1135,10 @@ int playOpeningDialogue(const std::string& dataDir,
             sprites[n++] = MapView::CutsceneSprite{
                 view.spriteIconIndex(g.iconBase), g.mapX, g.mapY};
         }
+        for (const HallRoyal& r : kHallRoyals) {
+            sprites[n++] = MapView::CutsceneSprite{r.icon, r.mapX,
+                                                   r.mapY};
+        }
         view.renderCutscene(f, kHallCameraX, camY, &scene.icons, sprites,
                             n);
     };
@@ -1034,8 +1148,11 @@ int playOpeningDialogue(const std::string& dataDir,
         // frozen on the idle icon at the stairs-walk end.
         // The 4 guards are at map y378/498, below the viewport, so
         // they are clipped away; passing them is harmless.
+        // The king and queen (map y114) ARE in the viewport at cam
+        // 92 -- visible on bottom-box pages (s1b2), hidden behind
+        // the box on top-box pages (fd2-4 task 1).
         const int heroMapY = 186;
-        MapView::CutsceneSprite sprites[5];
+        MapView::CutsceneSprite sprites[7];
         std::size_t n = 0;
         sprites[n++] = MapView::CutsceneSprite{stairsHeroIcon,
                                                kHallHeroMapX, heroMapY};
@@ -1046,6 +1163,10 @@ int playOpeningDialogue(const std::string& dataDir,
         for (const HallGuard& g : kHallLowerGuards) {
             sprites[n++] = MapView::CutsceneSprite{
                 view.spriteIconIndex(g.iconBase), g.mapX, g.mapY};
+        }
+        for (const HallRoyal& r : kHallRoyals) {
+            sprites[n++] = MapView::CutsceneSprite{r.icon, r.mapX,
+                                                   r.mapY};
         }
         view.renderCutscene(f, kHallCameraX, 92, &scene.icons, sprites,
                             n);
@@ -1064,21 +1185,139 @@ int playOpeningDialogue(const std::string& dataDir,
     // template-matching FDICON (t4_locate_sprites.py); positions are
     // map pixels (icon top-left). The forestB 4th sprite (icon 52)
     // matched at only 135/361 -- low confidence, flagged in the log.
-    auto forestBackdrop = [&](const MapView::CutsceneSprite* sprites,
-                              std::size_t n) {
-        return [&, sprites, n](Framebuffer& f, std::size_t) {
-            viewForest.renderCutscene(f, 92, 980, &scene.icons, sprites,
-                                      n);
+    // forestB sprite config: an idle base (resolved through the
+    // shared SpriteAnimator at render time) plus a map position.
+    // A sprite may instead be frozen: iconBase is then used as-is
+    // (fd2-4 task 4: the s4 red girl is frozen at icon 900 -- the
+    // original shows 900 on every frame of s4b2, at different
+    // phases, so there is no bob set for her in s4).
+    struct ForestBSprite {
+        int iconBase;  // idle base for viewForest.spriteIconIndex()
+        int mapX;
+        int mapY;
+        bool frozen = false;  // true: use iconBase as-is, no bob
+    };
+    // forestB variant: resolves each figure's icon through the
+    // shared SpriteAnimator at render time (idle bob), like the
+    // hall guard backdrops do via view.spriteIconIndex(). When
+    // freezePerBlock is true (dialogue pages, fd2-4 task 8), the
+    // icons are resolved once when a block is first displayed and
+    // reused for the whole block -- the original freezes the icons
+    // per block (audit s9b1 p089/p090 and s9b5 p094/p095 show
+    // identical icons across the two pages of one block, so the
+    // freeze unit is the block, not the page). A new block
+    // re-samples from the current animator phase, so the set and
+    // the phase lock are unchanged (tasks 2/3/4/6). When false
+    // (night-walk dark cluster), the icons resolve live every
+    // frame, so the cluster keeps bobbing (task 5).
+    auto forestBackdropB = [&](const ForestBSprite* sprites,
+                              std::size_t n, bool freezePerBlock = false) {
+        std::size_t cachedBi = static_cast<std::size_t>(-1);
+        std::array<MapView::CutsceneSprite, 4> cached{};
+        return [&, sprites, n, freezePerBlock, cachedBi,
+                cached](Framebuffer& f, std::size_t bi) mutable {
+            if (!freezePerBlock || bi != cachedBi) {
+                cachedBi = bi;
+                for (std::size_t i = 0; i < n; ++i) {
+                    cached[i] = MapView::CutsceneSprite{
+                        sprites[i].frozen
+                            ? sprites[i].iconBase
+                            : viewForest.spriteIconIndex(
+                                  sprites[i].iconBase),
+                        sprites[i].mapX, sprites[i].mapY};
+                }
+            }
+            viewForest.renderCutscene(f, 92, 980, &scene.icons,
+                                      cached.data(), n);
         };
     };
-    // forestB (e32 s4-s9): party in a row at map y 1050.
-    constexpr MapView::CutsceneSprite kForestBSprites[] = {
-        {118, 120, 1050}, {367, 168, 1050}, {1, 192, 1050},
+    // forestB (e32 s4-s9): party walking through the forest.
+    // The 4 figures idle-bob on the shared phase ([base, base-1,
+    // base, base+1], 5 DOS ticks/phase) -- but FROZEN per block
+    // (fd2-4 task 8, 2026-12-07): the icons are sampled from the
+    // phase when the block is first displayed and held for the
+    // whole block, like the original. (Before task 8 they bobbed
+    // continuously within the page, task 2.) Bases and positions
+    // measured by template-matching the original run2 frames
+    // (verification/opening-script/forestb_probe_fast.py +
+    // forestb_walk_probe.py; icons rendered in /tmp/forestb-icons.png):
+    //   fig1 red girl: base 118, side-facing right, idle 117/118/119
+    //     (s6+). In s4-s5 she walks: s4 frozen at 900 (a standing
+    //     pose, same side-facing right), s5 walk base 109
+    //     [109,108,109,110] (fd2-4 task 4, 2026-12-07;
+    //     t3b_timeseries_orig.py + t3b_match_series.py: 40 frames
+    //     per page, s4b2 fig1=900 / s5b2 fig1=109 / s5b3 fig1=108,
+    //     phase-locked to the hero; the 900 is phase-independent).
+    //   fig2 white helm: base 367, front-facing, idle 366/367/368
+    //     (s6+). In s4-s5 he walks: walk base 370 [370,369,370,371]
+    //     (fd2-4 task 4; same time series: s4b2 fig2=370,
+    //     s5b2 fig2=370, s5b3 fig2=369, phase-locked to the hero;
+    //     the audit's earlier runs caught 371 at hero phase 3).
+    //     In s6 he steps north 1 tile and turns to face north, so his
+    //     idle base becomes 361 (north-facing set 360/361/362 --
+    //     fd2-4 task 3, 2026-12-07; t3_helm_probe.py: run2 s6 frames
+    //     show 361 with hero 4, audit p073/p075/p077 show 360/362/360
+    //     with hero 3/5/3 -- exactly the shared-phase idle bob
+    //     [361,360,361,362]).
+    //   fig3 hero: base 4, side-facing right, idle 3/4/5 in s4-s8;
+    //     base 1, front-facing, idle 0/1/2 in s9 (he turns to face
+    //     front). The old frozen icon 1 (front) never appears in the
+    //     original s4-s8 pages -- that was the facing bug.
+    //   fig4: base 52, front-facing, idle 51/52/53.
+    // Positions (map pixels, icon top-left), viewport (92,980):
+    //   s4/s5/s7/s8: row at map y 1050: (120,1050),(168,1050),
+    //     (192,1050),(216,1050). (s4/s5 use their own configs now --
+    //     same positions, different walk bases; fd2-4 task 4.)
+    //   s6: staggered -- the white helm steps north 1 tile to
+    //     (168,1026) and the hero steps west 1 tile to (168,1050),
+    //     so both are at screen x76 (one at y46, one at y70).
+    //   s9: hero turns front (base 1); fig4 walks south off-screen
+    //     and is hidden for the whole sub.
+    constexpr ForestBSprite kForestBS4[] = {  // s4: fig1 frozen 900,
+        // fig2 walks (base 370); hero/fig4 idle.
+        {900, 120, 1050, true}, {370, 168, 1050}, {4, 192, 1050},
         {52, 216, 1050},
     };
-    // forestC (e32 s3): two figures at map x 120.
-    constexpr MapView::CutsceneSprite kForestCSprites[] = {
-        {360, 120, 1026}, {900, 120, 1050},
+    constexpr ForestBSprite kForestBS5[] = {  // s5: fig1 walks
+        // (base 109), fig2 walks (base 370); hero/fig4 idle.
+        {109, 120, 1050}, {370, 168, 1050}, {4, 192, 1050},
+        {52, 216, 1050},
+    };
+    constexpr ForestBSprite kForestBRow[] = {
+        {118, 120, 1050}, {367, 168, 1050}, {4, 192, 1050},
+        {52, 216, 1050},
+    };
+    constexpr ForestBSprite kForestBStagger[] = {  // s6: white helm
+        // north 1 tile, facing north (base 361, idle 360/361/362);
+        // hero west 1 tile, still side-facing (base 4).
+        {118, 120, 1050}, {361, 168, 1026}, {4, 168, 1050},
+        {52, 216, 1050},
+    };
+    constexpr ForestBSprite kForestBS9[] = {  // s9: hero front, fig4 gone
+        {118, 120, 1050}, {367, 168, 1050}, {1, 192, 1050},
+    };
+    // Night-walk dark cluster (fd2-4 task 5): after s9 the scene
+    // cuts to the forest at night (same forestB background and
+    // viewport (92,980) as s9) with the 4 figures CLUSTERED, not in
+    // the s9 row -- measured from the original
+    // (t5_nightwalk_orig.py night-00, CCORR 0.98-1.00): fig1 117,
+    // fig2 369, hero 0, fig4 52, at screen (60,70),(108,70),
+    // (124,78),(99,94). They bob through their sets (fig1 base 118
+    // side idle, fig2 base 370 walk, hero base 1 front, fig4 base 52
+    // idle), phase-locked. Map = screen + viewport (92,980).
+    constexpr ForestBSprite kNightCluster[] = {
+        {118, 152, 1050}, {370, 200, 1050}, {1, 216, 1058},
+        {52, 191, 1074},
+    };
+    // forestC (e32 s3): two figures at map x 120. White helm faces
+    // north, idle-bobbing (base 361, 360/361/362) -- fd2-4 task 6.
+    // The original freezes the icon per block (360 on s3b1, 361 on
+    // s3b2 in this run; the opposite in run2 -- the icon is sampled
+    // from the phase when the block is displayed, task 4 precedent),
+    // so the port samples the same set per block and freezes it
+    // (fd2-4 task 8). Red girl frozen at 900 (same as s4).
+    constexpr ForestBSprite kForestC[] = {
+        {361, 120, 1026}, {900, 120, 1050, true},
     };
     // Rest point (map 0) viewport (92,284), confirmed 0.90 for e1 s0.
     // Sprites measured the same way as the forest ones.
@@ -1096,6 +1335,12 @@ int playOpeningDialogue(const std::string& dataDir,
     // Guard idle animation: re-present when the shared phase advances.
     auto guardTick = [&]() {
         return view.tickSprites(SDL_GetTicks() / 55);
+    };
+    // ForestB idle animation: same mechanism, on viewForest's own
+    // animator (fd2-4 task 2). The forestB figures idle-bob on the
+    // shared phase; the backdrop re-resolves their icons each frame.
+    auto forestTick = [&]() {
+        return viewForest.tickSprites(SDL_GetTicks() / 55);
     };
     std::function<bool()> noAnim;
 
@@ -1189,60 +1434,171 @@ int playOpeningDialogue(const std::string& dataDir,
         struct ForestSub {
             int sub;
             const std::uint8_t* bg;  // null = real map rendering
-            const MapView::CutsceneSprite* sprites;
-            std::size_t spriteCount;
+            const ForestBSprite* bSprites;  // forestB/C, null for bg
+            std::size_t bSpriteCount;
         };
         const ForestSub kForestSubs[] = {
             {0, kDialogueBg_forestA, nullptr, 0},
             {1, kDialogueBg_forestA, nullptr, 0},
             {2, kDialogueBg_forestA, nullptr, 0},
-            {3, nullptr, kForestCSprites, 2},
-            {4, nullptr, kForestBSprites, 4},
-            {5, nullptr, kForestBSprites, 4},
-            {6, nullptr, kForestBSprites, 4},
-            {7, nullptr, kForestBSprites, 4},
-            {8, nullptr, kForestBSprites, 4},
-            {9, nullptr, kForestBSprites, 4},
+            {3, nullptr, kForestC, 2},
+            {4, nullptr, kForestBS4, 4},
+            {5, nullptr, kForestBS5, 4},
+            {6, nullptr, kForestBStagger, 4},
+            {7, nullptr, kForestBRow, 4},
+            {8, nullptr, kForestBRow, 4},
+            {9, nullptr, kForestBS9, 3},
         };
         for (const ForestSub& fs : kForestSubs) {
-            std::function<void(Framebuffer&, std::size_t)> backdrop =
-                fs.bg != nullptr
-                    ? std::function<void(Framebuffer&, std::size_t)>(
-                          imageBackdrop(fs.bg))
-                    : std::function<void(Framebuffer&, std::size_t)>(
-                          forestBackdrop(fs.sprites, fs.spriteCount));
+            std::function<void(Framebuffer&, std::size_t)> backdrop;
+            std::function<bool()> tick = noAnim;
+            if (fs.bg != nullptr) {
+                backdrop = imageBackdrop(fs.bg);
+            } else if (fs.bSprites != nullptr) {
+                // forestB/C: frozen per block via the shared phase
+                // (fd2-4 task 8: sample at block display, freeze
+                // within the block; the night walk keeps bobbing).
+                backdrop = forestBackdropB(fs.bSprites, fs.bSpriteCount,
+                                           true);
+                tick = forestTick;
+            }
             rc = playDialogueSub(text, font, portraits, 32, fs.sub,
-                                 backdrop, noAnim, renderer, texture, fb,
+                                 backdrop, tick, renderer, texture, fb,
                                  uploadTexture, typeMs);
             if (rc != 0) return rc;
         }
     }
-    // 7. Night walk (SCRIPT.md scene 9): ~11 s of dark forest, 4
-    // figures walking. The port holds the forest-B background (the 4
-    // figures are baked into it at their s9 positions) darkened to
-    // ~50% via the palette (T3 audit R1: the original's night frames
-    // average 31-37 vs daytime forest 62.6, i.e. ~50%, not the 25%
-    // the T3 log assumed); the walking animation itself is not
-    // reproduced (the 4 sprites' movements were not measured in T1)
-    // -- documented as a simplification in the T3 log.
+    // 7. Night walk (SCRIPT.md scene 9) -- fd2-4 task 5. The
+    // original is a scripted ~7.4 s sequence, measured frame by
+    // frame (t5_nightwalk_orig.py + t5_track_night.py +
+    // t5_track_bright.py, 2026-12-07; 14 native frames, ~0.55 s
+    // apart, from the Return on s9b7 to the e1 s0 dialogue):
+    //   dark forest hold ~0.5 s: forestB background at the s9
+    //     viewport, the 4 figures CLUSTERED (kNightCluster) and
+    //     bobbing, palette darkened to ~50% (mean 33.3).
+    //   fade to black ~1.3 s, black hold ~1.4 s.
+    //   fade in ~0.4 s to the rest-point map (map 0, viewport
+    //     (92,284), bright, mean ~67).
+    //   walk-in ~2.3 s: the 4 figures walk NORTH at ~60 px/s from
+    //     below the screen to their rest positions (hero (168,330),
+    //     red girl (240,354), friend (192,378), white helm
+    //     (264,402)), cycling their north-walk sets through the
+    //     shared rest animator (hero base 7 back, red girl base 115
+    //     back, friend base 55 front, white helm base 367 front),
+    //     phase-locked; they arrive together.
+    //   rest ~1.5 s: figures idle at rest; the hero turns to face
+    //     front (4 -> 9 -> 5 -> 0, ~0.55 s each) for the dialogue.
+    // The old static 11 s dark hold (T3 simplification) is gone.
     {
+        // Walk-in lanes: mapX and rest mapY are the rest-point
+        // positions (kRestSprites); startY is the mapY at the end
+        // of the fade-in, so the figures enter from below the
+        // screen and arrive together after ~2.25 s at 60 px/s.
+        struct NightWalker {
+            int base;    // north-walk idle base (rest animator)
+            int mapX;    // constant: straight north
+            int restY;   // arrival mapY
+            int startY;  // mapY at the end of the fade-in
+        };
+        constexpr NightWalker kNightWalkers[] = {
+            {7, 168, 330, 466},    // hero (back view)
+            {115, 240, 354, 489},  // red girl (back view)
+            {55, 192, 378, 512},   // friend (front view)
+            {367, 264, 402, 536},  // white helm (front view)
+        };
+        constexpr double kDarkHold = 0.5;    // s
+        constexpr double kFadeOut = 1.3;     // s
+        constexpr double kBlackHold = 1.4;   // s
+        constexpr double kFadeIn = 0.4;      // s
+        constexpr double kWalkSpeed = 60.0;  // px/s north
+        // The hero's turn after arrival (facing south for the
+        // dialogue). Fixed facing-BASE sequence [4,10,4,1]
+        // (east, west, east, south), each ~0.55 s; the displayed
+        // icon is base + the shared animator's current phase
+        // offset, taken live each frame (T9 REA). After the
+        // steps the hero stays base 1 (front, phase-dependent
+        // icon 0/1/2) into the e1 s0 dialogue.
+        constexpr int kHeroTurnBase[] = {4, 10, 4, 1};
+        constexpr double kTurnStep = 0.55;  // s per facing
+        const double walkStart = kDarkHold + kFadeOut + kBlackHold +
+                                 kFadeIn;  // s; walkers at startY
+        // Longest walk-in time (all arrive together).
+        double walkDur = 0.0;
+        for (const NightWalker& w : kNightWalkers)
+            walkDur = std::max(
+                walkDur, (w.startY - w.restY) / kWalkSpeed);
+        const double total = walkStart + walkDur +
+                             sizeof(kHeroTurnBase) / sizeof(int) * kTurnStep;
         Palette base = palette;
-        for (int i = 0; i < 256; ++i)
-            for (int c = 0; c < 3; ++c)
-                palette.rgb[i][c] =
-                    static_cast<std::uint8_t>(base.rgb[i][c] * 0.5 +
-                                              0.5);
-        std::memcpy(fb.data(), kDialogueBg_forestB,
-                    static_cast<std::size_t>(Framebuffer::kWidth) *
-                        Framebuffer::kHeight);
-        uploadTexture();
-        SDL_RenderClear(renderer);
-        SDL_RenderCopy(renderer, texture, nullptr, nullptr);
-        SDL_RenderPresent(renderer);
-        std::printf("fd2x86: night walk (dark forest hold, ~11 s)\n");
+        auto setFactor = [&](double factor) {
+            for (int i = 0; i < 256; ++i)
+                for (int c = 0; c < 3; ++c)
+                    palette.rgb[i][c] = static_cast<std::uint8_t>(
+                        base.rgb[i][c] * factor + 0.5);
+        };
+        auto present = [&]() {
+            uploadTexture();
+            SDL_RenderClear(renderer);
+            SDL_RenderCopy(renderer, texture, nullptr, nullptr);
+            SDL_RenderPresent(renderer);
+        };
+        std::printf("fd2x86: night walk (scripted, ~%.1f s)\n", total);
         bool ok = true;
-        std::uint32_t t0 = SDL_GetTicks();
-        while (ok && SDL_GetTicks() - t0 < 11000) {
+        const std::uint32_t t0 = SDL_GetTicks();
+        while (ok) {
+            const double t = (SDL_GetTicks() - t0) / 1000.0;
+            if (t >= total) break;
+            // Palette factor by phase.
+            double factor;
+            if (t < kDarkHold) {
+                factor = 0.5;
+            } else if (t < kDarkHold + kFadeOut) {
+                factor = 0.5 *
+                         (1.0 - (t - kDarkHold) / kFadeOut);
+            } else if (t < kDarkHold + kFadeOut + kBlackHold) {
+                factor = 0.0;
+            } else if (t < walkStart) {
+                factor = (t - (kDarkHold + kFadeOut + kBlackHold)) /
+                         kFadeIn;
+            } else {
+                factor = 1.0;
+            }
+            setFactor(factor);
+            if (t < kDarkHold + kFadeOut) {
+                // Dark forest cluster (bobbing via viewForest).
+                forestTick();
+                forestBackdropB(kNightCluster, 4)(fb, 0);
+            } else {
+                // Rest-point map: walk-in, then idle + hero turn.
+                const double wt = t - walkStart;  // walk time, s
+                viewRest.tickSprites(SDL_GetTicks() / 55);
+                MapView::CutsceneSprite sprites[4];
+                for (std::size_t i = 0; i < 4; ++i) {
+                    const NightWalker& w = kNightWalkers[i];
+                    int mapY = w.restY + static_cast<int>(
+                        std::max(0.0, (w.startY - w.restY) -
+                                          kWalkSpeed * wt));
+                    int icon = viewRest.spriteIconIndex(w.base);
+                    if (i == 0 && wt >= walkDur) {
+                        // Hero has arrived: turn to face front.
+                        // Icon = facing base + shared phase offset,
+                        // taken live from the animator each frame.
+                        const double tt = wt - walkDur;
+                        const std::size_t k =
+                            static_cast<std::size_t>(tt / kTurnStep);
+                        const int base =
+                            k < sizeof(kHeroTurnBase) / sizeof(int)
+                                ? kHeroTurnBase[k]
+                                : 1;
+                        icon = viewRest.spriteIconIndex(base);
+                    }
+                    sprites[i] = MapView::CutsceneSprite{icon, w.mapX,
+                                                         mapY};
+                }
+                viewRest.renderCutscene(fb, 92, 284, &scene.icons,
+                                        sprites, 4);
+            }
+            present();
             SDL_Event ev;
             while (SDL_PollEvent(&ev)) {
                 if (ev.type == SDL_QUIT) ok = false;
@@ -1773,7 +2129,8 @@ int runOpeningBattle(const std::string& dataDir,
                      SDL_Renderer* renderer, SDL_Texture* texture,
                      Framebuffer& fb, Palette& palette,
                      const std::function<void()>& uploadTexture,
-                     long quitAfterMs) {
+                     long quitAfterMs,
+                     const std::string& battleScenario) {
     // Map 00 (FDFIELD entry 0) + tileset 0 (FDSHAP entry 0), the map
     // palette (FDOTHER entry 0, reloaded so the battle never inherits
     // a dimmed dialogue palette), the font (FDOTHER entry 4) and the
@@ -1861,6 +2218,18 @@ int runOpeningBattle(const std::string& dataDir,
     battle.loadOpeningBattle();
     std::printf("fd2x86: opening battle loaded (map 0, 7 units, camera "
                 "(0,312), cursor (7,14), HUD delayed ~2 s)\n");
+    // fd2-4 task 12: acceptance scenario (see Battle::
+    // applyScenarioOpeningS3): the T3-end state so the s3 trigger can
+    // be tested without playing two turns of unverified combat.
+    if (battleScenario == "opening-s3") {
+        battle.applyScenarioOpeningS3();
+    } else if (!battleScenario.empty()) {
+        std::fprintf(stderr,
+                     "fd2x86: unknown --battle-scenario for the "
+                     "opening battle: %s\n",
+                     battleScenario.c_str());
+        return 2;
+    }
     SDL_SetWindowTitle(window, "FD2 (native port) - battle");
     // Battle music: the map-0 entry of the F8 map-music table, the
     // same choice runMapMode makes for a map-0 window. Whether the
@@ -1931,6 +2300,75 @@ int runOpeningBattle(const std::string& dataDir,
                 }
                 if (!key.empty()) {
                     std::string desc = battle.applyKey(key);
+                    // fd2-4 task 12: s3 story event. The T3 END
+                    // confirm flags it; play s11 b0 + s3 b0-b11 over
+                    // the bare battle map (the original plays the
+                    // dialogue before the ENEMY PHASE banner), then
+                    // spawn the reinforcements. This runs before the
+                    // frame is rendered, so the banner never shows
+                    // before the dialogue. A closed window (rc 2)
+                    // ends the battle loop; a data error (rc 1)
+                    // clears the flag without spawning.
+                    if (battle.hasPendingStoryEvent()) {
+                        DatArchive fdtext;
+                        FdText text;
+                        DatoPortraits portraits;
+                        std::string err;
+                        bool loaded =
+                            loadArchive(joinPath(dataDir, "FDTXT.DAT"),
+                                        fdtext) &&
+                            text.load(fdtext, err) &&
+                            portraits.load(
+                                joinPath(dataDir, "DATO.DAT"), err);
+                        if (!loaded) {
+                            std::fprintf(
+                                stderr,
+                                "fd2x86: s3 story event: data load "
+                                "failed: %s\n",
+                                err.c_str());
+                            battle.clearPendingStoryEvent();
+                        } else {
+                            const int typeMs =
+                                dialogueTypeIntervalMs();
+                            auto mapBackdrop =
+                                [&](Framebuffer& f, std::size_t) {
+                                    battle.renderMapOnly(f);
+                                };
+                            int rc11 = playDialogueSub(
+                                text, battleFont, portraits, 1, 11,
+                                mapBackdrop, std::function<bool()>{},
+                                renderer, texture, fb, uploadTexture,
+                                typeMs);
+                            int rc3 = (rc11 == 0)
+                                          ? playDialogueSub(
+                                                text, battleFont,
+                                                portraits, 1, 3,
+                                                mapBackdrop,
+                                                std::function<bool()>{},
+                                                renderer, texture, fb,
+                                                uploadTexture, typeMs)
+                                          : rc11;
+                            if (rc3 == 0) {
+                                battle.spawnS3Reinforcements();
+                                battle.clearPendingStoryEvent();
+                                std::printf(
+                                    "fd2x86: s3 story event played "
+                                    "(s11 + s3), reinforcements "
+                                    "spawned\n");
+                            } else if (rc3 == 2) {
+                                // Window closed mid-dialogue.
+                                battle.clearPendingStoryEvent();
+                                running = false;
+                            } else {
+                                std::fprintf(
+                                    stderr,
+                                    "fd2x86: s3 story event: dialogue "
+                                    "failed (rc %d), no spawn\n",
+                                    rc3);
+                                battle.clearPendingStoryEvent();
+                            }
+                        }
+                    }
                     ++stepNo;
                     renderFrame();
                     TerrainMod t = view.cursorTerrain();
@@ -2026,6 +2464,9 @@ int main(int argc, char** argv) {
     // unit (saveIdx, tile, cls, HP/MP, acted, enemy) to stdout.
     // Acceptance-harness only (F7 enemy-AI distribution check).
     bool battlePrintUnits = false;
+    // --play-sub E S: play one FDTXT sub (entry E, sub S) over a plain
+    // backdrop and exit (acceptance-harness only, fd2-4 task 11).
+    int playSubEntry = -1, playSubSub = -1;
     // F8 audio: --music N plays FDMUS entry N (audio test mode);
     // --music-loop loops it; --sfx N plays FDOTHER entry-31 sample N;
     // --no-audio disables title/map music.
@@ -2092,6 +2533,9 @@ int main(int argc, char** argv) {
             noAudio = true;
         } else if (a == "--sprite-phase" && i + 1 < argc) {
             spritePhase = std::atoi(argv[++i]);
+        } else if (a == "--play-sub" && i + 2 < argc) {
+            playSubEntry = std::atoi(argv[++i]);
+            playSubSub = std::atoi(argv[++i]);
         } else if (a == "--animate") {
             animateSprites = true;
         } else {
@@ -2439,6 +2883,33 @@ int main(int argc, char** argv) {
 
     std::printf("fd2x86: window 640x400 open (palette cycle %s)\n",
                 paletteCycle ? "enabled" : "disabled");
+    // --- Dialogue test mode (--play-sub E S) ----------------------
+    // Plays one FDTXT sub over a plain backdrop, then exits with
+    // playDialogueSub's return code. Skips the title menu entirely.
+    if (playSubEntry >= 0) {
+        if (playSubSub < 0) {
+            std::fprintf(stderr, "fd2x86: --play-sub needs ENTRY SUB\n");
+            return 2;
+        }
+        int rc = playSingleSub(dataDir, fdother, renderer, texture, fb,
+                               palette, uploadTexture, playSubEntry,
+                               playSubSub);
+        SDL_DestroyTexture(texture);
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        if (rc == 0) {
+            std::printf("fd2x86: ok (play-sub entry %d sub %d done)\n",
+                        playSubEntry, playSubSub);
+            return 0;
+        }
+        if (rc == 2) {
+            std::printf("fd2x86: ok (play-sub aborted)\n");
+            return 0;
+        }
+        // rc == 1: data load error, message already printed.
+        return 1;
+    }
     // F8: title music, FDMUS entry 18, loop forever (play_music(0x12, 0)
     // in the original's main, before the title menu). The port has no
     // intro animation, so the music starts with the title screen.
@@ -2552,7 +3023,7 @@ int main(int argc, char** argv) {
             // palette; closeTitle runs after it returns).
             int bt = runOpeningBattle(dataDir, fdother, window, renderer,
                                       texture, fb, palette, uploadTexture,
-                                      quitAfterMs);
+                                      quitAfterMs, battleScenario);
             closeTitle();
             if (bt != 0) return bt;
             std::printf("fd2x86: ok (opening complete, battle done)\n");

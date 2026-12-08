@@ -1,0 +1,30 @@
+fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
+fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
+fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
+fd2x86: title source selected: FDOTHER.DAT entry 7 (nested TITLE.DAT)
+fd2x86: decoded title background entry 0: 320x200, 21406 bytes
+fd2x86: decoded menu sprite entry 1: 61x7, 230 bytes
+fd2x86: decoded menu sprite entry 2: 61x7, 317 bytes
+fd2x86: decoded menu sprite entry 3: 62x7, 211 bytes
+fd2x86: decoded menu sprite entry 4: 62x7, 303 bytes
+fd2x86: decoded menu sprite entry 5: 62x8, 396 bytes
+fd2x86: decoded menu sprite entry 6: 62x8, 476 bytes
+fd2x86: title frame composed (START selected)
+fd2x86: SDL 2.30.0 initialised
+fd2x86: window 640x400 open (palette cycle disabled)
+fd2x86: play-sub entry 1 sub 9: typewriter 5 ms/glyph
+fd2x86: dialogue entry 1 sub 9: 13 blocks
+fd2x86: dialogue entry 1 sub 9 block 1/13 (header=0xffee speaker=4, 2 lines, 25 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 9 block 2/13 (header=0xffef speaker=3, 6 lines, 64 glyphs, DATO 3 top)
+fd2x86: dialogue entry 1 sub 9 block 3/13 (header=0xffee speaker=4, 1 lines, 9 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 9 block 4/13 (header=0xffef speaker=3, 6 lines, 74 glyphs, DATO 3 top)
+fd2x86: dialogue entry 1 sub 9 block 5/13 (header=0xffee speaker=0, 1 lines, 10 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 9 block 6/13 (header=0xffee speaker=4, 3 lines, 28 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 9 block 7/13 (header=0xffee speaker=9, 2 lines, 17 glyphs, DATO 9 bottom)
+fd2x86: dialogue entry 1 sub 9 block 8/13 (header=0xffef speaker=3, 3 lines, 24 glyphs, DATO 3 top)
+fd2x86: dialogue entry 1 sub 9 block 9/13 (header=0xffef speaker=1, 3 lines, 21 glyphs, DATO 1 top)
+fd2x86: dialogue entry 1 sub 9 block 10/13 (header=0xffee speaker=4, 4 lines, 38 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 9 block 11/13 (header=0xffef speaker=1, 1 lines, 7 glyphs, DATO 1 top)
+fd2x86: dialogue entry 1 sub 9 block 12/13 (header=0xffef speaker=3, 3 lines, 35 glyphs, DATO 3 top)
+fd2x86: dialogue entry 1 sub 9 block 13/13 (header=0xffee speaker=0, 2 lines, 14 glyphs, DATO 0 bottom)
+fd2x86: ok (play-sub entry 1 sub 9 done)

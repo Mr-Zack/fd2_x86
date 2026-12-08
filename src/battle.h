@@ -325,6 +325,35 @@ public:
     void loadOpeningBattle();
     // The unit whose menu/status is open, or nullptr.
     const BattleUnit* selectedUnit() const;
+    // --- fd2-4 task 12: s3 reinforcement event (first battle) ------
+    // The original plays s11 b0 + s3 b0-b11 at the start of the T3
+    // enemy phase (right after the player ENDs turn 3), provided all
+    // 3 original soldiers died within T2 (S1-TIMING, battle 11/16/45).
+    // Battle only flags the event; the caller (runOpeningBattle,
+    // which owns the dialogue machinery) plays it and then calls
+    // spawnS3Reinforcements(). Armed only by loadOpeningBattle.
+    //   hasPendingStoryEvent(): true from the T3 END confirm until
+    //     the caller clears it (after the dialogue + spawn).
+    //   spawnS3Reinforcements(): adds the 4 new soldiers
+    //     (6,10)/(6,11)/(7,11)/(8,11) as enemy units (acted=true so
+    //     they skip the T3 enemy phase -- the original shows them
+    //     unmoved at T4 start) and the father/son as map NPC sprites
+    //     (11,12) FDICON 36 / (11,13) FDICON 12
+    //     (e1-s3-s11/T12-FATHER-SON-POS.md). NPCs are not battle
+    //     units: they never act, are never attacked, and do not count
+    //     for victory.
+    //   renderMapOnly(): map + sprites, no HUD/cursor/banner -- the
+    //     dialogue backdrop for the story event (the original s3
+    //     frames show the bare map behind the dialogue box).
+    //   applyScenarioOpeningS3(): acceptance harness: the T3-end
+    //     state (3 original soldiers dead, turn 3, map) so the
+    //     trigger can be tested without playing two turns of
+    //     unverified combat.
+    bool hasPendingStoryEvent() const { return s3EventPending_; }
+    void clearPendingStoryEvent() { s3EventPending_ = false; }
+    void spawnS3Reinforcements();
+    void renderMapOnly(Framebuffer& fb) const;
+    void applyScenarioOpeningS3();
     ConfirmKind confirmKind() const { return confirm_; }
     // Applies one key ("Up"/"Down"/"Left"/"Right"/"Return"/"Enter"/
     // "Space"/"Escape"/"Tab"). Returns a short description of the
@@ -611,6 +640,13 @@ private:
     // Syncs the MapUnit mirror (positions + acted flag) from
     // units_ after a move / combat / scenario change.
     void syncMapUnits();
+    // fd2-4 task 12: rebuilds allSprites_ (mapUnits_ + npcUnits_)
+    // and re-installs it on the view. Called after every change to
+    // either list (setUnits, syncMapUnits, spawnS3Reinforcements).
+    void rebuildSprites();
+    // fd2-4 task 12: true when none of the 3 original soldiers
+    // (saveIdx 4/5/6 in the opening table) remains in units_.
+    bool originalSoldiersDead() const;
 
     // F7 combat state.
     std::vector<std::uint8_t> terrainCat_;
@@ -656,6 +692,19 @@ private:
     // Updated in place (never reallocated) so the view's pointer
     // stays valid.
     std::vector<MapUnit> mapUnits_;
+    // fd2-4 task 12: s3 story event (opening battle only). NPC map
+    // sprites (father/son) that are NOT battle units; allSprites_ is
+    // mapUnits_ + npcUnits_, the list actually installed on the view
+    // (rebuilt by rebuildSprites(), which re-installs the pointer).
+    std::vector<MapUnit> npcUnits_;
+    std::vector<MapUnit> allSprites_;
+    // fd2-4 task 12: s3 trigger state. Armed only by
+    // loadOpeningBattle; fired once at the T3 END confirm when the
+    // 3 original soldiers are dead; pending until the caller has
+    // played the dialogue and spawned the reinforcements.
+    bool openingStoryEvents_ = false;
+    bool s3EventFired_ = false;
+    bool s3EventPending_ = false;
     BattleState state_ = BattleState::Map;
     ConfirmKind confirm_ = ConfirmKind::March;
     int turn_ = 1;

@@ -1,0 +1,384 @@
+########## target 0x168b6 function=FUN_000168b6 body=[[00011452, 00011459] [000168b6, 00016b42]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_000168b6(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  
+  FUN_0003702f(0x44);
+  iVar2 = param_5 + -2;
+  iVar3 = param_2 * 0x10;
+  iVar1 = param_2 * 3;
+  param_3 = param_3 + param_4 * param_2 + param_1;
+  FUN_0001685c(param_3,param_2,_DAT_00003a81,1);
+  iVar5 = param_3 + 3;
+  iVar4 = iVar5 + param_5 * 0x10;
+  FUN_0001685c(iVar4,param_2,_DAT_00003a81,2,iVar5,iVar4);
+  iVar7 = iVar1 + param_3;
+  iVar6 = iVar3 * param_6;
+  FUN_0001685c(iVar7 + iVar6,param_2,_DAT_00003a81,3);
+  FUN_0001685c(iVar4 + iVar1 + iVar6,param_2,_DAT_00003a81,4);
+  FUN_0001685c(iVar5,param_2,_DAT_00003a81,5);
+  iVar4 = iVar2 * 0x10 + param_3 + 0x13;
+  FUN_0001685c(iVar4,param_2,_DAT_00003a81,6);
+  FUN_0001685c(iVar5 + iVar1 + iVar6,param_2,_DAT_00003a81,7);
+  FUN_0001685c(iVar4 + iVar1 + iVar6,param_2,_DAT_00003a81,8);
+  FUN_0001685c(iVar7,param_2,_DAT_00003a81,0xe);
+  iVar4 = iVar7 + 0x23 + iVar2 * 0x10;
+  FUN_0001685c(iVar4,param_2,_DAT_00003a81,0xf);
+  iVar5 = iVar3 * (param_6 + -1);
+  FUN_0001685c(iVar7 + iVar5,param_2,_DAT_00003a81,0x10);
+  FUN_0001685c(iVar4 + iVar5,param_2,_DAT_00003a81,0x11);
+  if (0 < iVar2) {
+    for (iVar5 = 0; iVar5 < iVar2; iVar5 = iVar5 + 1) {
+      iVar4 = param_3 + 0x13 + iVar5 * 0x10;
+      FUN_0001685c(iVar4,param_2,_DAT_00003a81,9);
+      FUN_0001685c(iVar4 + iVar3 * param_6 + iVar1,param_2,_DAT_00003a81,0xc);
+    }
+  }
+  if (0 < param_6 + -2) {
+    iVar5 = 0;
+    while (iVar5 < param_6 + -2) {
+      iVar5 = iVar5 + 1;
+      iVar2 = iVar3 * iVar5 + iVar1 + param_3;
+      FUN_0001685c(iVar2,param_2,_DAT_00003a81,10);
+      FUN_0001685c(param_5 * 0x10 + iVar2 + 3,param_2,_DAT_00003a81,0xb);
+    }
+  }
+  for (iVar5 = 0; iVar5 < param_6; iVar5 = iVar5 + 1) {
+    for (iVar2 = 0; iVar2 < param_5; iVar2 = iVar2 + 1) {
+      FUN_0001685c(iVar3 * iVar5 + iVar1 + param_3 + iVar2 * 0x10 + 3,param_2,_DAT_00003a81,0xd);
+    }
+  }
+  return;
+}
+
+
+--- CALL targets inside ---
+  000168bb -> 0003702f
+  00016910 -> 0001685c
+  00016936 -> 0001685c
+  0001695a -> 0001685c
+  00016976 -> 0001685c
+  0001698b -> 0001685c
+  000169b5 -> 0001685c
+  000169d1 -> 0001685c
+  000169ed -> 0001685c
+  000169ff -> 0001685c
+  00016a18 -> 0001685c
+  00016a3c -> 0001685c
+  00016a52 -> 0001685c
+  00016a79 -> 0001685c
+  00016a9a -> 0001685c
+  00016ad0 -> 0001685c
+  00016aee -> 0001685c
+  00016b25 -> 0001685c
+
+########## target 0x1685c function=FUN_0001685c body=[[0001685c, 00016885]] ##########
+--- decompile ---
+
+void FUN_0001685c(undefined4 param_1,undefined4 param_2,int param_3,int param_4)
+
+{
+  FUN_0003702f(0x14);
+  FUN_0004ed0b(param_1,param_3 + *(int *)(param_3 + 6 + param_4 * 4),param_2);
+  return;
+}
+
+
+--- CALL targets inside ---
+  00016861 -> 0003702f
+  0001687c -> 0004ed0b
+
+########## target 0x15e9e function=FUN_00015e9e body=[[00015e9e, 00015f0d]] ##########
+--- decompile ---
+
+void FUN_00015e9e(short *param_1,int param_2,int param_3,int param_4,int param_5)
+
+{
+  short sVar1;
+  short sVar2;
+  undefined4 uVar3;
+  
+  FUN_0003702f(0x30);
+  sVar1 = *param_1;
+  sVar2 = param_1[1];
+  param_4 = param_5 * param_3 + param_4;
+  uVar3 = FUN_0003706e((int)sVar1 * (int)sVar2 + 8);
+  FUN_0004ecbf(uVar3,(int)sVar1,(int)sVar2,param_2,param_4,param_3);
+  FUN_0004ed34(param_4 + param_2,param_1,param_3);
+  FUN_00022bbe();
+  return;
+}
+
+
+--- CALL targets inside ---
+  00015ea3 -> 0003702f
+  00015ed4 -> 0003706e
+  00015eed -> 0004ecbf
+  00015eff -> 0004ed34
+
+########## target 0x15e71 function=FUN_00015e71 body=[[00015e71, 00015e9d]] ##########
+--- decompile ---
+
+void FUN_00015e71(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  FUN_0003702f(0x14);
+  FUN_0004ec7c(param_1,param_2,param_3);
+  FUN_0003776e(param_1);
+  return;
+}
+
+
+--- CALL targets inside ---
+  00015e76 -> 0003702f
+  00015e88 -> 0004ec7c
+  00015e94 -> 0003776e
+
+########## target 0x4e22a function=FUN_0004e22a body=[[0004e22a, 0004e29b]] ##########
+--- decompile ---
+
+void FUN_0004e22a(byte *param_1,byte *param_2,int param_3)
+
+{
+  char cVar1;
+  byte bVar2;
+  byte bVar3;
+  uint uVar4;
+  char cVar5;
+  uint uVar6;
+  byte *pbVar7;
+  byte *pbVar8;
+  
+  cVar5 = '\x18';
+  do {
+    uVar6 = (uint)CONCAT11(0x18,cVar5);
+    pbVar7 = param_1;
+    do {
+      while( true ) {
+        param_1 = pbVar7 + 1;
+        bVar3 = *pbVar7;
+        cVar5 = (char)(uVar6 >> 8);
+        if ((char)bVar3 < '\0') break;
+        if ((char)(bVar3 << 1) < '\0') {
+          bVar3 = (bVar3 & 0x3f) + 1;
+          uVar4 = (uint)bVar3;
+          cVar1 = bVar3 * -2;
+          bVar3 = *param_1;
+          do {
+            pbVar8 = param_2 + 1;
+            param_2 = param_2 + 2;
+            *pbVar8 = bVar3;
+            uVar4 = uVar4 - 1;
+            param_1 = pbVar7 + 2;
+          } while (uVar4 != 0);
+        }
+        else {
+          bVar2 = (bVar3 & 0x3f) + 1;
+          cVar1 = -bVar2;
+          bVar3 = *param_1;
+          for (uVar4 = (uint)bVar2; param_1 = pbVar7 + 2, uVar4 != 0; uVar4 = uVar4 - 1) {
+            *param_2 = bVar3;
+            param_2 = param_2 + 1;
+          }
+        }
+joined_r0x0004e280:
+        cVar5 = cVar5 + cVar1;
+        uVar6 = (uint)CONCAT11(cVar5,(char)uVar6);
+        pbVar7 = param_1;
+        if (cVar5 == '\0') goto LAB_0004e291;
+      }
+      if (-1 < (char)(bVar3 << 1)) {
+        bVar3 = (bVar3 & 0x3f) + 1;
+        cVar1 = -bVar3;
+        for (uVar4 = (uint)bVar3; uVar4 != 0; uVar4 = uVar4 - 1) {
+          *param_2 = *param_1;
+          param_1 = param_1 + 1;
+          param_2 = param_2 + 1;
+        }
+        goto joined_r0x0004e280;
+      }
+      bVar3 = (bVar3 & 0x3f) + 1;
+      param_2 = param_2 + bVar3;
+      cVar5 = cVar5 - bVar3;
+      uVar6 = (uint)CONCAT11(cVar5,(char)uVar6);
+      pbVar7 = param_1;
+    } while (cVar5 != '\0');
+LAB_0004e291:
+    param_2 = param_2 + param_3 + -0x18;
+    cVar5 = (char)uVar6 + -1;
+    if (cVar5 == '\0') {
+      return;
+    }
+  } while( true );
+}
+
+
+--- CALL targets inside ---
+
+########## target 0x4e29c function=FUN_0004e29c body=[[0004e29c, 0004e30f]] ##########
+--- decompile ---
+
+void FUN_0004e29c(byte *param_1,byte *param_2,int param_3)
+
+{
+  char cVar1;
+  byte bVar2;
+  byte bVar3;
+  uint uVar4;
+  char cVar5;
+  uint uVar6;
+  byte *pbVar7;
+  byte *pbVar8;
+  
+  cVar5 = '\x18';
+  do {
+    uVar6 = (uint)CONCAT11(0x18,cVar5);
+    pbVar7 = param_1;
+    do {
+      while( true ) {
+        param_1 = pbVar7 + 1;
+        bVar3 = *pbVar7;
+        cVar5 = (char)(uVar6 >> 8);
+        if ((char)bVar3 < '\0') break;
+        if ((char)(bVar3 << 1) < '\0') {
+          bVar3 = (bVar3 & 0x3f) + 1;
+          uVar4 = (uint)bVar3;
+          cVar1 = bVar3 * -2;
+          bVar3 = *param_1;
+          do {
+            pbVar8 = param_2 + 1;
+            param_2 = param_2 + 2;
+            *pbVar8 = bVar3;
+            uVar4 = uVar4 - 1;
+            param_1 = pbVar7 + 2;
+          } while (uVar4 != 0);
+        }
+        else {
+          bVar2 = (bVar3 & 0x3f) + 1;
+          cVar1 = -bVar2;
+          bVar3 = *param_1;
+          for (uVar4 = (uint)bVar2; param_1 = pbVar7 + 2, uVar4 != 0; uVar4 = uVar4 - 1) {
+            *param_2 = bVar3;
+            param_2 = param_2 + 1;
+          }
+        }
+joined_r0x0004e2f2:
+        cVar5 = cVar5 + cVar1;
+        uVar6 = (uint)CONCAT11(cVar5,(char)uVar6);
+        pbVar7 = param_1;
+        if (cVar5 == '\0') goto LAB_0004e305;
+      }
+      if (-1 < (char)(bVar3 << 1)) {
+        bVar3 = (bVar3 & 0x3f) + 1;
+        cVar1 = -bVar3;
+        for (uVar4 = (uint)bVar3; uVar4 != 0; uVar4 = uVar4 - 1) {
+          *param_2 = *param_1;
+          param_1 = param_1 + 1;
+          param_2 = param_2 + 1;
+        }
+        goto joined_r0x0004e2f2;
+      }
+      bVar3 = (bVar3 & 0x3f) + 1;
+      cVar5 = cVar5 - bVar3;
+      for (uVar4 = (uint)bVar3; uVar4 != 0; uVar4 = uVar4 - 1) {
+        *param_2 = 0x49;
+        param_2 = param_2 + 1;
+      }
+      uVar6 = (uint)CONCAT11(cVar5,(char)uVar6);
+      pbVar7 = param_1;
+    } while (cVar5 != '\0');
+LAB_0004e305:
+    param_2 = param_2 + param_3 + -0x18;
+    cVar5 = (char)uVar6 + -1;
+    if (cVar5 == '\0') {
+      return;
+    }
+  } while( true );
+}
+
+
+--- CALL targets inside ---
+
+########## target 0x4ebff function=FUN_0004ebff body=[[0004ebff, 0004ec30]] ##########
+--- decompile ---
+
+undefined8 __fastcall
+FUN_0004ebff(undefined4 param_1,undefined4 param_2,undefined1 *param_3,undefined4 param_4,
+            int param_5)
+
+{
+  undefined1 uVar1;
+  undefined4 in_EAX;
+  int extraout_ECX;
+  short extraout_DX;
+  undefined1 *puVar2;
+  
+  do {
+    puVar2 = param_3;
+    do {
+      uVar1 = FUN_0004ec66();
+      *puVar2 = uVar1;
+      puVar2 = puVar2 + 1;
+    } while (extraout_ECX != 1);
+    param_3 = param_3 + param_5;
+  } while (extraout_DX != 1);
+  return CONCAT44(param_2,in_EAX);
+}
+
+
+--- CALL targets inside ---
+  0004ec1f -> 0004ec66
+
+########## target 0x4e31c function=FUN_0004e31c body=[[0004e31c, 0004e380]] ##########
+--- decompile ---
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 __fastcall FUN_0004e31c(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined1 *puVar1;
+  short sVar2;
+  char cVar3;
+  undefined4 in_EAX;
+  int iVar4;
+  
+  sVar2 = FUN_0004e310();
+  if (1 < (ushort)(sVar2 - _DAT_00000000)) {
+    DAT_00000002 = DAT_00000002 + 1;
+    if (DAT_00000002 == 0x10) {
+      DAT_00000002 = 0;
+    }
+    iVar4 = 0x10;
+    cVar3 = -0x20;
+    puVar1 = (undefined1 *)(uint)(ushort)((ushort)DAT_00000002 * 3);
+    do {
+      out(0x3c8,cVar3);
+      out(0x3c9,puVar1[3]);
+      out(0x3c9,puVar1[4]);
+      out(0x3c9,puVar1[5]);
+      cVar3 = cVar3 + '\x01';
+      iVar4 = iVar4 + -1;
+      puVar1 = puVar1 + 3;
+    } while (iVar4 != 0);
+    _DAT_00000000 = FUN_0004e310();
+  }
+  return CONCAT44(param_2,in_EAX);
+}
+
+
+--- CALL targets inside ---
+  0004e31e -> 0004e310
+  0004e373 -> 0004e310
+

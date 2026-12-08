@@ -1,0 +1,138 @@
+{"t": 0.46, "kind": "test_copy_ready_sha_ok"}
+{"t": 5.57, "kind": "dosbox_window", "wid": "2097163"}
+{"t": 47.46, "kind": "title_found", "poll": 9}
+{"t": 47.48, "kind": "start_pressed"}
+{"t": 56.88, "kind": "walk_done_dialogue_up", "shot": 14}
+{"t": 201.69, "kind": "scene", "page": 29}
+{"t": 331.26, "kind": "scene", "page": 56}
+{"t": 381.65, "kind": "forestB_reached", "page": 65}
+{"t": 385.93, "kind": "target_page", "page": "s4b2"}
+{"t": 385.93, "kind": "series_start", "page": "s4b2", "n": 40, "interval": 0.3}
+{"t": 385.93, "kind": "series_frame", "page": "s4b2", "i": 0}
+{"t": 386.42, "kind": "series_frame", "page": "s4b2", "i": 1}
+{"t": 386.93, "kind": "series_frame", "page": "s4b2", "i": 2}
+{"t": 387.36, "kind": "series_frame", "page": "s4b2", "i": 3}
+{"t": 387.82, "kind": "series_frame", "page": "s4b2", "i": 4}
+{"t": 388.26, "kind": "series_frame", "page": "s4b2", "i": 5}
+{"t": 388.72, "kind": "series_frame", "page": "s4b2", "i": 6}
+{"t": 389.16, "kind": "series_frame", "page": "s4b2", "i": 7}
+{"t": 389.62, "kind": "series_frame", "page": "s4b2", "i": 8}
+{"t": 390.12, "kind": "series_frame", "page": "s4b2", "i": 9}
+{"t": 390.56, "kind": "series_frame", "page": "s4b2", "i": 10}
+{"t": 391.14, "kind": "series_frame", "page": "s4b2", "i": 11}
+{"t": 391.61, "kind": "series_frame", "page": "s4b2", "i": 12}
+{"t": 392.13, "kind": "series_frame", "page": "s4b2", "i": 13}
+{"t": 392.64, "kind": "series_frame", "page": "s4b2", "i": 14}
+{"t": 393.14, "kind": "series_frame", "page": "s4b2", "i": 15}
+{"t": 393.63, "kind": "series_frame", "page": "s4b2", "i": 16}
+{"t": 394.11, "kind": "series_frame", "page": "s4b2", "i": 17}
+{"t": 394.56, "kind": "series_frame", "page": "s4b2", "i": 18}
+{"t": 395.03, "kind": "series_frame", "page": "s4b2", "i": 19}
+{"t": 395.52, "kind": "series_frame", "page": "s4b2", "i": 20}
+{"t": 396.04, "kind": "series_frame", "page": "s4b2", "i": 21}
+{"t": 396.55, "kind": "series_frame", "page": "s4b2", "i": 22}
+{"t": 397.03, "kind": "series_frame", "page": "s4b2", "i": 23}
+{"t": 397.53, "kind": "series_frame", "page": "s4b2", "i": 24}
+{"t": 398.07, "kind": "series_frame", "page": "s4b2", "i": 25}
+{"t": 398.53, "kind": "series_frame", "page": "s4b2", "i": 26}
+{"t": 398.96, "kind": "series_frame", "page": "s4b2", "i": 27}
+{"t": 399.42, "kind": "series_frame", "page": "s4b2", "i": 28}
+{"t": 399.93, "kind": "series_frame", "page": "s4b2", "i": 29}
+{"t": 400.42, "kind": "series_frame", "page": "s4b2", "i": 30}
+{"t": 400.94, "kind": "series_frame", "page": "s4b2", "i": 31}
+{"t": 401.42, "kind": "series_frame", "page": "s4b2", "i": 32}
+{"t": 401.94, "kind": "series_frame", "page": "s4b2", "i": 33}
+{"t": 402.36, "kind": "series_frame", "page": "s4b2", "i": 34}
+{"t": 402.84, "kind": "series_frame", "page": "s4b2", "i": 35}
+{"t": 403.33, "kind": "series_frame", "page": "s4b2", "i": 36}
+{"t": 403.81, "kind": "series_frame", "page": "s4b2", "i": 37}
+{"t": 404.27, "kind": "series_frame", "page": "s4b2", "i": 38}
+{"t": 404.73, "kind": "series_frame", "page": "s4b2", "i": 39}
+{"t": 405.25, "kind": "series_done", "page": "s4b2"}
+{"t": 413.83, "kind": "target_page", "page": "s5b2"}
+{"t": 413.85, "kind": "series_start", "page": "s5b2", "n": 40, "interval": 0.3}
+{"t": 413.85, "kind": "series_frame", "page": "s5b2", "i": 0}
+{"t": 414.34, "kind": "series_frame", "page": "s5b2", "i": 1}
+{"t": 414.81, "kind": "series_frame", "page": "s5b2", "i": 2}
+{"t": 415.33, "kind": "series_frame", "page": "s5b2", "i": 3}
+{"t": 415.84, "kind": "series_frame", "page": "s5b2", "i": 4}
+{"t": 416.26, "kind": "series_frame", "page": "s5b2", "i": 5}
+{"t": 416.73, "kind": "series_frame", "page": "s5b2", "i": 6}
+{"t": 417.22, "kind": "series_frame", "page": "s5b2", "i": 7}
+{"t": 417.75, "kind": "series_frame", "page": "s5b2", "i": 8}
+{"t": 418.22, "kind": "series_frame", "page": "s5b2", "i": 9}
+{"t": 418.67, "kind": "series_frame", "page": "s5b2", "i": 10}
+{"t": 419.16, "kind": "series_frame", "page": "s5b2", "i": 11}
+{"t": 419.63, "kind": "series_frame", "page": "s5b2", "i": 12}
+{"t": 420.12, "kind": "series_frame", "page": "s5b2", "i": 13}
+{"t": 420.56, "kind": "series_frame", "page": "s5b2", "i": 14}
+{"t": 421.05, "kind": "series_frame", "page": "s5b2", "i": 15}
+{"t": 421.53, "kind": "series_frame", "page": "s5b2", "i": 16}
+{"t": 422.02, "kind": "series_frame", "page": "s5b2", "i": 17}
+{"t": 422.52, "kind": "series_frame", "page": "s5b2", "i": 18}
+{"t": 422.97, "kind": "series_frame", "page": "s5b2", "i": 19}
+{"t": 423.42, "kind": "series_frame", "page": "s5b2", "i": 20}
+{"t": 423.93, "kind": "series_frame", "page": "s5b2", "i": 21}
+{"t": 424.36, "kind": "series_frame", "page": "s5b2", "i": 22}
+{"t": 424.82, "kind": "series_frame", "page": "s5b2", "i": 23}
+{"t": 425.32, "kind": "series_frame", "page": "s5b2", "i": 24}
+{"t": 425.82, "kind": "series_frame", "page": "s5b2", "i": 25}
+{"t": 426.32, "kind": "series_frame", "page": "s5b2", "i": 26}
+{"t": 426.81, "kind": "series_frame", "page": "s5b2", "i": 27}
+{"t": 427.32, "kind": "series_frame", "page": "s5b2", "i": 28}
+{"t": 427.85, "kind": "series_frame", "page": "s5b2", "i": 29}
+{"t": 428.33, "kind": "series_frame", "page": "s5b2", "i": 30}
+{"t": 428.84, "kind": "series_frame", "page": "s5b2", "i": 31}
+{"t": 429.31, "kind": "series_frame", "page": "s5b2", "i": 32}
+{"t": 429.83, "kind": "series_frame", "page": "s5b2", "i": 33}
+{"t": 430.32, "kind": "series_frame", "page": "s5b2", "i": 34}
+{"t": 430.83, "kind": "series_frame", "page": "s5b2", "i": 35}
+{"t": 431.32, "kind": "series_frame", "page": "s5b2", "i": 36}
+{"t": 431.82, "kind": "series_frame", "page": "s5b2", "i": 37}
+{"t": 432.32, "kind": "series_frame", "page": "s5b2", "i": 38}
+{"t": 432.83, "kind": "series_frame", "page": "s5b2", "i": 39}
+{"t": 433.32, "kind": "series_done", "page": "s5b2"}
+{"t": 437.55, "kind": "target_page", "page": "s5b3"}
+{"t": 437.55, "kind": "series_start", "page": "s5b3", "n": 40, "interval": 0.3}
+{"t": 437.55, "kind": "series_frame", "page": "s5b3", "i": 0}
+{"t": 438.06, "kind": "series_frame", "page": "s5b3", "i": 1}
+{"t": 438.53, "kind": "series_frame", "page": "s5b3", "i": 2}
+{"t": 439.01, "kind": "series_frame", "page": "s5b3", "i": 3}
+{"t": 439.46, "kind": "series_frame", "page": "s5b3", "i": 4}
+{"t": 439.92, "kind": "series_frame", "page": "s5b3", "i": 5}
+{"t": 440.36, "kind": "series_frame", "page": "s5b3", "i": 6}
+{"t": 440.83, "kind": "series_frame", "page": "s5b3", "i": 7}
+{"t": 441.32, "kind": "series_frame", "page": "s5b3", "i": 8}
+{"t": 441.77, "kind": "series_frame", "page": "s5b3", "i": 9}
+{"t": 442.25, "kind": "series_frame", "page": "s5b3", "i": 10}
+{"t": 442.73, "kind": "series_frame", "page": "s5b3", "i": 11}
+{"t": 443.22, "kind": "series_frame", "page": "s5b3", "i": 12}
+{"t": 443.73, "kind": "series_frame", "page": "s5b3", "i": 13}
+{"t": 444.24, "kind": "series_frame", "page": "s5b3", "i": 14}
+{"t": 444.75, "kind": "series_frame", "page": "s5b3", "i": 15}
+{"t": 445.25, "kind": "series_frame", "page": "s5b3", "i": 16}
+{"t": 445.71, "kind": "series_frame", "page": "s5b3", "i": 17}
+{"t": 446.23, "kind": "series_frame", "page": "s5b3", "i": 18}
+{"t": 446.75, "kind": "series_frame", "page": "s5b3", "i": 19}
+{"t": 447.22, "kind": "series_frame", "page": "s5b3", "i": 20}
+{"t": 447.67, "kind": "series_frame", "page": "s5b3", "i": 21}
+{"t": 448.11, "kind": "series_frame", "page": "s5b3", "i": 22}
+{"t": 448.62, "kind": "series_frame", "page": "s5b3", "i": 23}
+{"t": 449.06, "kind": "series_frame", "page": "s5b3", "i": 24}
+{"t": 449.47, "kind": "series_frame", "page": "s5b3", "i": 25}
+{"t": 449.93, "kind": "series_frame", "page": "s5b3", "i": 26}
+{"t": 450.42, "kind": "series_frame", "page": "s5b3", "i": 27}
+{"t": 450.92, "kind": "series_frame", "page": "s5b3", "i": 28}
+{"t": 451.36, "kind": "series_frame", "page": "s5b3", "i": 29}
+{"t": 451.82, "kind": "series_frame", "page": "s5b3", "i": 30}
+{"t": 452.32, "kind": "series_frame", "page": "s5b3", "i": 31}
+{"t": 452.82, "kind": "series_frame", "page": "s5b3", "i": 32}
+{"t": 453.27, "kind": "series_frame", "page": "s5b3", "i": 33}
+{"t": 453.73, "kind": "series_frame", "page": "s5b3", "i": 34}
+{"t": 454.23, "kind": "series_frame", "page": "s5b3", "i": 35}
+{"t": 454.67, "kind": "series_frame", "page": "s5b3", "i": 36}
+{"t": 455.14, "kind": "series_frame", "page": "s5b3", "i": 37}
+{"t": 455.62, "kind": "series_frame", "page": "s5b3", "i": 38}
+{"t": 456.06, "kind": "series_frame", "page": "s5b3", "i": 39}
+{"t": 456.51, "kind": "series_done", "page": "s5b3"}
+{"t": 457.03, "kind": "done", "captured": ["s4b2", "s5b2", "s5b3"]}

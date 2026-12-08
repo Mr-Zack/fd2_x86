@@ -255,7 +255,7 @@ const BattleUnit kOpeningBattleUnits[] = {
     //   hurt the hero's DP 10 -- hence AP 12-14, DP 5-6, HP 25-35.
     //   The X3 soldier HP 70 / AP 55 would make the opening battle
     //   unwinnable with AP 12, so those are NOT used here.)
-    {10, 15, 109, 35, 35, 0, 3, true, false, {0, 0}, 35, 0, 96, 14, 6, 95, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // bandit leader, icon 109 (red-haired)
+    {10, 15, 109, 35, 35, 0, 3, true, false, {0, 0}, 35, 0, 96, 14, 6, 95, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // bandit leader, icon 109 (dark-blue hair + red headband; NOT red-haired -- T12 measurement note)
     {2, 18, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit, icon 1153 (X3 cls-96 soldier sprite)
     {3, 18, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit
     {5, 19, 1153, 25, 25, 0, 5, true, false, {0, 0}, 25, 0, 96, 12, 5, 90, 5, 4, 5, 1, 1, 1, 0, 0, 7, false, false, 0, 1, 0, 0, 0, 7},  // soldier bandit
@@ -608,7 +608,26 @@ Battle::Battle(MapView& view, const FontTable& font, const IconSet* icons)
     for (const auto& u : units_)
         mapUnits_.push_back(
             MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
-    if (icons_) view_.setSprites(icons_, mapUnits_.data(), mapUnits_.size());
+    rebuildSprites();
+}
+
+// fd2-4 task 12: the sprite list the view draws is the unit mirror
+// plus the story NPCs. Re-install it after every change to either
+// list (the view only stores the pointer + count).
+void Battle::rebuildSprites() {
+    allSprites_ = mapUnits_;
+    for (const auto& n : npcUnits_) allSprites_.push_back(n);
+    if (icons_)
+        view_.setSprites(icons_, allSprites_.data(), allSprites_.size());
+}
+
+// fd2-4 task 12: the 3 original soldiers are saveIdx 4/5/6 in the
+// opening table (setUnits assigns saveIdx in array order; dead units
+// are erased, survivors keep theirs).
+bool Battle::originalSoldiersDead() const {
+    for (const auto& u : units_)
+        if (u.saveIdx >= 4 && u.saveIdx <= 6) return false;
+    return true;
 }
 
 const BattleUnit* Battle::selectedUnit() const {
@@ -631,7 +650,7 @@ void Battle::setUnits(const std::vector<BattleUnit>& units) {
     for (const auto& u : units_)
         mapUnits_.push_back(
             MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
-    if (icons_) view_.setSprites(icons_, mapUnits_.data(), mapUnits_.size());
+    rebuildSprites();
     state_ = BattleState::Map;
     turn_ = 1;
     selectedUnit_ = -1;
@@ -673,6 +692,88 @@ void Battle::loadOpeningBattle() {
     setMarchAutoPhaseDelayMs(5400);
     view_.setCamera(0, 312);
     view_.setCursor(7, 14);
+    // fd2-4 task 12: arm the s3 story event (T3 END trigger).
+    openingStoryEvents_ = true;
+    s3EventFired_ = false;
+    s3EventPending_ = false;
+}
+
+// --- fd2-4 task 12: s3 reinforcement event --------------------------
+// Spawns the T3 reinforcements after the s11+s3 dialogue: 4 new
+// soldiers at the T4-start tiles the original shows
+// ((6,10)/(6,11)/(7,11)/(8,11), battle 11/16/45 events.log) and the
+// father/son as map NPC sprites ((11,12) FDICON 36 / (11,13) FDICON
+// 12, T12-FATHER-SON-POS.md). New soldiers copy the original-soldier
+// record (stats UNVERIFIED placeholders, as in kOpeningBattleUnits);
+// acted=true so they skip the T3 enemy phase -- the original shows
+// them unmoved at T4 start -- and aiEnemyPhase clears the flag, so
+// they act from T4. NPCs are not battle units (no saveIdx, no combat,
+// no victory counting); they render through the sprite mirror.
+void Battle::spawnS3Reinforcements() {
+    static const int kNewSoldierTiles[][2] = {{6, 10}, {6, 11}, {7, 11}, {8, 11}};
+    for (const auto& t : kNewSoldierTiles) {
+        BattleUnit s = kOpeningBattleUnits[4];
+        s.x = t[0];
+        s.y = t[1];
+        s.acted = true;
+        s.saveIdx = static_cast<int>(units_.size());
+        units_.push_back(s);
+        mapUnits_.push_back(
+            MapUnit{s.x, s.y, s.iconBase, s.number, s.acted});
+    }
+    npcUnits_.push_back(MapUnit{11, 12, 36, -1, false});  // father
+    npcUnits_.push_back(MapUnit{11, 13, 12, -1, false});  // son Haru
+    rebuildSprites();
+    std::printf("fd2x86: s3 reinforcements spawned: 4 soldiers "
+                "(6,10)/(6,11)/(7,11)/(8,11) + NPC father (11,12) "
+                "son (11,13); units=%zu\n",
+                units_.size());
+    // Unit dump for the acceptance check (positions must match the
+    // original's T4-start events.log exactly).
+    for (const auto& u : units_)
+        std::printf("fd2x86: s3 spawn unit: saveIdx=%d enemy=%d "
+                    "(%d,%d) hp=%d icon=%d acted=%d\n",
+                    u.saveIdx, u.isEnemy ? 1 : 0, u.x, u.y, u.hp,
+                    u.iconBase, u.acted ? 1 : 0);
+}
+
+// Dialogue backdrop for the story event: map + sprites only, no
+// HUD/cursor/banner (the original s3 frames show the bare map behind
+// the dialogue box). Does not touch the battle state.
+void Battle::renderMapOnly(Framebuffer& fb) const {
+    view_.setCursorVisible(false);
+    view_.setHudVisible(false);
+    view_.render(fb);
+}
+
+// Acceptance harness (see applyScenarioX3Turn3): the T3-end state --
+// the 3 original soldiers dead (the s3 precondition), turn 3, map,
+// friendlies un-acted at their deployment tiles -- so the s3 trigger
+// can be tested without playing two turns of unverified combat.
+void Battle::applyScenarioOpeningS3() {
+    units_.erase(
+        std::remove_if(units_.begin(), units_.end(),
+                       [](const BattleUnit& u) {
+                           return u.saveIdx >= 4 && u.saveIdx <= 6;
+                       }),
+        units_.end());
+    mapUnits_.clear();
+    for (const auto& u : units_)
+        mapUnits_.push_back(
+            MapUnit{u.x, u.y, u.iconBase, u.number, u.acted});
+    for (auto& u : units_)
+        if (!u.isEnemy) u.acted = false;
+    rebuildSprites();
+    turn_ = 3;
+    state_ = BattleState::Map;
+    selectedUnit_ = -1;
+    statusUnit_ = -1;
+    result_ = BattleResult::InProgress;
+    view_.setCamera(initCamX_, initCamY_);
+    view_.setCursor(heroX_, heroY_);
+    std::printf("fd2x86: scenario opening-s3: turn 3, %zu units "
+                "(3 original soldiers removed), camera (%d,%d)\n",
+                units_.size(), initCamX_, initCamY_);
 }
 
 // T5: Victory = no enemies remain; Defeat = no friendlies remain.
@@ -866,6 +967,20 @@ void Battle::confirmYes() {
             // timer (it is already entering the enemy phase).
             marchAutoPhasePending_ = false;
             state_ = BattleState::EnemyPhase;
+            // fd2-4 task 12: s3 trigger. The original plays s11 b0 +
+            // s3 b0-b11 at the start of the T3 enemy phase, right
+            // after the player ENDs turn 3, provided all 3 original
+            // soldiers died within T2 (battle 11/16/45). Flag it for
+            // the caller (runOpeningBattle plays the dialogue, then
+            // spawns the reinforcements); the banner itself is
+            // rendered after the dialogue returns.
+            if (openingStoryEvents_ && turn_ == 3 && !s3EventFired_ &&
+                originalSoldiersDead()) {
+                s3EventFired_ = true;
+                s3EventPending_ = true;
+                std::printf("fd2x86: s3 story event triggered (turn 3 "
+                            "END, 3 original soldiers dead)\n");
+            }
             break;
         }
         case ConfirmKind::WarReport:
@@ -916,6 +1031,9 @@ void Battle::syncMapUnits() {
         mapUnits_[i].number = units_[i].number;
         mapUnits_[i].acted = units_[i].acted;
     }
+    // The view draws mapUnits_ + npcUnits_; keep the installed list
+    // in sync (cheap: 7-11 entries).
+    rebuildSprites();
 }
 
 int Battle::terrainCategoryAt(int x, int y) const {

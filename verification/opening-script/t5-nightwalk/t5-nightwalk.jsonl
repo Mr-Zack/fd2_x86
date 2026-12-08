@@ -1,0 +1,25 @@
+{"t": 0.62, "kind": "test_copy_ready_sha_ok"}
+{"t": 7.92, "kind": "dosbox_window", "wid": "2097163"}
+{"t": 40.18, "kind": "title_found", "poll": 7}
+{"t": 40.2, "kind": "start_pressed"}
+{"t": 49.48, "kind": "walk_done_dialogue_up", "shot": 12}
+{"t": 341.99, "kind": "scene", "page": 56}
+{"t": 393.92, "kind": "forestB_reached", "page": 65}
+{"t": 542.67, "kind": "s9b7_reached", "page": 94}
+{"t": 543.21, "kind": "night_series_start", "n": 44, "interval": 0.3}
+{"t": 543.21, "kind": "night_frame", "i": 0, "box": false}
+{"t": 543.79, "kind": "night_frame", "i": 1, "box": false}
+{"t": 544.32, "kind": "night_frame", "i": 2, "box": false}
+{"t": 544.82, "kind": "night_frame", "i": 3, "box": false}
+{"t": 545.31, "kind": "night_frame", "i": 4, "box": false}
+{"t": 545.78, "kind": "night_frame", "i": 5, "box": false}
+{"t": 546.2, "kind": "night_frame", "i": 6, "box": false}
+{"t": 546.74, "kind": "night_frame", "i": 7, "box": false}
+{"t": 547.28, "kind": "night_frame", "i": 8, "box": false}
+{"t": 547.9, "kind": "night_frame", "i": 9, "box": false}
+{"t": 548.47, "kind": "night_frame", "i": 10, "box": false}
+{"t": 549.0, "kind": "night_frame", "i": 11, "box": false}
+{"t": 549.57, "kind": "night_frame", "i": 12, "box": false}
+{"t": 550.14, "kind": "night_frame", "i": 13, "box": true}
+{"t": 550.37, "kind": "night_series_done_dialogue_up", "i": 13}
+{"t": 550.37, "kind": "done"}

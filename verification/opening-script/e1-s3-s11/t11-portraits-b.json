@@ -1,0 +1,72 @@
+[
+ {
+  "label": "s4 b0 spk15",
+  "frame": "s1-battle125-6th-t13postbattle/dlg-141-dialogue_top.png",
+  "best": 96,
+  "best_frac": 0.74,
+  "second": 97,
+  "second_frac": 0.627,
+  "third": 70,
+  "third_frac": 0.306
+ },
+ {
+  "label": "s4 b0 spk15",
+  "frame": "s1-battle125-6th-t11wipe-2/dlg-141-dialogue_top.png",
+  "best": 96,
+  "best_frac": 0.732,
+  "second": 97,
+  "second_frac": 0.619,
+  "third": 70,
+  "third_frac": 0.301
+ },
+ {
+  "label": "s4 b1 spk16",
+  "frame": "s1-battle125-6th-t13postbattle/dlg-142-dialogue_top.png",
+  "best": 96,
+  "best_frac": 0.74,
+  "second": 97,
+  "second_frac": 0.627,
+  "third": 70,
+  "third_frac": 0.306
+ },
+ {
+  "label": "s4 b1 spk16",
+  "frame": "s1-battle125-6th-t11wipe-2/dlg-142-dialogue_top.png",
+  "best": 96,
+  "best_frac": 0.732,
+  "second": 97,
+  "second_frac": 0.619,
+  "third": 70,
+  "third_frac": 0.301
+ },
+ {
+  "label": "s6 b0 spk68",
+  "frame": "s1-battle55/dlg-171-dialogue_top.png",
+  "best": 68,
+  "best_frac": 0.829,
+  "second": 76,
+  "second_frac": 0.519,
+  "third": 70,
+  "third_frac": 0.317
+ },
+ {
+  "label": "s6 b2 spk68",
+  "frame": "s1-battle55/dlg-173-dialogue_top.png",
+  "best": 68,
+  "best_frac": 0.829,
+  "second": 76,
+  "second_frac": 0.519,
+  "third": 70,
+  "third_frac": 0.317
+ },
+ {
+  "label": "s6 b5 spk68",
+  "frame": "s1-battle55/dlg-177-dialogue_top.png",
+  "best": 68,
+  "best_frac": 0.834,
+  "second": 76,
+  "second_frac": 0.524,
+  "third": 70,
+  "third_frac": 0.319
+ }
+]

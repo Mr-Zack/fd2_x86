@@ -1,0 +1,28 @@
+[  170.1] runA: battle loaded
+[  172.6] runA: END turn 3
+[  176.7] runA: s11 b0 portrait match vs orig dlg-126 = 0.995
+[  178.5] runA: s3 b0 portrait match vs orig = 1.000
+[  180.7] runA: s3 b1 portrait match vs orig = 0.995
+[  182.9] runA: s3 b2 portrait match vs orig = 0.979
+[  186.3] runA: s3 b3 portrait match vs orig = 1.000
+[  188.4] runA: s3 b4 portrait match vs orig = 0.996
+[  190.6] runA: s3 b5 portrait match vs orig = 0.992
+[  192.8] runA: s3 b6 portrait match vs orig = 0.992
+[  195.0] runA: s3 b7 portrait match vs orig = 0.992
+[  197.2] runA: s3 b8 portrait match vs orig = 1.000
+[  199.4] runA: s3 b9 portrait match vs orig = 1.000
+[  201.5] runA: s3 b10 portrait match vs orig = 0.992
+[  203.7] runA: s3 b11 portrait match vs orig = 1.000
+[  204.1] runA: spawn dump rows: 8
+[  204.1] runA: new soldiers at [(6, 10), (6, 11), (7, 11), (8, 11)], acted=1: OK
+[  205.7] runA: T4 reached
+[  208.0] runA: shot T4 tile (6,10)
+[  210.8] runA: shot T4 tile (11,12)
+[  213.2] runA: shot T4 tile (11,13)
+[  213.2] runA: ALL portrait matches >= 0.9: {'s11': 0.995, 's3b0': 1.0, 's3b1': 0.995, 's3b2': 0.97890625, 's3b3': 1.0, 's3b4': 0.99625, 's3b5': 0.99171875, 's3b6': 0.991875, 's3b7': 0.99171875, 's3b8': 1.0, 's3b9': 1.0, 's3b10': 0.991875, 's3b11': 1.0}
+[  384.0] runB: battle loaded
+[  386.5] runB: END turn 1
+[  390.0] runB: END turn 2
+[  393.5] runB: END turn 3
+[  397.0] runB: no s3 trigger with soldiers alive: OK
+[  398.1] RESULTS: positive=True negative=True

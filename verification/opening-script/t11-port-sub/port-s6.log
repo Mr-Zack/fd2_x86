@@ -1,0 +1,23 @@
+fd2x86: data dir: /home/hatch/workspace/fd2_x86/data (read-only)
+fd2x86: palette FDOTHER entry 8 loaded (768 bytes)
+fd2x86: title cross-check: FDOTHER entry 7 (nested, 7 entries) vs TITLE.DAT (7 entries): byte-identical, all entries
+fd2x86: title source selected: FDOTHER.DAT entry 7 (nested TITLE.DAT)
+fd2x86: decoded title background entry 0: 320x200, 21406 bytes
+fd2x86: decoded menu sprite entry 1: 61x7, 230 bytes
+fd2x86: decoded menu sprite entry 2: 61x7, 317 bytes
+fd2x86: decoded menu sprite entry 3: 62x7, 211 bytes
+fd2x86: decoded menu sprite entry 4: 62x7, 303 bytes
+fd2x86: decoded menu sprite entry 5: 62x8, 396 bytes
+fd2x86: decoded menu sprite entry 6: 62x8, 476 bytes
+fd2x86: title frame composed (START selected)
+fd2x86: SDL 2.30.0 initialised
+fd2x86: window 640x400 open (palette cycle disabled)
+fd2x86: play-sub entry 1 sub 6: typewriter 5 ms/glyph
+fd2x86: dialogue entry 1 sub 6: 6 blocks
+fd2x86: dialogue entry 1 sub 6 block 1/6 (header=0xffef speaker=68, 3 lines, 29 glyphs, DATO 68 top)
+fd2x86: dialogue entry 1 sub 6 block 2/6 (header=0xffee speaker=0, 2 lines, 21 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 6 block 3/6 (header=0xffef speaker=68, 5 lines, 53 glyphs, DATO 68 top)
+fd2x86: dialogue entry 1 sub 6 block 4/6 (header=0xffee speaker=0, 2 lines, 23 glyphs, DATO 0 bottom)
+fd2x86: dialogue entry 1 sub 6 block 5/6 (header=0xffee speaker=4, 3 lines, 28 glyphs, DATO 4 bottom)
+fd2x86: dialogue entry 1 sub 6 block 6/6 (header=0xffef speaker=68, 2 lines, 15 glyphs, DATO 68 top)
+fd2x86: ok (play-sub entry 1 sub 6 done)
