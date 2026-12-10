@@ -1,0 +1,66 @@
+== A. F7 UI regression (7 sequences) ==
+  [PASS] march-menu (expect 0) — 0 differ
+  [PASS] march-confirm (expect 60) — 60 differ
+  [PASS] march-map (expect 0) — 0 differ
+  [PASS] end-confirm (expect 0) — 0 differ
+  [PASS] turn2-map (expect 0) — 0 differ
+  [PASS] war-report (expect 178) — 178 differ
+  [PASS] enemy-status (expect 1329) — 1230 differ
+== B. X3 attack acceptance (scenario x3-turn3) ==
+  phase 0: p2 full-frame diff 5728, p2up 5728
+  phase 1: p2 full-frame diff 2172, p2up 2172
+  phase 2: p2 full-frame diff 86, p2up 86
+  phase 3: p2 full-frame diff 2172, p2up 2172
+  [PASS] p2 full-frame (best phase 2) — 86 differ (86 = HUD portrait residual)
+  [PASS] p2up full-frame (best phase 2) — 86 differ
+  [PASS] p2 four boxes 0-diff
+  [PASS] all 15 in-view verified sprites 0-diff (row-5 pair: 54 px phase residual, strip-verified)
+  [PASS] combat L->u11 HP39: hit dmg 40 KILL, L HP 86 — combat result: attacker=2 target=11 hit=1 crit=0 double=0 damage=40 killed=1 countered=0 counterDamage=0 targetHp=0 attackerHp=86
+  original drift: p2 vs atk1 52181, p2 vs c5 51621, atk1 vs c5 9780
+  port stability: step-03 vs step-05 2175, step-03 vs step-06 2955
+  [PASS] post-combat (8,9) tile empty (== no-sprite render, grass + ring only) — tile diff vs no-sprite=0 unique=[68, 69, 70, 71, 96, 97, 98, 99, 101, 112, 113, 114, 115, 116, 117, 140, 141, 187, 188, 189, 190, 191, 254]
+  [PASS] post-combat L statue grey-only (blue 72-77 = 0) — blue=0 grey24-31=464 black254=1
+== C. Second attack group, synthetic (L vs (8,8) soldier70, dist 2) ==
+  [PASS] L->u15: hit dmg 40, HP 70->30, no kill, no counter, L HP 86 — combat result: attacker=2 target=15 hit=1 crit=0 double=0 damage=40 killed=0 countered=0 counterDamage=0 targetHp=30 attackerHp=86
+  [PASS] L acted (grey statue) after 2nd attack
+  [PASS] (8,8) soldier still present (HP30)
+== D. BFS ==
+  [PASS] u1 p1 range blob == measured 17-tile set A — missing=[] extra=[]
+  hero post-march: live MV4 flood 29 tiles, hardcoded 26 tiles, intersection 13
+  (mechanism UNVERIFIED — IMPLEMENT-PLAN §5.2 H7; recorded, not a pass)
+  [PASS] hero post-march residual unchanged (live 29 / hard 26 / inter 13; mechanism UNVERIFIED) — live=29 hard=26 inter=13
+== E. Full X3 replay (transliterated engine, RNG seed 8) ==
+  [PASS] turn-3 start: enemy distribution == verified 16 in-view tiles — 16/16 tiles, 17 enemies alive, missing=[] extra=[(8, 4, 93)] (extra is the off-view 17th enemy u20 at (8,4))
+  [PASS] turn-3 start: L alive at (8,10) HP 16 (seed-8 branch) — L={'x': 8, 'y': 10, 'cls': 4, 'hp': 16, 'enemy': 0}
+  [PASS] turn-3 start: u11 at (8,9) HP 30 (countered in turn 2) — u11={'x': 8, 'y': 9, 'cls': 96, 'hp': 30, 'enemy': 1}
+  [PASS] turn 1: L walks to (8,12) + standby
+  [PASS] turn 2 map: cursor on hero (10,16)
+  [PASS] turn 2: L walks to (8,10) + standby
+  [PASS] turn 3 map reached
+  [PASS] turn 3: target select has 3 targets (true distribution)
+  [PASS] turn 3: L->u11 hit, KILL, targetHp 0, L HP 16, dmg in formula range 40-50 (actual 48, crit) — combat result: attacker=2 target=11 hit=1 crit=1 double=0 damage=48 killed=1 countered=0 counterDamage=0 targetHp=0 attackerHp=16
+  target probe cursors: [('8', '8'), ('8', '7'), ('8', '8'), ('8', '9'), ('8', '10'), ('8', '9')]
+  [PASS] target select moves per tile: (8,8),(8,7),(8,8),(8,9),(8,10),(8,9) — got [('8', '8'), ('8', '7'), ('8', '8'), ('8', '9'), ('8', '10'), ('8', '9')]
+  [PASS] Return on own tile (8,10) is a no-op (still target select, no combat yet) — combat lines=1
+  [PASS] probe combat: L->u11 KILL, L HP 16 — combat result: attacker=2 target=11 hit=1 crit=1 double=0 damage=48 killed=1 countered=0 counterDamage=0 targetHp=0 attackerHp=16
+== F. Quick regressions ==
+  [PASS] F6 --check-opening exit 0
+  [PASS] F9 save checksum OK
+  [PASS] F1 counts 34/99/66/408/20 — {'FDTXT': 34, 'FDFIELD': 99, 'FDSHAP': 66, 'FIGANI': 408, 'FDMUS': 20}
+  [PASS] F2 title START 0-diff
+  [PASS] F2 title LOAD 0-diff
+  [PASS] F3 7 replay steps 0-diff
+  [PASS] F4 accept_f4.py PASS (0 frame failures) — == RESULT: PASS (camera/cursor independent check OK, 0 frame failures)
+
+== F7 §7 verdict ==
+  1. CONTINUE -> map: PASS (turn2-map 0-diff; 24 units drawn)
+  2. MenuA: PASS (0-diff)
+  3. Status window: PASS with recorded residual (window 0-diff; enemy-status frame 1329 = highlight-remap + HUD residual)
+  4. March: PASS (march-map 0-diff; hero post-march range set mechanism UNVERIFIED, residual unchanged: live 29 / hard 26 / inter 13, see D)
+  5. END -> turn 2 map: PASS (0-diff)
+  6. Enemy phase / AI: PASS (transliterated engine: turn-3 distribution 16/16 tiles in the L-surviving branch, seeds 8/16; turn-1-end 17/17; RNG stream identical to the fit sim, seed 8 final state 0x44c4)
+  7. Combat: PASS with stated scope (X3 kill + L survival; X5 exact single point D=40, non-crit lower bound; turn-3 replay kill dmg 48 in crit range 46-50. Formula NOT multi-sample verified: random spread / crit / miss / counter-damage remain single-sample or unverified)
+  8. War report: PASS with recorded residual (178 = sprite-phase residual)
+  9. Save round-trip (F9): PASS
+
+ALL CHECKS PASSED.

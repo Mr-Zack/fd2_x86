@@ -1,0 +1,32 @@
+DAT_00001a97 -> NOT FOUND in symbol table
+DAT_00003a6d -> 00003a6d (offset 14957 = 0x3a6d)
+DAT_00003a89 -> 00003a89 (offset 14985 = 0x3a89)
+DAT_00001e9f -> 00001e9f (offset 7839 = 0x1e9f)
+DAT_00003ef2 -> 00003ef2 (offset 16114 = 0x3ef2)
+DAT_00001646 -> NOT FOUND in symbol table
+DAT_000002ad -> NOT FOUND in symbol table
+DAT_00003a51 -> 00003a51 (offset 14929 = 0x3a51)
+DAT_00003c1f -> 00003c1f (offset 15391 = 0x3c1f)
+DAT_00003a69 -> 00003a69 (offset 14953 = 0x3a69)
+DAT_00003a5d -> 00003a5d (offset 14941 = 0x3a5d)
+DAT_00003c13 -> 00003c13 (offset 15379 = 0x3c13)
+DAT_00003c57 -> 00003c57 (offset 15447 = 0x3c57)
+DAT_00003ab1 -> 00003ab1 (offset 15025 = 0x3ab1)
+DAT_00003ab5 -> 00003ab5 (offset 15029 = 0x3ab5)
+DAT_00003ab9 -> 00003ab9 (offset 15033 = 0x3ab9)
+DAT_00003abd -> 00003abd (offset 15037 = 0x3abd)
+DAT_00003a49 -> 00003a49 (offset 14921 = 0x3a49)
+DAT_00003a45 -> 00003a45 (offset 14917 = 0x3a45)
+DAT_00003beb -> 00003beb (offset 15339 = 0x3beb)
+
+dump DAT_00001a97: no symbol
+dump DAT_00001646: no symbol
+===== dump DAT_00001e9f at 00001e9f len=32 =====
+EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001e9f
+
+===== dump DAT_00003ef2 at 00003ef2 len=32 =====
+EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003ef2
+
+===== dump DAT_00003a89 at 00003a89 len=64 =====
+EXCEPTION: ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00003a89
+

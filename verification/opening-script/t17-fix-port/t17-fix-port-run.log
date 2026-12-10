@@ -1,0 +1,18 @@
+[  169.9] battle loaded
+[  173.4] PASS R confirms (map -> UnitTurn) 
+[  173.4] PASS S cancels (UnitTurn -> p1 -> map) 
+[  174.0] PASS Z jumps to next friendly 
+[  174.5] PASS L jumps to next friendly 
+[  174.5] PASS F2 opens status at cursor 
+[  177.5] PASS enemy status opens 
+[  177.6] PASS Status Up closes (enemy) 
+[  180.9] PASS MenuA opens on empty tile 
+[  181.5] PASS Menu Space confirms (Down -> END confirm) 
+[  186.2] PASS walk completes -> p2 
+[  186.2] PASS walk frames differ (animation, not instant) diff=2229px
+[  186.2] walk frames: 8 captured
+[  189.3] p2 settled frame best diff vs original D: 154px
+[  189.3] PASS p2 frame close to original (blink min) best=154px (was 793px at audit)
+[  191.2] HUD rect diff vs original D (blink min): 43px
+[  191.2] PASS HUD (terrain A/D) close to original hud diff=43px
+[  191.2] RESULT pass=13 fail=0

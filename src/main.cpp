@@ -108,8 +108,8 @@ void usage(const char* prog) {
                  "(3 original soldiers dead) so the s3 story event can "
                  "be tested (task 12). "
                  "--battle-scenario opening-t6 loads the T6-start state "
-                 "(boss + s3 reinforcements + SE wave, s6 armed) for "
-                 "the north-wave + boss-departure test (task 14). "
+                 "(4 north + s3 reinforcements + SE wave, s6 armed) for "
+                 "the north-wave test (task 14). "
                  "--battle-scenario opening-final loads the T7-start "
                  "state (friendlies only, board clear of faction-0) "
                  "for the final-wave + victory test (task 14). "
@@ -1795,7 +1795,7 @@ int runMapMode(const MapModeArgs& a) {
                             kMap3UnitCount);
             } else if (mapIndex == 0 && battleEnabled &&
                        battleScenario == "opening") {
-                // T5: the opening battle installs its own 7-unit
+                // T5: the opening battle installs its own 12-unit
                 // table on the view (Battle::loadOpeningBattle).
                 std::printf("fd2x86: opening battle units (map 0) "
                             "installed by Battle\n");
@@ -1838,12 +1838,20 @@ int runMapMode(const MapModeArgs& a) {
             battle = std::make_unique<Battle>(
                 view, battleFont,
                 spritesEnabled ? &icons : nullptr);
-            // F7 combat: terrain categories for the BFS / damage
-            // lookup (FDSHAP.DAT entry 7, 1200 bytes = 300 x 4;
-            // byte 1 of each record is the movement category).
+            // T17-fix (audit NC 4): terrain categories come from the
+            // category table of THIS map's tileset, FDSHAP entry
+            // (2*mapIndex + 1) -- 1200 bytes = 300 x 4; byte 1 of
+            // each record is the movement category. The old code
+            // hardcoded entry 7 (tileset 6 / map 3's table), which
+            // is only correct for map 3; for map 0 the table is
+            // entry 1 (verified: the original's friend blob matches
+            // the entry-1 flood, not entry 7; (8,14) is A-05/D+10
+            // under entry 1, A+05/D+00 under entry 7).
             {
-                const std::uint8_t* e7 = shap.entryData(7);
-                std::size_t len7 = shap.length(7);
+                std::size_t catEntry =
+                    static_cast<std::size_t>(mapIndex) * 2 + 1;
+                const std::uint8_t* e7 = shap.entryData(catEntry);
+                std::size_t len7 = shap.length(catEntry);
                 if (e7 != nullptr && len7 >= 1200) {
                     std::vector<std::uint8_t> cats;
                     cats.reserve(300);
@@ -1851,12 +1859,13 @@ int runMapMode(const MapModeArgs& a) {
                         cats.push_back(e7[static_cast<std::size_t>(i) * 4 + 1]);
                     battle->setTerrainCategories(cats);
                     std::printf("fd2x86: terrain categories "
-                                "(FDSHAP entry 7) loaded\n");
+                                "(FDSHAP entry %zu) loaded\n", catEntry);
                 } else {
                     std::fprintf(stderr,
-                                 "fd2x86: warning: FDSHAP entry 7 "
+                                 "fd2x86: warning: FDSHAP entry %zu "
                                  "missing/short; using frame-range "
-                                 "fallback for terrain categories\n");
+                                 "fallback for terrain categories\n",
+                                 catEntry);
                 }
             }
             if (battleRngSeed >= 0) {
@@ -1876,7 +1885,7 @@ int runMapMode(const MapModeArgs& a) {
                     // live window shows it ~2 s after the cut-in).
                     battle->loadOpeningBattle();
                     std::printf("fd2x86: battle scenario opening "
-                                "(first battle, map 0, 7 units)\n");
+                                "(first battle, map 0, 12 units)\n");
                 } else {
                     std::fprintf(stderr,
                                  "fd2x86: unknown --battle-scenario: %s\n",
@@ -1932,8 +1941,22 @@ int runMapMode(const MapModeArgs& a) {
         if (battle) {
             if (!battleSequence.empty()) {
                 std::vector<std::string> keys = splitKeys(battleSequence);
+                // T17: scripted keys advance a simulated clock (one
+                // blink phase, 165 ms, per key) so the blob remap
+                // cycle and the p2 selected-icon blink advance
+                // deterministically instead of freezing at step 0.
+                // The clock starts at 17 phases (2805 ms): a 3-key
+                // sequence then lands on blob step 0 -- the static
+                // blob the enemy-status reference was calibrated
+                // against -- while a 4-key sequence lands on step 1,
+                // so the X3 p2 frame (step-03) shows the base art
+                // and the p2up frame (step-04, Up just pressed)
+                // shows the sel art, matching the accept_f7 refs.
+                std::uint32_t simMs = 2805;
                 for (std::size_t k = 0; k < keys.size(); ++k) {
                     std::string desc = battle->applyKey(keys[k]);
+                    simMs += 165;
+                    battle->noteTick(simMs);
                     if (animateSprites && spritePhase < 0)
                         view.setSpritePhase(view.spritePhase() + 1);
                     renderFrame();
@@ -2499,29 +2522,45 @@ int runOpeningBattle(const std::string& dataDir,
     }
     MapView view(fmap, tiles, 0);
     Battle battle(view, battleFont, &icons);
-    // F7 combat: terrain categories (FDSHAP.DAT entry 7, 1200 bytes
+    // F7 combat: terrain categories (FDSHAP.DAT entry 1, 1200 bytes
     // = 300 x 4; byte 1 of each record is the movement category).
+    // T17-fix (audit NC 4): map 0 uses tileset 0 (FDSHAP entry 0),
+    // whose category table is entry 1 -- NOT entry 7 (tileset 6 /
+    // map 3's table). Verified: the original's friend blob matches
+    // the entry-1 flood; (8,14) is A-05/D+10 under entry 1.
     {
-        const std::uint8_t* e7 = shap.entryData(7);
-        std::size_t len7 = shap.length(7);
+        const std::uint8_t* e7 = shap.entryData(1);
+        std::size_t len7 = shap.length(1);
         if (e7 != nullptr && len7 >= 1200) {
             std::vector<std::uint8_t> cats;
             cats.reserve(300);
             for (int i = 0; i < 300; ++i)
                 cats.push_back(e7[static_cast<std::size_t>(i) * 4 + 1]);
             battle.setTerrainCategories(cats);
-            std::printf("fd2x86: terrain categories (FDSHAP entry 7) "
+            std::printf("fd2x86: terrain categories (FDSHAP entry 1) "
                         "loaded\n");
         } else {
             std::fprintf(stderr,
-                         "fd2x86: warning: FDSHAP entry 7 missing/short; "
+                         "fd2x86: warning: FDSHAP entry 1 missing/short; "
                          "using frame-range fallback for terrain "
                          "categories\n");
         }
     }
     battle.loadOpeningBattle();
-    std::printf("fd2x86: opening battle loaded (map 0, 7 units, camera "
+    std::printf("fd2x86: opening battle loaded (map 0, 12 units, camera "
                 "(0,312), cursor (7,14), HUD delayed ~2 s)\n");
+    // T17-fix (audit NC 7): the palette cycler (FUN_0004e31c) runs in
+    // the battle loop, not only behind --palette-cycle. The original
+    // advances the 0xE0-0xEF DAC window every 2 DOS ticks while the
+    // battle map is shown (verified: the original's overview water is
+    // exactly the counter-5 window, and the map-view water cycles
+    // counter 3 -> 5 -> 7 across the D-after-confirm / burst frames);
+    // the overview (0x2000a) never calls it, so the counter freezes
+    // while the overview is open. The tick unit is SDL_GetTicks()/55
+    // (18.2 Hz, the same unit the title loop uses); the observed
+    // original rate is ~75-95 ms/step vs the 110 ms this gate gives,
+    // a small rate difference noted in the T17 record.
+    PaletteCycler battleCycler;
     // fd2-4 task 12: acceptance scenario (see Battle::
     // applyScenarioOpeningS3): the T3-end state so the s3 trigger can
     // be tested without playing two turns of unverified combat.
@@ -2593,6 +2632,21 @@ int runOpeningBattle(const std::string& dataDir,
         // post-march auto-enemy-phase fire (~5.4 s after a march,
         // ENEMY PHASE banner). Render + trace when it fires.
         battle.noteTick(SDL_GetTicks());
+        // T17-fix (audit NC 7): tick the palette cycler every loop
+        // iteration while the battle map is shown; the overview
+        // (0x2000a) never calls the cycler, so the counter freezes
+        // while the overview is open (the original's 12 overview
+        // frames are all counter 5). A cycler advance re-renders so
+        // the water shimmer moves with no keypress. The counter is
+        // logged on every advance so a driver can align the phase
+        // before pressing F1/PgUp (the overview test is only
+        // meaningful at a known counter).
+        if (battle.state() != BattleState::Overview &&
+            battleCycler.tick(SDL_GetTicks() / 55, palette)) {
+            std::printf("fd2x86: palette cycler counter=%d\n",
+                        battleCycler.counter());
+            renderFrame();
+        }
         {
             BattleState before = battle.state();
             battle.maybeAutoEnemyPhase();
@@ -2616,6 +2670,18 @@ int runOpeningBattle(const std::string& dataDir,
                     case SDLK_RETURN: key = "Return"; break;
                     case SDLK_SPACE: key = "Space"; break;
                     case SDLK_ESCAPE: key = "Escape"; break;
+                    // T17-fix (audit NC 7): R/S/Z/L/F1/F2/Home/PgUp
+                    // (REA §7.1-7.2: R = confirm, S = cancel, Z/L =
+                    // next friendly, F2/Home = status window,
+                    // F1/PgUp = 0x2000a).
+                    case SDLK_r: key = "R"; break;
+                    case SDLK_s: key = "S"; break;
+                    case SDLK_z: key = "Z"; break;
+                    case SDLK_l: key = "L"; break;
+                    case SDLK_F1: key = "F1"; break;
+                    case SDLK_F2: key = "F2"; break;
+                    case SDLK_HOME: key = "Home"; break;
+                    case SDLK_PAGEUP: key = "PgUp"; break;
                     default: break;
                 }
                 if (!key.empty()) {
@@ -2686,6 +2752,77 @@ int runOpeningBattle(const std::string& dataDir,
                                     "failed (rc %d), no spawn\n",
                                     rc3);
                                 battle.clearPendingStoryEvent();
+                            }
+                        }
+                    }
+                    // fd2-4 task 20: s4 story event. Fixed schedule
+                    // (turn 4, event 1, phase 0): plays in the T4
+                    // enemy phase AFTER the ENEMY PHASE banner (gated
+                    // on enemyPhaseBannerShown, set by render(); the
+                    // original shows s4 ~5 s after the banner, battle
+                    // 49/55/58). ev1: spawn the SE wave, move the
+                    // camera to tile (11,16) with the cursor at
+                    // (16,20), then play s4 b0-b1 (spk 15/16, DATO
+                    // 96) over the bare battle map -- the spawn and
+                    // camera move happen BEFORE the dialogue so the
+                    // new soldiers show in its backdrop. No 1366a(3)
+                    // / 134e4 replay: 1366a only writes unit+3 and
+                    // 134e4 clears it before the dialogue
+                    // (T20-INVESTIGATION.md). A closed window (rc 2)
+                    // ends the battle loop; a data error (rc 1)
+                    // clears the flag (the wave stays spawned;
+                    // seWaveSpawned_ prevents a re-spawn).
+                    if (battle.hasPendingS4Event() &&
+                        battle.enemyPhaseBannerShown() &&
+                        battle.turn() == 4) {
+                        DatArchive fdtext;
+                        FdText text;
+                        DatoPortraits portraits;
+                        std::string err;
+                        bool loaded =
+                            loadArchive(joinPath(dataDir, "FDTXT.DAT"),
+                                        fdtext) &&
+                            text.load(fdtext, err) &&
+                            portraits.load(
+                                joinPath(dataDir, "DATO.DAT"), err);
+                        if (!loaded) {
+                            std::fprintf(
+                                stderr,
+                                "fd2x86: s4 story event: data load "
+                                "failed: %s\n",
+                                err.c_str());
+                            battle.clearPendingS4Event();
+                        } else {
+                            battle.spawnSEWave();
+                            battle.moveCameraForS4();
+                            const int typeMs =
+                                dialogueTypeIntervalMs();
+                            auto mapBackdrop =
+                                [&](Framebuffer& f, std::size_t) {
+                                    battle.renderMapOnly(f);
+                                };
+                            int rc4 = playDialogueSub(
+                                text, battleFont, portraits, 1, 4,
+                                mapBackdrop, std::function<bool()>{},
+                                renderer, texture, fb, uploadTexture,
+                                typeMs);
+                            if (rc4 == 0) {
+                                battle.clearPendingS4Event();
+                                std::printf(
+                                    "fd2x86: s4 story event played "
+                                    "(SE wave + s4)\n");
+                            } else if (rc4 == 2) {
+                                // Window closed mid-dialogue.
+                                battle.clearPendingS4Event();
+                                running = false;
+                            } else {
+                                std::fprintf(
+                                    stderr,
+                                    "fd2x86: s4 story event: dialogue "
+                                    "failed (rc %d), SE wave already "
+                                    "spawned\n",
+                                    rc4);
+                                battle.clearPendingS4Event();
                             }
                         }
                     }
@@ -3009,6 +3146,36 @@ int runOpeningBattle(const std::string& dataDir,
         // DOS-timer ticks (SDL_GetTicks()/55, 5 ticks per phase) and
         // re-render on a phase change (same rule as runMapMode).
         if (view.tickSprites(SDL_GetTicks() / 55)) renderFrame();
+        // T17: the blob remap cycle and the p2 selected-icon blink
+        // advance every ~165 ms (blobStep_), independent of keys.
+        // Re-render when the step changes while a blob or the p2
+        // menu is on screen, so the animation moves with no keypress.
+        // T17-fix: the p2 spread and the step-by-step walk also
+        // advance in noteTick; re-render when they move (animDirty),
+        // and print a walk-completion log line for the drivers.
+        {
+            static int lastBlobStep = -1;
+            int step = battle.blobStep();
+            BattleState st = battle.state();
+            bool animating = (st == BattleState::Status ||
+                              st == BattleState::UnitTurn ||
+                              st == BattleState::P1 ||
+                              st == BattleState::P2 ||
+                              st == BattleState::Walking);
+            if (battle.takeAnimDirty()) renderFrame();
+            if (animating && step != lastBlobStep) {
+                lastBlobStep = step;
+                renderFrame();
+            } else if (!animating) {
+                lastBlobStep = step;
+            }
+            std::string plog = battle.takePendingLog();
+            if (!plog.empty()) {
+                std::printf("fd2x86: battle walk done: %s\n",
+                            plog.c_str());
+                renderFrame();
+            }
+        }
         SDL_RenderClear(renderer);
         SDL_RenderCopy(renderer, texture, nullptr, nullptr);
         SDL_RenderPresent(renderer);

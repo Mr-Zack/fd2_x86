@@ -1,0 +1,190 @@
+2026-12-08 15:01:18 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-08 15:01:18 INFO  (LoggingInitialization) Using log file: ghidra-t17c-2026-12-08.log  
+2026-12-08 15:01:18 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-08 15:01:18 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-08 15:01:19 INFO  (ClassSearcher) Searching for classes...  
+2026-12-08 15:01:20 INFO  (ClassSearcher) Class search complete (1877 ms)  
+2026-12-08 15:01:21 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-08 15:01:21 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-08 15:01:21 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-08 15:01:21 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-08 15:01:21 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-08 15:01:22 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-12-08 15:01:23 INFO  (AnalyzeHeadless) Headless startup complete (5865 ms)  
+2026-12-08 15:01:23 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-08 15:01:23 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-08 15:01:23 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-08 15:01:23 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-08 15:01:24 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-08 15:01:26 DEBUG (SleighLanguage) Took 1056ms (492ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-08 15:01:28 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-08 15:01:28 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: /FD2.EXE  
+2026-12-08 15:01:40 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/root-ghidra/packed-db-cache  
+2026-12-08 15:01:40 DEBUG (PackedDatabaseCache) Using cached packed database: /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-08 15:01:41 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-08 15:01:43 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-08 15:01:43 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.712 secs
+    Apply Data Archives                        0.374 secs
+    Call Convention ID                         0.011 secs
+    Call-Fixup Installer                       0.024 secs
+    Create Address Tables                      0.197 secs
+    Create Function                            0.051 secs
+    Data Reference                             0.340 secs
+    Decompiler Switch Analysis                 0.233 secs
+    Disassemble Entry Points                   0.356 secs
+    Embedded Media                             0.010 secs
+    External Entry References                  0.001 secs
+    Function ID                                2.280 secs
+    Function Start Pre Search                  0.036 secs
+    Function Start Search                      0.088 secs
+    Function Start Search After Code           0.018 secs
+    Function Start Search After Data           0.012 secs
+    Non-Returning Functions - Discovered       1.269 secs
+    Reference                                  0.606 secs
+    Scalar Operand References                  0.906 secs
+    Shared Return Calls                        0.200 secs
+    Source Language Support                    0.006 secs
+    Stack                                      1.274 secs
+    Subroutine References                      0.538 secs
+    Variadic Function Signature Override       0.189 secs
+    X86 Function Callee Purge                  0.019 secs
+    x86 Constant Reference Analyzer            4.956 secs
+-----------------------------------------------------
+     Total Time   14 secs
+-----------------------------------------------------
+  
+2026-12-08 15:01:43 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: /FD2.EXE  
+2026-12-08 15:01:43 INFO  (HeadlessAnalyzer) REPORT: Execute script: DecompileT17c   
+2026-12-08 15:01:46 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DecompileT17c.java  
+2026-12-08 15:01:46 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR:  ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00001a97
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at DecompileT17c.dump(DecompileT17c.java:42)
+	at DecompileT17c.run(DecompileT17c.java:23)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScript(HeadlessAnalyzer.java:597)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:949)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileNoImport(HeadlessAnalyzer.java:1206)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFolderNoImport(HeadlessAnalyzer.java:1376)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processNoImport(HeadlessAnalyzer.java:1405)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:461)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+ 
+2026-12-08 15:01:46 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: /FD2.EXE  
+2026-12-08 15:01:46 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: /FD2.EXE  
+2026-12-08 15:01:46 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  
+2026-12-08 15:01:59 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-08 15:01:59 INFO  (LoggingInitialization) Using log file: ghidra-t17c-2026-12-08.log  
+2026-12-08 15:01:59 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-08 15:01:59 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-08 15:01:59 INFO  (ClassSearcher) Searching for classes...  
+2026-12-08 15:02:01 INFO  (ClassSearcher) Class search complete (1662 ms)  
+2026-12-08 15:02:01 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-08 15:02:01 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-08 15:02:01 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-08 15:02:01 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-08 15:02:01 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-08 15:02:02 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-12-08 15:02:02 INFO  (AnalyzeHeadless) Headless startup complete (4555 ms)  
+2026-12-08 15:02:02 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-08 15:02:03 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-08 15:02:03 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-08 15:02:03 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-08 15:02:03 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-08 15:02:06 DEBUG (SleighLanguage) Took 1000ms (430ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-08 15:02:07 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-08 15:02:08 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: /FD2.EXE  
+2026-12-08 15:02:20 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/root-ghidra/packed-db-cache  
+2026-12-08 15:02:20 DEBUG (PackedDatabaseCache) Using cached packed database: /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-08 15:02:20 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-08 15:02:23 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-08 15:02:23 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.730 secs
+    Apply Data Archives                        0.423 secs
+    Call Convention ID                         0.008 secs
+    Call-Fixup Installer                       0.016 secs
+    Create Address Tables                      0.207 secs
+    Create Function                            0.003 secs
+    Data Reference                             0.643 secs
+    Decompiler Switch Analysis                 0.240 secs
+    Disassemble Entry Points                   0.390 secs
+    Embedded Media                             0.057 secs
+    External Entry References                  0.001 secs
+    Function ID                                2.155 secs
+    Function Start Pre Search                  0.035 secs
+    Function Start Search                      0.087 secs
+    Function Start Search After Code           0.014 secs
+    Function Start Search After Data           0.012 secs
+    Non-Returning Functions - Discovered       1.276 secs
+    Reference                                  0.790 secs
+    Scalar Operand References                  0.796 secs
+    Shared Return Calls                        0.403 secs
+    Source Language Support                    0.006 secs
+    Stack                                      1.346 secs
+    Subroutine References                      0.427 secs
+    Variadic Function Signature Override       0.189 secs
+    X86 Function Callee Purge                  0.063 secs
+    x86 Constant Reference Analyzer            4.798 secs
+-----------------------------------------------------
+     Total Time   15 secs
+-----------------------------------------------------
+  
+2026-12-08 15:02:23 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: /FD2.EXE  
+2026-12-08 15:02:23 INFO  (HeadlessAnalyzer) REPORT: Execute script: DecompileT17c   
+2026-12-08 15:02:26 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DecompileT17c.java  
+2026-12-08 15:02:26 INFO  (GhidraScript) DecompileT17c.java> DecompileT17c: done  
+2026-12-08 15:02:26 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: /FD2.EXE  
+2026-12-08 15:02:26 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: /FD2.EXE  
+2026-12-08 15:02:26 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  

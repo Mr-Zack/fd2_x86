@@ -1,0 +1,8 @@
+[  176.2] mage full-window diffs=[0, 0, 0, 0, 0, 0], MP bar diffs=[0, 0, 0, 0, 0, 0]
+[  176.2] PASS 1 mage UnitTurn full window blink-min 0px vs original diffs=[0, 0, 0, 0, 0, 0]
+[  176.2] PASS 2 mage UnitTurn MP bar still 0px (NC-1 not regressed) diffs=[0, 0, 0, 0, 0, 0]
+[  180.1] hero full-window diffs=[0, 0, 0, 0]
+[  180.1] PASS 3 hero UnitTurn full window blink-min 0px vs original diffs=[0, 0, 0, 0]
+[  180.3] war report frame diff vs original: 178px (threshold 178)
+[  180.3] PASS 4 war report frame vs original (threshold 178) diff=178px
+[  180.3] RESULTS: pass=4 fail=0

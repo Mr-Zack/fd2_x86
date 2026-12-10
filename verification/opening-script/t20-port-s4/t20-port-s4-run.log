@@ -1,0 +1,12 @@
+[  169.5] runA: battle loaded
+[  172.0] runA: END turn 3 (s3 setup)
+[  182.8] runA: s3 played, reinforcements spawned
+[  184.4] runA: END turn 4 (s4 must trigger on the fixed schedule)
+[  186.0] runA: s4 triggered; waiting for the banner + s4 dialogue
+[  187.0] runA: SE wave spawned at (15,21)/(16,20)/(20,18)/(19,19)
+[  188.4] runA: s4 b0 portrait match vs battle-49 dlg-147 = 0.961
+[  188.4] runA: s4 b0 map-region stable-pixel match vs T4-measurement frame = 0.999
+[  190.6] runA: s4 b1 portrait match vs battle-49 dlg-148 = 0.991
+[  191.2] runA: s4 played (SE wave + s4)
+[  192.9] runA: T5 reached; s4 complete
+[  194.3] RESULTS: {'A (s4)': True}

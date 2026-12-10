@@ -1,0 +1,36 @@
+[16:09:46] watching /home/hatch/workspace/fd2_x86/verification/opening-script/t18-orig-north/t1-ready.txt; sock /home/hatch/workspace/fd2_x86/verification/opening-script/t18-orig-north/dosbox-pty.sock
+[16:09:48] trigger seen: t1-ready.txt
+[16:09:48] waiting 2.0s for the wave to spawn/act ...
+[16:09:50] bot pid=None
+[16:09:50] DOSBox window=2097163
+[16:09:50] sent alt+Pause
+[16:09:51] PTY bridge CPU -> OK
+[16:09:52] DS selector = 0178
+[16:09:52] PTY bridge SELINFO 0178 -> OK
+[16:09:53]   selinfo: I-> _(B0000000C6  DS=01780178000000200178 Pr32003280000  CS=0170001ADABC  C0 Z1 S0 O0 A0 P1 D0 I1 T00001F1684NOPG0  CP
+[16:09:53]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[16:09:53]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[16:09:53]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[16:09:53]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[16:09:53]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[16:09:53] PTY bridge MEMDUMPBIN 0178 0 400000 -> OK
+[16:09:54] PTY bridge RUN -> OK
+[16:09:54] frozen for 4.0s
+[16:09:54] dump size 4194304 bytes
+[16:09:54] pointer recipe: C=0x1ac000 D=0x1ec000 table P=0x237a48 count=12 turn=1 scene=0 ecc=0
+[16:09:54] validation OK (units 0/1/2 = party)
+
+=== UNIT TABLE (found at linear 0x237a48, 12 units, turn=1 scene=0 3ecc=0) ===
+unit  0: tile=( 7,14) disappeared=False acted=False faction=2 class=0 level=1 HP=42/42 stats[0x37]=6 [0x39]=4 [0x3e]=2 [0x46]=0
+unit  1: tile=(10,15) disappeared=False acted=False faction=2 class=9 level=1 HP=28/28 stats[0x37]=3 [0x39]=2 [0x3e]=1 [0x46]=8
+unit  2: tile=( 8,16) disappeared=False acted=False faction=2 class=4 level=1 HP=48/48 stats[0x37]=6 [0x39]=4 [0x3e]=2 [0x46]=0
+unit  3: tile=(11,17) disappeared=False acted=False faction=2 class=30 level=1 HP=50/50 stats[0x37]=7 [0x39]=6 [0x3e]=2 [0x46]=0
+unit  4: tile=( 1, 4) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  5: tile=( 2, 2) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  6: tile=( 4, 2) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  7: tile=( 6, 1) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  8: tile=( 3,18) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  9: tile=( 4,23) disappeared=True acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit 10: tile=( 2,18) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit 11: tile=( 5,19) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+[16:09:54] wrote /home/hatch/workspace/fd2_x86/MEMDUMP.BIN.json

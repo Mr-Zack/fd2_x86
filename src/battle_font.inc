@@ -216,9 +216,19 @@ static const std::uint8_t kBattle_b3[48] = {
 static const BattleGlyph kBattleGlyph_b3 = {6, 8, kBattle_b3};
 
 // b8: 6x8 palette indices (background 233 = skip)
+// T18 re-audit NC-2 (2026-12-10): row 3 col 5 is 74, not 233.
+// The glyph was extracted from the war report frame, where the
+// number-box background is ALSO 74, so the 74 ink pixel there was
+// misread as background/transparent during extraction. The status
+// window proves it is ink: its background is 73, and the original
+// mage frame shows 74 at the "8" row 3 col 5 (x152 y33/y42). The
+// war report pixel (181,179) in the original frame
+// (f7E-menu-space-ret.png) is likewise 74. Changing the shared
+// glyph is safe for the war report: 74 ink over the 74 box fill
+// renders identically to transparent over the same fill.
 static const std::uint8_t kBattle_b8[48] = {
     233, 233, 173, 173, 169, 233, 233, 173, 169, 75, 173, 169,
-    75, 177, 169, 75, 173, 169, 75, 75, 173, 173, 169, 233,
+    75, 177, 169, 75, 173, 169, 75, 75, 173, 173, 169, 74,
     233, 173, 169, 75, 173, 169, 75, 173, 169, 75, 173, 169,
     75, 75, 177, 173, 169, 233, 233, 75, 75, 75, 233, 233,
 };

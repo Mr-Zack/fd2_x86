@@ -1,0 +1,27 @@
+[  171.1] battle loaded
+[  173.8] PASS F1 opens overview 
+[  175.5] overview rect diff vs original ov-open-00: 994px
+[  175.5] PASS overview rect close to original diff=994px
+[  175.6] PASS overview closes on any key 
+[  175.6] PASS Home opens status at cursor 
+[  178.3] PASS p2 item opens item menu 
+[  183.3] item menu open frame blink-min diff vs original: 45px
+[  183.3] PASS item menu frame close to original diff=45px
+[  183.6] PASS item menu Down selects DISCARD 
+[  187.9] item menu down frame blink-min diff vs original: 75px
+[  187.9] PASS item menu down frame close to original diff=75px
+[  187.9] PASS item menu Up selects USE 
+[  192.5] item menu up frame blink-min diff vs original: 30px
+[  192.5] PASS item menu up frame close to original diff=30px
+[  192.6] PASS item menu USE opens picker 
+[  193.2] picker frame diff vs original: 36px
+[  193.2] PASS picker frame close to original diff=36px
+[  193.4] PASS picker Down moves to row 1 
+[  193.4] PASS picker Up moves to row 0 
+[  193.5] PASS picker Esc returns to item menu 
+[  193.7] PASS item menu Esc returns to p2 
+[  193.9] PASS p2 Esc reopens unit turn 
+[  196.5] PASS enemy status opens 
+[  196.5] PASS status closes on Down (any key) 
+[  197.1] PASS map accepts keys after close animation 
+[  197.1] RESULT pass=20 fail=0

@@ -1,0 +1,4 @@
+[  169.0] battle loaded
+[  173.2] walk path log: ('3', '(8,14')
+[  173.2] RESULT walk_seconds=0.927 ok=True
+[  173.2] VERDICT PASS (expect 0.9-1.4 s, got 0.927 s)

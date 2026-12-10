@@ -1,0 +1,24 @@
+[  170.7] battle loaded
+[  181.6] p2 (8,14) whole-frame diffs=[3236, 1176, 3298, 645, 588, 631, 589, 3285, 1181, 637, 605, 579] min=579
+[  181.6] p2 (8,14) box top-art diffs=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] min=0
+[  181.6] p2 (8,14) box left diffs=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] min=0
+[  181.6] p2 (8,14) box right diffs=[278, 237, 278, 278, 237, 278, 237, 278, 237, 278, 237, 278] min=237
+[  181.6] p2 (8,14) box bottom diffs=[170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170] min=170
+[  181.6] FAIL p2 (8,14) whole-frame blink-min < 250px min=579
+[  181.6] PASS p2 (8,14) box top-art blink-min == 0px min=0
+[  181.6] PASS p2 (8,14) box left blink-min == 0px min=0
+[  181.6] FAIL p2 (8,14) box right blink-min == 0px min=237
+[  181.6] FAIL p2 (8,14) box bottom blink-min == 0px min=170
+[  184.4] PROBE p1 top-row: cursor after Up from (4,14) = (4, 13)
+[  184.4] PROBE result: port cursor MOVED (4,14)->(4,13) (differs from original, which stays at (4,14))
+[  184.7] PROBE walk path: steps=4 path=(6,14)(5,14)(4,14)(4,13)
+[  188.6] PASS leak T1 walk path (5,16) DFS-first got=(6,14)(5,14)(5,15)(5,16)
+[  195.8] T2 cursor after Escape cycle: (7, 14)
+[  198.1] PASS leak T2 walk path (5,18) DFS-first got=(5,17)(5,18)
+[  199.6] PASS leak: attack TargetSelect Escape -> p2 (not picker) 
+[  199.7] PASS leak: attack confirm resolves combat (no GIVE branch) 
+[  202.8] F1 overview rect diffs=[404, 440, 404, 404] min=404
+[  202.8] PASS F1 overview rect blink-min < 600px min=404
+[  206.4] PgUp overview rect diffs=[108, 72, 72, 108] min=72
+[  206.4] PASS PgUp overview rect blink-min < 600px min=72
+[  206.4] RESULT pass=8 fail=3

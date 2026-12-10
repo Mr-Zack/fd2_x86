@@ -115,6 +115,29 @@ static const std::uint8_t kGlyphPixels_2[48] = {
 };
 static const HudGlyph kGlyph_2 = {6, 8, kGlyphPixels_2};
 
+// Digit 4: extracted 2026-12-09 from the original p2 frame
+// (verification/opening-script/t17-orig-controls/D-after-confirm.png,
+// the hero's HUD number "042", slot x20..26, y182..190). Same 6x8
+// font (light blue 169/173/177, shadow 75, 73 = skip). Method
+// validated by exact reproduction of kGlyphPixels_0 from the
+// adjacent "0" slot (48/48) with the same RGB->index map
+// (75=(28,52,117), 169=(211,227,251), 173=(166,195,239),
+// 177=(121,162,227)). digitGlyph(4) used to return nullptr, so the
+// "4" slot showed the portrait's red torso through it; that cost
+// ~30px in the fix-driver HUD check (329px at an unlucky cycler
+// phase, min 88px across blink phases).
+static const std::uint8_t kGlyphPixels_4[48] = {
+    73, 73, 73, 73, 169, 73,
+    73, 73, 73, 173, 169, 73,
+    73, 73, 173, 173, 169, 73,
+    73, 173, 169, 75, 169, 73,
+    75, 177, 173, 173, 173, 169,
+    75, 75, 75, 75, 169, 73,
+    73, 73, 73, 75, 169, 73,
+    73, 73, 73, 75, 73, 73,
+};
+static const HudGlyph kGlyph_4 = {6, 8, kGlyphPixels_4};
+
 static const std::uint8_t kGlyphPixels_8[48] = {
     73, 73, 173, 173, 169, 73,
     73, 173, 169, 75, 173, 169,

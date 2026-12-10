@@ -1,0 +1,17 @@
+[  169.3] battle loaded
+[  172.7] PASS 1 Space -> UnitTurn window 0-diff win diff 0px
+[  176.9] PASS 9 blob cycle animates (no keypress) 5 distinct tile colours in 12 frames
+[  177.5] PASS 2 Right -> p1 cursor (8,14) cursor (8, 14)
+[  177.5] PASS 2 window closed in p1 win diff 6216px
+[  178.4] PASS 3 p1 Esc cursor back to origin (7,14) cursor (7, 14)
+[  178.7] PASS 4 walk to (8,14) -> p2 
+[  179.3]   p2 static-box diff: 4px (top 1 left 2 bottom 1)
+[  179.3] PASS 4 p2 opens (boxes present) static-box diff 4px
+[  184.4] PASS 5 disabled Up/Left do not move selection (top box static) 
+[  188.1] PASS 5 Down moves selection to standby (item stops blinking) sel frames before Down 9/20, after 0/20
+[  194.0] PASS 10 p2 selected icon blinks (no keypress) 14/30 frames show the sel variant
+[  194.9] PASS 6 p2 Esc reopens UnitTurn (window 0-diff) win diff 0px
+[  194.9] PASS 6 unit restored to origin (7,14) cursor (7, 14)
+[  195.1] PASS 7 UnitTurn Esc -> Map cursor (7,14) cursor (7, 14)
+[  195.1] PASS 8 map Esc -> next un-acted friendly (8,16) cursor (8, 16)
+[  195.1] RESULT pass=14 fail=0

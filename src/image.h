@@ -98,9 +98,14 @@ private:
 // is the 96 bytes at FD2.EXE file offset 0x79017 (see cycler_table.inc).
 // Tick unit is NOT verified (original tick word [0x46c] location
 // unconfirmed); the caller supplies a tick count and documents its
-// unit. The cycler is OFF by default: the title static frame shows no
-// cycling (title DAC 224-239 still equal FDOTHER entry 8), so static
-// acceptance does not depend on it. Enable only with --palette-cycle.
+// unit. The title loop keeps the cycler OFF by default: the title
+// static frame shows no cycling (title DAC 224-239 still equal
+// FDOTHER entry 8), so static acceptance does not depend on it;
+// enable there only with --palette-cycle. The opening battle loop
+// runs it unconditionally (T17-fix, audit NC 7): the original
+// advances it while the battle map is shown, and the overview
+// freezes it -- verified against the original's overview water
+// (counter 5) and map-view water (counters 3/5/7).
 class PaletteCycler {
 public:
     // tick: caller-supplied tick counter (see header note on units).

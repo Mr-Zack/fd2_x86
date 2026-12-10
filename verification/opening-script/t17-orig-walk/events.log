@@ -1,0 +1,123 @@
+[   0.00] t17 orig walk: drive to battle
+[   2.32] DOSBox window 2097163 on :99
+[  21.49] dialogue page 1: dialogue_top -> dlg-01-dialogue_top.png
+[  22.77] dialogue page 2: dialogue_bottom -> dlg-02-dialogue_bottom.png
+[  23.83] dialogue page 3: dialogue_top -> dlg-03-dialogue_top.png
+[  25.01] dialogue page 4: dialogue_top -> dlg-04-dialogue_top.png
+[  26.12] dialogue page 5: dialogue_top -> dlg-05-dialogue_top.png
+[  27.22] dialogue page 6: dialogue_bottom -> dlg-06-dialogue_bottom.png
+[  33.13] dialogue page 7: dialogue_top -> dlg-07-dialogue_top.png
+[  34.33] dialogue page 8: dialogue_top -> dlg-08-dialogue_top.png
+[  35.60] dialogue page 9: dialogue_bottom -> dlg-09-dialogue_bottom.png
+[  36.67] dialogue page 10: dialogue_top -> dlg-10-dialogue_top.png
+[  37.79] dialogue page 11: dialogue_bottom -> dlg-11-dialogue_bottom.png
+[  38.90] dialogue page 12: dialogue_top -> dlg-12-dialogue_top.png
+[  40.00] dialogue page 13: dialogue_bottom -> dlg-13-dialogue_bottom.png
+[  41.26] dialogue page 14: dialogue_bottom -> dlg-14-dialogue_bottom.png
+[  42.37] dialogue page 15: dialogue_top -> dlg-15-dialogue_top.png
+[  43.67] dialogue page 16: dialogue_top -> dlg-16-dialogue_top.png
+[  44.86] dialogue page 17: dialogue_top -> dlg-17-dialogue_top.png
+[  46.02] dialogue page 18: dialogue_bottom -> dlg-18-dialogue_bottom.png
+[  47.12] dialogue page 19: dialogue_top -> dlg-19-dialogue_top.png
+[  48.27] dialogue page 20: dialogue_top -> dlg-20-dialogue_top.png
+[  49.43] dialogue page 21: dialogue_top -> dlg-21-dialogue_top.png
+[  50.61] dialogue page 22: dialogue_top -> dlg-22-dialogue_top.png
+[  51.77] dialogue page 23: dialogue_top -> dlg-23-dialogue_top.png
+[  53.06] dialogue page 24: dialogue_top -> dlg-24-dialogue_top.png
+[  54.28] dialogue page 25: dialogue_bottom -> dlg-25-dialogue_bottom.png
+[  55.41] dialogue page 26: dialogue_top -> dlg-26-dialogue_top.png
+[  56.77] dialogue page 27: dialogue_top -> dlg-27-dialogue_top.png
+[  58.17] dialogue page 28: dialogue_bottom -> dlg-28-dialogue_bottom.png
+[  66.09] dialogue page 29: dialogue_top -> dlg-29-dialogue_top.png
+[  67.49] dialogue page 30: dialogue_bottom -> dlg-30-dialogue_bottom.png
+[  70.87] dialogue page 31: dialogue_top -> dlg-31-dialogue_top.png
+[  73.91] dialogue page 32: dialogue_bottom -> dlg-32-dialogue_bottom.png
+[  75.46] dialogue page 33: dialogue_top -> dlg-33-dialogue_top.png
+[  82.16] dialogue page 34: dialogue_top -> dlg-34-dialogue_top.png
+[  83.88] dialogue page 35: dialogue_top -> dlg-35-dialogue_top.png
+[  92.39] dialogue page 36: dialogue_top -> dlg-36-dialogue_top.png
+[  93.78] dialogue page 37: dialogue_top -> dlg-37-dialogue_top.png
+[ 100.41] dialogue page 38: dialogue_top -> dlg-38-dialogue_top.png
+[ 101.97] dialogue page 39: dialogue_top -> dlg-39-dialogue_top.png
+[ 105.23] dialogue page 40: dialogue_bottom -> dlg-40-dialogue_bottom.png
+[ 107.07] dialogue page 41: dialogue_top -> dlg-41-dialogue_top.png
+[ 112.16] dialogue page 42: dialogue_bottom -> dlg-42-dialogue_bottom.png
+[ 113.78] dialogue page 43: dialogue_bottom -> dlg-43-dialogue_bottom.png
+[ 115.11] dialogue page 44: dialogue_top -> dlg-44-dialogue_top.png
+[ 116.41] dialogue page 45: dialogue_bottom -> dlg-45-dialogue_bottom.png
+[ 117.71] dialogue page 46: dialogue_bottom -> dlg-46-dialogue_bottom.png
+[ 118.93] dialogue page 47: dialogue_bottom -> dlg-47-dialogue_bottom.png
+[ 120.16] dialogue page 48: dialogue_top -> dlg-48-dialogue_top.png
+[ 121.28] dialogue page 49: dialogue_bottom -> dlg-49-dialogue_bottom.png
+[ 122.56] dialogue page 50: dialogue_top -> dlg-50-dialogue_top.png
+[ 123.72] dialogue page 51: dialogue_bottom -> dlg-51-dialogue_bottom.png
+[ 125.09] dialogue page 52: dialogue_bottom -> dlg-52-dialogue_bottom.png
+[ 126.28] dialogue page 53: dialogue_top -> dlg-53-dialogue_top.png
+[ 135.90] dialogue page 54: dialogue_bottom -> dlg-54-dialogue_bottom.png
+[ 142.50] dialogue page 55: dialogue_bottom -> dlg-55-dialogue_bottom.png
+[ 147.68] dialogue page 56: dialogue_top -> dlg-56-dialogue_top.png
+[ 156.27] dialogue page 57: dialogue_bottom -> dlg-57-dialogue_bottom.png
+[ 163.90] dialogue page 58: dialogue_bottom -> dlg-58-dialogue_bottom.png
+[ 168.50] dialogue page 59: dialogue_bottom -> dlg-59-dialogue_bottom.png
+[ 177.09] dialogue page 60: dialogue_top -> dlg-60-dialogue_top.png
+[ 179.78] dialogue page 61: dialogue_bottom -> dlg-61-dialogue_bottom.png
+[ 181.18] dialogue page 62: dialogue_top -> dlg-62-dialogue_top.png
+[ 182.57] dialogue page 63: dialogue_bottom -> dlg-63-dialogue_bottom.png
+[ 183.98] dialogue page 64: dialogue_bottom -> dlg-64-dialogue_bottom.png
+[ 185.30] dialogue page 65: dialogue_bottom -> dlg-65-dialogue_bottom.png
+[ 186.58] dialogue page 66: dialogue_top -> dlg-66-dialogue_top.png
+[ 187.90] dialogue page 67: dialogue_bottom -> dlg-67-dialogue_bottom.png
+[ 189.29] dialogue page 68: dialogue_top -> dlg-68-dialogue_top.png
+[ 190.57] dialogue page 69: dialogue_bottom -> dlg-69-dialogue_bottom.png
+[ 191.89] dialogue page 70: dialogue_top -> dlg-70-dialogue_top.png
+[ 193.26] dialogue page 71: dialogue_top -> dlg-71-dialogue_top.png
+[ 194.59] dialogue page 72: dialogue_top -> dlg-72-dialogue_top.png
+[ 198.69] dialogue page 73: dialogue_top -> dlg-73-dialogue_top.png
+[ 199.79] dialogue page 74: dialogue_bottom -> dlg-74-dialogue_bottom.png
+[ 201.10] dialogue page 75: dialogue_bottom -> dlg-75-dialogue_bottom.png
+[ 202.70] dialogue page 76: dialogue_top -> dlg-76-dialogue_top.png
+[ 203.97] dialogue page 77: dialogue_bottom -> dlg-77-dialogue_bottom.png
+[ 205.21] dialogue page 78: dialogue_top -> dlg-78-dialogue_top.png
+[ 206.59] dialogue page 79: dialogue_bottom -> dlg-79-dialogue_bottom.png
+[ 207.87] dialogue page 80: dialogue_bottom -> dlg-80-dialogue_bottom.png
+[ 210.59] dialogue page 81: dialogue_bottom -> dlg-81-dialogue_bottom.png
+[ 212.09] dialogue page 82: dialogue_bottom -> dlg-82-dialogue_bottom.png
+[ 213.46] dialogue page 83: dialogue_bottom -> dlg-83-dialogue_bottom.png
+[ 214.81] dialogue page 84: dialogue_top -> dlg-84-dialogue_top.png
+[ 216.16] dialogue page 85: dialogue_bottom -> dlg-85-dialogue_bottom.png
+[ 217.39] dialogue page 86: dialogue_bottom -> dlg-86-dialogue_bottom.png
+[ 218.81] dialogue page 87: dialogue_bottom -> dlg-87-dialogue_bottom.png
+[ 220.16] dialogue page 88: dialogue_bottom -> dlg-88-dialogue_bottom.png
+[ 221.60] dialogue page 89: dialogue_bottom -> dlg-89-dialogue_bottom.png
+[ 230.07] dialogue page 90: dialogue_bottom -> dlg-90-dialogue_bottom.png
+[ 231.24] dialogue page 91: dialogue_top -> dlg-91-dialogue_top.png
+[ 232.42] dialogue page 92: dialogue_top -> dlg-92-dialogue_top.png
+[ 233.60] dialogue page 93: dialogue_bottom -> dlg-93-dialogue_bottom.png
+[ 234.81] dialogue page 94: dialogue_top -> dlg-94-dialogue_top.png
+[ 236.00] dialogue page 95: dialogue_top -> dlg-95-dialogue_top.png
+[ 240.74] dialogue page 96: dialogue_top -> dlg-96-dialogue_top.png
+[ 241.99] dialogue page 97: dialogue_top -> dlg-97-dialogue_top.png
+[ 244.30] dialogue page 98: dialogue_bottom -> dlg-98-dialogue_bottom.png
+[ 245.47] dialogue page 99: dialogue_bottom -> dlg-99-dialogue_bottom.png
+[ 246.59] dialogue page 100: dialogue_bottom -> dlg-100-dialogue_bottom.png
+[ 247.81] dialogue page 101: dialogue_bottom -> dlg-101-dialogue_bottom.png
+[ 249.08] dialogue page 102: dialogue_bottom -> dlg-102-dialogue_bottom.png
+[ 250.26] dialogue page 103: dialogue_bottom -> dlg-103-dialogue_bottom.png
+[ 251.43] dialogue page 104: dialogue_bottom -> dlg-104-dialogue_bottom.png
+[ 252.63] dialogue page 105: dialogue_top -> dlg-105-dialogue_top.png
+[ 253.87] dialogue page 106: dialogue_top -> dlg-106-dialogue_top.png
+[ 255.03] dialogue page 107: dialogue_bottom -> dlg-107-dialogue_bottom.png
+[ 256.23] dialogue page 108: dialogue_bottom -> dlg-108-dialogue_bottom.png
+[ 257.43] dialogue page 109: dialogue_bottom -> dlg-109-dialogue_bottom.png
+[ 258.63] dialogue page 110: dialogue_top -> dlg-110-dialogue_top.png
+[ 259.84] dialogue page 111: dialogue_top -> dlg-111-dialogue_top.png
+[ 261.24] battle cut-in detected
+[ 261.60] HUD up
+[ 264.23] battle start: state=map cursor=(7, 14) cam=(0, 312)
+[ 266.31] units: {'hero': (7, 14), 'friend': (8, 16), 'whiteblue': (11, 17), 'leader': (10, 15), 'soldier1': (2, 18), 'soldier2': (3, 18), 'soldier3': (5, 19)}
+[ 266.31] battle reached
+[ 267.52] after Space: state=status_small cursor=(7, 14)
+[ 269.59] p1 cursor=(10, 14) state=map
+[ 275.82] walk end: state=map cursor=None
+[ 275.82] walk burst done: 25 frames
+[ 285.82] original FD2.EXE SHA still: True

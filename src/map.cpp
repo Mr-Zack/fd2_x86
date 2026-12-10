@@ -53,11 +53,12 @@ const HudGlyph* digitGlyph(int d) {
         case 0: return &kGlyph_0;
         case 1: return &kGlyph_1;
         case 2: return &kGlyph_2;
+        case 4: return &kGlyph_4;  // extracted 2026-12-09, see hud_glyphs.inc
         case 5: return &kGlyph_5;
         case 6: return &kGlyph_6;
         case 8: return &kGlyph_8;
         case 9: return &kGlyph_9;
-        default: return nullptr;  // 3, 4, 7 unobserved (no bitmap)
+        default: return nullptr;  // 3, 7 unobserved (no bitmap)
     }
 }
 
@@ -305,6 +306,11 @@ int MapView::tileFrame(int x, int y) const {
 }
 
 void MapView::render(Framebuffer& fb) const {
+    renderTiles(fb);
+    renderOverlays(fb);
+}
+
+void MapView::renderTiles(Framebuffer& fb) const {
     fb.clear(0);  // black border (index 0)
     // Map tiles (viewport 312x192 at screen offset (4,4)).
     int firstTx = ox_ / kTilePx;
@@ -321,6 +327,9 @@ void MapView::render(Framebuffer& fb) const {
                     kOriginY + ty * kTilePx - oy_);
         }
     }
+}
+
+void MapView::renderOverlays(Framebuffer& fb) const {
     // Cursor: four corner brackets (24x24 ring, 3px thick beveled
     // frame with 4px gaps at the edge midpoints), extracted from the
     // original (src/cursor_frame.inc; 255 = bare tile). Drawn over
@@ -353,8 +362,10 @@ void MapView::render(Framebuffer& fb) const {
     if (icons_ != nullptr) {
         for (std::size_t i = 0; i < unitCount_; ++i) {
             const MapUnit& u = units_[i];
-            int sx = kOriginX + u.x * kTilePx - ox_;
-            int sy = kOriginY + (u.y - 1) * kTilePx - oy_ + 18;
+            // T17-fix (audit NC 2): the walk animation offsets the
+            // walking unit's sprite pixel-by-pixel (u.px/u.py).
+            int sx = kOriginX + u.x * kTilePx - ox_ + u.px;
+            int sy = kOriginY + (u.y - 1) * kTilePx - oy_ + 18 + u.py;
             int iconIdx = animator_.iconIndex(u.iconBase);
             if (heroOverride_ && i == 0) {
                 // Cutscene hero: fixed screen pose, not the tile

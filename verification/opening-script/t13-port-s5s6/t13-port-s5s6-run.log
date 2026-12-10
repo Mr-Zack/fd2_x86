@@ -1,39 +1,39 @@
-[  169.1] runA: battle loaded
-[  171.6] runA: END turn 3 (s3 setup)
-[  188.2] runA: s3 played, reinforcements spawned
-[  189.9] runA: T4 reached; hero attacks the (7,11) soldier
-[  192.4] runA: s5 triggered
-[  196.6] runA: T5 reached; END T5, s5 must play after the banner
-[  204.4] runA: cut-in full-frame match vs FDOTHER-100 decode = 1.000
-[  206.2] runA: s5 b0 portrait match vs orig = 0.991
-[  208.4] runA: s5 b1 portrait match vs orig = 0.992
-[  210.6] runA: s5 b2 portrait match vs orig = 1.000
-[  212.7] runA: s5 b3 portrait match vs orig = 0.992
-[  214.9] runA: s5 b4 portrait match vs orig = 1.000
-[  217.1] runA: s5 b5 portrait match vs orig = 0.992
-[  219.3] runA: s5 b6 portrait match vs orig = 0.991
-[  221.4] runA: s5 b7 portrait match vs orig = 0.992
-[  223.6] runA: s5 b8 portrait match vs orig = 0.988
-[  225.8] runA: s5 b9 portrait match vs orig = 1.000
-[  227.9] runA: s5 b10 portrait match vs orig = 1.000
-[  228.3] runA: s5 played, s6 armed
-[  230.0] runA: T6 reached; END T6, s6 must play before the banner
-[  233.4] runA: s6 b0 portrait match vs orig = 1.000
-[  235.6] runA: s6 b1 portrait match vs orig = 0.992
-[  237.7] runA: s6 b2 portrait match vs orig = 0.994
-[  239.4] runA: s6 b2 p2 portrait match vs orig = 0.994
-[  241.6] runA: s6 b3 portrait match vs orig = 0.963
-[  243.7] runA: s6 b4 portrait match vs orig = 0.988
-[  245.9] runA: s6 b5 portrait match vs orig = 0.994
-[  246.3] runA: s6 played
-[  246.3] runA: ALL matches >= 0.9: {'s5b0': 0.99125, 's5b1': 0.99171875, 's5b2': 1.0, 's5b3': 0.99171875, 's5b4': 1.0, 's5b5': 0.99171875, 's5b6': 0.99125, 's5b7': 0.99171875, 's5b8': 0.988125, 's5b9': 1.0, 's5b10': 1.0, 's6b0': 1.0, 's6b1': 0.99171875, 's6b2': 0.994375, 's6b2p2': 0.994375, 's6b3': 0.96296875, 's6b4': 0.988125, 's6b5': 0.994375, 'cutin': 1.0}
-[  416.7] runB: battle loaded
-[  419.3] runB: END turn 1
-[  423.2] runB: END turn 2
-[  427.2] runB: END turn 3
-[  431.1] runB: END turn 4
-[  435.0] runB: END turn 5 (no s5 expected)
-[  440.4] runB: no s5 at T5: OK
-[  441.2] runB: END turn 6 (no s6 expected)
-[  445.5] runB: no s6 at T6: OK
-[  446.9] RESULTS: positive=True negative=True
+[  170.0] runA: battle loaded
+[  172.5] runA: END turn 3 (s3 setup)
+[  189.3] runA: s3 played, reinforcements spawned
+[  191.0] runA: T4 reached; hero attacks the (7,11) soldier
+[  193.8] runA: s5 triggered
+[  198.2] runA: T5 reached; END T5, s5 must play after the banner
+[  205.6] runA: cut-in full-frame match vs FDOTHER-100 decode = 1.000
+[  207.3] runA: s5 b0 portrait match vs orig = 0.991
+[  209.5] runA: s5 b1 portrait match vs orig = 0.992
+[  211.7] runA: s5 b2 portrait match vs orig = 1.000
+[  213.9] runA: s5 b3 portrait match vs orig = 0.992
+[  216.1] runA: s5 b4 portrait match vs orig = 1.000
+[  218.2] runA: s5 b5 portrait match vs orig = 0.992
+[  220.4] runA: s5 b6 portrait match vs orig = 0.991
+[  222.6] runA: s5 b7 portrait match vs orig = 0.992
+[  224.8] runA: s5 b8 portrait match vs orig = 0.988
+[  226.9] runA: s5 b9 portrait match vs orig = 1.000
+[  229.1] runA: s5 b10 portrait match vs orig = 1.000
+[  229.5] runA: s5 played, s6 armed
+[  231.1] runA: T6 reached; END T6, s6 must play before the banner
+[  234.8] runA: s6 b0 portrait match vs orig = 1.000
+[  236.9] runA: s6 b1 portrait match vs orig = 0.992
+[  239.1] runA: s6 b2 portrait match vs orig = 0.994
+[  240.8] runA: s6 b2 p2 portrait match vs orig = 0.994
+[  243.2] runA: s6 b3 portrait match vs orig = 0.963
+[  245.4] runA: s6 b4 portrait match vs orig = 0.988
+[  247.6] runA: s6 b5 portrait match vs orig = 0.994
+[  247.9] runA: s6 played
+[  247.9] runA: ALL matches >= 0.9: {'s5b0': 0.99125, 's5b1': 0.99171875, 's5b2': 1.0, 's5b3': 0.99171875, 's5b4': 1.0, 's5b5': 0.99171875, 's5b6': 0.99125, 's5b7': 0.99171875, 's5b8': 0.988125, 's5b9': 1.0, 's5b10': 1.0, 's6b0': 1.0, 's6b1': 0.99171875, 's6b2': 0.994375, 's6b2p2': 0.994375, 's6b3': 0.96296875, 's6b4': 0.988125, 's6b5': 0.994375, 'cutin': 1.0}
+[  418.4] runB: battle loaded
+[  421.0] runB: END turn 1
+[  425.1] runB: END turn 2
+[  429.3] runB: END turn 3
+[  433.4] runB: END turn 4
+[  442.4] runB: END turn 5 (no s5 expected)
+[  447.9] runB: no s5 at T5: OK
+[  448.7] runB: END turn 6 (no s6 expected)
+[  453.2] runB: no s6 at T6: OK
+[  454.6] RESULTS: positive=True negative=True

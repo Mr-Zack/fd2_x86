@@ -1,0 +1,102 @@
+[  169.6] runD: battle loaded
+[  172.1] runD: END turn 3 (s3 setup)
+[  184.1] runD: s3 played, reinforcements spawned
+[  185.8] runD: END turn 4 (SE wave must spawn in the enemy phase)
+[  188.6] runD: SE wave spawn line present
+[  190.8] runD: T5 reached, SE corner screenshot taken
+[  361.5] runB: battle loaded
+[  364.0] runB: friend walks adjacent to the boss, opens p2
+[  367.8] runB: p2 attack disabled with only the boss in range: OK
+[  368.3] runB: END turn 6 (s6, north wave, boss departure)
+[  376.7] runB: s6 played
+[  377.5] runB: north wave + boss departure lines present
+[  379.6] runB: T7 reached, north-area screenshot taken
+[  550.2] runE: battle loaded
+[  556.0] runE: VICTORY (faction-1 alive: 4)
+[  727.0] runA: battle loaded
+[  729.5] runA: END turn 7 (final wave must spawn)
+[  732.3] runA: final wave spawn line present
+[  734.4] runA: combat turn 8
+[  739.8] runA: unit 0 attacked (7, 11)
+[  748.3] runA: unit 1 attacked (10, 13)
+[  765.2] runA: no p2 for unit 2 (walk to (10, 14) failed?)
+[  784.4] runA: no p2 for unit 2 (walk to (10, 14) failed?)
+[  787.5] runA: unit 2 attacked (10, 13)
+[  792.7] runA: combat turn 9
+[  794.7] runA: unit 0 attacked (7, 11)
+[  798.8] runA: unit 1 attacked (10, 13)
+[  801.5] runA: unit 2 attacked (10, 13)
+[  806.8] runA: combat turn 10
+[  809.3] runA: unit 0 attacked (7, 11)
+[  813.9] runA: unit 1 attacked (10, 13)
+[  816.6] runA: unit 2 attacked (10, 13)
+[  821.8] runA: combat turn 11
+[  824.3] runA: unit 0 attacked (7, 11)
+[  828.4] runA: unit 1 attacked (10, 13)
+[  831.2] runA: unit 2 attacked (10, 13)
+[  836.9] runA: combat turn 12
+[  838.9] runA: unit 0 attacked (7, 11)
+[  843.5] runA: unit 1 attacked (10, 13)
+[  846.2] runA: unit 2 attacked (10, 13)
+[  851.4] runA: combat turn 13
+[  853.9] runA: unit 0 attacked (7, 11)
+[  858.6] runA: unit 1 attacked (10, 13)
+[  861.3] runA: unit 2 attacked (10, 13)
+[  866.5] runA: combat turn 14
+[  869.0] runA: unit 0 attacked (7, 11)
+[  873.6] runA: unit 1 attacked (10, 13)
+[  876.3] runA: unit 2 attacked (10, 13)
+[  882.0] runA: combat turn 15
+[  884.5] runA: unit 0 attacked (7, 11)
+[  889.6] runA: unit 1 attacked (10, 13)
+[  892.4] runA: unit 2 attacked (10, 13)
+[  897.5] runA: combat turn 16
+[  900.0] runA: unit 0 attacked (7, 11)
+[  904.7] runA: unit 1 attacked (10, 13)
+[  908.4] runA: unit 2 attacked (10, 13)
+[  913.6] runA: combat turn 17
+[  916.1] runA: unit 0 attacked (7, 11)
+[  920.7] runA: unit 1 attacked (10, 13)
+[  923.4] runA: unit 2 attacked (10, 13)
+[  928.6] runA: combat turn 18
+[  931.1] runA: unit 0 attacked (7, 11)
+[  936.2] runA: unit 1 attacked (10, 13)
+[  938.9] runA: unit 2 attacked (10, 13)
+[  944.1] runA: combat turn 19
+[  947.1] runA: unit 0 attacked (7, 11)
+[  951.2] runA: unit 1 attacked (10, 13)
+[  982.4] runA: no p2 for unit 2 (walk to (10, 14) failed?)
+[  992.0] runA: combat turn 20
+[  994.6] runA: unit 0 attacked (7, 11)
+[ 1018.0] runA: no p2 for unit 1 (walk to (11, 13) failed?)
+[ 1021.6] runA: unit 1 attacked (7, 11)
+[ 1039.3] runA: no p2 for unit 2 (walk to (8, 12) failed?)
+[ 1062.9] runA: combat turn 21
+[ 1081.1] runA: no p2 for unit 0 (walk to (6, 11) failed?)
+[ 1092.8] runA: no p2 for unit 0 (walk to (8, 11) failed?)
+[ 1096.7] runA: unit 0 attacked (6, 11)
+[ 1100.5] runA: unit 1 attacked (8, 11)
+[ 1116.9] runA: no p2 for unit 2 (walk to (8, 12) failed?)
+[ 1141.8] runA: combat turn 22
+[ 1144.1] runA: unit 0 attacked (6, 11)
+[ 1172.9] runA: no p2 for unit 1 (walk to (11, 13) failed?)
+[ 1187.4] runA: unit 1 attacked (6, 10)
+[ 1220.9] runA: combat turn 23
+[ 1223.2] runA: unit 0 attacked (6, 11)
+[ 1226.5] runA: unit 1 attacked (6, 10)
+[ 1253.9] runA: no p2 for unit 2 (walk to (10, 12) failed?)
+[ 1268.1] runA: combat turn 24
+[ 1270.9] runA: unit 0 attacked (6, 11)
+[ 1274.6] runA: unit 1 attacked (6, 10)
+[ 1308.6] runA: combat turn 25
+[ 1311.4] runA: unit 0 attacked (6, 11)
+[ 1314.7] runA: unit 1 attacked (6, 10)
+[ 1332.2] runA: no p2 for unit 2 (walk to (8, 12) failed?)
+[ 1357.2] runA: combat turn 26
+[ 1367.3] runA: unit 0 attacked (6, 10)
+[ 1368.3] runA: VICTORY (faction-1 alive: 0)
+[ 1539.4] runC: battle loaded
+[ 1541.9] runC: END turn 6 (no actions)
+[ 1586.0] runC: DEFEAT + red sword started
+[ 1590.1] runC: red-sword frame: bright left=0.116 right=0.154 red-frac=0.045
+[ 1591.1] RESULTS: {'D (SE wave)': True, 'B (north+boss)': True, 'E (agroup+victory)': True, 'A (final+victory)': True, 'C (defeat+redsword)': True}

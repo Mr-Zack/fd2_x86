@@ -189,6 +189,13 @@ public:
     // Renders map + cursor + sprites (F5) + HUD into the 320x200
     // indexed framebuffer.
     void render(Framebuffer& fb) const;
+    // T17: split render so the move-range blob can be applied to
+    // the terrain only (the original's 0x11eee draws flag tiles
+    // with the remap, then cursor/sprites/HUD go on top
+    // un-remapped). renderTiles draws the map tiles (and clears);
+    // renderOverlays draws cursor + sprites + HUD.
+    void renderTiles(Framebuffer& fb) const;
+    void renderOverlays(Framebuffer& fb) const;
 
     // F7: after a march the original hides the cursor ring until
     // the next arrow key (verified: only HUD rivet pixels of idx
@@ -261,6 +268,12 @@ public:
     // outside the map. Used by the battle BFS / damage terrain
     // lookup (src/battle.cpp); rendering itself is unchanged.
     int tileFrame(int x, int y) const;
+    // T17-fix (audit NC 7): the overview (0x2000a) samples tile
+    // pixels directly to scale the map down. Returns the tile
+    // image for a frame index (blank if out of range).
+    const Image& tileImage(int frame) const {
+        return tiles_.frame(static_cast<std::size_t>(frame));
+    }
 
 private:
     void clampCamera();

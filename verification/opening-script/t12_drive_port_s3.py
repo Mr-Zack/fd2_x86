@@ -105,6 +105,19 @@ class Run:
             time.sleep(0.5)
         return False
 
+    def count(self, pat):
+        return len(re.findall(pat, self.text()))
+
+    def waitfor_new(self, pat, timeout=40, before=None):
+        if before is None:
+            before = self.count(pat)
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            if self.count(pat) > before:
+                return True
+            time.sleep(0.5)
+        return False
+
     def block_total(self, entry, sub, timeout=30):
         t0 = time.time()
         while time.time() - t0 < timeout:
@@ -222,14 +235,53 @@ class Run:
         log(f"{self.name}: battle loaded")
         time.sleep(2.5)  # HUD cut-in delay
 
+    def cursor_pos(self):
+        m = None
+        for mm in re.finditer(r"cursor=\((\d+),(\d+)\)", self.text()):
+            m = mm
+        return (int(m.group(1)), int(m.group(2))) if m else (7, 14)
+
+    def walk_cursor_to(self, tx, ty):
+        for _ in range(40):
+            cx, cy = self.cursor_pos()
+            if (cx, cy) == (tx, ty):
+                return True
+            if cy > ty:
+                key("Up")
+            elif cy < ty:
+                key("Down")
+            elif cx > tx:
+                key("Left")
+            elif cx < tx:
+                key("Right")
+            time.sleep(0.3)
+        return self.cursor_pos() == (tx, ty)
+
     def end_turn(self):
-        """END the current turn from the map: cursor to an empty tile,
-        Return (MenuA), Down, Return (END confirm), Return (YES)."""
-        # cursor starts on the hero; move to an empty tile (7,13).
-        key("Up")
-        time.sleep(0.3)
-        key("Return")  # MenuA
-        time.sleep(0.3)
+        """END the current turn from the map. Task 18: the soldiers
+        act from T1 now, so (7,13) can be occupied by a soldier
+        that closed in to attack the hero -- try several candidate
+        tiles and verify MenuA really opened (a status window
+        means the tile is occupied)."""
+        for tile in [(7, 13), (6, 13), (9, 13), (7, 12), (6, 12),
+                     (9, 12), (8, 13), (10, 13), (7, 15), (8, 15),
+                     (6, 15), (9, 15)]:
+            self.walk_cursor_to(*tile)
+            menu_before = self.count(r"menu A \(empty tile\)")
+            st_before = self.count(r"status window \(unit \d+\)")
+            key("Return")
+            time.sleep(0.5)
+            if self.waitfor_new(r"menu A \(empty tile\)", 3, menu_before):
+                break
+            if self.waitfor_new(r"status window \(unit \d+\)", 2,
+                                st_before):
+                key("Escape")
+                time.sleep(0.5)
+                continue
+            if self.waitfor_new(r"menu A \(empty tile\)", 2, menu_before):
+                break
+        else:
+            raise AssertionError(f"{self.name}: MenuA never opened")
         key("Down")
         time.sleep(0.3)
         key("Return")  # END confirm

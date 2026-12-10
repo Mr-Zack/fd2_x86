@@ -96,6 +96,12 @@ struct MapUnit {
     // as a grey "statue" (see map.cpp kGreyRemap) and their HUD
     // thumbnail shows terrain only (verified 2026-12-03, X2/X3).
     bool acted = false;
+    // T17-fix (audit NC 2): pixel offset of the sprite from its tile
+    // position, for the step-by-step walk animation. 0 normally;
+    // during a walk step it interpolates 0..+/-24 px toward the
+    // next tile. Set by Battle; MapView adds it when drawing.
+    int px = 0;
+    int py = 0;
 };
 
 // Map 3 (CONTINUE wild map) units, in map order. Bases verified

@@ -1,0 +1,236 @@
+[
+ {
+  "step": 1,
+  "cursor": [
+   4,
+   14
+  ],
+  "cam": [
+   0,
+   312
+  ],
+  "frame_diffs": [
+   2699,
+   17705,
+   8743,
+   16470
+  ],
+  "control": 18762,
+  "expected_cursor": [
+   4,
+   14
+  ],
+  "expected_cam": [
+   0,
+   312
+  ]
+ },
+ {
+  "step": 2,
+  "cursor": [
+   4,
+   13
+  ],
+  "cam": [
+   0,
+   288
+  ],
+  "frame_diffs": [
+   21709,
+   19266,
+   720,
+   12066
+  ],
+  "control": 21497,
+  "expected_cursor": [
+   4,
+   13
+  ],
+  "expected_cam": [
+   0,
+   288
+  ]
+ },
+ {
+  "step": 3,
+  "cursor": [
+   4,
+   12
+  ],
+  "cam": [
+   0,
+   264
+  ],
+  "frame_diffs": [
+   23067,
+   23067,
+   21271,
+   23079
+  ],
+  "control": 18612,
+  "expected_cursor": [
+   4,
+   12
+  ],
+  "expected_cam": [
+   0,
+   264
+  ]
+ },
+ {
+  "step": 4,
+  "cursor": [
+   4,
+   14
+  ],
+  "cam": [
+   0,
+   264
+  ],
+  "frame_diffs": [
+   12849,
+   21029,
+   21425,
+   11382
+  ],
+  "control": 1863,
+  "expected_cursor": [
+   4,
+   14
+  ],
+  "expected_cam": [
+   0,
+   264
+  ]
+ },
+ {
+  "step": 5,
+  "cursor": [
+   11,
+   14
+  ],
+  "cam": [
+   0,
+   264
+  ],
+  "frame_diffs": [
+   19757,
+   610,
+   12209,
+   17922
+  ],
+  "control": 1863,
+  "expected_cursor": [
+   11,
+   14
+  ],
+  "expected_cam": [
+   0,
+   264
+  ]
+ },
+ {
+  "step": 6,
+  "cursor": [
+   13,
+   14
+  ],
+  "cam": [
+   48,
+   264
+  ],
+  "frame_diffs": [
+   18884,
+   11640,
+   20427,
+   11495
+  ],
+  "control": 16674,
+  "expected_cursor": [
+   13,
+   14
+  ],
+  "expected_cam": [
+   48,
+   264
+  ]
+ },
+ {
+  "step": 7,
+  "cursor": [
+   0,
+   14
+  ],
+  "cam": [
+   0,
+   264
+  ],
+  "frame_diffs": [
+   23067,
+   23067,
+   23067,
+   23038
+  ],
+  "control": 21424,
+  "expected_cursor": [
+   0,
+   14
+  ],
+  "expected_cam": [
+   0,
+   264
+  ]
+ },
+ {
+  "step": 8,
+  "cursor": [
+   0,
+   23
+  ],
+  "cam": [
+   0,
+   384
+  ],
+  "frame_diffs": [
+   8812,
+   12243,
+   12443,
+   9243
+  ],
+  "control": 14178,
+  "expected_cursor": [
+   0,
+   23
+  ],
+  "expected_cam": [
+   0,
+   384
+  ]
+ },
+ {
+  "step": 9,
+  "cursor": [
+   0,
+   0
+  ],
+  "cam": [
+   0,
+   0
+  ],
+  "frame_diffs": [
+   12166,
+   13272,
+   12166,
+   0
+  ],
+  "control": 12166,
+  "expected_cursor": [
+   0,
+   0
+  ],
+  "expected_cam": [
+   0,
+   0
+  ]
+ }
+]

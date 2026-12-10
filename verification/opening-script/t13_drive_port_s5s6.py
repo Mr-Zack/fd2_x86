@@ -3,12 +3,14 @@
 
 Two runs (both drive the real opening chain to the battle):
   A (positive): --battle-scenario opening-s3. END T3 -> s11+s3 play,
-     T4 hero attacks a reinforcement soldier -> T5 enemy phase:
+     T4 hero attacks a reinforcement soldier -> T4 enemy phase: s4
+     plays after the banner (task 20, 2 blocks) -> T5 enemy phase:
      ENEMY PHASE banner, ~4 s, boss cut-in (FDOTHER entry 100), s5
      b0-b10 (11 pages). T6 END -> s6 b0-b5 (6 blocks, 7 pages, b2
      spans 2 pages) in the pre-banner slot.
   B (negative): no scenario; END T1-T4 with NO attack on a
-     reinforcement soldier. No s5 at T5, no s6 at T6.
+     reinforcement soldier. No s5 at T5, no s6 at T6. (s4 still plays
+     at T4 -- fixed schedule, task 20.)
 
 Checks: trigger log lines, cut-in frame vs the FDOTHER-100 decode,
 dialogue block log lines (DATO per block), portrait-region match vs
@@ -110,6 +112,19 @@ class Run:
         t0 = time.time()
         while time.time() - t0 < timeout:
             if re.search(pat, self.text()):
+                return True
+            time.sleep(0.5)
+        return False
+
+    def count(self, pat):
+        return len(re.findall(pat, self.text()))
+
+    def waitfor_new(self, pat, timeout=40, before=None):
+        if before is None:
+            before = self.count(pat)
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            if self.count(pat) > before:
                 return True
             time.sleep(0.5)
         return False
@@ -243,11 +258,30 @@ class Run:
         time.sleep(2.5)  # HUD cut-in delay
 
     def end_turn(self):
-        """END from the map: cursor to empty tile (7,13), Return
-        (MenuA), Down, Return (END confirm), Return (YES)."""
-        self.walk_cursor_to(7, 13)
-        key("Return")  # MenuA
-        time.sleep(0.3)
+        """END from the map. Task 18: the soldiers act from T1 now,
+        so (7,13) can be occupied by a soldier that closed in to
+        attack the hero -- try several candidate tiles and verify
+        MenuA really opened (a status window means the tile is
+        occupied)."""
+        for tile in [(7, 13), (6, 13), (9, 13), (7, 12), (6, 12),
+                     (9, 12), (8, 13), (10, 13), (7, 15), (8, 15),
+                     (6, 15), (9, 15)]:
+            self.walk_cursor_to(*tile)
+            menu_before = self.count(r"menu A \(empty tile\)")
+            st_before = self.count(r"status window \(unit \d+\)")
+            key("Return")
+            time.sleep(0.5)
+            if self.waitfor_new(r"menu A \(empty tile\)", 3, menu_before):
+                break
+            if self.waitfor_new(r"status window \(unit \d+\)", 2,
+                                st_before):
+                key("Escape")
+                time.sleep(0.5)
+                continue
+            if self.waitfor_new(r"menu A \(empty tile\)", 2, menu_before):
+                break
+        else:
+            raise AssertionError(f"{self.name}: MenuA never opened")
         key("Down")
         time.sleep(0.3)
         key("Return")  # END confirm
@@ -263,19 +297,27 @@ class Run:
 
     def hero_attack(self, dest, target):
         """Hero (cursor on hero tile) walks to dest and attacks the
-        soldier on target: Return (status) -> Up (p1) -> walk ->
-        Return (p2) -> Up (attack) -> Return (target select) ->
+        soldier on target. T17: Return opens UnitTurn (peek); a
+        second Return in place opens p2 Case A, while Up enters p1
+        (cursor moves up) for a walk to dest, then Return opens
+        p2 Case C. Then Up (attack) -> Return (target select) ->
         Return (combat)."""
+        hx, hy = self.cursor_pos()  # cursor sits on the hero tile
         key("Return")  # status window (hero)
         assert self.waitfor(r"status window \(unit 0\)", 10), \
             f"{self.name}: no hero status"
-        key("Up")  # p1
-        assert self.waitfor(r"status Up -> p1", 10), \
-            f"{self.name}: no p1"
-        self.walk_cursor_to(*dest)
-        key("Return")  # walk -> p2
-        assert self.waitfor(r"p1 Return -> walk -> p2", 10), \
-            f"{self.name}: no p2"
+        if dest == (hx, hy):
+            key("Return")  # UnitTurn peek -> p1 -> p2 case A
+            assert self.waitfor(r"p1 Return -> p2", 10), \
+                f"{self.name}: no p2 (case A)"
+        else:
+            key("Up")  # p1 (cursor moves up; walk corrects below)
+            assert self.waitfor(r"status Up -> p1", 10), \
+                f"{self.name}: no p1"
+            self.walk_cursor_to(*dest)
+            key("Return")  # walk -> p2
+            assert self.waitfor(r"p1 Return -> walk -> p2", 10), \
+                f"{self.name}: no p2"
         key("Up")  # attack slot
         time.sleep(0.3)
         key("Return")  # target select
@@ -339,6 +381,27 @@ def play_sub_pages(r, entry, sub, total_blocks, orig_map, side_map,
     return matches
 
 
+def play_s4_dialogue(r, label):
+    """Task 20: play the s4 dialogue (entry 1 sub 4, 2 blocks) in the
+    T4 enemy phase, after the ENEMY PHASE banner. Call after the T4
+    END confirm; the caller advances the phase afterwards. The s4
+    block lives in the keypress handler (like s5): it only fires when
+    a key is pressed, so send Return until b0 appears (advance_to
+    retries) instead of a bare waitfor."""
+    assert r.waitfor(r"s4 story event triggered", 10), \
+        f"{label}: no s4 trigger"
+    assert r.advance_to(1, 4, 1), f"{label}: no s4 b0"
+    assert r.advance_to(1, 4, 2), f"{label}: no s4 b1"
+    t0 = time.time()
+    while time.time() - t0 < 30:
+        if "s4 story event played" in r.text():
+            break
+        key("Return")
+        time.sleep(0.35)
+    assert "s4 story event played" in r.text(), f"{label}: no s4 played"
+    log(f"{label}: s4 played")
+
+
 def run_positive():
     r = Run("runA", "opening-s3")
     r.start()
@@ -387,8 +450,9 @@ def run_positive():
     # END T4 (cursor is on the target tile (7,11) after combat)
     r.end_turn()
     assert r.waitfor(r"END YES -> enemy phase", 10), "runA: no T4 END"
-    # T4 enemy phase: s4 is NOT implemented in task 13, so no dialogue
-    # is expected here; advance through both banners to T5.
+    # T4 enemy phase (task 20): s4 plays after the ENEMY PHASE banner
+    # (fixed schedule, 2 blocks). Play it through, then advance.
+    play_s4_dialogue(r, "runA")
     r.advance_phase()  # EnemyPhase -> PlayerPhase (enemies act)
     r.advance_phase()  # PlayerPhase -> Map (turn 5)
     assert r.waitfor(r"player-phase -> map \(turn 5\)", 20), "runA: no T5"
@@ -484,6 +548,9 @@ def run_negative():
         r.end_turn()
         assert "s5 story event triggered" not in r.text(), \
             f"runB: s5 fired on turn {turn}!"
+        # Task 20: the T4 enemy phase plays s4 (fixed schedule).
+        if turn == 4:
+            play_s4_dialogue(r, "runB")
         r.advance_phase()
         r.advance_phase()
         assert r.waitfor(rf"player-phase -> map \(turn {turn + 1}\)", 20), \

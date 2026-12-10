@@ -1,0 +1,133 @@
+2026-12-08 19:53:46 INFO  (LoggingInitialization) Using log config file: jar:file:/home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-08 19:53:46 INFO  (LoggingInitialization) Using log file: /home/hatch/workspace/fd2_x86/analysis/ghidra-t17h-2026-12-09.log  
+2026-12-08 19:53:46 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-08 19:53:46 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-08 19:53:46 INFO  (ClassSearcher) Searching for classes...  
+2026-12-08 19:53:48 INFO  (ClassSearcher) Class search complete (1971 ms)  
+2026-12-08 19:53:48 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-08 19:53:49 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-08 19:53:49 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-08 19:53:49 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 121 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-08 19:53:49 INFO  (DefaultTrustManagerFactory) Loaded 121 trusted CA certificates from the OS trust store.  
+2026-12-08 19:53:50 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-12-08 19:53:50 INFO  (AnalyzeHeadless) Headless startup complete (8431 ms)  
+2026-12-08 19:53:50 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-08 19:53:51 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts  
+2026-12-08 19:53:51 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-08 19:53:51 INFO  (HeadlessAnalyzer) Opening existing project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-08 19:53:51 INFO  (HeadlessProject) Opening project: /home/hatch/workspace/fd2_x86/analysis/ghidra-project/FD2  
+2026-12-08 19:53:54 DEBUG (SleighLanguage) Took 1048ms (513ms inside lock) to initialize language /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-08 19:53:56 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /FD2.EXE  
+2026-12-08 19:53:57 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: /FD2.EXE  
+2026-12-08 19:54:10 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/root-ghidra/packed-db-cache  
+2026-12-08 19:54:10 DEBUG (PackedDatabaseCache) Using cached packed database: /home/hatch/workspace/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-08 19:54:11 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-08 19:54:14 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-08 19:54:14 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              1.054 secs
+    Apply Data Archives                        0.953 secs
+    Call Convention ID                         0.013 secs
+    Call-Fixup Installer                       0.018 secs
+    Create Address Tables                      0.364 secs
+    Create Function                            0.029 secs
+    Data Reference                             0.553 secs
+    Decompiler Switch Analysis                 0.181 secs
+    Disassemble Entry Points                   0.411 secs
+    Embedded Media                             0.021 secs
+    External Entry References                  0.001 secs
+    Function ID                                3.242 secs
+    Function Start Pre Search                  0.081 secs
+    Function Start Search                      0.054 secs
+    Function Start Search After Code           0.016 secs
+    Function Start Search After Data           0.012 secs
+    Non-Returning Functions - Discovered       1.437 secs
+    Reference                                  0.860 secs
+    Scalar Operand References                  0.958 secs
+    Shared Return Calls                        0.395 secs
+    Source Language Support                    0.008 secs
+    Stack                                      1.682 secs
+    Subroutine References                      0.483 secs
+    Variadic Function Signature Override       0.292 secs
+    X86 Function Callee Purge                  0.017 secs
+    x86 Constant Reference Analyzer            4.495 secs
+-----------------------------------------------------
+     Total Time   17 secs
+-----------------------------------------------------
+  
+2026-12-08 19:54:14 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: /FD2.EXE  
+2026-12-08 19:54:14 INFO  (HeadlessAnalyzer) REPORT: Execute script: DecompileT17h   
+2026-12-08 19:54:19 INFO  (HeadlessAnalyzer) SCRIPT: /home/hatch/workspace/fd2_x86/analysis/ghidra-scripts/DecompileT17h.java  
+2026-12-08 19:54:20 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1b9de  
+2026-12-08 19:54:20 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x17e0b  
+2026-12-08 19:54:20 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1c1c3  
+2026-12-08 19:54:21 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1c142  
+2026-12-08 19:54:21 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x17fc0  
+2026-12-08 19:54:21 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x17898  
+2026-12-08 19:54:21 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x182ad  
+2026-12-08 19:54:22 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x18312  
+2026-12-08 19:54:22 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1839b  
+2026-12-08 19:54:22 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1d4cb  
+2026-12-08 19:54:22 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1d6c8  
+2026-12-08 19:54:23 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x1d4f6  
+2026-12-08 19:54:23 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x149f8  
+2026-12-08 19:54:23 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x12c0d  
+2026-12-08 19:54:23 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done target 0x12d7b  
+2026-12-08 19:54:24 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x3702f  
+2026-12-08 19:54:24 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x184c0  
+2026-12-08 19:54:24 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x16c57  
+2026-12-08 19:54:25 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x25a96  
+2026-12-08 19:54:25 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x4e8bc  
+2026-12-08 19:54:25 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x3706e  
+2026-12-08 19:54:25 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x3771c  
+2026-12-08 19:54:26 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x17eef  
+2026-12-08 19:54:26 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x18409  
+2026-12-08 19:54:26 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x4e381  
+2026-12-08 19:54:26 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x4e88e  
+2026-12-08 19:54:27 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x1b722  
+2026-12-08 19:54:27 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x18795  
+2026-12-08 19:54:27 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x1875d  
+2026-12-08 19:54:27 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x187d6  
+2026-12-08 19:54:28 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x15f84  
+2026-12-08 19:54:28 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x1685c  
+2026-12-08 19:54:28 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x10620  
+2026-12-08 19:54:28 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x4e31c  
+2026-12-08 19:54:29 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x1297d  
+2026-12-08 19:54:29 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x11eee  
+2026-12-08 19:54:29 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x127a9  
+2026-12-08 19:54:29 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x1acf3  
+2026-12-08 19:54:30 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x179d5  
+2026-12-08 19:54:30 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x11eb0  
+2026-12-08 19:54:30 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x370f0  
+2026-12-08 19:54:30 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x111ba  
+2026-12-08 19:54:31 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x37ae5  
+2026-12-08 19:54:31 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x17aa9  
+2026-12-08 19:54:31 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x12c0d  
+2026-12-08 19:54:31 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x34894  
+2026-12-08 19:54:32 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done callee 0x12cea  
+2026-12-08 19:54:32 INFO  (GhidraScript) DecompileT17h.java> DecompileT17h: done  
+2026-12-08 19:54:32 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: /FD2.EXE  
+2026-12-08 19:54:32 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: /FD2.EXE  
+2026-12-08 19:54:32 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /FD2.EXE  

@@ -23,8 +23,8 @@ ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
 fd2x86: menu action: START (new game)
 fd2x86: opening walk: hero map (192,1010) -> (192,498), 512 px, 4 px/tick, icons 6/7/8, camera (68,812->476)
-fd2x86: opening walk complete: 128 steps, 512 px, 7020 ms
-fd2x86: opening walk: hero at top (124,22) on icon 7, dialogue at 8990 ms
+fd2x86: opening walk complete: 128 steps, 512 px, 7015 ms
+fd2x86: opening walk: hero at top (124,22) on icon 7, dialogue at 8980 ms
 fd2x86: opening dialogue chain: typewriter 5 ms/glyph
 fd2x86: dialogue entry 33 sub 0: 6 blocks
 fd2x86: dialogue entry 33 sub 0 block 1/6 (header=0xffee speaker=0, 2 lines, 14 glyphs, DATO 0 bottom)
@@ -34,7 +34,7 @@ fd2x86: dialogue entry 33 sub 0 block 4/6 (header=0xffed speaker=0, 4 lines, 39 
 fd2x86: dialogue entry 33 sub 0 block 5/6 (header=0xffed speaker=1, 2 lines, 19 glyphs, DATO 66 top)
 fd2x86: dialogue entry 33 sub 0 block 6/6 (header=0xffee speaker=0, 1 lines, 4 glyphs, DATO 0 bottom)
 fd2x86: stairs walk: hard cut to camera (68,356), hero map (192,498) screen (124,142), then up to map (192,186) camera (68,164), cut to (68,92) + s1 box
-fd2x86: stairs walk complete: 78 ticks, 4294 ms
+fd2x86: stairs walk complete: 78 ticks, 4293 ms
 fd2x86: dialogue entry 33 sub 1: 13 blocks
 fd2x86: dialogue entry 33 sub 1 block 1/13 (header=0xffed speaker=0, 5 lines, 60 glyphs, DATO 48 top)
 fd2x86: dialogue entry 33 sub 1 block 2/13 (header=0xffee speaker=0, 3 lines, 28 glyphs, DATO 0 bottom)
@@ -150,9 +150,9 @@ fd2x86: dialogue entry 1 sub 2 block 12/12 (header=0xffed speaker=11, 2 lines, 1
 fd2x86: opening dialogue complete (e33 41 + e32 40 (s10 skipped) + e1 19 blocks), battle trigger (T5)
 fd2x86: opening battle: map 0: 24x24 tiles, tileset 0: 288 frames (0 failed decode, left blank)
 fd2x86: FDICON.B24 loaded: 1680 icons (0 failed decode, left blank)
-fd2x86: terrain categories (FDSHAP entry 7) loaded
-fd2x86: opening battle loaded (map 0, 7 units, camera (0,312), cursor (7,14), HUD delayed ~2 s)
-fd2x86: scenario opening-s3: turn 3, 4 units (3 original soldiers removed), camera (0,312)
+fd2x86: terrain categories (FDSHAP entry 1) loaded
+fd2x86: opening battle loaded (map 0, 12 units, camera (0,312), cursor (7,14), HUD delayed ~2 s)
+fd2x86: scenario opening-s3: turn 3, 9 units (3 original soldiers removed), camera (0,312)
 ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
 ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
@@ -162,11 +162,53 @@ ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned err
 ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 fd2x86: audio init failed: SDL_OpenAudioDevice failed: ALSA: Couldn't open audio device: No such file or directory
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
+fd2x86: palette cycler counter=3
+fd2x86: palette cycler counter=4
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
+fd2x86: palette cycler counter=8
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
+fd2x86: palette cycler counter=11
+fd2x86: palette cycler counter=12
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
+fd2x86: palette cycler counter=15
+fd2x86: palette cycler counter=0
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
 fd2x86: battle HUD shown (~2 s after cut-in)
+fd2x86: palette cycler counter=3
+fd2x86: palette cycler counter=4
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
+fd2x86: palette cycler counter=8
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
+fd2x86: palette cycler counter=11
+fd2x86: palette cycler counter=12
 fd2x86: battle step 1: key=Up state=0 turn=3 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 move Up
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
+fd2x86: palette cycler counter=15
 fd2x86: battle step 2: key=Return state=1 turn=3 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 menu A (empty tile)
+fd2x86: palette cycler counter=0
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
+fd2x86: palette cycler counter=3
+fd2x86: palette cycler counter=4
 fd2x86: battle step 3: key=Down state=1 turn=3 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 menu dir Down
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
 fd2x86: battle step 4: key=Return state=4 turn=3 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 menu A Down -> END confirm
+fd2x86: palette cycler counter=8
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
 fd2x86: s3 story event triggered (turn 3 END, 3 original soldiers dead)
 fd2x86: dialogue entry 1 sub 11: 1 blocks
 fd2x86: dialogue entry 1 sub 11 block 1/1 (header=0xffef speaker=1, 1 lines, 7 glyphs, DATO 1 top)
@@ -183,25 +225,107 @@ fd2x86: dialogue entry 1 sub 3 block 9/12 (header=0xffee speaker=4, 3 lines, 28 
 fd2x86: dialogue entry 1 sub 3 block 10/12 (header=0xffee speaker=0, 3 lines, 34 glyphs, DATO 0 bottom)
 fd2x86: dialogue entry 1 sub 3 block 11/12 (header=0xffee speaker=3, 2 lines, 20 glyphs, DATO 3 bottom)
 fd2x86: dialogue entry 1 sub 3 block 12/12 (header=0xffef speaker=1, 1 lines, 8 glyphs, DATO 1 top)
-fd2x86: s3 reinforcements spawned: 4 soldiers (6,10)/(6,11)/(7,11)/(8,11) + NPC father (11,12) son (11,13); units=8
+fd2x86: s3 reinforcements spawned: 4 soldiers (6,10)/(6,11)/(7,11)/(8,11) + NPC father (11,12) son (11,13); units=13
 fd2x86: s3 spawn unit: saveIdx=0 enemy=0 (7,14) hp=42 icon=1 acted=1
-fd2x86: s3 spawn unit: saveIdx=1 enemy=0 (8,16) hp=35 icon=49 acted=1
-fd2x86: s3 spawn unit: saveIdx=2 enemy=0 (11,17) hp=50 icon=361 acted=1
-fd2x86: s3 spawn unit: saveIdx=3 enemy=1 (10,15) hp=35 icon=109 acted=0
-fd2x86: s3 spawn unit: saveIdx=4 enemy=1 (6,10) hp=28 icon=1153 acted=1
-fd2x86: s3 spawn unit: saveIdx=5 enemy=1 (6,11) hp=28 icon=1153 acted=1
-fd2x86: s3 spawn unit: saveIdx=6 enemy=1 (7,11) hp=28 icon=1153 acted=1
-fd2x86: s3 spawn unit: saveIdx=7 enemy=1 (8,11) hp=28 icon=1153 acted=1
+fd2x86: s3 spawn unit: saveIdx=1 enemy=0 (10,15) hp=28 icon=109 acted=1
+fd2x86: s3 spawn unit: saveIdx=2 enemy=0 (8,16) hp=48 icon=49 acted=1
+fd2x86: s3 spawn unit: saveIdx=3 enemy=0 (11,17) hp=50 icon=361 acted=1
+fd2x86: s3 spawn unit: saveIdx=4 enemy=1 (1,4) hp=28 icon=1153 acted=0
+fd2x86: s3 spawn unit: saveIdx=5 enemy=1 (2,2) hp=28 icon=1153 acted=0
+fd2x86: s3 spawn unit: saveIdx=6 enemy=1 (4,2) hp=28 icon=1153 acted=0
+fd2x86: s3 spawn unit: saveIdx=7 enemy=1 (6,1) hp=28 icon=1153 acted=0
+fd2x86: s3 spawn unit: saveIdx=9 enemy=1 (4,23) hp=28 icon=1153 acted=0
+fd2x86: s3 spawn unit: saveIdx=10 enemy=1 (6,10) hp=28 icon=1153 acted=1
+fd2x86: s3 spawn unit: saveIdx=11 enemy=1 (6,11) hp=28 icon=1153 acted=1
+fd2x86: s3 spawn unit: saveIdx=12 enemy=1 (7,11) hp=28 icon=1153 acted=1
+fd2x86: s3 spawn unit: saveIdx=13 enemy=1 (8,11) hp=28 icon=1153 acted=1
 fd2x86: s3 story event played (s11 + s3), reinforcements spawned
 fd2x86: battle step 5: key=Return state=7 turn=3 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 END YES -> enemy phase
+fd2x86: palette cycler counter=11
+fd2x86: palette cycler counter=12
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
+fd2x86: palette cycler counter=15
+fd2x86: palette cycler counter=0
 fd2x86: battle step 6: key=Return state=8 turn=3 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 enemy-phase -> player-phase
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
+fd2x86: palette cycler counter=3
+fd2x86: palette cycler counter=4
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
+fd2x86: palette cycler counter=8
 fd2x86: battle step 7: key=Return state=0 turn=4 cursor=(7,14) cam=(0,312) hud=L A=+5 D=+0 player-phase -> map (turn 4)
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
+fd2x86: palette cycler counter=11
+fd2x86: palette cycler counter=12
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
+fd2x86: palette cycler counter=15
+fd2x86: palette cycler counter=0
 fd2x86: battle step 8: key=Up state=0 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 move Up
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
+fd2x86: palette cycler counter=3
 fd2x86: battle step 9: key=Return state=1 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 menu A (empty tile)
+fd2x86: palette cycler counter=4
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
+fd2x86: palette cycler counter=8
 fd2x86: battle step 10: key=Down state=1 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 menu dir Down
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
+fd2x86: palette cycler counter=11
 fd2x86: battle step 11: key=Return state=4 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 menu A Down -> END confirm
+fd2x86: palette cycler counter=12
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
 fd2x86: battle step 12: key=Return state=7 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 END YES -> enemy phase
-fd2x86: SE wave spawned (T4 enemy phase): 4 soldiers (13,19)/(14,18)/(16,18)/(17,18); units=12\nfd2x86: battle step 13: key=Return state=8 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 enemy-phase -> player-phase
+fd2x86: palette cycler counter=15
+fd2x86: palette cycler counter=0
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
+fd2x86: palette cycler counter=3
+fd2x86: SE wave spawned (T4 enemy phase): 4 soldiers (13,19)/(14,18)/(16,18)/(17,18); units=17\nenemy attack: unit 10 -> (7,13) target unit 0
+enemy-phase combat: attacker=10 target=0 hit=1 crit=0 double=0 damage=11 killed=0 countered=1 counterDamage=10 targetHp=31 attackerHp=18 rngState=0xf2ab
+enemy attack: unit 11 -> (6,14) target unit 0
+enemy-phase combat: attacker=11 target=0 hit=1 crit=0 double=0 damage=11 killed=0 countered=1 counterDamage=10 targetHp=20 attackerHp=18 rngState=0xd5f6
+enemy attack: unit 12 -> (8,14) target unit 0
+enemy-phase combat: attacker=12 target=0 hit=1 crit=0 double=0 damage=9 killed=0 countered=1 counterDamage=10 targetHp=11 attackerHp=18 rngState=0x318b
+fd2x86: battle step 13: key=Return state=8 turn=4 cursor=(7,13) cam=(0,288) hud=L A=+5 D=+0 enemy-phase -> player-phase
+fd2x86: palette cycler counter=4
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
+fd2x86: palette cycler counter=8
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
+fd2x86: palette cycler counter=11
 fd2x86: battle step 14: key=Return state=0 turn=5 cursor=(7,14) cam=(0,312) hud=L A=+5 D=+0 player-phase -> map (turn 5)
+fd2x86: palette cycler counter=12
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
+fd2x86: palette cycler counter=15
+fd2x86: palette cycler counter=0
+fd2x86: palette cycler counter=1
+fd2x86: palette cycler counter=2
+fd2x86: palette cycler counter=3
+fd2x86: palette cycler counter=4
+fd2x86: palette cycler counter=5
+fd2x86: palette cycler counter=6
+fd2x86: palette cycler counter=7
+fd2x86: palette cycler counter=8
+fd2x86: palette cycler counter=9
+fd2x86: palette cycler counter=10
+fd2x86: palette cycler counter=11
+fd2x86: palette cycler counter=12
+fd2x86: palette cycler counter=13
+fd2x86: palette cycler counter=14
+fd2x86: palette cycler counter=15
+fd2x86: palette cycler counter=0
+fd2x86: palette cycler counter=1
 fd2x86: ok (opening battle)
 fd2x86: ok (opening complete, battle done)

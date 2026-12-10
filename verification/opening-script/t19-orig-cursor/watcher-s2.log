@@ -1,0 +1,99 @@
+[06:36:41] watching /home/hatch/workspace/fd2_x86/verification/opening-script/t19-orig-cursor/s2-ready.txt; sock /home/hatch/workspace/fd2_x86/verification/opening-script/t19-orig-cursor/dosbox-pty.sock
+[06:36:43] trigger seen: s2-ready.txt
+[06:36:43] waiting 1.0s for the wave to spawn/act ...
+[06:36:44] bot pid=None
+[06:36:44] DOSBox window=2097163
+[06:36:44] sent alt+Pause
+[06:36:45] PTY bridge CPU -> OK
+[06:36:46] DS selector = 0178
+[06:36:46] PTY bridge SELINFO 0178 -> OK
+[06:36:47]   selinfo: I-> _(B0000000C6  DS=01780178000000200178 Pr32003280000  CS=0170001EA310  C0 Z1 S0 O0 A0 P1 D0 I1 T00001F1684NOPG0  CP
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: 0170:001D3052 C3ret(BD3053 8CD0  mov  ax,ssD3055 663B0594E71E00cmp  ax,[001EE794]ds:[001EE794]=0178D305C 7401      je  
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: 0170:001D3052 C3ret(BD3053 8CDmov  ax,ssD3055 663B0594E71E00cmp  ax,[001EE794]ds:[001EE794]=0178D305C 7401je   001D305F
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: I-> _(B00009A24000000C6  DS=01780178000000200178 Pr32003280000  CS=0170001EA323  C0 Z1 S0 O0 A0 P1 D0 I1 T00001F1684  
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47]   selinfo: LOG: GDT base=00170010 limit=00003FFF
+[06:36:47]   selinfo: LOG: IDT base=000082F0 limit=000007FF
+[06:36:47]   selinfo: LOG: TR selector=0000, base=00000015 limit=00000000*1
+[06:36:47]   selinfo: LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[06:36:47]   selinfo: _(BS_(BE_(BL_(BI_(BN_(BF_(BO_(B _(B0_(B1_(B7_(B8_(BLOG: SelectorInfo 0178:
+[06:36:47] PTY bridge MEMDUMPBIN 0178 0 400000 -> OK
+[06:36:48] PTY bridge RUN -> OK
+[06:36:48] frozen for 4.0s
+[06:36:48] dump size 4194304 bytes
+[06:36:48] pointer recipe: C=0x1ac000 D=0x1ec000 table P=0x237a48 count=12 turn=1 scene=0 ecc=0
+[06:36:48] validation OK (units 0/1/2 = party)
+
+=== UNIT TABLE (found at linear 0x237a48, 12 units, turn=1 scene=0 3ecc=0) ===
+unit  0: tile=( 7,14) disappeared=False acted=False faction=2 class=0 level=1 HP=42/42 stats[0x37]=6 [0x39]=4 [0x3e]=2 [0x46]=0
+unit  1: tile=(10,15) disappeared=False acted=False faction=2 class=9 level=1 HP=28/28 stats[0x37]=3 [0x39]=2 [0x3e]=1 [0x46]=8
+unit  2: tile=( 8,16) disappeared=False acted=False faction=2 class=4 level=1 HP=48/48 stats[0x37]=6 [0x39]=4 [0x3e]=2 [0x46]=0
+unit  3: tile=(11,17) disappeared=False acted=False faction=2 class=30 level=1 HP=50/50 stats[0x37]=7 [0x39]=6 [0x3e]=2 [0x46]=0
+unit  4: tile=( 1, 4) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  5: tile=( 2, 2) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  6: tile=( 4, 2) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  7: tile=( 6, 1) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  8: tile=( 3,18) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit  9: tile=( 4,23) disappeared=True acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit 10: tile=( 2,18) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+unit 11: tile=( 5,19) disappeared=False acted=False faction=0 class=96 level=2 HP=28/28 stats[0x37]=14 [0x39]=2 [0x3e]=2 [0x46]=0
+[06:36:48] wrote /home/hatch/workspace/fd2_x86/MEMDUMP.BIN.json

@@ -94,8 +94,10 @@ def portrait_match(port_nat, orig_rel, side):
     return float((pc == oc).all(axis=2).mean())
 
 # Friendly start tiles (opening battle deployment) and move ranges.
-FRIENDLY_START = {0: (7, 14), 1: (8, 16), 2: (11, 17)}
-FRIENDLY_MV = {0: 4, 1: 7, 2: 4}
+# Task 18 (12-unit table): hero 0 (7,14) MV 4, mage 1 (10,15) MV 4,
+# friend 2 (8,16) MV 7, white-blue 3 (11,17) MV 4.
+FRIENDLY_START = {0: (7, 14), 1: (10, 15), 2: (8, 16), 3: (11, 17)}
+FRIENDLY_MV = {0: 4, 1: 4, 2: 7, 3: 4}
 # Faction-0 (victory-relevant) spawn tiles of the final wave. The
 # dragon and 3 of the 4 soldiers never move (saveIdx < 7, outside
 # the enemy-AI range); the 4th soldier and the A-group do move, but
@@ -168,6 +170,20 @@ class Run:
         # Driver-tracked friendly tiles (the driver only moves them,
         # so it always knows where they are).
         self.pos = dict(FRIENDLY_START)
+        # Party deaths / HP, tracked from the port log (see
+        # update_deaths/update_hp). Max HP: hero 42, mage 28, friend 48,
+        # white-blue 50 (measured original values, 2026-12-09).
+        self.dead = set()
+        self.hp = {0: 42, 1: 28, 2: 48, 3: 50}
+        self.herb_used = False
+        # Shared focus cluster: all four friendlies converge on
+        # one spawn cluster instead of three separate ones (the
+        # old per-unit assignments spread damage across three
+        # targets while the enemy AI focus-fired one friendly per
+        # phase -- 3 soldiers x ~16 on the 48-HP friend kills him
+        # in a single phase, runA T10). The alt-spawn fallback in
+        # act_friendly advances the focus once a cluster clears.
+        self.focus = (7, 11)
 
     def text(self):
         return self.logpath.read_text(errors="replace")
@@ -209,6 +225,96 @@ class Run:
     def count(self, pat):
         return len(re.findall(pat, self.text()))
 
+    def update_deaths(self):
+        """Mark party members dead from the port log: enemy-phase
+        combat lines print killed=1 with the target's units_
+        index, and saveIdx 0/1/2/3 are the hero/mage/friend/white-blue
+        in both numberings. (2026-12-09 runA: the hero died at
+        the end of T9, but the driver kept trying to open his
+        status window -- each failed open left the game in MenuA,
+        so the living friend's window never opened either.)"""
+        # Player-phase counter kills leave no killed=1 line,
+        # so refresh the HP replay first: update_hp marks
+        # HP<=0 as dead, which is what cur_idx needs.
+        self.update_hp()
+        for m in re.finditer(
+                r"enemy-phase combat: attacker=\d+ target=([0-3]) "
+                r".* killed=1", self.text()):
+            self.dead.add(int(m.group(1)))
+
+    def cur_idx(self, unit_idx):
+        """The port's combat log numbers units by their CURRENT
+        units_ index, which shifts down when a lower-indexed party
+        member dies (the dead are removed from units_). The driver
+        tracks units by their ORIGINAL index (0 hero, 1 mage,
+        2 friend, 3 white-blue); the enemy-phase kill lines use saveIdx,
+        which is stable, so self.dead holds original identities.
+        Convert before matching a log pattern that prints a
+        units_ index. (2026-12-09 runA retest: after the hero
+        died, the friend's window logged as "unit 0" and the
+        driver waited for "unit 1" forever. Enemy deaths never
+        shift party indices -- enemies are above index 3.)"""
+        return unit_idx - sum(1 for d in self.dead if d < unit_idx)
+
+    def update_hp(self):
+        """Replay the port log to get current party HP. In log
+        order: a player-phase counter (counter dmg=Y on unit N's
+        own attack) damages the attacker; each enemy phase opens
+        with the 1a30b regen (+maxHP/5, capped) for every living
+        friendly; enemy-phase targetHp lines are authoritative;
+        a herb USE line sets the healed HP. Replaying from full
+        each call keeps it idempotent."""
+        maxhp = {0: 42, 1: 28, 2: 48, 3: 50}
+        self.hp = dict(maxhp)
+        dead = set()
+        for line in self.text().splitlines():
+            m = re.search(
+                r"enemy-phase combat: attacker=\d+ target=([0-3]) "
+                r".* killed=1", line)
+            if m:
+                dead.add(int(m.group(1)))
+            m = re.search(
+                r"combat: unit ([0-3]) -> unit \d+ (?:hit|miss)"
+                r" dmg=\d+(?: KILL)?(?: counter dmg=(\d+))?", line)
+            if m and m.group(2) and int(m.group(2)) > 0:
+                # Attacker index here is the CURRENT units_ index:
+                # map it back to the original identity (the c-th
+                # surviving party member).
+                alive = [u for u in (0, 1, 2, 3) if u not in dead]
+                c = int(m.group(1))
+                if c < len(alive):
+                    self.hp[alive[c]] -= int(m.group(2))
+                    # Player-phase counter kill: the attacker can
+                    # die on the dragon's counter (mage 12 HP vs
+                    # 16 counter) with no killed=1 line. Mark HP<=0
+                    # dead here so later index mappings (and
+                    # cur_idx) use the shifted survivors.
+                    if self.hp[alive[c]] <= 0:
+                        dead.add(alive[c])
+            if "END YES -> enemy phase" in line:
+                for u in (0, 1, 2, 3):
+                    if u not in dead:
+                        self.hp[u] = min(
+                            maxhp[u], self.hp[u] + maxhp[u] // 5)
+            m = re.search(
+                r"enemy-phase combat: attacker=\d+ target=([0-3]) "
+                r".* targetHp=(\d+)", line)
+            if m:
+                self.hp[int(m.group(1))] = int(m.group(2))
+                if self.hp[int(m.group(1))] <= 0:
+                    dead.add(int(m.group(1)))
+            m = re.search(
+                r"item USE herb -> unit ([0-3]) healed to (\d+)", line)
+            if m:
+                # Target index is the current units_ index; the
+                # herb's user is always the hero (original 0),
+                # whose current index is 0 while alive.
+                alive = [u for u in (0, 1, 2, 3) if u not in dead]
+                c = int(m.group(1))
+                if c < len(alive):
+                    self.hp[alive[c]] = int(m.group(2))
+        self.dead = dead
+
     def cursor_pos(self):
         m = None
         for mm in re.finditer(r"cursor=\((\d+),(\d+)\)", self.text()):
@@ -216,17 +322,28 @@ class Run:
         return (int(m.group(1)), int(m.group(2))) if m else (7, 14)
 
     def walk_cursor_to(self, tx, ty):
-        pos = self.cursor_pos()
-        cx, cy = pos
-        while cy > ty:
-            key("Up"); cy -= 1; time.sleep(0.25)
-        while cy < ty:
-            key("Down"); cy += 1; time.sleep(0.25)
-        while cx > tx:
-            key("Left"); cx -= 1; time.sleep(0.25)
-        while cx < tx:
-            key("Right"); cx += 1; time.sleep(0.25)
-        time.sleep(0.5)
+        """Move the cursor to (tx, ty) one tile at a time,
+        re-reading the log position after each key. The old
+        version assumed each key moved exactly one tile; a
+        dropped key left the cursor short and the driver then
+        opened the WRONG unit's window (t14 runA T9: the mage
+        and friend pos desynced, the driver opened unit 1's
+        window while waiting for unit 2, and looped forever).
+        Returns True when the cursor reached (tx, ty)."""
+        for _ in range(40):
+            cx, cy = self.cursor_pos()
+            if (cx, cy) == (tx, ty):
+                return True
+            if cy > ty:
+                key("Up")
+            elif cy < ty:
+                key("Down")
+            elif cx > tx:
+                key("Left")
+            elif cx < tx:
+                key("Right")
+            time.sleep(0.3)
+        return self.cursor_pos() == (tx, ty)
 
     def kill_stale_port(self):
         """Kill any stale fd2x86 by PID (from its window), never with
@@ -420,35 +537,145 @@ class Run:
         return False
 
     # --- combat helpers (generalised from t13's hero_attack) --------
+    def escape_p2_to_map(self):
+        """Escape from p2 back to the map. T17: p2 Esc reopens the
+        unit turn (UnitTurn), it no longer goes straight to the map,
+        so a second Esc is needed to leave UnitTurn for the map
+        (UnitTurn Esc falls through to p1 and cancels to the map
+        in a single keypress)."""
+        key("Escape")  # p2 -> UnitTurn (unit restored to origin)
+        time.sleep(0.3)
+        key("Escape")  # UnitTurn -> p1 -> Map
+        time.sleep(0.3)
+
     def open_p2(self, unit_idx, dest):
         """Open p2 for unit `unit_idx`, walking it to `dest` (or
         staying when dest == its tile). Returns True when p2 opened,
         False when the walk/p2 did not open (caller must Escape)."""
         ux, uy = self.pos[unit_idx]
-        self.walk_cursor_to(ux, uy)
+        self.update_deaths()
+        if unit_idx in self.dead:
+            log(f"{self.name}: unit {unit_idx} is dead, skip")
+            return False
+        if not self.walk_cursor_to(ux, uy):
+            log(f"{self.name}: cursor never reached unit {unit_idx} "
+                f"at {(ux, uy)} (now at {self.cursor_pos()})")
+            return False
         # Status window: baseline sampled before the Return.
         if not self.send_and_wait(
-                "Return", rf"status window \(unit {unit_idx}\)", 10):
+                "Return", rf"status window \(unit {self.cur_idx(unit_idx)}\)", 10):
             log(f"{self.name}: no status window for unit {unit_idx}")
-            return False
-        if not self.send_and_wait("Up", r"status Up -> p1", 10):
-            log(f"{self.name}: no p1 for unit {unit_idx}")
+            # A failed open leaves the game in MenuA (Return on
+            # an empty tile) or in an independent status window
+            # (Return on an enemy tile): Escape once to get back
+            # to the map, or later opens inherit the menu state
+            # and fail too (runA T10 cascade). On the map itself
+            # Escape just jumps the cursor to another friendly,
+            # which walk_cursor_to repositions anyway.
             key("Escape")
             time.sleep(0.3)
             return False
-        if dest != (ux, uy):
+        if dest == (ux, uy):
+            # In place: Return again. UnitTurn peeks it into p1,
+            # and p1 Return on the unit's own tile opens p2 Case A.
+            # (Do NOT press Up: Up would move the p1 cursor up one
+            # tile, and the Return would walk the unit there.)
+            if not self.send_and_wait(
+                    "Return", r"p1 Return -> p2", 10):
+                log(f"{self.name}: no p2 (case A) for unit {unit_idx}")
+                key("Escape")
+                time.sleep(0.3)
+                return False
+        else:
+            # Walk: Up enters p1 (the cursor moves up one tile; the
+            # walk below corrects from there), then walk to dest.
+            move_before = self.count(r"p1 move Up")
+            if not self.send_and_wait("Up", r"status Up -> p1", 10):
+                log(f"{self.name}: no p1 for unit {unit_idx}")
+                key("Escape")
+                time.sleep(0.3)
+                return False
+            # The "status Up -> p1" line lands BEFORE the battle-step
+            # line carrying the moved cursor; wait for the move line
+            # so walk_cursor_to reads the fresh cursor position, not
+            # the stale UnitTurn-step one (t16 runA flake 2026-12-09:
+            # the stale read sent a second Up onto the occupied
+            # (7,12), Return no-op'd, p2 never opened).
+            self.waitfor_new(r"p1 move Up", 5, move_before)
             self.walk_cursor_to(*dest)
-        # p2: case A ("p1 Return -> p2") when the unit stays, case C
-        # ("p1 Return -> walk -> p2") when it walks. Baseline sampled
-        # before the Return so the line cannot land before it.
+            # p2 case C ("p1 Return -> walk -> p2"). Baseline sampled
+            # before the Return so the line cannot land before it.
+            # NOTE 2026-12-09: do NOT shorten this to a 2 s
+            # "walk start" fast-fail -- the port's RNG is
+            # timing-sensitive, and the fast-fail run lost runA
+            # (friend died end of T9) while the slow-timeout
+            # retest won (VICTORY T15). Keep the 10 s wait.
+            if not self.send_and_wait(
+                    "Return", r"p1 Return -> walk -> p2", 10):
+                log(f"{self.name}: no p2 for unit {unit_idx} "
+                    f"(walk to {dest} failed?)")
+                key("Escape")
+                time.sleep(0.3)
+                return False
+        self.pos[unit_idx] = dest
+        return True
+
+    def use_herb(self, unit_idx):
+        """Use the hero's herb (item id 192, +40 HP, self-only)
+        from p2: Right selects the item slot -> item menu (USE
+        is the initial selection) -> picker row 2 (herb) ->
+        target select (the user himself) -> confirm. USE marks
+        the user acted and ends his turn, so call this at the
+        start of the turn, before the hero attacks. Returns True
+        when the herb was used."""
+        if not self.open_p2(unit_idx, self.pos[unit_idx]):
+            return False
+        # p2: Right selects the item slot (Up=attack, Left=magic,
+        # Right=item, Down=standby); Space confirms into the item
+        # submenu. If attack is disabled the initial selection is
+        # already the item slot; Right is then a no-op selection.
+        if not self.send_and_wait("Right", r"p2 dir Right", 5):
+            self.escape_p2_to_map()
+            return False
+        if not self.send_and_wait("Return", r"p2 item -> item menu", 5):
+            self.escape_p2_to_map()
+            return False
+        # Item menu: USE is the initial selection (first battle).
         if not self.send_and_wait(
-                "Return", r"p1 Return -> (walk -> )?p2", 10):
-            log(f"{self.name}: no p2 for unit {unit_idx} "
-                f"(walk to {dest} failed?)")
+                "Return", r"item menu USE -> picker", 5):
             key("Escape")
             time.sleep(0.3)
+            self.escape_p2_to_map()
             return False
-        self.pos[unit_idx] = dest
+        # Picker rows: 0 short sword, 1 leather armour, 2 herb.
+        if not self.send_and_wait(
+                "Down", r"item picker Down -> 1", 5):
+            key("Escape")
+            time.sleep(0.3)
+            self.escape_p2_to_map()
+            return False
+        if not self.send_and_wait(
+                "Down", r"item picker Down -> 2", 5):
+            key("Escape")
+            time.sleep(0.3)
+            self.escape_p2_to_map()
+            return False
+        if not self.send_and_wait(
+                "Return", r"item picker USE herb -> target select", 5):
+            key("Escape")
+            time.sleep(0.3)
+            self.escape_p2_to_map()
+            return False
+        # Target select: the herb's only target is the user
+        # himself; the cursor is already on him. Return confirms.
+        if not self.send_and_wait(
+                "Return",
+                rf"item USE herb -> unit {self.cur_idx(unit_idx)} healed to", 10):
+            key("Escape")
+            time.sleep(0.3)
+            self.escape_p2_to_map()
+            return False
+        log(f"{self.name}: unit {unit_idx} used the herb")
         return True
 
     def try_attack(self, unit_idx):
@@ -457,17 +684,33 @@ class Run:
         key("Up")  # attack slot
         time.sleep(0.3)
         before = self.count(r"p2 attack -> target select")
-        key("Return")  # target select (or no-op when disabled)
+        item_before = self.count(r"p2 item -> item menu")
+        magic_before = self.count(r"p2 magic -> magic menu")
+        key("Return")  # target select -- or the initially selected slot
         time.sleep(0.5)
-        if self.count(r"p2 attack -> target select") <= before:
-            return False  # attack disabled: no enemy in range
-        tgt = self.cursor_pos()
-        key("Return")  # combat
-        if self.waitfor(rf"combat: unit {unit_idx} -> unit", 10):
-            log(f"{self.name}: unit {unit_idx} attacked {tgt}")
-            return True
-        log(f"{self.name}: combat line missing for unit {unit_idx}")
-        return False
+        if self.count(r"p2 attack -> target select") > before:
+            tgt = self.cursor_pos()
+            key("Return")  # combat
+            if self.waitfor(rf"combat: unit {self.cur_idx(unit_idx)} -> unit", 10):
+                log(f"{self.name}: unit {unit_idx} attacked {tgt}")
+                return True
+            log(f"{self.name}: combat line missing for unit {unit_idx}")
+            return False
+        # Attack unavailable. T17: p2 initially selects the first
+        # ENABLED slot, and Up does not switch onto a disabled slot,
+        # so with no enemy in range the Return confirmed the item
+        # (or magic) slot and opened its submenu -- it is NOT a
+        # no-op (pre-T17-fix the item submenu was unimplemented, so
+        # the Return just logged and stayed in p2). Escape back to
+        # p2 before returning False, so the caller's
+        # escape_p2_to_map (two Escapes from p2) lands on the map
+        # instead of stranding the port in UnitTurn (runA/t15-runB
+        # desync, 2026-12-09).
+        if self.count(r"p2 item -> item menu") > item_before or \
+                self.count(r"p2 magic -> magic menu") > magic_before:
+            key("Escape")
+            time.sleep(0.3)
+        return False  # attack disabled: no enemy in range
 
     def act_friendly(self, unit_idx):
         """One friendly's turn: attack from its tile if an enemy is
@@ -484,16 +727,25 @@ class Run:
         if self.open_p2(unit_idx, (ux, uy)):
             if self.try_attack(unit_idx):
                 return True
-            key("Escape")  # leave p2 un-acted, stay on the tile
-            time.sleep(0.3)
-        # Fixed assignment (not nearest): the nearest-spawn rule
-        # flips as the party moves and as units die, so the party
-        # chases a moving target and the A-group clogs the approach
-        # (runA: 8/9 dead by T41, the dragon untouched, walks to
-        # (6,11)/(10,12) failing every turn). Hero takes the
-        # soldier cluster, the friend (MV 7) takes the dragon,
-        # whiteblue takes the far soldiers.
-        tgt = [(7, 11), (10, 13), (6, 10)][unit_idx]
+            # Leave p2 un-acted, stay on the tile (in-place
+            # Case A: no walk to restore). T17: p2 Esc
+            # reopens UnitTurn, so escape again to reach
+            # the map.
+            self.escape_p2_to_map()
+        # Shared focus (not per-unit assignments, not nearest):
+        # all four friendlies converge on ONE spawn cluster.
+        # The old per-unit assignments spread damage across three
+        # targets (hero -> (7,11), friend -> (10,13), white-blue
+        # -> (6,10)) while the enemy AI focus-fired one friendly
+        # per phase, so the party lost a unit every 1-2 turns
+        # while killing ~1 soldier per 2 turns (runA T8-T9: 1
+        # kill, hero dead end of T9, friend dead in T10). The
+        # nearest-spawn rule flips as the party moves and as units
+        # die, so the party chases a moving target and the A-group
+        # clogs the approach (runA: 8/9 dead by T41, the dragon
+        # untouched). The alt-spawn fallback below advances the
+        # focus once the cluster clears.
+        tgt = self.focus
         mv = FRIENDLY_MV[unit_idx]
         adj = [(tgt[0] + dx, tgt[1] + dy)
                for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0))]
@@ -535,8 +787,10 @@ class Run:
                 # neighbour) is tried from the real position.
                 # open_p2 already set self.pos to dest; the Escape
                 # puts the unit back at (ux, uy), so reset it.
-                key("Escape")
-                time.sleep(0.3)
+                # T17: p2 Esc reopens UnitTurn, so escape
+                # again to reach the map before the next
+                # candidate.
+                self.escape_p2_to_map()
                 self.pos[unit_idx] = (ux, uy)
                 continue
         # No candidate yielded a target: standby in place so the
@@ -547,21 +801,47 @@ class Run:
             time.sleep(0.3)
             if not self.send_and_wait("Return", r"p2 standby -> map",
                                      10):
-                key("Escape")
-                time.sleep(0.3)
+                # Standby failed: leave p2 (T17: p2 Esc
+                # reopens UnitTurn, so escape again to
+                # reach the map).
+                self.escape_p2_to_map()
         return False
 
     def combat_turn(self):
-        """Let all three friendlies act once (attack if possible,
-        else advance toward the faction-0 cluster). Check for a
+        """Let all four friendlies act once (attack if possible,
+        else advance toward the focus cluster). Check for a
         battle result before EACH unit: a killing blow ends the
         battle and closes the window, so a later unit's status
         window never opens (runA: 7 futile retries on whiteblue
-        after the friend's killing blow)."""
+        after the friend's killing blow). Dead units are skipped
+        (their tiles are empty -- a Return there opens MenuA and
+        strands the driver in menu states, runA T10). The hero's
+        once-only herb (+40, self-only) is used at the start of
+        the turn when he is hurt (<= 25 HP): one focused enemy
+        phase deals ~28, so a hero at <= 25 dies without it."""
+        self.update_hp()
+        herb_now = False
+        if 0 not in self.dead and not self.herb_used \
+                and self.hp.get(0, 42) <= 25:
+            if self.use_herb(0):
+                self.herb_used = True
+                herb_now = True
+                self.update_hp()
         n = 0
-        for u in (0, 1, 2):
+        for u in (0, 1, 2, 3):
+            if u in self.dead:
+                continue
+            if u == 0 and herb_now:
+                # The herb USE already ended the hero's turn
+                # (acted); opening his p2 again fails on the
+                # acted-unit status window and burns a dozen
+                # timeouts (runA retest T9: 9 futile retries).
+                continue
             if "battle result:" in self.text():
                 break
+            self.update_deaths()
+            if u in self.dead:
+                continue
             if self.act_friendly(u):
                 n += 1
                 # A killing blow sets the result, but the

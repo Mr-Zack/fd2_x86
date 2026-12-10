@@ -27,6 +27,28 @@
 //       in place (Case A), and p2 Up + Return opens the target
 //       select. Attack was verified live in X3 (L at (8,10) killed
 //       the (8,9) soldier). See F7-IMPLEMENT-2026-12-03.md.
+//
+//   T17 (fd2-4 task 17, first battle only -- heroMenuA_ false):
+//   the opening battle uses the ORIGINAL live battle controls
+//   (REA T17-REA-BATTLE-CONTROLS.md), NOT the X3 flow above:
+//     Space == Return (0x117e7). On an un-acted friendly, either
+//       key enters the unit turn (FUN_00018890): the left-top
+//       status window (0x18b84 + 0x18c6d, fill 99, blue panel 73)
+//       + the 20-step blob remap cycle, until ANY key; that key
+//       is then processed by p1 (peek, not consumed).
+//     p1 (FUN_000115b6 mode 4): arrows move the cursor 1 tile;
+//       Return/Space confirms (Case A in place, Case C walk);
+//       Escape cancels and returns the cursor to the unit origin.
+//     p2 (FUN_00018d8c): 4 options around the unit (attack Up,
+//       magic Left, item Right, standby Down); direction keys are
+//       direct-select hotkeys; a DISABLED slot does NOT switch the
+//       selection; the selected icon blinks between two variants
+//       (~165 ms/phase). Escape with no item used restores the
+//       unit to its walk origin and REOPENS the unit turn.
+//     Map Escape jumps to the next un-acted friendly.
+//   X3 (heroMenuA_ true) keeps the F7 flow above (Space -> MenuB,
+//   hero -> MenuA, Status Up -> p1, p2 Escape -> Map) so the
+//   accept_f7 regression is unchanged.
 //     * Damage / hit formula: implemented from the FUN_0002f7b6
 //       decompile (calcDamage, UNVERIFIED -- no measured damage
 //       value yet; see F7-IMPLEMENT-PLAN §6.3).
@@ -132,10 +154,29 @@ struct BattleUnit {
     // (the opening boss: battle 44/45, p2 attack disabled in range
     // even at 1-2 tiles). Default true.
     bool targetable = true;
+    // fd2-4 task 18: disappeared (original unit-record byte+5
+    // bit 0): the unit is in the table but not on the map -- not
+    // drawn, not acting, not targetable, not counted for victory
+    // or the s3 trigger, and no overview dot (the original's
+    // overview filter is (unit[5]&1)==0). The opening battle's
+    // (4,23) soldier is disappeared from T1 (T18-INVESTIGATION
+    // §2/§4: still disappeared at T3, HP 28/28, unmoved).
+    // Default false: every pre-existing unit is visible.
+    bool disappeared = false;
     int saveIdx = -1;  // save-order index 0..23: stable identity
                        // across combat erasures (units_ shifts)
     std::vector<int> spells;  // spell ids (save bytes 0x1a..0x1e,
                        // byte order 0..4, bit order 0..7)
+    // T17-fix (audit NC 5): carried items (save bytes 0x0a..0x19,
+    // 8 slots x 2 bytes; +0xa flag 0x80 = empty, +0xb = item id).
+    // For the first battle the hero carries: short sword (weapon,
+    // +AP 010), leather armour (+DP 008), herb (id 192, +HP 040).
+    // `equipped` marks the weapon/armour slots (flag 0x40).
+    struct CarriedItem {
+        int id = -1;       // item id, or -1 = empty slot
+        bool equipped = false;
+    };
+    std::vector<CarriedItem> items;
 };
 
 // FUN_0004ebe3: the original's 16-bit LFSR RNG. next() returns
@@ -214,7 +255,8 @@ enum class BattleState {
     MenuB,       // system menu (4 icons)
     Settings,    // settings page (3rd menu page)
     Confirm,     // YES/NO confirm dialog
-    Status,      // status window + move-range blob
+    Status,      // independent status window (0x17aed, right-top
+                 // fill 73, NO blob; enemy/acted unit, any key -> Map)
     WarReport,   // war report screen
     EnemyPhase,  // ENEMY PHASE banner
     PlayerPhase, // PLAYER PHASE banner
@@ -224,7 +266,39 @@ enum class BattleState {
                  // (FUN_00018d8c, flags[0..2])
     TargetSelect,  // target selection after choosing attack
                    // (FUN_000115b6(0, count, list))
-};
+    UnitTurn,    // T17: unit-turn entry display (0x18b84 + 0x18c6d):
+                 // left-top status window (fill 99) + move-range
+                 // blob; ANY key exits and that key is processed by
+                 // p1 (peek, not consumed). Opening battle only
+                 // (!heroMenuA_); X3 keeps the Status/Up flow.
+                 // NOTE: appended last on purpose -- inserting it
+                 // earlier would shift every later state's numeric
+                 // value, and drivers (accept_f7's target-probe
+                 // regex state=11, --battle-sequence logs) depend
+                 // on those numbers.
+    Walking,     // T17-fix (audit NC 2): step-by-step walk animation
+                 // (0x13488): the unit moves along its findPath
+                 // path one tile at a time, ~150 ms/step, sprite
+                 // interpolating pixel-by-pixel. Opening battle only
+                 // (!heroMenuA_); X3 keeps the instant walk.
+                 // Appended after UnitTurn for the same reason.
+    ItemMenu,    // T17-fix (audit NC 5): p2 item submenu (0x1bbdc):
+                 // second four-box menu (USE/GIVE/EQUIP/DISCARD)
+                 // around the unit, same spread + blink as p2.
+                 // Appended after Walking for the same reason.
+    ItemPicker,  // T17-fix (audit NC 5): item picker (0x1b932): the
+                 // full status screen listing the unit's items;
+                 // Up/Down select, Space confirms, Esc cancels.
+    MagicMenu,   // T17-fix (audit NC 5): magic submenu (0x1cff0):
+                 // spell table (3 cols x 4 rows) on the status
+                 // screen. Hero has no spells in the first battle,
+                 // so this cannot be opened there.
+    Overview,    // T17-fix (audit NC 7): full-map overview (0x2000a):
+                 // the whole map scaled down (96x96 at (112,52) for
+                 // 24x24), unit dots, any key closes.
+    StatusClose, // T17-fix (audit NC 6): the 7-frame close animation
+                 // of the independent status window (0x17aed).
+};  // NOTE: these are int values; see the doc comment above.
 
 enum class ConfirmKind {
     March,      // 決定要行軍嗎？
@@ -323,11 +397,45 @@ public:
     void setMarchAutoPhaseDelayMs(std::uint32_t ms) {
         marchAutoPhaseDelayMs_ = ms;
     }
-    void noteTick(std::uint32_t nowMs) { lastTickMs_ = nowMs; }
+    void noteTick(std::uint32_t nowMs) {
+        lastTickMs_ = nowMs;
+        // T17: the blob frame counter _DAT_00003c1f is free-running,
+        // +1 every 3 DOS ticks (~165 ms). The step (0-19) selects
+        // the remap table through kBlobCycle (battle.cpp).
+        blobStep_ = static_cast<int>((nowMs / 165) % 20);
+        // T17-fix: advance the time-based animations (p2 spread,
+        // walk steps). tickWalk/tickSpread live in battle.cpp; they
+        // set animDirty_ when a frame advances so the main loop
+        // re-renders even with no keypress.
+        tickAnimations(nowMs);
+    }
+    // True when an animation advanced since the last render (the
+    // main loop re-renders on it, like the blob-step change).
+    // Reading it clears it.
+    bool takeAnimDirty() {
+        bool d = animDirty_;
+        animDirty_ = false;
+        return d;
+    }
+    // A log line produced by noteTick (walk completion). Returns it
+    // once, then clears it; empty when there is none.
+    std::string takePendingLog() {
+        std::string s = pendingLog_;
+        pendingLog_.clear();
+        return s;
+    }
+    // Current blob remap table id (0-10) for this tick.
+    int blobTable() const;
+    // Current blob cycle step (0-19), for the main loop's periodic
+    // redraw: the blob remap and the p2 selected-icon blink both
+    // advance with this step (~165 ms), so the frame must be
+    // re-rendered when it changes even with no keypress.
+    int blobStep() const { return blobStep_; }
     void maybeAutoEnemyPhase();
     // --- T5: opening battle (first battle, map 00) ----------------
-    // Load the 7 opening-battle units (kOpeningBattleUnits: hero,
-    // friend, white-blue reinforcement, bandit leader, 3 soldiers),
+    // Load the 12 opening-battle units (kOpeningBattleUnits: hero,
+    // mage, friend, white-blue reinforcement, 4 north soldiers,
+    // 3 south soldiers, 1 disappeared soldier),
     // camera (0,312), hero tile (7,14), the placeholder march
     // formation, and the hero status route (the hero must be able
     // to attack -- see setHeroOpensMenuA). Resets the battle state
@@ -394,11 +502,6 @@ public:
     // spawned. Non-opening battles have no schedule, so this is true
     // for them (checkBattleEnd then reduces to the old rule).
     bool wavesExhausted() const;
-    // Silently removes the opening boss (unattackable, faction 0)
-    // from the battle -- the original's flags&1 disappearance
-    // (B-lane T14-BOSS.md §3.4, trigger unproven, T6 is the
-    // median of the T5-T7 window).
-    void departBoss();
     // One wave unit at (x, y) (free-tile fallback); the SE wave
     // (T4), the north wave (T6) and the final wave (turn >= 7 that
     // started with 0 living faction-0 enemies).
@@ -439,6 +542,19 @@ public:
     //   hasPendingS6Event(): true from the T6 END confirm until the
     //     caller clears it (after the dialogue). Armed by armS6Event()
     //     (called by the caller after s5 plays).
+    //   hasPendingS4Event(): true from the T4 END confirm (or the
+    //     T4 march auto-enemy-phase) until the caller clears it
+    //     (after the dialogue). fd2-4 task 20: fixed schedule (turn
+    //     4, event 1, phase 0) -- no attack/death condition
+    //     (T20-INVESTIGATION.md). It plays only in the T4 enemy
+    //     phase (turn == 4, gated in applyKey and in the caller),
+    //     after the ENEMY PHASE banner (enemyPhaseBannerShown).
+    bool hasPendingS4Event() const { return s4EventPending_; }
+    void clearPendingS4Event() { s4EventPending_ = false; }
+    // fd2-4 task 20: ev1 0x135dd(11,16) -- move the camera to tile
+    // (11,16) and the cursor to (16,20) before the s4 dialogue
+    // (T4 MEMDUMP). Called by the caller after spawning the SE wave.
+    void moveCameraForS4();
     bool hasPendingS5Event() const { return s5EventPending_; }
     void clearPendingS5Event() { s5EventPending_ = false; }
     bool hasPendingS6Event() const { return s6EventPending_; }
@@ -607,6 +723,11 @@ private:
     void checkBattleEnd();
     // Opens the status window for the unit at the cursor.
     void openStatus();
+    // T17: enters the unit-turn entry display (0x18b84) for the
+    // unit at the cursor (un-acted friendly): computes the live
+    // move range (statusRange_) and shows the left-top status
+    // window + blob until any key. Opening battle only.
+    void enterUnitTurn(int unitIdx);
     // Renders the war-report screen (title / main box / bottom
     // bar / "100000083" number).
     void renderWarReport(Framebuffer& fb) const;
@@ -637,6 +758,35 @@ private:
     void enterP1(int unitIdx);
     // Enters p2 for the unit (mode 0 = Case A, 1 = Case C).
     void enterP2(int unitIdx, int mode, int originX, int originY);
+    // T17-fix (audit NC 5): p2 item submenu (0x1bbdc) + picker
+    // (0x1b932) + magic submenu (0x1cff0).
+    // enterItemMenu opens the four-box submenu (USE/GIVE/EQUIP/
+    // DISCARD) for the p2 unit; computeItemFlags sets itemFlags_
+    // (USE/EQUIP/DISCARD enabled iff the unit carries an item,
+    // GIVE iff an adjacent friendly exists). enterItemPicker opens
+    // the full-status item list (pickerMode 1 = USE pick, 0 =
+    // GIVE/DISCARD/EQUIP pick); enterMagicMenu opens the spell
+    // table (hero has no spells in the first battle, so it cannot
+    // be opened there). itemTargetSelectFor enters the herb target
+    // step after a USE pick. removeItemSlot removes a carried
+    // slot (0x1b8e7, later slots shift forward). adjacentAlly
+    // is true iff a friendly unit stands on a 4-neighbour tile.
+    void enterItemMenu();
+    void computeItemFlags();
+    void enterItemPicker(int mode);
+    void enterMagicMenu();
+    void enterItemTargetSelect();
+    void removeItemSlot(int unitIdx, int slot);
+    bool adjacentAlly(int unitIdx) const;
+    int itemCount(int unitIdx) const;
+    // T17-fix (audit NC 7): full-map overview (0x2000a).
+    void enterOverview();
+    // T17-fix (audit NC 6): 7-frame close animation of the
+    // independent status window (0x17aed).
+    void enterStatusClose();
+    // Finishes a step-by-step walk: enters p2 mode 1 and queues
+    // the "p1 Return -> walk -> p2" log line (takePendingLog).
+    void finishWalk();
     // Computes p2 flags[0..2] (attack/magic/item enabled):
     // attack disabled iff no weapon OR target count 0 (the only
     // two writes in FUN_00018d8c, verified 2026-12-03);
@@ -789,6 +939,19 @@ private:
     int aiC33_ = 0;
     // Renders the p2 menu (4 icon boxes from battle_p2.inc).
     void renderP2(Framebuffer& fb) const;
+    // T17-fix (audit NC 5): renders the item submenu (4 boxes
+    // from battle_item.inc), the item picker (full status screen
+    // from battle_picker.inc + redrawn item names), and the magic
+    // submenu (spell table on the same status screen).
+    void renderItemMenu(Framebuffer& fb) const;
+    void renderItemPicker(Framebuffer& fb) const;
+    void renderMagicMenu(Framebuffer& fb) const;
+    // T17-fix (audit NC 7): renders the full-map overview (96x96
+    // scaled map at (112,52) + blinking unit dots).
+    void renderOverview(Framebuffer& fb) const;
+    // T17-fix (audit NC 6): renders one frame of the 7-frame
+    // status-window close animation.
+    void renderStatusClose(Framebuffer& fb) const;
     // Renders the move-range blob for p1 (same highlight remap
     // as the status range).
     void renderP1Range(Framebuffer& fb) const;
@@ -815,6 +978,66 @@ private:
     int p2OriginX_ = 0, p2OriginY_ = 0;  // unit tile before the walk
     bool p2Flags_[3] = {false, false, false};  // attack/magic/item
     int p2Selected_ = -1;  // selected p2 slot: 0 atk,1 mag,2 item,3 stb
+    // T17-fix (audit NC 1): p2 spread animation (0x1741c). The four
+    // boxes start stacked on the cursor tile (+2 rows) and spread
+    // outward over 4 frames, then jump to the settled position.
+    // p2Spread_ 0..3 = animation frames, 4 = settled. Advanced by
+    // noteTick (~40 ms/frame); renderP2 offsets the boxes from it.
+    int p2Spread_ = 4;
+    std::uint32_t p2SpreadStartMs_ = 0;
+    // T17-fix (audit NC 2): step-by-step walk animation (0x13488).
+    // walkPath_ is the findPath tile list; walkIdx_ is the next tile
+    // to step to. Each step moves the sprite pixel-by-pixel across
+    // one tile in ~280 ms (original burst t17-orig-walk: 3 tiles
+    // ~1.0-1.3 s); the unit's tile updates when a step
+    // completes. When the path is exhausted, enterP2(mode 1) runs.
+    // Opening battle only (!heroMenuA_); X3 keeps the instant walk.
+    int walkUnit_ = -1;
+    std::vector<std::pair<int, int>> walkPath_;
+    std::size_t walkIdx_ = 0;
+    std::uint32_t walkStepStartMs_ = 0;
+    // T17-fix (audit NC 5): p2 item submenu (0x1bbdc) + picker.
+    // itemUnit_ is the unit whose items are shown. itemSelected_ is
+    // the submenu slot: 0 USE, 1 GIVE, 2 EQUIP, 3 DISCARD.
+    // itemFlags_[i] = the slot is enabled. itemSpread_ is the
+    // 4-frame spread (same as p2). pickerSel_ is the picked item's
+    // display index in the full status screen. pickerMode_ is
+    // 1 = USE pick, 0 = GIVE/DISCARD/EQUIP pick. usedItem_ is the
+    // _DAT_00003c53 flag: set only by a successful GIVE; p2 Esc
+    // consults it (0 = reset + reopen unit turn, 1 = mark acted).
+    int itemUnit_ = -1;
+    int itemSelected_ = 0;
+    bool itemFlags_[4] = {true, false, true, true};
+    int itemSpread_ = 4;
+    std::uint32_t itemSpreadStartMs_ = 0;
+    int pickerSel_ = 0;
+    int pickerMode_ = 1;
+    bool usedItem_ = false;
+    // T17-fix (audit NC 5): herb-use target step. pickedItemSlot_
+    // is the picked item's slot index in the unit's items vector;
+    // itemUsePending_ is true while the TargetSelect state is
+    // choosing a herb target instead of an attack target.
+    int pickedItemSlot_ = -1;
+    bool itemUsePending_ = false;
+    // T17-fix (audit NC 5): magic submenu (0x1cff0) selected spell.
+    int magicSel_ = 0;
+    // T17-fix (audit NC 6): status close animation frame 0..6.
+    int statusCloseFrame_ = 0;
+    std::uint32_t statusCloseStartMs_ = 0;
+    // T17-fix (audit NC 7): overview (0x2000a) blink phase 0..7.
+    int overviewPhase_ = 7;
+    std::uint32_t overviewStartMs_ = 0;
+    // A log line produced by noteTick (walk completion) for the main
+    // loop to print: drivers wait for "p1 Return -> walk -> p2",
+    // which now appears when the walk finishes and p2 opens (not
+    // when the walk starts). takePendingLog() returns it once.
+    std::string pendingLog_;
+    // Set by tickAnimations when a p2-spread frame or a walk step
+    // advances; the main loop re-renders on it. Cleared by
+    // takeAnimDirty().
+    bool animDirty_ = false;
+    // Advance the p2 spread and the walk animation to nowMs.
+    void tickAnimations(std::uint32_t nowMs);
     std::vector<int> targets_;  // target-select unit indices
     int targetSel_ = 0;    // position in targets_
 
@@ -842,6 +1065,8 @@ private:
     bool marchAutoPhasePending_ = false;
     std::uint32_t marchEndMs_ = 0;
     std::uint32_t lastTickMs_ = 0;
+    // T17 blob cycle step (0-19), free-running, fed by noteTick.
+    int blobStep_ = 0;
     // MapUnit mirror of units_ (positions/numbers only), installed
     // on the view so the sprites + HUD follow a redeployment.
     // Updated in place (never reallocated) so the view's pointer
@@ -871,6 +1096,12 @@ private:
     bool s6EventArmed_ = false;
     bool s6EventFired_ = false;
     bool s6EventPending_ = false;
+    // --- fd2-4 task 20: s4 event state ------------------------------
+    // s4EventFired_/s4EventPending_: armed at the T4 END confirm
+    // (or the T4 march auto-enemy-phase), cleared by the caller
+    // after the s4 dialogue plays. Fixed schedule, no condition.
+    bool s4EventFired_ = false;
+    bool s4EventPending_ = false;
     // --- fd2-4 task 15: post-battle s7/s8/s9 state ------------------
     // s7EventPending_: true from Victory (armed by checkBattleEnd)
     // until the caller plays s7 in the next enemy phase.
@@ -912,11 +1143,6 @@ private:
     // loadOpeningBattle / applyScenarioOpeningS3). Drives the
     // final-wave spawn (see above).
     int turnStartFaction0_ = 0;
-    // The opening boss (unattackable, saveIdx 3) leaves silently
-    // in the T6 enemy phase -- approximation: the measured window
-    // is T5-T7 (B-lane T14-BOSS.md §3.2), median T6, trigger
-    // unproven. Set by departBoss().
-    bool bossDeparted_ = false;
     BattleState state_ = BattleState::Map;
     ConfirmKind confirm_ = ConfirmKind::March;
     int turn_ = 1;

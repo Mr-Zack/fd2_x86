@@ -1,0 +1,116 @@
+LOG: Early LOG Init complete
+LOG: DOSBox-X's working directory: /home/hatch/workspace/fd2_x86
+LOG: Logging init: beginning logging proper. This is the end of the early init logging
+LOG: Logging: No logfile was given. All further logging will be discarded.
+LOG: DOSBox-X version 2024.03.01 Commit 02f36ba (Linux SDL2 64-bit)
+LOG: SDL: version 2.30.0, Video x11, Audio alsa
+LOG: Host keyboard layout is now  ()
+LOG: Mapper keyboard layout is now  ()
+LOG: SDL2 reports desktop display mode 1024 x 768
+LOG: Configured windowposition: -
+LOG: SDL: Current window pixel format: SDL_PIXELFORMAT_RGB888
+LOG: SDL: You are running in 24 bpp mode, this will slow down things!
+LOG: X11 main window is 640 x 400 maximized=0
+LOG: X11 extension XRANDR is available
+LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG:   Goes to output 0: name='screen' size_mm=(0 x 0)
+LOG: Screen report: Method 'XRandR' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (0.000 x 0.000 mm) (0.000 x 0.000 in) (-1.000 x -1.000 DPI)
+LOG: ISA BCLK: 8333333.333Hz (25000000/3)
+LOG: monopal: green, 
+LOG: Active save slot: 1 [Empty]
+LOG: USING AVI+ZMBV
+LOG: Max 3670016 sz 16384
+LOG: Final 16384
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+LOG: MIDI:fluidsynth: SoundFont not specified, and no system SoundFont found
+LOG: MIDI:synth: Specify .SF2 sound font file with midiconfig=
+LOG: MT32: failed to locate ROMs.
+LOG: MT32 emulation requires the PCM and CONTROL ROM files.
+LOG: To eliminate this error message, check the DOSBox-X wiki.
+LOG: The ROM files are: CM32L_CONTROL.ROM and CM32L_PCM.ROM or MT32_CONTROL.ROM and MT32_PCM.ROM
+LOG: MIDI:Opened device:none
+LOG: Pentium CMPXCHG8B emulation is enabled
+LOG: VOODOO LFB now at d0000000
+LOG: Serial1: BASE 3f8h
+LOG: Serial2: BASE 2f8h
+LOG: Parallel1: BASE 378h
+LOG: MPU-401 Registering I/O ports as if IBM PC MPU-401 at base 330h
+LOG: Memory I/O complexity optimization enabled aka option 'memory io optimization 1'. If the game or demo is unable to draw to the screen properly, set the option to false.
+LOG: The 'scanline render on demand' option is available and may provide a modest boost in video render performance if set to true.
+LOG: X11 main window is 640 x 400 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG:   Goes to output 0: name='screen' size_mm=(0 x 0)
+LOG: Screen report: Method 'XRandR' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (0.000 x 0.000 mm) (0.000 x 0.000 in) (-1.000 x -1.000 DPI)
+LOG: Allocated APM BIOS pm entry point at f000:ce40
+LOG: Writing code to fce40
+LOG: Writing code to fce60
+LOG: X11 main window is 640 x 400 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG:   Goes to output 0: name='screen' size_mm=(0 x 0)
+LOG: Screen report: Method 'XRandR' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (0.000 x 0.000 mm) (0.000 x 0.000 in) (-1.000 x -1.000 DPI)
+LOG: ISA Plug & Play BIOS enabled
+LOG: VGA ROM BIOS init callback
+LOG: pixratio 1.000, dw false, dh false
+LOG: Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+LOG: menuScale=1
+LOG: surface consider=640x497 final=640x497
+LOG: X11 main window is 640 x 497 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+LOG:   Goes to output 0: name='screen' size_mm=(0 x 0)
+LOG: Screen report: Method 'XRandR' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (0.000 x 0.000 mm) (0.000 x 0.000 in) (-1.000 x -1.000 DPI)
+LOG: WARNING: No translation support (to host) for code page 0
+LOG: pixratio 1.350, dw false, dh false
+LOG: Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
+LOG: menuScale=1
+LOG: surface consider=720x417 final=720x417
+LOG: X11 main window is 720 x 417 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(720,417) match=(360,208)).
+LOG:   Goes to output 0: name='screen' size_mm=(0 x 0)
+LOG: Screen report: Method 'XRandR' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (0.000 x 0.000 mm) (0.000 x 0.000 in) (-1.000 x -1.000 DPI)
+LOG:    2900951 ERROR BIOS:Keyboard layout file auto not found
+LOG:    2900951 ERROR BIOS:Keyboard layout file auto not found
+LOG: XMS: 50 handles allocated for use by the DOS environment
+LOG: EMS page frame at 0xe000-0xefff
+LOG: COMMAND.COM env size:             720 bytes
+LOG: COMMAND.COM environment block:    0x0701 sz=0x002d
+LOG: COMMAND.COM main body (PSP):      0x072f sz=0x009a
+LOG: COMMAND.COM stack:                0x0749
+LOG:    2933022 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG:    2933100 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG: DOSBox-X has switched to max cycles, because of the setting: cycles=auto.
+If the game runs too fast, try a fixed cycles amount in DOSBox-X's options.
+LOG:    2947858 ERROR BIOS:INT15:Unknown call ax=BF01
+LOG: pixratio 1.200, dw true, dh false
+LOG: Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+LOG: menuScale=1
+LOG: surface consider=640x417 final=640x417
+LOG: X11 main window is 640 x 417 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(1024,768) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,417) match=(320,208)).
+LOG:   Goes to output 0: name='screen' size_mm=(0 x 0)
+LOG: Screen report: Method 'XRandR' (1024.000 x 768.000 pixels) at (0.000 x 0.000) (0.000 x 0.000 mm) (0.000 x 0.000 in) (-1.000 x -1.000 DPI)
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[?1h=[?25l[39;49m[39;49m[37m[40m[H[2J(0[0m[37m[44moooo(B[0m[37m[44mRegister Overview(0[0m[37m[44mo[57bo(B(B[m[39;49m[37m[40m[2;1H(0[0m[37m[44m(B(B[m[39;49m[37m[40mEAX=[2;15HESI=[2;29HDS=[39GES=[49GFS=[59GGS=[69GSS=[3dEBX=[3;15HEDI=[3;29HCS=[39GEIP=[3;53HC  Z  S  O  A  P  D  I  T[4dECX=[4;15HEBP=[4;69HIOPL   CPL[5dEDX=[5;15HESP=[6dST0=[6;15HST1=[6;29HST2=[6;43HST3=[7dST4=[7;15HST5=[7;29HST6=[7;43HST7=[8d(0[0m[37m[44moooo(B[0m[37m[44mData view (segmented)(0[0m[37m[44mo[53bo(B(B[m[39;49m[37m[40m[17;1H(0[0m[37m[44m[30m[46moooo(B[0m[30m[46mCode Overview(0[0m[30m[46mo[61bo(B(B[m[39;49m[37m[40m[17;18H(0[0m[30m[46m(B(B[m[39;49m[37m[40m[9d0000:0[7b [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[10d(B[m[39;49m[37m[40m0000:00000010 [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[11d(B[m[39;49m[37m[40m0000:00000020 [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[12d(B[m[39;49m[37m[40m0000:00000030 [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[13d(B[m[39;49m[37m[40m0000:00000040 [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[14d(B[m[39;49m[37m[40m0000:00000050 [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[15d(B[m[39;49m[37m[40m0000:00000060 [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m [33m[40mna(B[m[39;49m[37m[40m  [33m[40m.[15b[16;2H(B[m[39;49m[37m[40mLIN=X[7b PHY=F[7b [18d[30m[42m0170:001D302F 87442404 [11bxchg [esp+0004],eax[K[19d(B[m[39;49m[37m[40m0170:001D3033 E80A000000[19;35Hcall 001D3042 ($+a)[20d0170:001D3038 8B442404[20;35Hmov  eax,[esp+0004][21d0170:001D303C C20400[21;35Hret  0004[22d0170:001D303F C20400[22;35Hret  0004[23d0170:001D3042 3BC4[23;35Hcmp  eax,esp[80G[24d[30m[47mI-> _[K(B[m[39;49m[37m[40m[2dFFFFF4FB[19G000000C6  DS=0178[42G0178[52G0000[62G0020[72G0178 Pr32[3;5H00328000[19G0[7b  CS=0170[43G001D302F  C0 Z1 S0 O0 A0 P1 D0 I1 T0[4;5H0[7b[19G001F1684  ss: b:0[7b type:12 parbg[63GNOPG[73G0  CPL0[5;5HFFFFF4FB[19G001F164C[33Gl:F[7b dpl : 0 10011    0[6;5H00000.00[19G00000.00[33G00000.00[47G00000.00[7;5H00000.00[19G00000.00[7;37H-inf[7;52Hinf[5;69HLOG: ***| TYPE HELP (+ENTER) TO GET AN OVERVIEW OF ALL COMMANDS |***
+[16;28H[23;80H[24;5H[30m[47mC_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;6H[30m[47mP_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;7H[30m[47mU_(B[m[39;49m[37m[40m[5;69HLOG: cr0:00000011 cr2:00000000 cr3:00000000  cpl=0
+LOG: eflags:00000246 [vm=0 iopl=0 nt=0]
+LOG: GDT base=00170010 limit=00003FFF
+LOG: IDT base=000082F0 limit=000007FF
+LOG: TR selector=0000, base=00000015 limit=00000000*1
+LOG: LDT selector=0068, base=00170010 limit=00003FFF*1
+[24;9H[16;28H[23;80H[24;5H[30m[47m_[K(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;5H[30m[47mS_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;6H[30m[47mE_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;7H[30m[47mL_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;8H[30m[47mI_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;9H[30m[47mN_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;10H[30m[47mF_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;11H[30m[47mO_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;12H[30m[47m _(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;13H[30m[47m0_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;14H[30m[47m1_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;15H[30m[47m7_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;16H[30m[47m8_(B[m[39;49m[37m[40m[5;69HLOG: SelectorInfo 0178:
+LOG:   : b:00000000 type:12 parbg
+LOG:     l:FFFFFFFF dpl : 0 10011
+[16;28H[23;80H[24;5H[30m[47m_[K(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;5H[30m[47mM_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;6H[30m[47mE_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;7H[30m[47mM_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;8H[30m[47mD_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;9H[30m[47mU_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;10H[30m[47mM_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;11H[30m[47mP_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;12H[30m[47mB_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;13H[30m[47mI_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;14H[30m[47mN_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;15H[30m[47m _(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;16H[30m[47m0_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;17H[30m[47m1_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;18H[30m[47m7_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;19H[30m[47m8_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;20H[30m[47m _(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;21H[30m[47m0_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;22H[30m[47m _(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;23H[30m[47m4_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;24H[30m[47m0_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;24H[30m[47m00_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;24H[30m[47m000_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;24H[30m[47m0000_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;24H[30m[47m00000_(B[m[39;49m[37m[40m[5;69HLOG: DEBUG: Memory dump binary success.
+[16;28H[23;80H[24;5H[30m[47m_[K(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;5H[30m[47mR_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;6H[30m[47mU_(B[m[39;49m[37m[40m[5;69H[16;28H[23;80H[24;7H[30m[47mN_(B[m[39;49m[37m[40m[5;69H[23;80H[24d[32m[40m(Running)[K(B[m[39;49m[37m[40m[16;28H[18d[30m[47m0170:001D302F 87442404 [11bxchg [esp+0004],eax[K[23d[32m[40m0170:001D3042 3BC4[16X[23;35Hcmp  eax,esp[K[80G(B[m[39;49m[37m[40m[24;10H[2;5H[33m[40m0[6b8[3;43H001D3042[5;19H001F1648[5;61H(B[m[39;49m[37m[40m32[70G

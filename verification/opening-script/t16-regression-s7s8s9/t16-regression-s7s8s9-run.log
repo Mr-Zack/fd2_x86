@@ -1,174 +1,135 @@
-[  173.5] runA: battle loaded
-[  176.0] runA: hero walks to (7,13) and attacks the (7,12) soldier
-[  178.3] runA: unit 0 attacked (7, 12)
-[  178.8] runA: VICTORY (once)
-[  178.8] runA: END (reach the enemy phase, s7 must play)
-[  184.5] runA: s7 b0 portrait match vs orig = 0.995
-[  186.7] runA: s7 b1 portrait match vs orig = 0.979
-[  188.8] runA: s7 b2 portrait match vs orig = 1.000
-[  191.0] runA: s7 b3 portrait match vs orig = 0.992
-[  191.6] runA: s7 played
-[  193.3] runA: END again (s8 at the player phase end, then s9)
-[  196.6] runA: s8 b0 portrait match vs orig = 0.991
-[  197.3] runA: s8 played
-[  198.4] runA: s9 b0 portrait match vs orig = 0.966
-[  200.6] runA: s9 b1 portrait match vs orig = 0.979
-[  203.7] runA: s9 b2 portrait match vs orig = 1.000
-[  205.9] runA: s9 b3 portrait match vs orig = 0.992
-[  209.1] runA: s9 b4 portrait match vs orig = 1.000
-[  211.2] runA: s9 b5 portrait match vs orig = 0.988
-[  213.4] runA: s9 b6 portrait match vs orig = 0.971
-[  215.6] runA: s9 b7 portrait match vs orig = 0.992
-[  217.7] runA: s9 b8 portrait match vs orig = 1.000
-[  220.0] runA: s9 b9 portrait match vs orig = 1.000
-[  222.1] runA: s9 b10 portrait match vs orig = 1.000
-[  224.2] runA: s9 b11 portrait match vs orig = 1.000
-[  226.4] runA: s9 b12 portrait match vs orig = 1.000
-[  227.1] runA: s9 played
-[  227.1] runA: son joined, town cut logged
-[  227.1] runA: post-battle s7b0 = 0.995
-[  227.1] runA: post-battle s7b1 = 0.979
-[  227.1] runA: post-battle s7b2 = 1.000
-[  227.1] runA: post-battle s7b3 = 0.992
-[  227.1] runA: post-battle s8b0 = 0.991
-[  227.1] runA: post-battle s9b0 = 0.966
-[  227.1] runA: post-battle s9b1 = 0.979
-[  227.1] runA: post-battle s9b10 = 1.000
-[  227.1] runA: post-battle s9b11 = 1.000
-[  227.1] runA: post-battle s9b12 = 1.000
-[  227.1] runA: post-battle s9b2 = 1.000
-[  227.1] runA: post-battle s9b3 = 0.992
-[  227.1] runA: post-battle s9b4 = 1.000
-[  227.1] runA: post-battle s9b5 = 0.988
-[  227.1] runA: post-battle s9b6 = 0.971
-[  227.1] runA: post-battle s9b7 = 0.992
-[  227.1] runA: post-battle s9b8 = 1.000
-[  227.1] runA: post-battle s9b9 = 1.000
-[  227.1] runA: all post-battle portraits >= 0.9
-[  227.1] runA: port exited after the town cut
-[  397.0] runB: battle loaded
-[  399.5] runB: END turn 7 (final wave must spawn)
-[  402.3] runB: final wave spawn line present
-[  403.1] runB: combat turn 8
-[  408.4] runB: unit 0 attacked (7, 11)
-[  416.4] runB: unit 1 attacked (10, 13)
-[  433.2] runB: no p2 for unit 2 (walk to (10, 14) failed?)
-[  454.8] runB: no p2 for unit 2 (walk to (10, 14) failed?)
-[  459.9] runB: unit 2 attacked (10, 13)
-[  465.3] runB: combat turn 9
-[  467.6] runB: unit 0 attacked (7, 11)
-[  471.8] runB: unit 1 attacked (10, 13)
-[  475.6] runB: unit 2 attacked (10, 13)
-[  480.8] runB: combat turn 10
-[  483.3] runB: unit 0 attacked (7, 11)
-[  488.0] runB: unit 1 attacked (10, 13)
-[  491.7] runB: unit 2 attacked (10, 13)
-[  496.9] runB: combat turn 11
-[  499.4] runB: unit 0 attacked (7, 11)
-[  503.6] runB: unit 1 attacked (10, 13)
-[  506.8] runB: unit 2 attacked (10, 13)
-[  512.0] runB: combat turn 12
-[  514.5] runB: unit 0 attacked (7, 11)
-[  519.1] runB: unit 1 attacked (10, 13)
-[  522.4] runB: unit 2 attacked (10, 13)
-[  528.1] runB: combat turn 13
-[  530.1] runB: unit 0 attacked (7, 11)
-[  535.2] runB: unit 1 attacked (10, 13)
-[  537.9] runB: unit 2 attacked (10, 13)
-[  543.1] runB: combat turn 14
-[  545.1] runB: unit 0 attacked (7, 11)
-[  549.7] runB: unit 1 attacked (10, 13)
-[  553.0] runB: unit 2 attacked (10, 13)
-[  558.2] runB: combat turn 15
-[  560.7] runB: unit 0 attacked (7, 11)
-[  565.3] runB: unit 1 attacked (10, 13)
-[  568.5] runB: unit 2 attacked (10, 13)
-[  574.2] runB: combat turn 16
-[  576.2] runB: unit 0 attacked (7, 11)
-[  580.3] runB: unit 1 attacked (10, 13)
-[  583.6] runB: unit 2 attacked (10, 13)
-[  588.8] runB: combat turn 17
-[  591.8] runB: unit 0 attacked (7, 11)
-[  595.9] runB: unit 1 attacked (10, 13)
-[  598.6] runB: unit 2 attacked (10, 13)
-[  603.8] runB: combat turn 18
-[  606.3] runB: unit 0 attacked (7, 11)
-[  610.9] runB: unit 1 attacked (10, 13)
-[  613.7] runB: unit 2 attacked (10, 13)
-[  619.3] runB: combat turn 19
-[  621.9] runB: unit 0 attacked (7, 11)
-[  626.5] runB: unit 1 attacked (10, 13)
-[  657.7] runB: no p2 for unit 2 (walk to (10, 14) failed?)
-[  667.9] runB: combat turn 20
-[  670.4] runB: unit 0 attacked (7, 11)
-[  694.3] runB: no p2 for unit 1 (walk to (11, 13) failed?)
-[  698.7] runB: unit 1 attacked (7, 11)
-[  715.8] runB: no p2 for unit 2 (walk to (8, 12) failed?)
-[  743.0] runB: combat turn 21
-[  758.0] runB: no p2 for unit 0 (walk to (7, 10) failed?)
-[  771.0] runB: no p2 for unit 0 (walk to (6, 11) failed?)
-[  783.5] runB: no p2 for unit 0 (walk to (8, 11) failed?)
-[  786.7] runB: unit 0 attacked (6, 11)
-[  790.5] runB: unit 1 attacked (8, 11)
-[  807.8] runB: no p2 for unit 2 (walk to (8, 12) failed?)
-[  834.1] runB: combat turn 22
-[  836.9] runB: unit 0 attacked (6, 11)
-[  867.6] runB: no p2 for unit 1 (walk to (11, 13) failed?)
-[  882.0] runB: unit 1 attacked (6, 10)
-[  915.3] runB: combat turn 23
-[  918.1] runB: unit 0 attacked (6, 11)
-[  921.4] runB: unit 1 attacked (6, 10)
-[  956.5] runB: combat turn 24
-[  958.8] runB: unit 0 attacked (6, 11)
-[  962.6] runB: unit 1 attacked (6, 10)
-[  998.2] runB: combat turn 25
-[ 1001.6] runB: unit 0 attacked (6, 11)
-[ 1004.8] runB: unit 1 attacked (6, 10)
-[ 1040.6] runB: combat turn 26
-[ 1049.8] runB: unit 0 attacked (6, 10)
-[ 1050.8] runB: VICTORY after the full battle; no s7/s8/s9 in combat
-[ 1050.8] runB: END (reach the enemy phase, s7 must play)
-[ 1057.0] runB: s7 b0 portrait match vs orig = 0.995
-[ 1059.1] runB: s7 b1 portrait match vs orig = 0.979
-[ 1061.3] runB: s7 b2 portrait match vs orig = 1.000
-[ 1063.4] runB: s7 b3 portrait match vs orig = 0.992
-[ 1064.1] runB: s7 played
-[ 1065.7] runB: END again (s8 at the player phase end, then s9)
-[ 1068.8] runB: s8 b0 portrait match vs orig = 0.991
-[ 1069.4] runB: s8 played
-[ 1070.6] runB: s9 b0 portrait match vs orig = 0.966
-[ 1072.7] runB: s9 b1 portrait match vs orig = 0.979
-[ 1075.9] runB: s9 b2 portrait match vs orig = 1.000
-[ 1078.1] runB: s9 b3 portrait match vs orig = 0.992
-[ 1081.3] runB: s9 b4 portrait match vs orig = 1.000
-[ 1083.4] runB: s9 b5 portrait match vs orig = 0.988
-[ 1085.6] runB: s9 b6 portrait match vs orig = 0.971
-[ 1087.8] runB: s9 b7 portrait match vs orig = 0.992
-[ 1090.0] runB: s9 b8 portrait match vs orig = 1.000
-[ 1092.1] runB: s9 b9 portrait match vs orig = 1.000
-[ 1094.3] runB: s9 b10 portrait match vs orig = 1.000
-[ 1096.5] runB: s9 b11 portrait match vs orig = 1.000
-[ 1098.6] runB: s9 b12 portrait match vs orig = 1.000
-[ 1099.3] runB: s9 played
-[ 1099.3] runB: son joined, town cut logged
-[ 1099.3] runB: post-battle s7b0 = 0.995
-[ 1099.3] runB: post-battle s7b1 = 0.979
-[ 1099.3] runB: post-battle s7b2 = 1.000
-[ 1099.3] runB: post-battle s7b3 = 0.992
-[ 1099.3] runB: post-battle s8b0 = 0.991
-[ 1099.3] runB: post-battle s9b0 = 0.966
-[ 1099.3] runB: post-battle s9b1 = 0.979
-[ 1099.3] runB: post-battle s9b10 = 1.000
-[ 1099.3] runB: post-battle s9b11 = 1.000
-[ 1099.3] runB: post-battle s9b12 = 1.000
-[ 1099.3] runB: post-battle s9b2 = 1.000
-[ 1099.3] runB: post-battle s9b3 = 0.992
-[ 1099.3] runB: post-battle s9b4 = 1.000
-[ 1099.3] runB: post-battle s9b5 = 0.988
-[ 1099.3] runB: post-battle s9b6 = 0.971
-[ 1099.3] runB: post-battle s9b7 = 0.992
-[ 1099.3] runB: post-battle s9b8 = 1.000
-[ 1099.3] runB: post-battle s9b9 = 1.000
-[ 1099.3] runB: all post-battle portraits >= 0.9
-[ 1099.3] runB: port exited after the town cut
-[ 1100.3] RESULTS: {'A (post-battle, shortcut)': True, 'B (post-battle, full battle)': True}
+[  171.2] runA: battle loaded
+[  173.7] runA: hero walks to (7,13) and attacks the (7,12) soldier
+[  175.3] runA: unit 0 attacked (7, 12)
+[  175.8] runA: VICTORY (once)
+[  175.8] runA: END (reach the enemy phase, s7 must play)
+[  180.3] runA: s7 b0 portrait match vs orig = 0.995
+[  182.6] runA: s7 b1 portrait match vs orig = 0.979
+[  184.8] runA: s7 b2 portrait match vs orig = 1.000
+[  187.1] runA: s7 b3 portrait match vs orig = 0.992
+[  187.7] runA: s7 played
+[  189.4] runA: END again (s8 at the player phase end, then s9)
+[  193.0] runA: s8 b0 portrait match vs orig = 0.991
+[  193.6] runA: s8 played
+[  194.8] runA: s9 b0 portrait match vs orig = 0.966
+[  197.0] runA: s9 b1 portrait match vs orig = 0.979
+[  200.3] runA: s9 b2 portrait match vs orig = 1.000
+[  202.6] runA: s9 b3 portrait match vs orig = 0.992
+[  205.8] runA: s9 b4 portrait match vs orig = 1.000
+[  208.0] runA: s9 b5 portrait match vs orig = 0.988
+[  210.3] runA: s9 b6 portrait match vs orig = 0.971
+[  212.5] runA: s9 b7 portrait match vs orig = 0.992
+[  214.7] runA: s9 b8 portrait match vs orig = 1.000
+[  217.0] runA: s9 b9 portrait match vs orig = 1.000
+[  219.2] runA: s9 b10 portrait match vs orig = 1.000
+[  221.5] runA: s9 b11 portrait match vs orig = 1.000
+[  223.7] runA: s9 b12 portrait match vs orig = 1.000
+[  224.4] runA: s9 played
+[  224.4] runA: son joined, town cut logged
+[  224.4] runA: post-battle s7b0 = 0.995
+[  224.4] runA: post-battle s7b1 = 0.979
+[  224.4] runA: post-battle s7b2 = 1.000
+[  224.4] runA: post-battle s7b3 = 0.992
+[  224.4] runA: post-battle s8b0 = 0.991
+[  224.4] runA: post-battle s9b0 = 0.966
+[  224.4] runA: post-battle s9b1 = 0.979
+[  224.4] runA: post-battle s9b10 = 1.000
+[  224.4] runA: post-battle s9b11 = 1.000
+[  224.4] runA: post-battle s9b12 = 1.000
+[  224.4] runA: post-battle s9b2 = 1.000
+[  224.4] runA: post-battle s9b3 = 0.992
+[  224.4] runA: post-battle s9b4 = 1.000
+[  224.4] runA: post-battle s9b5 = 0.988
+[  224.4] runA: post-battle s9b6 = 0.971
+[  224.4] runA: post-battle s9b7 = 0.992
+[  224.4] runA: post-battle s9b8 = 1.000
+[  224.4] runA: post-battle s9b9 = 1.000
+[  224.4] runA: all post-battle portraits >= 0.9
+[  224.4] runA: port exited after the town cut
+[  396.2] runB: battle loaded
+[  398.8] runB: END turn 7 (final wave must spawn)
+[  401.7] runB: final wave spawn line present
+[  402.5] runB: combat turn 8
+[  407.3] runB: unit 0 attacked (7, 11)
+[  423.6] runB: unit 1 attacked (10, 13)
+[  440.3] runB: no p2 for unit 2 (walk to (7, 12) failed?)
+[  452.1] runB: no p2 for unit 2 (walk to (8, 11) failed?)
+[  464.5] runB: no p2 for unit 2 (walk to (7, 10) failed?)
+[  477.5] runB: no p2 for unit 2 (walk to (6, 11) failed?)
+[  489.8] runB: no p2 for unit 2 (walk to (7, 12) failed?)
+[  507.2] runB: no p2 for unit 2 (walk to (10, 14) failed?)
+[  511.5] runB: unit 2 attacked (10, 13)
+[  527.9] runB: no p2 for unit 3 (walk to (10, 14) failed?)
+[  545.2] runB: no p2 for unit 3 (walk to (10, 14) failed?)
+[  549.1] runB: unit 3 attacked (10, 13)
+[  554.0] runB: combat turn 9
+[  556.5] runB: unit 0 used the herb
+[  559.3] runB: unit 1 attacked (10, 13)
+[  562.1] runB: unit 2 attacked (10, 13)
+[  576.5] runB: no p2 for unit 3 (walk to (8, 12) failed?)
+[  588.0] runB: no p2 for unit 3 (walk to (9, 13) failed?)
+[  594.4] runB: unit 3 attacked (9, 12)
+[  599.3] runB: combat turn 10
+[  601.5] runB: unit 0 attacked (6, 12)
+[  605.4] runB: unit 2 attacked (8, 12)
+[  620.6] runB: no p2 for unit 3 (walk to (7, 12) failed?)
+[  632.2] runB: no p2 for unit 3 (walk to (8, 11) failed?)
+[  644.1] runB: no p2 for unit 3 (walk to (7, 12) failed?)
+[  647.9] runB: unit 3 attacked (8, 11)
+[  652.9] runB: combat turn 11
+[  667.6] runB: no p2 for unit 2 (walk to (7, 12) failed?)
+[  679.8] runB: no p2 for unit 2 (walk to (8, 11) failed?)
+[  692.1] runB: no p2 for unit 2 (walk to (7, 10) failed?)
+[  704.0] runB: no p2 for unit 2 (walk to (6, 11) failed?)
+[  715.1] runB: no p2 for unit 2 (walk to (7, 12) failed?)
+[  726.4] runB: no p2 for unit 2 (walk to (8, 12) failed?)
+[  729.5] runB: unit 2 attacked (8, 11)
+[  731.8] runB: unit 3 attacked (8, 11)
+[  737.3] runB: combat turn 12
+[  739.0] runB: unit 2 attacked (7, 13)
+[  740.0] runB: VICTORY after the full battle; no s7/s8/s9 in combat
+[  740.0] runB: END (reach the enemy phase, s7 must play)
+[  744.8] runB: s7 b0 portrait match vs orig = 0.995
+[  747.1] runB: s7 b1 portrait match vs orig = 0.979
+[  749.3] runB: s7 b2 portrait match vs orig = 1.000
+[  751.6] runB: s7 b3 portrait match vs orig = 0.992
+[  752.2] runB: s7 played
+[  753.9] runB: END again (s8 at the player phase end, then s9)
+[  757.2] runB: s8 b0 portrait match vs orig = 0.991
+[  757.8] runB: s8 played
+[  759.0] runB: s9 b0 portrait match vs orig = 0.966
+[  761.3] runB: s9 b1 portrait match vs orig = 0.979
+[  764.5] runB: s9 b2 portrait match vs orig = 1.000
+[  766.8] runB: s9 b3 portrait match vs orig = 0.992
+[  770.1] runB: s9 b4 portrait match vs orig = 1.000
+[  772.4] runB: s9 b5 portrait match vs orig = 0.988
+[  774.6] runB: s9 b6 portrait match vs orig = 0.971
+[  776.8] runB: s9 b7 portrait match vs orig = 0.992
+[  779.1] runB: s9 b8 portrait match vs orig = 1.000
+[  781.3] runB: s9 b9 portrait match vs orig = 1.000
+[  783.5] runB: s9 b10 portrait match vs orig = 1.000
+[  785.8] runB: s9 b11 portrait match vs orig = 1.000
+[  788.0] runB: s9 b12 portrait match vs orig = 1.000
+[  788.6] runB: s9 played
+[  788.6] runB: son joined, town cut logged
+[  788.6] runB: post-battle s7b0 = 0.995
+[  788.6] runB: post-battle s7b1 = 0.979
+[  788.6] runB: post-battle s7b2 = 1.000
+[  788.6] runB: post-battle s7b3 = 0.992
+[  788.6] runB: post-battle s8b0 = 0.991
+[  788.6] runB: post-battle s9b0 = 0.966
+[  788.6] runB: post-battle s9b1 = 0.979
+[  788.6] runB: post-battle s9b10 = 1.000
+[  788.6] runB: post-battle s9b11 = 1.000
+[  788.6] runB: post-battle s9b12 = 1.000
+[  788.6] runB: post-battle s9b2 = 1.000
+[  788.6] runB: post-battle s9b3 = 0.992
+[  788.6] runB: post-battle s9b4 = 1.000
+[  788.6] runB: post-battle s9b5 = 0.988
+[  788.6] runB: post-battle s9b6 = 0.971
+[  788.6] runB: post-battle s9b7 = 0.992
+[  788.6] runB: post-battle s9b8 = 1.000
+[  788.6] runB: post-battle s9b9 = 1.000
+[  788.6] runB: all post-battle portraits >= 0.9
+[  788.6] runB: port exited after the town cut
+[  789.6] RESULTS: {'A (post-battle, shortcut)': True, 'B (post-battle, full battle)': True}
